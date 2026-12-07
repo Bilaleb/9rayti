@@ -1,0 +1,182 @@
+"use client";
+
+import Link from "next/link";
+import {
+  ArrowRight,
+  BookOpenCheck,
+  Camera,
+  ChevronRight,
+  MessageCircle,
+  Sparkles,
+  Zap,
+} from "lucide-react";
+import { useApp } from "@/lib/store";
+import {
+  SUBJECTS,
+  lessonsBySubject,
+  progressFor,
+} from "@/lib/content";
+import { pick } from "@/lib/i18n";
+import ProgressBar from "@/components/ProgressBar";
+import { localDayKey } from "@/lib/utils";
+
+export default function HomePage() {
+  const { state, t, ready } = useApp();
+  if (!ready) return null;
+
+  const map = lessonsBySubject(state.profile);
+  const subjects = SUBJECTS.filter((s) => map[s.id].length > 0);
+  const progress = progressFor(state.profile, state.completed);
+  const name = state.profile?.name?.trim();
+  const goalDone = state.lastLessonDate === localDayKey();
+
+  return (
+    <div className="fade-up space-y-5">
+      {/* Hero */}
+      <section className="relative overflow-hidden rounded-2xl bg-navy p-5 text-white shadow-card">
+        <div className="absolute -end-10 -top-10 h-36 w-36 rounded-full bg-orange/20 blur-2xl" />
+        <p className="text-sm font-medium text-slate-300">
+          {t("home.hello")}
+          {name ? `, ${name}` : ""} 👋
+        </p>
+        <h1 className="mt-1 text-2xl font-extrabold leading-tight">
+          {t("app.tagline")}
+        </h1>
+        <p className="mt-1.5 text-sm text-slate-300">{t("home.sub")}</p>
+
+        <div className="mt-4">
+          <div className="mb-1.5 flex items-center justify-between text-xs text-slate-300">
+            <span>{t("lessons.progress")}</span>
+            <span className="font-bold text-white">
+              {progress.done}/{progress.total}
+            </span>
+          </div>
+          <div className="h-2 w-full overflow-hidden rounded-full bg-white/15">
+            <div
+              className="h-full rounded-full bg-orange transition-all"
+              style={{ width: `${progress.pct}%` }}
+            />
+          </div>
+        </div>
+
+        <Link
+          href="/lessons"
+          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-orange px-4 py-2.5 text-sm font-bold text-white active:scale-[0.98]"
+        >
+          {t("home.continue")} <ArrowRight className="h-4 w-4" />
+        </Link>
+      </section>
+
+      {/* Quick actions */}
+      <section className="grid grid-cols-2 gap-3">
+        <Link
+          href="/chat"
+          className="group relative overflow-hidden rounded-2xl border border-orange/20 bg-gradient-to-br from-orange-soft to-white p-4 shadow-card"
+        >
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-orange text-white">
+            <MessageCircle className="h-5 w-5" />
+          </span>
+          <p className="mt-3 text-sm font-extrabold text-navy">{t("home.askAi")}</p>
+          <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
+            {t("home.askAiDesc")}
+          </p>
+        </Link>
+
+        <Link
+          href="/correct"
+          className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-card"
+        >
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-navy text-white">
+            <Camera className="h-5 w-5" />
+          </span>
+          <p className="mt-3 text-sm font-extrabold text-navy">{t("home.correct")}</p>
+          <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
+            {t("home.correctDesc")}
+          </p>
+        </Link>
+      </section>
+
+      {/* Daily goal */}
+      <section className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
+          <Zap className="h-5 w-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+            {t("home.today")}
+          </p>
+          <p className="text-sm font-bold text-navy">{t("home.oneLesson")}</p>
+          <p className="text-[11px] text-slate-500">{t("home.streakHint")}</p>
+        </div>
+        <span
+          className={`grid h-6 w-6 place-items-center rounded-full text-xs font-black ${
+            goalDone ? "bg-emerald-500 text-white" : "bg-slate-100 text-slate-400"
+          }`}
+        >
+          ✓
+        </span>
+      </section>
+
+      {/* Subjects */}
+      <section>
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="section-title">{t("home.chooseSubject")}</h2>
+          <Link
+            href="/lessons"
+            className="flex items-center text-xs font-bold text-orange"
+          >
+            {t("home.seeAll")} <ChevronRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        <div className="space-y-2">
+          {subjects.map((s) => {
+            const list = map[s.id];
+            const done = list.filter((l) => state.completed.includes(l.slug)).length;
+            const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+            return (
+              <Link
+                key={s.id}
+                href="/lessons"
+                className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-card"
+              >
+                <span
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-lg"
+                  style={{ background: s.bg }}
+                >
+                  {s.emoji}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <p className="truncate text-sm font-bold text-navy">
+                      {pick(s.name, state.lang)}
+                    </p>
+                    <span className="shrink-0 text-[11px] font-semibold text-slate-400">
+                      {done}/{list.length}
+                    </span>
+                  </div>
+                  <ProgressBar value={pct} className="mt-1.5" />
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Vault */}
+      <Link
+        href="/vault"
+        className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card"
+      >
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-orange-soft text-orange-dark">
+          <BookOpenCheck className="h-5 w-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-bold text-navy">{t("home.vault")}</p>
+          <p className="text-[11px] text-slate-500">{t("home.vaultDesc")}</p>
+        </div>
+        <Sparkles className="h-4 w-4 shrink-0 text-orange" />
+      </Link>
+    </div>
+  );
+}

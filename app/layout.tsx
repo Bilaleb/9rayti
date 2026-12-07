@@ -1,0 +1,53 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+import "katex/dist/katex.min.css";
+import { AppProvider } from "@/lib/store";
+import AppShell from "@/components/AppShell";
+
+export const metadata: Metadata = {
+  title: "9rayti — 9ray AI · Bac Maroc",
+  description:
+    "Réviser le Bac marocain gratuitement : prof AI en darija, arabe et français, correction d'exercices, leçons hors ligne, quiz et examens chronométrés.",
+  manifest: "/manifest.webmanifest",
+  applicationName: "9rayti",
+  appleWebApp: {
+    capable: true,
+    title: "9rayti",
+    statusBarStyle: "default",
+  },
+  icons: {
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/icon-192.png",
+  },
+  openGraph: {
+    title: "9rayti — 9ray AI",
+    description: "Ma t7fedch l'fikra… 3ich-ha! Le Bac marocain, gratuitement.",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#F97316",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="fr" dir="ltr">
+      <body className="min-h-dvh bg-slate-50 antialiased">
+        <AppProvider>
+          <AppShell>{children}</AppShell>
+        </AppProvider>
+      </body>
+    </html>
+  );
+}

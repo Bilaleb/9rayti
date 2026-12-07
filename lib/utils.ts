@@ -1,0 +1,60 @@
+export function cn(...classes: (string | false | null | undefined)[]): string {
+  return classes.filter(Boolean).join(" ");
+}
+
+/** Next national exam session: early June. */
+export function bacDate(): Date {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const exam = new Date(now.getFullYear(), 5, 10);
+  return exam < today ? new Date(now.getFullYear() + 1, 5, 10) : exam;
+}
+
+export function daysUntil(date: Date): number {
+  const diff = date.getTime() - Date.now();
+  return Math.max(0, Math.ceil(diff / 86_400_000));
+}
+
+export function localDayKey(d = new Date()): string {
+  const y = d.getFullYear();
+  const m = `${d.getMonth() + 1}`.padStart(2, "0");
+  const day = `${d.getDate()}`.padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+export function todayLabel(): string {
+  return new Date().toLocaleDateString("fr-FR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+}
+
+/** Resize + compress an image file in the browser before upload. */
+export async function compressImage(
+  file: File,
+  maxSize = 1280,
+  quality = 0.78
+): Promise<{ dataUrl: string; mime: string }> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
+  const width = Math.round(bitmap.width * scale);
+  const height = Math.round(bitmap.height * scale);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas indisponible");
+  ctx.drawImage(bitmap, 0, 0, width, height);
+  bitmap.close?.();
+
+  const dataUrl = canvas.toDataURL("image/jpeg", quality);
+  return { dataUrl, mime: "image/jpeg" };
+}
+
+export function dataUrlParts(dataUrl: string): { mime: string; data: string } {
+  const match = /^data:([^;]+);base64,(.+)$/.exec(dataUrl);
+  if (!match) return { mime: "image/jpeg", data: dataUrl };
+  return { mime: match[1], data: match[2] };
+}

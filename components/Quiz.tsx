@@ -1,0 +1,172 @@
+"use client";
+
+import { useState } from "react";
+import { CheckCircle2, RotateCcw, XCircle } from "lucide-react";
+import { useApp } from "@/lib/store";
+import type { Question } from "@/lib/types";
+import MathText from "./MathText";
+import { cn } from "@/lib/utils";
+
+export default function Quiz({
+  questions,
+  onComplete,
+  title,
+}: {
+  questions: Question[];
+  onComplete?: (score: number, total: number) => void;
+  title?: string;
+}) {
+  const { t } = useApp();
+  const [index, setIndex] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false);
+
+  const q = questions[index];
+  const revealed = selected !== null;
+  const isCorrect = revealed && selected === q.answer;
+
+  function choose(i: number) {
+    if (revealed) return;
+    setSelected(i);
+    if (i === q.answer) setScore((s) => s + 1);
+  }
+
+  function next() {
+    if (index + 1 >= questions.length) {
+      setDone(true);
+      onComplete?.(score, questions.length);
+      return;
+    }
+    setIndex((i) => i + 1);
+    setSelected(null);
+  }
+
+  function restart() {
+    setIndex(0);
+    setSelected(null);
+    setScore(0);
+    setDone(false);
+  }
+
+  if (!q) return null;
+
+  if (done) {
+    const pct = Math.round((score / questions.length) * 100);
+    return (
+      <div className="card p-5 text-center">
+        <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+          {title ?? t("lessons.quiz")}
+        </p>
+        <p className="mt-2 text-4xl font-black text-navy">
+          {score}
+          <span className="text-lg text-slate-400">/{questions.length}</span>
+        </p>
+        <p className="mt-1 text-sm font-semibold text-orange-dark">
+          {pct >= 80 ? "🔥 Mzyan bzaf !" : pct >= 50 ? "👍 Presque !" : "💪 3awed m3aya"}
+        </p>
+        <button onClick={restart} className="btn-ghost mt-4 w-full">
+          <RotateCcw className="h-4 w-4" /> {t("lessons.retry")}
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="card p-4">
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">
+          {title ?? t("lessons.quiz")} · {index + 1}/{questions.length}
+        </p>
+        <div className="flex gap-1">
+          {questions.map((_, i) => (
+            <span
+              key={i}
+              className={cn(
+                "h-1.5 w-4 rounded-full",
+                i < index ? "bg-orange" : i === index ? "bg-orange/40" : "bg-slate-200"
+              )}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="mb-3 font-medium text-navy">
+        <MathText>{q.q}</MathText>
+      </div>
+
+      <div className="space-y-2">
+        {q.options.map((opt, i) => {
+          const state = !revealed
+            ? "idle"
+            : i === q.answer
+              ? "correct"
+              : i === selected
+                ? "wrong"
+                : "idle";
+          return (
+            <button
+              key={i}
+              type="button"
+              onClick={() => choose(i)}
+              disabled={revealed}
+              className={cn(
+                "flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-start text-sm transition",
+                state === "idle" &&
+                  "border-slate-200 bg-white text-slate-700 hover:border-orange/50",
+                state === "correct" && "border-emerald-300 bg-emerald-50 text-emerald-900",
+                state === "wrong" && "border-rose-300 bg-rose-50 text-rose-900"
+              )}
+            >
+              <span
+                className={cn(
+                  "mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border text-[10px] font-bold",
+                  state === "correct"
+                    ? "border-emerald-400 bg-emerald-500 text-white"
+                    : state === "wrong"
+                      ? "border-rose-400 bg-rose-500 text-white"
+                      : "border-slate-300 text-slate-500"
+                )}
+              >
+                {String.fromCharCode(65 + i)}
+              </span>
+              <span className="min-w-0 flex-1">
+                <MathText className="text-inherit">{opt}</MathText>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {revealed && (
+        <div
+          className={cn(
+            "mt-3 rounded-xl px-3 py-2.5 text-sm",
+            isCorrect ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-900"
+          )}
+        >
+          <p className="flex items-center gap-1.5 font-bold">
+            {isCorrect ? (
+              <>
+                <CheckCircle2 className="h-4 w-4" /> {t("lessons.correct")}
+              </>
+            ) : (
+              <>
+                <XCircle className="h-4 w-4" /> {t("lessons.wrong")}
+              </>
+            )}
+          </p>
+          <div className="mt-1 opacity-90">
+            <MathText className="text-inherit">{q.explain}</MathText>
+          </div>
+        </div>
+      )}
+
+      {revealed && (
+        <button onClick={next} className="btn-primary mt-3 w-full">
+          {index + 1 >= questions.length ? t("lessons.finish") : t("lessons.next")} →
+        </button>
+      )}
+    </div>
+  );
+}

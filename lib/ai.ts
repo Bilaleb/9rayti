@@ -1,0 +1,237 @@
+export type ChatRole = "user" | "assistant";
+export type ChatMessage = { role: ChatRole; content: string };
+
+export type ImageInput = { mime: string; data: string };
+
+export type AiResult =
+  | { ok: true; text: string }
+  | { ok: false; code: "unconfigured" | "error"; message: string };
+
+type GenerateArgs = {
+  system: string;
+  messages: ChatMessage[];
+  image?: ImageInput;
+};
+
+export function isConfigured(): boolean {
+  return Boolean(
+    process.env.GEMINI_API_KEY ||
+      process.env.OPENROUTER_API_KEY ||
+      process.env.OPENAI_API_KEY
+  );
+}
+
+async function gemini({
+  system,
+  messages,
+  image,
+}: GenerateArgs): Promise<AiResult> {
+  const key = process.env.GEMINI_API_KEY!;
+  const model = process.env.GEMINI_MODEL || "gemini-1.5-flash";
+
+  const contents = messages.map((m) => ({
+    role: m.role === "assistant" ? "model" : "user",
+    parts: [{ text: m.content }],
+  }));
+
+  if (image && contents.length) {
+    const last = contents[contents.length - 1];
+    last.parts.push({
+      // @ts-expect-error - inlineData is valid Gemini payload, parts are loosely typed here
+      inlineData: { mimeType: image.mime, data: image.data },
+    });
+  }
+
+  const res = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents,
+        generationConfig: {
+          temperature: 0.6,
+          maxOutputTokens: 2400,
+          topP: 0.95,
+        },
+        safetySettings: [
+          { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_ONLY_HIGH" },
+          { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_ONLY_HIGH" },
+          { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_ONLY_HIGH" },
+          { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_ONLY_HIGH" },
+        ],
+      }),
+    }
+  );
+
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    return {
+      ok: false,
+      code: "error",
+      message: `Gemini ${res.status}: ${detail.slice(0, 300)}`,
+    };
+  }
+
+  const json = (await res.json()) as {
+    candidates?: {
+      content?: { parts?: { text?: string }[] };
+      finishReason?: string;
+    }[];
+    promptFeedback?: { blockReason?: string };
+  };
+
+  const text = json.candidates?.[0]?.content?.parts
+    ?.map((p) => p.text ?? "")
+    .join("")
+    .trim();
+
+  if (!text) {
+    return {
+      ok: false,
+      code: "error",
+      message:
+        json.promptFeedback?.blockReason
+          ? `Requête bloquée (${json.promptFeedback.blockReason})`
+          : "Réponse vide du modèle",
+    };
+  }
+
+  return { ok: true, text };
+}
+
+async function openRouter({
+  system,
+  messages,
+}: GenerateArgs): Promise<AiResult> {
+  const key = process.env.OPENROUTER_API_KEY!;
+  const model =
+    process.env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free";
+
+  const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+      "X-Title": "9rayti",
+    },
+    body: JSON.stringify({
+      model,
+      messages: [{ role: "system", content: system }, ...messages],
+      temperature: 0.6,
+      max_tokens: 2000,
+    }),
+  });
+
+  if (!res.ok) {
+    return {
+      ok: false,
+      code: "error",
+      message: `OpenRouter ${res.status}: ${(await res.text()).slice(0, 300)}`,
+    };
+  }
+
+  const json = (await res.json()) as {
+    choices?: { message?: { content?: string } }[];
+  };
+  const text = json.choices?.[0]?.message?.content?.trim();
+  if (!text) return { ok: false, code: "error", message: "Réponse vide" };
+  return { ok: true, text };
+}
+
+async function openAiCompatible({
+  system,
+  messages,
+  image,
+}: GenerateArgs): Promise<AiResult> {
+  const key = process.env.OPENAI_API_KEY!;
+  const base = (process.env.OPENAI_BASE_URL || "https://freebuff.com/api/v1/paid").replace(
+    /\/$/,
+    ""
+  );
+  const model = process.env.OPENAI_MODEL || "gpt-4o-mini";
+
+  const payloadMessages: unknown[] = [
+    { role: "system", content: system },
+    ...messages.map((m) => ({ role: m.role, content: m.content })),
+  ];
+
+  if (image && messages.length) {
+    const last = payloadMessages[payloadMessages.length - 1] as {
+      role: string;
+      content: unknown;
+    };
+    last.content = [
+      { type: "text", text: messages[messages.length - 1].content },
+      {
+        type: "image_url",
+        image_url: { url: `data:${image.mime};base64,${image.data}` },
+      },
+    ];
+  }
+
+  const res = await fetch(`${base}/chat/completions`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model,
+      messages: payloadMessages,
+      temperature: 0.6,
+      max_tokens: 2000,
+    }),
+  });
+
+  if (!res.ok) {
+    return {
+      ok: false,
+      code: "error",
+      message: `API ${res.status}: ${(await res.text()).slice(0, 300)}`,
+    };
+  }
+
+  const json = (await res.json()) as {
+    choices?: { message?: { content?: string } }[];
+  };
+  const text = json.choices?.[0]?.message?.content?.trim();
+  if (!text) return { ok: false, code: "error", message: "Réponse vide" };
+  return { ok: true, text };
+}
+
+export async function generate(args: GenerateArgs): Promise<AiResult> {
+  if (!isConfigured()) {
+    return {
+      ok: false,
+      code: "unconfigured",
+      message:
+        "Aucun fournisseur IA configuré. Ajoute GEMINI_API_KEY (gratuit) ou OPENROUTER_API_KEY.",
+    };
+  }
+
+  const attempts: (() => Promise<AiResult>)[] = [];
+  if (process.env.GEMINI_API_KEY) attempts.push(() => gemini(args));
+  if (process.env.OPENROUTER_API_KEY) attempts.push(() => openRouter(args));
+  if (process.env.OPENAI_API_KEY) attempts.push(() => openAiCompatible(args));
+
+  let lastError: AiResult | null = null;
+  for (const attempt of attempts) {
+    try {
+      const result = await attempt();
+      if (result.ok) return result;
+      lastError = result;
+    } catch (error) {
+      lastError = {
+        ok: false,
+        code: "error",
+        message: error instanceof Error ? error.message : "Erreur inconnue",
+      };
+    }
+  }
+
+  return (
+    lastError ?? { ok: false, code: "error", message: "Aucun fournisseur disponible" }
+  );
+}

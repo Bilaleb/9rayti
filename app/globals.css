@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --orange: #f97316;
+  --navy: #0f172a;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  font-feature-settings: "cv11", "ss01";
+  overscroll-behavior-y: none;
+}
+
+/* Arabic gets a slightly larger, taller reading line */
+html[dir="rtl"] body {
+  font-family: "Segoe UI", "Noto Naskh Arabic", "Times New Roman", serif;
+  line-height: 1.85;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100;
+  }
+  .btn-primary {
+    @apply btn bg-orange text-white shadow-[0_6px_16px_rgba(249,115,22,0.3)] hover:bg-orange-dark;
+  }
+  .btn-navy {
+    @apply btn bg-navy text-white hover:bg-slate-800;
+  }
+  .btn-ghost {
+    @apply btn border border-slate-200 bg-white text-navy hover:bg-slate-50;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-navy outline-none transition placeholder:text-slate-400 focus:border-orange focus:ring-2 focus:ring-orange/20;
+  }
+  .section-title {
+    @apply text-base font-bold text-navy;
+  }
+  .muted {
+    @apply text-sm text-slate-500;
+  }
+}
+
+/* KaTeX sizing on small screens */
+.katex {
+  font-size: 1.02em;
+}
+.katex-display {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15rem 0;
+}
+
+/* Markdown inside lessons */
+.prose-lesson p {
+  margin-bottom: 0.85rem;
+  line-height: 1.75;
+}
+.prose-lesson ul {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+  margin-bottom: 0.85rem;
+}
+.prose-lesson ol {
+  list-style: decimal;
+  padding-inline-start: 1.25rem;
+  margin-bottom: 0.85rem;
+}
+.prose-lesson li {
+  margin-bottom: 0.3rem;
+  line-height: 1.65;
+}
+.prose-lesson strong {
+  font-weight: 700;
+  color: #0f172a;
+}
+.prose-lesson h3 {
+  font-weight: 700;
+  margin: 1rem 0 0.5rem;
+}
+.prose-lesson blockquote {
+  border-inline-start: 3px solid #f97316;
+  padding-inline-start: 0.75rem;
+  color: #475569;
+  margin: 0.75rem 0;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.28s ease-out both;
+}

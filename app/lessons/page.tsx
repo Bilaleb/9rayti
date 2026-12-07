@@ -1,0 +1,115 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { CheckCircle2, ChevronRight, Clock } from "lucide-react";
+import { useApp } from "@/lib/store";
+import { SUBJECTS, lessonsFor } from "@/lib/content";
+import { pick } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+
+export default function LessonsPage() {
+  const { state, t, ready } = useApp();
+  const [filter, setFilter] = useState<string>("all");
+
+  if (!ready) return null;
+
+  const all = lessonsFor(state.profile);
+  const withLessons = SUBJECTS.filter((s) => all.some((l) => l.subject === s.id));
+  const lessons = all.filter((l) => filter === "all" || l.subject === filter);
+
+  return (
+    <div className="fade-up space-y-4">
+      <header>
+        <h1 className="text-xl font-extrabold text-navy">{t("lessons.title")}</h1>
+        <p className="text-sm text-slate-500">{t("lessons.sub")}</p>
+      </header>
+
+      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+        <button
+          onClick={() => setFilter("all")}
+          className={cn(
+            "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition",
+            filter === "all"
+              ? "border-navy bg-navy text-white"
+              : "border-slate-200 bg-white text-slate-600"
+          )}
+        >
+          {t("lessons.all")}
+        </button>
+        {withLessons.map((s) => (
+          <button
+            key={s.id}
+            onClick={() => setFilter(s.id)}
+            className={cn(
+              "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition",
+              filter === s.id
+                ? "border-navy bg-navy text-white"
+                : "border-slate-200 bg-white text-slate-600"
+            )}
+          >
+            {s.emoji} {pick(s.name, state.lang)}
+          </button>
+        ))}
+      </div>
+
+      {lessons.length === 0 && (
+        <div className="card p-6 text-center text-sm text-slate-500">
+          {t("lessons.empty")}
+        </div>
+      )}
+
+      <div className="space-y-2.5">
+        {lessons.map((lesson) => {
+          const subject = SUBJECTS.find((s) => s.id === lesson.subject)!;
+          const done = state.completed.includes(lesson.slug);
+          const score = state.quiz[lesson.slug];
+          return (
+            <Link
+              key={lesson.slug}
+              href={`/lessons/${lesson.slug}`}
+              className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-card"
+            >
+              <span
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-lg"
+                style={{ background: subject.bg }}
+              >
+                {subject.emoji}
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-2">
+                  <h2 className="text-sm font-bold leading-snug text-navy">
+                    {pick(lesson.title, state.lang)}
+                  </h2>
+                  {done && (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                  )}
+                </div>
+                <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-slate-500">
+                  {pick(lesson.summary, state.lang)}
+                </p>
+                <div className="mt-1.5 flex items-center gap-2 text-[10.5px] font-semibold text-slate-400">
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="h-3 w-3" /> {lesson.minutes}{" "}
+                    {t("lessons.minutes")}
+                  </span>
+                  {score && (
+                    <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-emerald-700">
+                      {t("lessons.score")} {score.score}/{score.total}
+                    </span>
+                  )}
+                  {done && (
+                    <span className="rounded-full bg-slate-100 px-1.5 py-0.5">
+                      {t("lessons.done")}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <ChevronRight className="mt-3 h-4 w-4 shrink-0 text-slate-300 rtl:rotate-180" />
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

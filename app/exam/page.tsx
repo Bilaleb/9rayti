@@ -1,0 +1,74 @@
+"use client";
+
+import Link from "next/link";
+import { ChevronRight, Clock, Flag, Timer } from "lucide-react";
+import { useApp } from "@/lib/store";
+import { examsFor, getSubject } from "@/lib/content";
+import { pick } from "@/lib/i18n";
+
+export default function ExamPage() {
+  const { state, t, ready } = useApp();
+  if (!ready) return null;
+
+  const exams = examsFor(state.profile);
+
+  return (
+    <div className="fade-up space-y-4">
+      <header>
+        <h1 className="flex items-center gap-2 text-xl font-extrabold text-navy">
+          <Timer className="h-5 w-5 text-orange" /> {t("exam.title")}
+        </h1>
+        <p className="text-sm text-slate-500">{t("exam.sub")}</p>
+      </header>
+
+      {exams.length === 0 && (
+        <div className="card p-6 text-center text-sm text-slate-500">
+          {t("exam.empty")}
+        </div>
+      )}
+
+      <div className="space-y-3">
+        {exams.map((exam) => {
+          const subject = getSubject(exam.subject);
+          const best = state.exams[exam.id];
+          return (
+            <Link
+              key={exam.id}
+              href={`/exam/${exam.id}`}
+              className="card block overflow-hidden"
+            >
+              <div className="flex items-start gap-3 p-4">
+                <span
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-lg"
+                  style={{ background: subject.bg }}
+                >
+                  {subject.emoji}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-sm font-bold leading-snug text-navy">
+                    {pick(exam.title, state.lang)}
+                  </h2>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] font-semibold text-slate-400">
+                    <span className="flex items-center gap-1">
+                      <Clock className="h-3 w-3" /> {exam.durationMin} min
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Flag className="h-3 w-3" /> {exam.totalPoints}{" "}
+                      {t("exam.points")}
+                    </span>
+                    {best !== undefined && (
+                      <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-emerald-700">
+                        {best}/{exam.totalPoints}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <ChevronRight className="mt-3 h-4 w-4 shrink-0 text-slate-300 rtl:rotate-180" />
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

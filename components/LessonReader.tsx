@@ -1,0 +1,239 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  RotateCcw,
+  XCircle,
+} from "lucide-react";
+import { useApp } from "@/lib/store";
+import { getSubject, lessonQuiz, SUBJECTS } from "@/lib/content";
+import { pick } from "@/lib/i18n";
+import type { Lesson, Question } from "@/lib/types";
+import MathText from "./MathText";
+import Quiz from "./Quiz";
+import ProgressBar from "./ProgressBar";
+import { cn } from "@/lib/utils";
+
+// A lesson counts as validated from 60 % of its quiz (3/5 for the usual quiz).
+function passMark(total: number) {
+  return Math.ceil(total * 0.6);
+}
+
+function Checkpoint({ q }: { q: Question }) {
+  const { t } = useApp();
+  const [selected, setSelected] = useState<number | null>(null);
+  const revealed = selected !== null;
+
+  return (
+    <div className="mt-4 rounded-2xl border border-orange/25 bg-orange-soft/60 p-3.5">
+      <p className="mb-2 text-[11px] font-black uppercase tracking-wide text-orange-dark">
+        {t("lessons.checkpoint")}
+      </p>
+      <div className="text-sm font-medium text-navy">
+        <MathText>{q.q}</MathText>
+      </div>
+      <div className="mt-2 space-y-1.5">
+        {q.options.map((opt, i) => {
+          const state = !revealed
+            ? "idle"
+            : i === q.answer
+              ? "correct"
+              : i === selected
+                ? "wrong"
+                : "idle";
+          return (
+            <button
+              key={i}
+              type="button"
+              disabled={revealed}
+              onClick={() => setSelected(i)}
+              className={cn(
+                "flex w-full items-center gap-2 rounded-lg border bg-white px-3 py-2 text-start text-[13px] transition",
+                state === "idle" && "border-slate-200 text-slate-700",
+                state === "correct" && "border-emerald-300 bg-emerald-50 text-emerald-900",
+                state === "wrong" && "border-rose-300 bg-rose-50 text-rose-900"
+              )}
+            >
+              <span className="font-bold text-slate-400">
+                {String.fromCharCode(65 + i)}
+              </span>
+              <span className="min-w-0 flex-1">
+                <MathText className="text-inherit">{opt}</MathText>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {revealed && (
+        <p
+          className={cn(
+            "mt-2 flex items-start gap-1.5 text-xs",
+            selected === q.answer ? "text-emerald-700" : "text-rose-700"
+          )}
+        >
+          {selected === q.answer ? (
+            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          ) : (
+            <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          )}
+          <span>
+            {selected === q.answer ? t("lessons.correct") : t("lessons.wrong")}{" "}
+            {q.explain}
+          </span>
+        </p>
+      )}
+    </div>
+  );
+}
+
+export default function LessonReader({ lesson }: { lesson: Lesson }) {
+  const { state, t, saveQuiz, completeLesson } = useApp();
+  const [step, setStep] = useState(0);
+  const [answered, setAnswered] = useState(false);
+  const [quizResult, setQuizResult] = useState<{
+    score: number;
+    total: number;
+  } | null>(null);
+  const passed = quizResult ? quizResult.score >= passMark(quizResult.total) : false;
+
+  const subject = getSubject(lesson.subject);
+  const totalSteps = lesson.chunks.length + 1;
+  const isQuizStep = step === lesson.chunks.length;
+  const chunk = lesson.chunks[step];
+
+  return (
+    <div className="fade-up space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <Link
+          href="/lessons"
+          className="inline-flex items-center gap-1 text-xs font-bold text-slate-500"
+        >
+          <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> {t("common.back")}
+        </Link>
+        <span className="chip bg-slate-100 text-slate-600">
+          {subject.emoji} {pick(subject.name, state.lang)}
+        </span>
+      </div>
+
+      <div>
+        <h1 className="text-xl font-extrabold leading-tight text-navy">
+          {pick(lesson.title, state.lang)}
+        </h1>
+        <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">
+          <Clock className="h-3 w-3" /> {lesson.minutes} {t("lessons.minutes")} ·{" "}
+          {step + 1}/{totalSteps}
+        </p>
+        <ProgressBar
+          value={((step + (answered || isQuizStep ? 1 : 0)) / totalSteps) * 100}
+          className="mt-2.5"
+        />
+      </div>
+
+      {!isQuizStep ? (
+        <>
+          <article className="card p-4">
+            <p className="text-[11px] font-black uppercase tracking-wide text-orange">
+              {step + 1} / {lesson.chunks.length}
+            </p>
+            <h2 className="mb-2 mt-0.5 text-base font-extrabold text-navy">
+              {chunk.title}
+            </h2>
+            <MathText>{chunk.body}</MathText>
+
+            <Checkpoint key={step} q={chunk.checkpoint} />
+          </article>
+
+          <div className="flex gap-2">
+            {step > 0 && (
+              <button
+                onClick={() => {
+                  setStep((s) => s - 1);
+                  setAnswered(false);
+                }}
+                className="btn-ghost flex-1"
+              >
+                <ArrowLeft className="h-4 w-4 rtl:rotate-180" /> {t("lessons.prev")}
+              </button>
+            )}
+            <button
+              onClick={() => {
+                setStep((s) => s + 1);
+                setAnswered(true);
+              }}
+              className="btn-primary flex-1"
+            >
+              {t("lessons.next")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="card p-4">
+            <h2 className="text-base font-extrabold text-navy">{t("lessons.quiz")}</h2>
+            <p className="text-xs text-slate-500">5 questions · {lesson.minutes} min</p>
+          </div>
+
+          {!quizResult ? (
+            <Quiz
+              questions={lessonQuiz(lesson)}
+              onComplete={(score, total) => {
+                saveQuiz(lesson.slug, score, total);
+                if (score >= passMark(total)) completeLesson(lesson.slug);
+                setQuizResult({ score, total });
+              }}
+            />
+          ) : (
+            <div className="card p-5 text-center">
+              <p className="text-3xl">{passed ? "🎉" : "💪"}</p>
+              <p className="mt-2 text-base font-extrabold text-navy">
+                {passed ? t("lessons.lessonDone") : t("lessons.quizFailed")}
+              </p>
+              <p className="text-xs text-slate-500">
+                {quizResult.score}/{quizResult.total} {t("lessons.score")}
+              </p>
+              {!passed && (
+                <p className="mt-1 text-[11px] text-slate-400">
+                  {passMark(quizResult.total)}/{quizResult.total}{" "}
+                  {t("lessons.passMark")}
+                </p>
+              )}
+              <div className="mt-4 flex gap-2">
+                {passed ? (
+                  <>
+                    <Link href="/lessons" className="btn-ghost flex-1">
+                      {t("nav.lessons")}
+                    </Link>
+                    <Link href="/chat" className="btn-primary flex-1">
+                      {t("home.askAi")}
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      onClick={() => setQuizResult(null)}
+                      className="btn-ghost flex-1"
+                    >
+                      <RotateCcw className="h-4 w-4" /> {t("lessons.retry")}
+                    </button>
+                    <Link href="/lessons" className="btn-primary flex-1">
+                      {t("nav.lessons")}
+                    </Link>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+        </>
+      )}
+
+      <p className="pb-1 text-center text-[10.5px] text-slate-400">
+        {SUBJECTS.length} matières · disponible hors ligne
+      </p>
+    </div>
+  );
+}

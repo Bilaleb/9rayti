@@ -1,0 +1,67 @@
+import { NextResponse } from "next/server";
+import { generate, isConfigured, type ChatMessage } from "@/lib/ai";
+import { tutorSystemPrompt } from "@/lib/prompts";
+
+export const runtime = "nodejs";
+export const maxDuration = 60;
+
+export async function POST(request: Request) {
+  if (!isConfigured()) {
+    return NextResponse.json(
+      {
+        error: "unconfigured",
+        message:
+          "Ajoute une clé GEMINI_API_KEY (gratuite) côté serveur pour activer 9ray AI.",
+      },
+      { status: 503 }
+    );
+  }
+
+  let body: {
+    messages?: ChatMessage[];
+    lang?: string;
+    profile?: { level?: "1bac" | "2bac"; track?: string };
+  };
+
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "bad_request" }, { status: 400 });
+  }
+
+  const messages = (body.messages ?? [])
+    .filter(
+      (m): m is ChatMessage =>
+        !!m &&
+        (m.role === "user" || m.role === "assistant") &&
+        typeof m.content === "string" &&
+        m.content.trim().length > 0
+    )
+    .slice(-16)
+    .map((m) => ({ ...m, content: m.content.slice(0, 4000) }));
+
+  if (!messages.length) {
+    return NextResponse.json({ error: "empty" }, { status: 400 });
+  }
+
+  const languageHint =
+    body.lang === "ar"
+      ? "L'élève a choisi l'arabe. Réponds en arabe standard simple."
+      : body.lang === "dar"
+        ? "L'élève a choisi la darija. Réponds en darija marocaine (lettres latines), avec les termes scientifiques en français si nécessaire."
+        : "L'élève a choisi le français. Réponds en français.";
+
+  const result = await generate({
+    system: `${tutorSystemPrompt(body.profile)}\n\n${languageHint}`,
+    messages,
+  });
+
+  if (!result.ok) {
+    return NextResponse.json(
+      { error: result.code, message: result.message },
+      { status: result.code === "unconfigured" ? 503 : 502 }
+    );
+  }
+
+  return NextResponse.json({ text: result.text });
+}

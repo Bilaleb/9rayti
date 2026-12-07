@@ -1,0 +1,74 @@
+export type Lang = "fr" | "ar" | "dar";
+export type Level = "1bac" | "2bac";
+export type Track = "sm" | "pc" | "svt" | "eco" | "lettres";
+export type SubjectId = "math" | "pc" | "svt" | "philo" | "fr" | "ar" | "en";
+
+export type Localized = { fr: string; ar: string; dar: string };
+
+export type Profile = {
+  level: Level;
+  track: Track;
+  name: string;
+  onboarded: boolean;
+};
+
+export type Question = {
+  q: string;
+  options: string[];
+  answer: number;
+  explain: string;
+};
+
+export type Chunk = {
+  title: string;
+  body: string;
+  checkpoint: Question;
+};
+
+export type Lesson = {
+  slug: string;
+  subject: SubjectId;
+  levels: Level[];
+  tracks: Track[];
+  title: Localized;
+  summary: Localized;
+  minutes: number;
+  chunks: Chunk[];
+  extra: Question[];
+};
+
+export type VaultCard = {
+  id: string;
+  topic: "math" | "pc" | "svt" | "fr" | "philo" | "ar";
+  title: Localized;
+  rules: string[];
+};
+
+export type ExamQuestion = {
+  prompt: string;
+  points: number;
+  solution: string;
+};
+
+export type MockExam = {
+  id: string;
+  subject: SubjectId;
+  levels: Level[];
+  tracks: Track[];
+  title: Localized;
+  durationMin: number;
+  totalPoints: number;
+  questions: ExamQuestion[];
+};
+
+export type AppState = {
+  profile: Profile | null;
+  lang: Lang;
+  streakCount: number;
+  lastVisit: string | null;
+  lastLessonDate: string | null;
+  completed: string[];
+  quiz: Record<string, { score: number; total: number }>;
+  exams: Record<string, number>;
+  soundOn: boolean;
+};

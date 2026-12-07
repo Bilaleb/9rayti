@@ -1,0 +1,299 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Clock,
+  Eye,
+  EyeOff,
+  Flag,
+  Pause,
+  Play,
+  RotateCcw,
+  Timer,
+  XCircle,
+} from "lucide-react";
+import { useApp } from "@/lib/store";
+import { getSubject } from "@/lib/content";
+import { pick } from "@/lib/i18n";
+import type { MockExam } from "@/lib/types";
+import MathText from "./MathText";
+import { cn } from "@/lib/utils";
+
+function mmss(total: number) {
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${m}:${s.toString().padStart(2, "0")}`;
+}
+
+export default function ExamRunner({ exam }: { exam: MockExam }) {
+  const { state, t, saveExam } = useApp();
+  const subject = getSubject(exam.subject);
+
+  const [started, setStarted] = useState(false);
+  const [remaining, setRemaining] = useState(exam.durationMin * 60);
+  const [paused, setPaused] = useState(false);
+  const [timeUp, setTimeUp] = useState(false);
+  const [revealed, setRevealed] = useState<Record<number, boolean>>({});
+  const [marks, setMarks] = useState<Record<number, "correct" | "wrong">>({});
+  const [finished, setFinished] = useState(false);
+
+  useEffect(() => {
+    if (!started || paused || finished) return;
+    const timer = setInterval(() => {
+      setRemaining((r) => {
+        if (r <= 1) {
+          clearInterval(timer);
+          setTimeUp(true);
+          setPaused(true);
+          setRevealed(
+            exam.questions.reduce<Record<number, boolean>>((acc, _q, i) => {
+              acc[i] = true;
+              return acc;
+            }, {})
+          );
+          return 0;
+        }
+        return r - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [started, paused, finished, exam.questions]);
+
+  const score = useMemo(
+    () =>
+      exam.questions.reduce(
+        (sum, q, i) => (marks[i] === "correct" ? sum + q.points : sum),
+        0
+      ),
+    [marks, exam.questions]
+  );
+
+  const best = state.exams[exam.id];
+
+  function finish() {
+    setFinished(true);
+    setPaused(true);
+    saveExam(exam.id, score);
+  }
+
+  function restart() {
+    setStarted(false);
+    setRemaining(exam.durationMin * 60);
+    setPaused(false);
+    setTimeUp(false);
+    setRevealed({});
+    setMarks({});
+    setFinished(false);
+  }
+
+  if (!started && !finished) {
+    return (
+      <div className="fade-up space-y-4">
+        <Link
+          href="/exam"
+          className="inline-flex items-center gap-1 text-xs font-bold text-slate-500"
+        >
+          <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> {t("nav.exam")}
+        </Link>
+
+        <div className="card overflow-hidden">
+          <div className="bg-navy p-5 text-white">
+            <span className="chip bg-white/10 text-white">
+              {subject.emoji} {pick(subject.name, state.lang)}
+            </span>
+            <h1 className="mt-2 text-xl font-extrabold leading-tight">
+              {pick(exam.title, state.lang)}
+            </h1>
+            <div className="mt-3 flex gap-4 text-xs text-slate-300">
+              <span className="flex items-center gap-1">
+                <Clock className="h-3.5 w-3.5 text-orange" /> {exam.durationMin} min
+              </span>
+              <span className="flex items-center gap-1">
+                <Flag className="h-3.5 w-3.5 text-orange" /> {exam.totalPoints} pts
+              </span>
+            </div>
+          </div>
+          <div className="space-y-3 p-4">
+            <p className="text-[13px] leading-relaxed text-slate-600">
+              {t("exam.sub")}
+            </p>
+            <ol className="space-y-1.5">
+              {exam.questions.map((q, i) => (
+                <li
+                  key={i}
+                  className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-600"
+                >
+                  <span>
+                    {t("exam.total").replace("Total", "Question")} {i + 1}
+                  </span>
+                  <span className="font-bold text-orange-dark">
+                    {q.points} {t("exam.points")}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            {best !== undefined && (
+              <p className="text-center text-[11px] font-semibold text-emerald-600">
+                {t("exam.saved")} · {best}/{exam.totalPoints}
+              </p>
+            )}
+            <button onClick={() => setStarted(true)} className="btn-primary w-full">
+              <Play className="h-4 w-4" /> {t("exam.start")}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (finished) {
+    const pct = Math.round((score / exam.totalPoints) * 100);
+    return (
+      <div className="fade-up space-y-4">
+        <div className="card p-6 text-center">
+          <p className="text-4xl">{pct >= 80 ? "🏆" : pct >= 50 ? "💪" : "📚"}</p>
+          <p className="mt-2 text-xs font-bold uppercase tracking-wide text-slate-400">
+            {t("lessons.score")}
+          </p>
+          <p className="text-4xl font-black text-navy">
+            {score}
+            <span className="text-lg text-slate-400">/{exam.totalPoints}</span>
+          </p>
+          <p className="mt-1 text-sm font-semibold text-orange-dark">
+            {t("exam.saved")}
+          </p>
+          <div className="mt-4 flex gap-2">
+            <button onClick={restart} className="btn-ghost flex-1">
+              <RotateCcw className="h-4 w-4" /> {t("exam.retry")}
+            </button>
+            <Link href="/exam" className="btn-primary flex-1">
+              {t("nav.exam")}
+            </Link>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          {exam.questions.map((q, i) => (
+            <article key={i} className="card p-4">
+              <p className="mb-2 text-xs font-bold text-orange-dark">
+                {t("exam.total").replace("Total", "Question")} {i + 1} · {q.points}{" "}
+                {t("exam.points")}
+              </p>
+              <MathText>{q.solution}</MathText>
+            </article>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="fade-up space-y-3">
+      <div className="sticky top-[92px] z-20 rounded-2xl border border-slate-200 bg-white p-2.5 shadow-card">
+        <div className="flex items-center justify-between gap-2">
+          <div
+            className={cn(
+              "flex items-center gap-1.5 rounded-xl px-3 py-2 font-mono text-base font-black",
+              remaining < 60 ? "bg-rose-50 text-rose-600" : "bg-navy text-white"
+            )}
+          >
+            <Timer className="h-4 w-4" />
+            {mmss(remaining)}
+          </div>
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={() => setPaused((p) => !p)}
+              disabled={timeUp}
+              className="grid h-9 w-9 place-items-center rounded-xl bg-slate-100 text-navy disabled:opacity-40"
+              aria-label={paused ? t("exam.resume") : t("exam.pause")}
+            >
+              {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+            </button>
+            <button onClick={finish} className="btn-navy px-3 py-2 text-xs">
+              {t("exam.finish")}
+            </button>
+          </div>
+        </div>
+        <p className="mt-1 text-center text-[10px] font-semibold text-slate-400">
+          {t("exam.timeLeft")} · {paused ? t("exam.pause") : t("exam.total")} ·{" "}
+          {score}/{exam.totalPoints}
+        </p>
+      </div>
+
+      {timeUp && (
+        <div className="rounded-xl bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-700">
+          ⏰ {t("exam.alert")}
+        </div>
+      )}
+
+      {exam.questions.map((q, i) => (
+        <article key={i} className="card p-4">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-[11px] font-black uppercase tracking-wide text-orange">
+              Question {i + 1}
+            </span>
+            <span className="chip bg-orange-soft text-orange-dark">
+              {q.points} {t("exam.points")}
+            </span>
+          </div>
+
+          <MathText>{q.prompt}</MathText>
+
+          <button
+            onClick={() => setRevealed((r) => ({ ...r, [i]: !r[i] }))}
+            className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11.5px] font-bold text-slate-600"
+          >
+            {revealed[i] ? (
+              <>
+                <EyeOff className="h-3.5 w-3.5" /> {t("exam.hideSolution")}
+              </>
+            ) : (
+              <>
+                <Eye className="h-3.5 w-3.5" /> {t("exam.solution")}
+              </>
+            )}
+          </button>
+
+          {revealed[i] && (
+            <div className="fade-up mt-3 space-y-3">
+              <div className="rounded-xl bg-slate-50 p-3">
+                <MathText>{q.solution}</MathText>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  onClick={() => setMarks((m) => ({ ...m, [i]: "correct" }))}
+                  className={cn(
+                    "flex items-center justify-center gap-1 rounded-xl border px-2 py-2 text-[11.5px] font-bold",
+                    marks[i] === "correct"
+                      ? "border-emerald-500 bg-emerald-500 text-white"
+                      : "border-emerald-200 bg-emerald-50 text-emerald-700"
+                  )}
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" /> +{q.points}
+                </button>
+                <button
+                  onClick={() => setMarks((m) => ({ ...m, [i]: "wrong" }))}
+                  className={cn(
+                    "flex items-center justify-center gap-1 rounded-xl border px-2 py-2 text-[11.5px] font-bold",
+                    marks[i] === "wrong"
+                      ? "border-rose-400 bg-rose-50 text-rose-700"
+                      : "border-slate-200 bg-white text-slate-500"
+                  )}
+                >
+                  <XCircle className="h-3.5 w-3.5" /> 0
+                </button>
+              </div>
+            </div>
+          )}
+        </article>
+      ))}
+
+      <button onClick={finish} className="btn-primary w-full">
+        {t("exam.finish")}
+      </button>
+    </div>
+  );
+}
