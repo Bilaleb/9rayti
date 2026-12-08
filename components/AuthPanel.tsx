@@ -16,6 +16,8 @@ export default function AuthPanel() {
   const [mode, setMode] = useState<"in" | "up">("in");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [diag, setDiag] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
 
   // A missing or malformed Supabase config must never crash the page.
   const [authUnavailable, setAuthUnavailable] = useState(
@@ -41,13 +43,36 @@ export default function AuthPanel() {
       return;
     }
     setSupabase(client);
+    // Surface exact errors returned by Supabase in the OAuth redirect URL
+    // (both hash and query forms).
+    try {
+      const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const q = new URLSearchParams(window.location.search);
+      for (const p of [params, q]) {
+        const err = p.get("error");
+        const desc = p.get("error_description");
+        const code = p.get("error_code") || p.get("code");
+        if (err || desc) {
+          setMessage(
+            [err, desc, code ? `(${code})` : null]
+              .filter(Boolean)
+              .join(" — ")
+          );
+        }
+      }
+    } catch {
+      /* ignore */
+    }
     try {
       void client.auth
         .getSession()
-        .then(({ data }) => {
-          setEmail(data.session?.user.email ?? null);
+        .then(({ data, error }) => {
+          if (error) setMessage(`getSession: ${error.message}${error.status ? ` (status ${error.status})` : ""}${error.code ? ` [${error.code}]` : ""}`);
+          else setEmail(data.session?.user.email ?? null);
         })
-        .catch(() => {});
+        .catch((e: unknown) => {
+          setMessage(`getSession threw: ${e instanceof Error ? e.message : String(e)}`);
+        });
       const { data: sub } = client.auth.onAuthStateChange((_event, session) => {
         setEmail(session?.user.email ?? null);
       });
@@ -100,7 +125,7 @@ export default function AuthPanel() {
               ? await supabase.auth.signInWithPassword(form)
               : await supabase.auth.signUp(form);
           setBusy(false);
-          if (error) setMessage(error.message || t("more.authError"));
+          if (error) setMessage(`${error.message || t("more.authError")}${error.status ? ` (status ${error.status})` : ""}${error.code ? ` [${error.code}]` : ""}`);
           else if (mode === "up")
             setMessage("Compte créé — vérifie ton email si la confirmation est activée.");
         }}
@@ -147,7 +172,7 @@ export default function AuthPanel() {
             options: { redirectTo: `${window.location.origin}/` },
           });
           setBusy(false);
-          if (error) setMessage(error.message || t("more.authError"));
+          if (error) setMessage(`${error.message || t("more.authError")}${error.status ? ` (status ${error.status})` : ""}${error.code ? ` [${error.code}]` : ""}`);
         }}
         disabled={busy}
         className="btn-ghost w-full"
@@ -166,10 +191,61 @@ export default function AuthPanel() {
       </button>
 
       {message && (
-        <p className="rounded-lg bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-[11px] text-amber-800">
+        <p className="rounded-lg bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-[11px] text-amber-800 break-words">
           {message}
         </p>
       )}
+
+      <details className="text-[10.5px] text-slate-500 dark:text-slate-400">
+        <summary className="cursor-pointer font-bold">Diagnose auth</summary>
+        <div className="mt-1 space-y-1.5">
+          <button
+            type="button"
+            disabled={checking || !supabase}
+            onClick={async () => {
+              if (!supabase) return;
+              setChecking(true);
+              setDiag(null);
+              const lines: string[] = [];
+              lines.push(`URL: ${SUPABASE_URL}`);
+              lines.push(`anon key: ${SUPABASE_ANON ? SUPABASE_ANON.slice(0, 12) + "…" : "(missing)"}`);
+              lines.push(`origin: ${typeof window !== "undefined" ? window.location.origin : "(ssr)"}`);
+              try {
+                const r = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
+                  headers: { apikey: SUPABASE_ANON as string },
+                });
+                lines.push(`settings HTTP: ${r.status} ${r.statusText}`);
+              } catch (e) {
+                lines.push(`settings fetch error: ${e instanceof Error ? e.message : String(e)}`);
+              }
+              try {
+                const { data, error } = await supabase.auth.getSession();
+                if (error) lines.push(`getSession error: ${error.message} (status ${error.status ?? "?"}) [${error.code ?? ""}]`);
+                else lines.push(`session: ${data.session ? data.session.user.email : "(none)"}`);
+              } catch (e) {
+                lines.push(`getSession threw: ${e instanceof Error ? e.message : String(e)}`);
+              }
+              try {
+                const { data, error } = await supabase.auth.getUser();
+                if (error) lines.push(`getUser error: ${error.message} (status ${error.status ?? "?"}) [${error.code ?? ""}]`);
+                else lines.push(`user: ${data.user ? data.user.email : "(none)"}`);
+              } catch (e) {
+                lines.push(`getUser threw: ${e instanceof Error ? e.message : String(e)}`);
+              }
+              setDiag(lines.join("\n"));
+              setChecking(false);
+            }}
+            className="btn-ghost w-full text-[10.5px]"
+          >
+            {checking ? "Checking…" : "Run auth status check"}
+          </button>
+          {diag && (
+            <pre className="whitespace-pre-wrap rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1.5 text-[10px] leading-snug break-words">
+              {diag}
+            </pre>
+          )}
+        </div>
+      </details>
     </div>
   );
 }
