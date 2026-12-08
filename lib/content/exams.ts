@@ -178,43 +178,43 @@ Le stimulus étire le muscle → activation du fuseau neuromusculaire (récepteu
     levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
     title: {
-      fr: "Philosophie · Sujet national",
+      fr: "الفلسفة · موضوع وطني",
       ar: "الفلسفة · موضوع وطني",
-      dar: "Philo · Sujet national",
+      dar: "الفلسفة · موضوع وطني",
     },
     durationMin: 120,
     totalPoints: 20,
     questions: [
       {
         prompt:
-          "**Sujet (20 pts).** « Être libre, est-ce faire ce que l'on veut ? » Rédigez une dissertation structurée.",
+          "**السؤال (20 ن).** «هل أن تكون حراً يعني أن تفعل ما تريد؟» اكتب مقالة فلسفية منظمة.",
         points: 20,
-        solution: String.raw`**Barème indicatif :** introduction 3 pts · développement 12 pts · conclusion 3 pts · langue et références 2 pts.
+        solution: String.raw`**سلم تنقيط إرشادي:** المقدمة 3 ن · العرض 12 ن · الخاتمة 3 ن · اللغة والمراجع 2 ن.
 
-**Introduction**
-- Amener le sujet : la liberté est d'abord vécue comme absence d'obstacle.
-- Problématique : si désirer n'est pas choisir, faire ce que l'on veut suffit-il à être libre ?
-- Annonce du plan.
+**المقدمة**
+- طرح الموضوع: الحرية تُعاش أول الأمر كغياب للعائق.
+- الإشكال: إذا كانت الرغبة ليست اختياراً، فهل فعل ما نريد كافٍ لنكون أحراراً؟
+- الإعلان عن التصميم.
 
-**I. La liberté comme absence de contrainte**
-- Définition négative : ne pas être empêché.
-- Exemple : la liberté de mouvement, la liberté d'expression.
-- Limite : cette conception ignore les déterminismes intérieurs.
+**1. الحرية كغياب للقيد**
+- تعريف سلبي: ألا يُمنع المرء.
+- مثال: حرية التنقل وحرية التعبير.
+- الحد: هذا التصور يتجاهل الحتميات الداخلية.
 
-**II. Les déterminismes qui pèsent sur nos désirs**
-- Spinoza : nous ignorons les causes de nos désirs.
-- Déterminisme social et psychologique.
-- Conséquence : suivre ses désirs peut être une forme de servitude.
+**2. الحتميات التي تتحكم في رغباتنا**
+- سبينوزا: نجهل أسباب رغباتنا.
+- الحتمية الاجتماعية والنفسية.
+- النتيجة: اتباع الرغبات قد يكون شكلاً من أشكال العبودية.
 
-**III. Une liberté qui se construit**
-- Sartre : liberté et responsabilité, « condamné à être libre ».
-- Liberté positive : capacité réelle d'agir, y compris par l'éducation et la lucidité.
-- Synthèse : être libre, ce n'est pas obéir à tous ses désirs, mais les comprendre et les choisir.
+**3. حرية تُبنى**
+- سارتر: الحرية والمسؤولية، «الإنسان محكوم عليه بأن يكون حراً».
+- الحرية الإيجابية: القدرة الفعلية على الفعل، بما في ذلك عبر التربية والوعي.
+- التركيب: أن تكون حراً لا يعني طاعة كل الرغبات، بل فهمها واختيارها.
 
-**Conclusion**
-La liberté n'est pas l'absence de toute limite, mais la capacité de se déterminer en connaissance de cause.
+**الخاتمة**
+الحرية ليست غياب كل حد، بل القدرة على تحديد الذات عن وعي ودراية.
 
-> Les points se gagnent sur la **problématisation** et les **références précises**, pas sur la longueur.`,
+> تُكسب النقط في **إبراز الإشكال** و**دقة المراجع**، لا في الطول.`,
       },
     ],
   },

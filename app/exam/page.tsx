@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { ChevronRight, Clock, Flag, Timer } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { examsFor, getSubject } from "@/lib/content";
-import { pick } from "@/lib/i18n";
+import { examsFor, getSubject, pickFor } from "@/lib/content";
 
 export default function ExamPage() {
   const { state, t, ready } = useApp();
@@ -46,7 +45,7 @@ export default function ExamPage() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <h2 className="text-sm font-bold leading-snug text-navy">
-                    {pick(exam.title, state.lang)}
+                    {pickFor(exam.subject, exam.title, state.lang)}
                   </h2>
                   <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] font-semibold text-slate-400">
                     <span className="flex items-center gap-1">

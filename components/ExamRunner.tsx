@@ -16,8 +16,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { getSubject } from "@/lib/content";
-import { pick } from "@/lib/i18n";
+import { getSubject, pickFor } from "@/lib/content";
 import type { MockExam } from "@/lib/types";
 import MathText from "./MathText";
 import { cn } from "@/lib/utils";
@@ -102,10 +101,10 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
         <div className="card overflow-hidden">
           <div className="bg-navy p-5 text-white">
             <span className="chip bg-white/10 text-white">
-              {subject.emoji} {pick(subject.name, state.lang)}
+              {subject.emoji} {pickFor(subject.id, subject.name, state.lang)}
             </span>
             <h1 className="mt-2 text-xl font-extrabold leading-tight">
-              {pick(exam.title, state.lang)}
+              {pickFor(exam.subject, exam.title, state.lang)}
             </h1>
             <div className="mt-3 flex gap-4 text-xs text-slate-300">
               <span className="flex items-center gap-1">
