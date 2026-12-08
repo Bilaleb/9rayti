@@ -29,7 +29,7 @@ async function gemini({
   const key = process.env.GEMINI_API_KEY!;
   const models = process.env.GEMINI_MODEL
     ? [process.env.GEMINI_MODEL]
-    : ["gemini-2.0-flash"];
+    : ["gemini-3.8-flash", "gemini-2.5-flash"];
 
   const contents = messages.map((m) => ({
     role: m.role === "assistant" ? "model" : "user",
