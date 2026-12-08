@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { generate, isConfigured, type ChatMessage } from "@/lib/ai";
 import { tutorSystemPrompt } from "@/lib/prompts";
+import { isArabicSubject, isEnglishSubject } from "@/lib/content/subjects";
+import type { SubjectId } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -20,6 +22,7 @@ export async function POST(request: Request) {
   let body: {
     messages?: ChatMessage[];
     lang?: string;
+    subject?: string;
     profile?: { level?: "1bac" | "2bac"; track?: string };
   };
 
@@ -44,15 +47,33 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "empty" }, { status: 400 });
   }
 
+  const subjectId =
+    typeof body.subject === "string" &&
+    ["math", "pc", "svt", "philo", "fr", "ar", "en", "histgeo"].includes(
+      body.subject
+    )
+      ? (body.subject as SubjectId)
+      : undefined;
+
+  // Matières enseignées en arabe ou en anglais : l'IA répond dans la langue
+  // de la matière, quelle que soit la langue de l'interface.
   const languageHint =
-    body.lang === "ar"
-      ? "L'élève a choisi l'arabe. Réponds en arabe standard simple."
-      : body.lang === "dar"
-        ? "L'élève a choisi la darija. Réponds en darija marocaine (lettres latines), avec les termes scientifiques en français si nécessaire."
-        : "L'élève a choisi le français. Réponds en français.";
+    subjectId && isArabicSubject(subjectId)
+      ? "L'élève travaille une matière enseignée en arabe (philosophie, arabe, histoire-géographie). Réponds en arabe standard simple, même si l'interface est en français."
+      : subjectId && isEnglishSubject(subjectId)
+        ? "The student is studying the English subject (grammar, vocabulary, reading, writing). Answer in English only, even if the interface language is French or Arabic."
+        : body.lang === "ar"
+          ? "L'élève a choisi l'arabe. Réponds en arabe standard simple."
+          : body.lang === "dar"
+            ? "L'élève a choisi la darija. Réponds en darija marocaine (lettres latines), avec les termes scientifiques en français si nécessaire."
+            : "L'élève a choisi le français. Réponds en français.";
+
+  const subjectLine = subjectId
+    ? `Matière concernée : ${subjectId}.`
+    : "";
 
   const result = await generate({
-    system: `${tutorSystemPrompt(body.profile)}\n\n${languageHint}`,
+    system: `${tutorSystemPrompt(body.profile)}\n${subjectLine}\n\n${languageHint}`,
     messages,
   });
 

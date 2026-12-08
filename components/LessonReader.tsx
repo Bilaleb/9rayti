@@ -228,7 +228,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
                     <Link href="/lessons" className="btn-ghost flex-1">
                       {t("nav.lessons")}
                     </Link>
-                    <Link href="/chat" className="btn-primary flex-1">
+                    <Link href={`/chat?subject=${lesson.subject}`} className="btn-primary flex-1">
                       {t("home.askAi")}
                     </Link>
                   </>

@@ -1,15 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Mic, RotateCcw, Send, Sparkles, Square } from "lucide-react";
 import { useApp } from "@/lib/store";
+import { SUBJECTS, pickFor } from "@/lib/content";
+import type { SubjectId } from "@/lib/types";
 import MathText from "@/components/MathText";
 import { cn } from "@/lib/utils";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-export default function ChatPage() {
+function ChatContent() {
   const { state, t, isOnline } = useApp();
+  const searchParams = useSearchParams();
+  const [subject, setSubject] = useState<SubjectId | null>(null);
+
+  useEffect(() => {
+    const s = searchParams.get("subject");
+    if (s && SUBJECTS.some((x) => x.id === s)) setSubject(s as SubjectId);
+  }, [searchParams]);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -51,6 +61,7 @@ export default function ChatPage() {
         body: JSON.stringify({
           messages: next,
           lang: state.lang,
+          subject,
           profile: state.profile,
         }),
       });
@@ -118,6 +129,36 @@ export default function ChatPage() {
             <RotateCcw className="h-3 w-3" /> {t("chat.clear")}
           </button>
         )}
+      </div>
+
+      <div className="no-scrollbar -mx-1 mb-2 flex gap-1.5 overflow-x-auto px-1 pb-1">
+        <button
+          type="button"
+          onClick={() => setSubject(null)}
+          className={cn(
+            "shrink-0 rounded-full border px-3 py-1 text-[11px] font-bold transition",
+            subject === null
+              ? "border-navy bg-navy text-white"
+              : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+          )}
+        >
+          {t("lessons.all")}
+        </button>
+        {SUBJECTS.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => setSubject(s.id)}
+            className={cn(
+              "shrink-0 rounded-full border px-3 py-1 text-[11px] font-bold transition",
+              subject === s.id
+                ? "border-navy bg-navy text-white"
+                : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+            )}
+          >
+            {s.emoji} {pickFor(s.id, s.name, state.lang)}
+          </button>
+        ))}
       </div>
 
       <div
@@ -253,3 +294,11 @@ type SpeechRecognitionLike = {
   start: () => void;
   stop: () => void;
 };
+
+export default function ChatPage() {
+  return (
+    <Suspense fallback={null}>
+      <ChatContent />
+    </Suspense>
+  );
+}
