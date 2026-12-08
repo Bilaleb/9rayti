@@ -27,7 +27,9 @@ async function gemini({
   image,
 }: GenerateArgs): Promise<AiResult> {
   const key = process.env.GEMINI_API_KEY!;
-  const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+  const models = process.env.GEMINI_MODEL
+    ? [process.env.GEMINI_MODEL]
+    : ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
 
   const contents = messages.map((m) => ({
     role: m.role === "assistant" ? "model" : "user",
@@ -42,63 +44,80 @@ async function gemini({
     });
   }
 
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents,
-        generationConfig: {
-          temperature: 0.6,
-          maxOutputTokens: 2400,
-          topP: 0.95,
-        },
-        safetySettings: [
-          { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_ONLY_HIGH" },
-          { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_ONLY_HIGH" },
-          { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_ONLY_HIGH" },
-          { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_ONLY_HIGH" },
-        ],
-      }),
+  let lastError: AiResult = { ok: false, code: "error", message: "Aucun modèle Gemini disponible" };
+  for (const model of models) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: system }] },
+            contents,
+            generationConfig: {
+              temperature: 0.6,
+              maxOutputTokens: 2400,
+              topP: 0.95,
+            },
+            safetySettings: [
+              { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_ONLY_HIGH" },
+              { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_ONLY_HIGH" },
+              { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_ONLY_HIGH" },
+              { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_ONLY_HIGH" },
+            ],
+          }),
+        }
+      );
+
+      if (!res.ok) {
+        const detail = await res.text().catch(() => "");
+        lastError = {
+          ok: false,
+          code: "error",
+          message: `Gemini ${res.status}: ${detail.slice(0, 200)}`,
+        };
+        // Try next model on 404/not found.
+        if (res.status === 404) continue;
+        return lastError;
+      }
+
+      const json = (await res.json()) as {
+        candidates?: {
+          content?: { parts?: { text?: string }[] };
+          finishReason?: string;
+        }[];
+        promptFeedback?: { blockReason?: string };
+      };
+
+      const text = json.candidates?.[0]?.content?.parts
+        ?.map((p) => p.text ?? "")
+        .join("")
+        .trim();
+
+      if (!text) {
+        lastError = {
+          ok: false,
+          code: "error",
+          message:
+            json.promptFeedback?.blockReason
+              ? `Requête bloquée (${json.promptFeedback.blockReason})`
+              : "Réponse vide du modèle",
+        };
+        continue;
+      }
+
+      return { ok: true, text };
+    } catch (error) {
+      lastError = {
+        ok: false,
+        code: "error",
+        message: error instanceof Error ? error.message : "Erreur inconnue",
+      };
     }
-  );
-
-  if (!res.ok) {
-    const detail = await res.text().catch(() => "");
-    return {
-      ok: false,
-      code: "error",
-      message: `Gemini ${res.status}: ${detail.slice(0, 300)}`,
-    };
   }
 
-  const json = (await res.json()) as {
-    candidates?: {
-      content?: { parts?: { text?: string }[] };
-      finishReason?: string;
-    }[];
-    promptFeedback?: { blockReason?: string };
-  };
-
-  const text = json.candidates?.[0]?.content?.parts
-    ?.map((p) => p.text ?? "")
-    .join("")
-    .trim();
-
-  if (!text) {
-    return {
-      ok: false,
-      code: "error",
-      message:
-        json.promptFeedback?.blockReason
-          ? `Requête bloquée (${json.promptFeedback.blockReason})`
-          : "Réponse vide du modèle",
-    };
-  }
-
-  return { ok: true, text };
+  return lastError;
 }
 
 async function openRouter({
