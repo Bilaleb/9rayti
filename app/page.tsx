@@ -179,9 +179,7 @@ export default function HomePage() {
                 className="rounded-full bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-navy dark:text-slate-100 shadow-card"
               >
                 {SUBJECTS.find((s) => s.id === id)?.emoji}{" "}
-                {state.lang === "ar"
-                  ? SUBJECTS.find((s) => s.id === id)?.name.ar
-                  : SUBJECTS.find((s) => s.id === id)?.name.fr}
+                {pickFor(id, SUBJECTS.find((s) => s.id === id)!.name, state.lang)}
               </Link>
             ))}
           </div>

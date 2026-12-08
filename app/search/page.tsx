@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { Search as SearchIcon } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { ALL_LESSONS, EXAMS, VAULT } from "@/lib/content";
+import { pickFor } from "@/lib/content/subjects";
 
 type Result = { kind: string; id: string; title: string; href: string; snippet: string };
 
@@ -19,7 +20,7 @@ export default function SearchPage() {
     for (const l of ALL_LESSONS) {
       const haystack = [l.title.fr, l.title.ar, l.summary.fr, l.summary.ar, ...l.chunks.map((c) => c.title + " " + c.body)].join(" ").toLowerCase();
       if (haystack.includes(term)) {
-        out.push({ kind: "Leçon", id: l.slug, title: state.lang === "ar" ? l.title.ar : l.title.fr, href: `/lessons/${l.slug}`, snippet: l.summary.fr.slice(0, 90) });
+        out.push({ kind: "Leçon", id: l.slug, title: pickFor(l.subject, l.title, state.lang), href: `/lessons/${l.slug}`, snippet: pickFor(l.subject, l.summary, state.lang).slice(0, 90) });
       }
     }
     for (const e of EXAMS) {

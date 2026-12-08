@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { SUBJECTS, getSubject } from "@/lib/content";
+import { pickFor } from "@/lib/content/subjects";
 import { weakSubjects } from "@/lib/weakTopics";
 
 export default function StatsPage() {
@@ -59,7 +60,7 @@ export default function StatsPage() {
             {weak.map((id) => (
               <li key={id} className="text-sm text-navy dark:text-slate-100">
                 <Link href={`/lessons?subject=${id}`} className="hover:underline">
-                  • {SUBJECTS.find((s) => s.id === id)?.emoji} {state.lang === "ar" ? getSubject(id).name.ar : getSubject(id).name.fr}
+                  • {SUBJECTS.find((s) => s.id === id)?.emoji} {pickFor(id, getSubject(id).name, state.lang)}
                 </Link>
               </li>
             ))}

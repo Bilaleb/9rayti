@@ -792,14 +792,14 @@ Ces figures soulignent un **conflit**, une **tension** ou une **complexité**.`,
     levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
     title: {
-      fr: "Écrire un essai en anglais",
+      fr: "Writing an essay in English",
       ar: "كتابة مقال بالإنجليزية",
-      dar: "Write an essay b l'anglais",
+      dar: "Writing an essay in English",
     },
     summary: {
-      fr: "Structure, connecteurs logiques et erreurs fréquentes à l'examen.",
+      fr: "Structure, linking words and common mistakes at the exam.",
       ar: "البنية، أدوات الربط والأخطاء الشائعة.",
-      dar: "Structure, linking words w les erreurs li kayt3awdo.",
+      dar: "Structure, linking words and common mistakes at the exam.",
     },
     minutes: 5,
     chunks: [

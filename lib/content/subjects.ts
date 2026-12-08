@@ -12,11 +12,21 @@ export type Subject = {
    * langue de l'interface : on ne les traduit jamais en français.
    */
   arabicOnly?: boolean;
+  /**
+   * Matière enseignée en anglais : ses leçons restent en anglais quelle que
+   * soit la langue de l'interface.
+   */
+  englishOnly?: boolean;
 };
 
 /** Vrai si la matière est enseignée en arabe : son contenu reste en arabe. */
 export function isArabicSubject(id: SubjectId): boolean {
   return SUBJECTS.find((s) => s.id === id)?.arabicOnly === true;
+}
+
+/** Vrai si la matière est enseignée en anglais : son contenu reste en anglais. */
+export function isEnglishSubject(id: SubjectId): boolean {
+  return SUBJECTS.find((s) => s.id === id)?.englishOnly === true;
 }
 
 /**
@@ -29,7 +39,9 @@ export function pickFor(
   value: Localized,
   lang: Lang
 ): string {
-  return isArabicSubject(id) ? value.ar : value[lang] ?? value.fr;
+  if (isArabicSubject(id)) return value.ar;
+  if (isEnglishSubject(id)) return value.fr;
+  return value[lang] ?? value.fr;
 }
 
 export const SUBJECTS: Subject[] = [
@@ -95,6 +107,7 @@ export const SUBJECTS: Subject[] = [
     emoji: "🇬🇧",
     color: "#0284C7",
     bg: "#F0F9FF",
+    englishOnly: true,
   },
 ];
 

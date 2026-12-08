@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { ALL_LESSONS } from "@/lib/content";
+import { pickFor } from "@/lib/content/subjects";
 import { getBookmarks, toggleBookmark, getNote, setNote } from "@/lib/bookmarks";
 
 export default function BookmarksPage() {
@@ -46,7 +47,7 @@ export default function BookmarksPage() {
           <div key={lesson.slug} className="card p-4">
             <div className="flex items-start justify-between gap-2">
               <Link href={`/lessons/${lesson.slug}`} className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-navy dark:text-slate-100">{state.lang === "ar" ? lesson.title.ar : lesson.title.fr}</p>
+                <p className="text-sm font-bold text-navy dark:text-slate-100">{pickFor(lesson.subject, lesson.title, state.lang)}</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">{lesson.minutes} min</p>
               </Link>
               <button

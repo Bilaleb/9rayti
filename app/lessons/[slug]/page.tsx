@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ALL_LESSONS, findLesson } from "@/lib/content";
+import { pickFor } from "@/lib/content/subjects";
 import LessonReader from "@/components/LessonReader";
 
 export function generateStaticParams() {
@@ -16,8 +17,8 @@ export async function generateMetadata({
   const lesson = findLesson(slug);
   if (!lesson) return { title: "Leçon · 9rayti" };
   return {
-    title: `${lesson.title.fr} · 9rayti`,
-    description: lesson.summary.fr,
+    title: `${pickFor(lesson.subject, lesson.title, "fr")} · 9rayti`,
+    description: pickFor(lesson.subject, lesson.summary, "fr"),
   };
 }
 
