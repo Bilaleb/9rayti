@@ -109,6 +109,20 @@ export const SUBJECTS: Subject[] = [
     bg: "#F0F9FF",
     englishOnly: true,
   },
+  {
+    id: "eco",
+    name: { fr: "Économie", ar: "الاقتصاد", dar: "Économie" },
+    emoji: "📈",
+    color: "#16A34A",
+    bg: "#F0FDF4",
+  },
+  {
+    id: "gestion",
+    name: { fr: "Gestion & Comptabilité", ar: "التسيير والمحاسبة", dar: "Gestion" },
+    emoji: "🧾",
+    color: "#CA8A04",
+    bg: "#FEFCE8",
+  },
 ];
 
 export function getSubject(id: SubjectId): Subject {

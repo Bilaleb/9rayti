@@ -9,7 +9,9 @@ export type SubjectId =
   | "fr"
   | "ar"
   | "en"
-  | "histgeo";
+  | "histgeo"
+  | "eco"
+  | "gestion";
 
 export type Localized = { fr: string; ar: string; dar?: string };
 
