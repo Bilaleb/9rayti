@@ -62,6 +62,7 @@ export default function BacLibrePage() {
         <LessonList subject="math" levels={["2bac"]} />
         <LessonList subject="pc" levels={["2bac"]} />
         <LessonList subject="svt" levels={["2bac"]} />
+        <LessonList subject="si" levels={["2bac"]} />
         <LessonList subject="philo" levels={["2bac"]} />
         <LessonList subject="en" levels={["2bac"]} />
       </section>

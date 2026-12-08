@@ -131,6 +131,13 @@ export const SUBJECTS: Subject[] = [
     bg: "#F0FDF4",
     arabicOnly: true,
   },
+  {
+    id: "si",
+    name: { fr: "Sciences de l'Ingénieur", ar: "علوم المهندس", dar: "SI" },
+    emoji: "⚙️",
+    color: "#0369A1",
+    bg: "#E0F2FE",
+  },
 ];
 
 export function getSubject(id: SubjectId): Subject {
