@@ -17,6 +17,7 @@ import { LESSONS_EXTRA_BAC } from "./lessons-extra-bac";
 import { LESSONS_REMAINING } from "./lessons-remaining";
 import { LESSONS_FINAL_BAC } from "./lessons-final-bac";
 import { LESSONS_COVERAGE } from "./lessons-coverage";
+import { LESSONS_ISLAMIQUE } from "./lessons-islamique";
 import { LESSONS_COMPLETE } from "./lessons-complete";
 import { VAULT } from "./vault";
 import { EXAMS } from "./exams";
@@ -40,6 +41,7 @@ const LESSON_POOL: Lesson[] = [
   ...LESSONS_FINAL_BAC,
   ...LESSONS_COVERAGE,
   ...LESSONS_COMPLETE,
+  ...LESSONS_ISLAMIQUE,
 ];
 
 const bySlug = new Map<string, Lesson>();

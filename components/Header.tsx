@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BarChart3, BookMarked, Bookmark, Check, Flame, Hourglass, Layers, Menu, Moon, Search, Sparkles, Sun, Trash2, UserRound, X } from "lucide-react";
+import { BarChart3, BookMarked, Bookmark, Check, Flame, GraduationCap, Hourglass, Layers, Menu, Moon, Search, Sparkles, Sun, Trash2, UserRound, X } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { LANGS } from "@/lib/i18n";
 import { bacDate, daysUntil } from "@/lib/utils";
@@ -108,6 +108,7 @@ export default function Header() {
                     { href: "/search", icon: Search, label: "Recherche" },
                     { href: "/flashcards", icon: Layers, label: "Flashcards" },
                     { href: "/checkpoint", icon: Check, label: "Checkpoint" },
+                    { href: "/bac-libre", icon: GraduationCap, label: "Bac Libre" },
                     { href: "/bookmarks", icon: Bookmark, label: "Favoris & notes" },
                     { href: "/mistakes", icon: Trash2, label: "Carnet d'erreurs" },
                     { href: "/essay", icon: Sparkles, label: "Correction dissertation" },

@@ -11,7 +11,8 @@ export type SubjectId =
   | "en"
   | "histgeo"
   | "eco"
-  | "gestion";
+  | "gestion"
+  | "islamique";
 
 export type Localized = { fr: string; ar: string; dar?: string };
 

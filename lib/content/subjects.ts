@@ -123,6 +123,14 @@ export const SUBJECTS: Subject[] = [
     color: "#CA8A04",
     bg: "#FEFCE8",
   },
+  {
+    id: "islamique",
+    name: { fr: "Éducation Islamique", ar: "التربية الإسلامية", dar: "Islamique" },
+    emoji: "☪️",
+    color: "#15803D",
+    bg: "#F0FDF4",
+    arabicOnly: true,
+  },
 ];
 
 export function getSubject(id: SubjectId): Subject {
