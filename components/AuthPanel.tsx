@@ -92,7 +92,7 @@ export default function AuthPanel() {
               ? await supabase.auth.signInWithPassword(form)
               : await supabase.auth.signUp(form);
           setBusy(false);
-          if (error) setMessage(t("more.authError"));
+          if (error) setMessage(error.message || t("more.authError"));
           else if (mode === "up")
             setMessage("Compte créé — vérifie ton email si la confirmation est activée.");
         }}
@@ -130,12 +130,18 @@ export default function AuthPanel() {
       </div>
 
       <button
-        onClick={() =>
-          supabase?.auth.signInWithOAuth({
+        onClick={async () => {
+          if (!supabase) return;
+          setBusy(true);
+          setMessage(null);
+          const { error } = await supabase.auth.signInWithOAuth({
             provider: "google",
             options: { redirectTo: window.location.origin },
-          })
-        }
+          });
+          setBusy(false);
+          if (error) setMessage(error.message || t("more.authError"));
+        }}
+        disabled={busy}
         className="btn-ghost w-full"
       >
         {t("more.google")}

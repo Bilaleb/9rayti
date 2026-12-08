@@ -251,6 +251,29 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
         </>
       )}
 
+      {lesson.videos && lesson.videos.length > 0 && (
+        <section className="card p-4">
+          <h2 className="mb-2 text-sm font-extrabold text-navy dark:text-slate-100">🎬 Vidéos</h2>
+          <ul className="space-y-1.5">
+            {lesson.videos.map((v, i) => (
+              <li key={i}>
+                <a
+                  href={v.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-navy dark:text-slate-100 hover:border-orange"
+                >
+                  <span className="text-orange">▶</span>
+                  <span className="min-w-0 flex-1 truncate">
+                    {pickFor(lesson.subject, v.title, state.lang)}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section className="card p-3">
         <button
           onClick={() => setNoteOpen((o) => !o)}

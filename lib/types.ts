@@ -43,6 +43,8 @@ export type Lesson = {
   minutes: number;
   chunks: Chunk[];
   extra: Question[];
+  /** Vidéos explicatives, une par chapitre de la leçon. */
+  videos?: { title: Localized; url: string }[];
 };
 
 export type VaultCard = {
