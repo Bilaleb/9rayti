@@ -55,12 +55,12 @@ export default function Quiz({
     const pct = Math.round((score / questions.length) * 100);
     return (
       <div className="card p-5 text-center">
-        <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+        <p className="text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
           {title ?? t("lessons.quiz")}
         </p>
-        <p className="mt-2 text-4xl font-black text-navy">
+        <p className="mt-2 text-4xl font-black text-navy dark:text-slate-100">
           {score}
-          <span className="text-lg text-slate-400">/{questions.length}</span>
+          <span className="text-lg text-slate-400 dark:text-slate-500">/{questions.length}</span>
         </p>
         <p className="mt-1 text-sm font-semibold text-orange-dark">
           {pct >= 80 ? "🔥 Mzyan bzaf !" : pct >= 50 ? "👍 Presque !" : "💪 3awed m3aya"}
@@ -75,7 +75,7 @@ export default function Quiz({
   return (
     <div className="card p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
           {title ?? t("lessons.quiz")} · {index + 1}/{questions.length}
         </p>
         <div className="flex gap-1">
@@ -91,7 +91,7 @@ export default function Quiz({
         </div>
       </div>
 
-      <div className="mb-3 font-medium text-navy">
+      <div className="mb-3 font-medium text-navy dark:text-slate-100">
         <MathText>{q.q}</MathText>
       </div>
 
@@ -113,7 +113,7 @@ export default function Quiz({
               className={cn(
                 "flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-start text-sm transition",
                 state === "idle" &&
-                  "border-slate-200 bg-white text-slate-700 hover:border-orange/50",
+                  "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-orange/50",
                 state === "correct" && "border-emerald-300 bg-emerald-50 text-emerald-900",
                 state === "wrong" && "border-rose-300 bg-rose-50 text-rose-900"
               )}
@@ -125,7 +125,7 @@ export default function Quiz({
                     ? "border-emerald-400 bg-emerald-500 text-white"
                     : state === "wrong"
                       ? "border-rose-400 bg-rose-500 text-white"
-                      : "border-slate-300 text-slate-500"
+                      : "border-slate-300 text-slate-500 dark:text-slate-400"
                 )}
               >
                 {String.fromCharCode(65 + i)}

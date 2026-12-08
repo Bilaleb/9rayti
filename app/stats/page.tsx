@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { SUBJECTS } from "@/lib/content";
+import { SUBJECTS, getSubject } from "@/lib/content";
+import { weakSubjects } from "@/lib/weakTopics";
 
 export default function StatsPage() {
   const { state } = useApp();
@@ -21,54 +22,50 @@ export default function StatsPage() {
       ? 0
       : Math.round(examEntries.reduce((s, [, v]) => s + v, 0) / examEntries.length);
 
-  // Weak topics: subjects with quiz avg < 60% or exam < 50%
-  const weak: string[] = [];
-  for (const subj of SUBJECTS) {
-    const qs = quizEntries.filter(([slug]) => slug.startsWith(subj.id === "pc" ? "pc" : subj.id));
-    // approximate by subject prefix in slug is unreliable; fall back to exam scores
-  }
-  const weakExams = examEntries.filter(([, v]) => v < 10).map(([id]) => id);
+  const weak = weakSubjects(state, state.profile);
 
   return (
     <div className="fade-up space-y-4">
-      <Link href="/more" className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
+      <Link href="/more" className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400">
         <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> Retour
       </Link>
       <header>
-        <h1 className="text-xl font-extrabold text-navy">Statistiques</h1>
+        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">Statistiques</h1>
       </header>
 
       <div className="grid grid-cols-2 gap-3">
         <div className="card p-4 text-center">
-          <p className="text-2xl font-black text-navy">{completed}</p>
-          <p className="text-[11px] text-slate-500">Leçons validées</p>
+          <p className="text-2xl font-black text-navy dark:text-slate-100">{completed}</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">Leçons validées</p>
         </div>
         <div className="card p-4 text-center">
-          <p className="text-2xl font-black text-navy">{state.streakCount}</p>
-          <p className="text-[11px] text-slate-500">Jours de suite</p>
+          <p className="text-2xl font-black text-navy dark:text-slate-100">{state.streakCount}</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">Jours de suite</p>
         </div>
         <div className="card p-4 text-center">
-          <p className="text-2xl font-black text-navy">{quizAvg}%</p>
-          <p className="text-[11px] text-slate-500">Moyenne quiz</p>
+          <p className="text-2xl font-black text-navy dark:text-slate-100">{quizAvg}%</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">Moyenne quiz</p>
         </div>
         <div className="card p-4 text-center">
-          <p className="text-2xl font-black text-navy">{examAvg || "—"}</p>
-          <p className="text-[11px] text-slate-500">Moyenne examens</p>
+          <p className="text-2xl font-black text-navy dark:text-slate-100">{examAvg || "—"}</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">Moyenne examens</p>
         </div>
       </div>
 
-      {weakExams.length > 0 && (
+      {weak.length > 0 && (
         <section className="card p-4">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">À renforcer</p>
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">À renforcer</p>
           <ul className="space-y-1.5">
-            {weakExams.map((id) => (
-              <li key={id} className="text-sm text-navy">• {id} ({state.exams[id]}/20)</li>
+            {weak.map((id) => (
+              <li key={id} className="text-sm text-navy dark:text-slate-100">
+                • {SUBJECTS.find((s) => s.id === id)?.emoji} {state.lang === "ar" ? getSubject(id).name.ar : getSubject(id).name.fr}
+              </li>
             ))}
           </ul>
         </section>
       )}
 
-      <p className="text-[10.5px] text-slate-400">Continue à t'entraîner pour faire monter ces chiffres !</p>
+      <p className="text-[10.5px] text-slate-400 dark:text-slate-500">Continue à t'entraîner pour faire monter ces chiffres !</p>
     </div>
   );
 }

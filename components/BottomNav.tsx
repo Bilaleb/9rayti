@@ -19,7 +19,7 @@ export default function BottomNav() {
   ];
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-800/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
       <div className="mx-auto flex w-full max-w-2xl items-stretch justify-around px-2">
         {items.map(({ href, label, icon: Icon }) => {
           const active =
@@ -30,7 +30,7 @@ export default function BottomNav() {
               href={href}
               className={cn(
                 "flex flex-1 flex-col items-center gap-0.5 py-2 text-[10px] font-semibold transition",
-                active ? "text-orange" : "text-slate-400"
+                active ? "text-orange" : "text-slate-400 dark:text-slate-500"
               )}
             >
               <Icon

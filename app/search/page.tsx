@@ -40,21 +40,21 @@ export default function SearchPage() {
   return (
     <div className="fade-up space-y-4">
       <header>
-        <h1 className="text-xl font-extrabold text-navy">Recherche</h1>
+        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">Recherche</h1>
       </header>
       <div className="relative">
-        <SearchIcon className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <SearchIcon className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Mot-clé, notion, formule…" className="input ps-10" autoFocus />
       </div>
-      {q.trim().length >= 2 && <p className="text-xs text-slate-500">{results.length} résultat(s)</p>}
+      {q.trim().length >= 2 && <p className="text-xs text-slate-500 dark:text-slate-400">{results.length} résultat(s)</p>}
       <div className="space-y-2">
         {results.map((r) => (
           <Link key={r.kind + r.id} href={r.href} className="card block p-3">
             <div className="flex items-center gap-2">
-              <span className="chip bg-slate-100 text-slate-600">{r.kind}</span>
-              <p className="text-sm font-bold text-navy">{r.title}</p>
+              <span className="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">{r.kind}</span>
+              <p className="text-sm font-bold text-navy dark:text-slate-100">{r.title}</p>
             </div>
-            <p className="mt-1 line-clamp-2 text-xs text-slate-500">{r.snippet}</p>
+            <p className="mt-1 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">{r.snippet}</p>
           </Link>
         ))}
       </div>

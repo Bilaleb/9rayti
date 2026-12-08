@@ -40,7 +40,7 @@ export default function MorePage() {
 
   return (
     <div className="fade-up space-y-4">
-      <h1 className="text-xl font-extrabold text-navy">{t("more.title")}</h1>
+      <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">{t("more.title")}</h1>
 
       {/* Profile */}
       <section className="card p-4">
@@ -49,10 +49,10 @@ export default function MorePage() {
             {(profile?.name?.trim()?.[0] ?? "9").toUpperCase()}
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-extrabold text-navy">
+            <p className="text-sm font-extrabold text-navy dark:text-slate-100">
               {profile?.name?.trim() || "Élève 9rayti"}
             </p>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
               {LEVELS.find((l) => l.id === profile?.level)?.label[state.lang]} ·{" "}
               {TRACKS.find((tr) => tr.id === profile?.track)?.label[state.lang]}
             </p>
@@ -89,7 +89,7 @@ export default function MorePage() {
 
       {/* Level & track */}
       <section className="card p-4">
-        <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500">
+        <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
           <GraduationCap className="h-3.5 w-3.5" /> {t("more.level")} /{" "}
           {t("more.track")}
         </p>
@@ -101,8 +101,8 @@ export default function MorePage() {
               className={cn(
                 "rounded-xl border px-2.5 py-2 text-[11px] font-bold transition",
                 profile?.level === l.id
-                  ? "border-orange bg-orange-soft text-navy"
-                  : "border-slate-200 text-slate-600"
+                  ? "border-orange bg-orange-soft dark:bg-orange-950/40 text-navy dark:text-slate-100"
+                  : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
               )}
             >
               {l.label[state.lang]}
@@ -118,7 +118,7 @@ export default function MorePage() {
                 "rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition",
                 profile?.track === tr.id
                   ? "border-navy bg-navy text-white"
-                  : "border-slate-200 text-slate-600"
+                  : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
               )}
             >
               {tr.emoji} {tr.label[state.lang]}
@@ -129,7 +129,7 @@ export default function MorePage() {
 
       {/* Language */}
       <section className="card p-4">
-        <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500">
+        <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
           <Globe2 className="h-3.5 w-3.5" /> {t("more.lang")}
         </p>
         <div className="grid grid-cols-2 gap-2">
@@ -140,8 +140,8 @@ export default function MorePage() {
               className={cn(
                 "rounded-xl border px-2 py-2 text-xs font-bold transition",
                 state.lang === l.id
-                  ? "border-orange bg-orange-soft text-orange-dark"
-                  : "border-slate-200 text-slate-600"
+                  ? "border-orange bg-orange-soft dark:bg-orange-950/40 text-orange-dark"
+                  : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
               )}
             >
               {l.label}
@@ -178,7 +178,7 @@ export default function MorePage() {
 
       {/* Account */}
       <section className="card p-4">
-        <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500">
+        <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
           <UserRound className="h-3.5 w-3.5" /> {t("more.account")}
         </p>
         <AuthPanel />
@@ -216,7 +216,7 @@ export default function MorePage() {
         )}
       </section>
 
-      <p className="flex items-start gap-1.5 px-1 pb-2 text-[10.5px] leading-snug text-slate-400">
+      <p className="flex items-start gap-1.5 px-1 pb-2 text-[10.5px] leading-snug text-slate-400 dark:text-slate-500">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         {t("more.about")}
       </p>

@@ -32,11 +32,11 @@ function Checkpoint({ q }: { q: Question }) {
   const revealed = selected !== null;
 
   return (
-    <div className="mt-4 rounded-2xl border border-orange/25 bg-orange-soft/60 p-3.5">
+    <div className="mt-4 rounded-2xl border border-orange/25 bg-orange-soft dark:bg-orange-950/40/60 p-3.5">
       <p className="mb-2 text-[11px] font-black uppercase tracking-wide text-orange-dark">
         {t("lessons.checkpoint")}
       </p>
-      <div className="text-sm font-medium text-navy">
+      <div className="text-sm font-medium text-navy dark:text-slate-100">
         <MathText>{q.q}</MathText>
       </div>
       <div className="mt-2 space-y-1.5">
@@ -55,13 +55,13 @@ function Checkpoint({ q }: { q: Question }) {
               disabled={revealed}
               onClick={() => setSelected(i)}
               className={cn(
-                "flex w-full items-center gap-2 rounded-lg border bg-white px-3 py-2 text-start text-[13px] transition",
-                state === "idle" && "border-slate-200 text-slate-700",
+                "flex w-full items-center gap-2 rounded-lg border bg-white dark:bg-slate-800 px-3 py-2 text-start text-[13px] transition",
+                state === "idle" && "border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200",
                 state === "correct" && "border-emerald-300 bg-emerald-50 text-emerald-900",
                 state === "wrong" && "border-rose-300 bg-rose-50 text-rose-900"
               )}
             >
-              <span className="font-bold text-slate-400">
+              <span className="font-bold text-slate-400 dark:text-slate-500">
                 {String.fromCharCode(65 + i)}
               </span>
               <span className="min-w-0 flex-1">
@@ -120,17 +120,17 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
       <div className="flex items-center justify-between gap-2">
         <Link
           href="/lessons"
-          className="inline-flex items-center gap-1 text-xs font-bold text-slate-500"
+          className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400"
         >
           <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> {t("common.back")}
         </Link>
-        <span className="chip bg-slate-100 text-slate-600">
+        <span className="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
           {subject.emoji} {pickFor(subject.id, subject.name, state.lang)}
         </span>
         <button
           onClick={() => setBookmarked(toggleBookmark(lesson.slug))}
           aria-label="Bookmark"
-          className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-navy"
+          className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
         >
           {bookmarked ? (
             <BookmarkCheck className="h-4 w-4 text-orange" />
@@ -141,10 +141,10 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
       </div>
 
       <div>
-        <h1 className="text-xl font-extrabold leading-tight text-navy">
+        <h1 className="text-xl font-extrabold leading-tight text-navy dark:text-slate-100">
           {pickFor(lesson.subject, lesson.title, state.lang)}
         </h1>
-        <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">
+        <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
           <Clock className="h-3 w-3" /> {lesson.minutes} {t("lessons.minutes")} ·{" "}
           {step + 1}/{totalSteps}
         </p>
@@ -160,7 +160,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
             <p className="text-[11px] font-black uppercase tracking-wide text-orange">
               {step + 1} / {lesson.chunks.length}
             </p>
-            <h2 className="mb-2 mt-0.5 text-base font-extrabold text-navy">
+            <h2 className="mb-2 mt-0.5 text-base font-extrabold text-navy dark:text-slate-100">
               {chunk.title}
             </h2>
             <MathText>{chunk.body}</MathText>
@@ -194,8 +194,8 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
       ) : (
         <>
           <div className="card p-4">
-            <h2 className="text-base font-extrabold text-navy">{t("lessons.quiz")}</h2>
-            <p className="text-xs text-slate-500">5 questions · {lesson.minutes} min</p>
+            <h2 className="text-base font-extrabold text-navy dark:text-slate-100">{t("lessons.quiz")}</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">5 questions · {lesson.minutes} min</p>
           </div>
 
           {!quizResult ? (
@@ -210,14 +210,14 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
           ) : (
             <div className="card p-5 text-center">
               <p className="text-3xl">{passed ? "🎉" : "💪"}</p>
-              <p className="mt-2 text-base font-extrabold text-navy">
+              <p className="mt-2 text-base font-extrabold text-navy dark:text-slate-100">
                 {passed ? t("lessons.lessonDone") : t("lessons.quizFailed")}
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 {quizResult.score}/{quizResult.total} {t("lessons.score")}
               </p>
               {!passed && (
-                <p className="mt-1 text-[11px] text-slate-400">
+                <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-500">
                   {passMark(quizResult.total)}/{quizResult.total}{" "}
                   {t("lessons.passMark")}
                 </p>
@@ -254,10 +254,10 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
       <section className="card p-3">
         <button
           onClick={() => setNoteOpen((o) => !o)}
-          className="flex w-full items-center justify-between text-xs font-bold text-navy"
+          className="flex w-full items-center justify-between text-xs font-bold text-navy dark:text-slate-100"
         >
           <span>📝 Notes</span>
-          <span className="text-slate-400">{noteOpen ? "▲" : "▼"}</span>
+          <span className="text-slate-400 dark:text-slate-500">{noteOpen ? "▲" : "▼"}</span>
         </button>
         {noteOpen && (
           <textarea
@@ -268,12 +268,12 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
             }}
             placeholder="Tes notes sur cette leçon…"
             rows={4}
-            className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-2.5 text-sm text-navy outline-none focus:border-orange"
+            className="mt-2 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-sm text-navy dark:text-slate-100 outline-none focus:border-orange"
           />
         )}
       </section>
 
-      <p className="pb-1 text-center text-[10.5px] text-slate-400">
+      <p className="pb-1 text-center text-[10.5px] text-slate-400 dark:text-slate-500">
         {SUBJECTS.length} matières · disponible hors ligne
       </p>
     </div>

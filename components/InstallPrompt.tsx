@@ -26,7 +26,7 @@ export default function InstallPrompt() {
         <Download className="h-5 w-5 text-orange" />
         <div className="flex-1">
           <p className="text-xs font-bold">Installer 9rayti</p>
-          <p className="text-[10.5px] text-slate-300">Accès rapide et hors ligne.</p>
+          <p className="text-[10.5px] text-slate-300 dark:text-slate-400">Accès rapide et hors ligne.</p>
         </div>
         <button
           onClick={async () => {
@@ -43,7 +43,7 @@ export default function InstallPrompt() {
             localStorage.setItem("9rayti:installDismissed", "1");
             setVisible(false);
           }}
-          className="grid h-7 w-7 place-items-center rounded-full text-slate-300"
+          className="grid h-7 w-7 place-items-center rounded-full text-slate-300 dark:text-slate-400"
         >
           <X className="h-4 w-4" />
         </button>

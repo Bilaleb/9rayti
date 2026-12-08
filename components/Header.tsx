@@ -37,21 +37,21 @@ export default function Header() {
     : null;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-slate-200/70 dark:border-slate-700/70 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md">
       <div className="mx-auto w-full max-w-2xl px-4 pb-2.5 pt-3">
         <div className="flex items-center justify-between gap-2">
           <Link href="/" className="flex items-center gap-2">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-orange text-lg font-black text-white shadow-[0_4px_12px_rgba(249,115,22,0.35)]">
               9
             </span>
-            <span className="text-lg font-extrabold tracking-tight text-navy">
+            <span className="text-lg font-extrabold tracking-tight text-navy dark:text-slate-100">
               9rayti
             </span>
           </Link>
 
           <div className="flex items-center gap-1.5">
             <div
-              className="flex items-center gap-1 rounded-full bg-orange-soft px-2.5 py-1 text-xs font-bold text-orange-dark"
+              className="flex items-center gap-1 rounded-full bg-orange-soft dark:bg-orange-950/40 px-2.5 py-1 text-xs font-bold text-orange-dark"
               title={t("home.streakHint")}
             >
               <Flame className="h-3.5 w-3.5" />
@@ -63,7 +63,7 @@ export default function Header() {
               <select
                 value={state.lang}
                 onChange={(e) => setLang(e.target.value as Lang)}
-                className="appearance-none rounded-full border border-slate-200 bg-white py-1 ps-2.5 pe-6 text-xs font-bold text-navy outline-none focus:border-orange"
+                className="appearance-none rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-1 ps-2.5 pe-6 text-xs font-bold text-navy dark:text-slate-100 outline-none focus:border-orange"
               >
                 {LANGS.map((l) => (
                   <option key={l.id} value={l.id}>
@@ -71,7 +71,7 @@ export default function Header() {
                   </option>
                 ))}
               </select>
-              <span className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 text-[8px] text-slate-400">
+              <span className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 text-[8px] text-slate-400 dark:text-slate-500">
                 ▼
               </span>
             </label>
@@ -79,7 +79,7 @@ export default function Header() {
             <button
               onClick={toggleTheme}
               aria-label="Theme"
-              className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-navy"
+              className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
             >
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -87,7 +87,7 @@ export default function Header() {
             <Link
               href="/more"
               aria-label={t("more.profile")}
-              className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-navy"
+              className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
             >
               <UserRound className="h-4 w-4" />
             </Link>

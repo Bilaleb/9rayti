@@ -19,6 +19,7 @@ import {
 } from "@/lib/content";
 import ProgressBar from "@/components/ProgressBar";
 import { localDayKey } from "@/lib/utils";
+import { weakSubjects } from "@/lib/weakTopics";
 
 export default function HomePage() {
   const { state, t, ready } = useApp();
@@ -27,6 +28,7 @@ export default function HomePage() {
   const map = lessonsBySubject(state.profile);
   const subjects = SUBJECTS.filter((s) => map[s.id].length > 0);
   const progress = progressFor(state.profile, state.completed);
+  const weak = weakSubjects(state, state.profile);
   const name = state.profile?.name?.trim();
   const goalDone = state.lastLessonDate === localDayKey();
 
@@ -35,23 +37,23 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden rounded-2xl bg-navy p-5 text-white shadow-card">
         <div className="absolute -end-10 -top-10 h-36 w-36 rounded-full bg-orange/20 blur-2xl" />
-        <p className="text-sm font-medium text-slate-300">
+        <p className="text-sm font-medium text-slate-300 dark:text-slate-400">
           {t("home.hello")}
           {name ? `, ${name}` : ""} 👋
         </p>
         <h1 className="mt-1 text-2xl font-extrabold leading-tight">
           {t("app.tagline")}
         </h1>
-        <p className="mt-1.5 text-sm text-slate-300">{t("home.sub")}</p>
+        <p className="mt-1.5 text-sm text-slate-300 dark:text-slate-400">{t("home.sub")}</p>
 
         <div className="mt-4">
-          <div className="mb-1.5 flex items-center justify-between text-xs text-slate-300">
+          <div className="mb-1.5 flex items-center justify-between text-xs text-slate-300 dark:text-slate-400">
             <span>{t("lessons.progress")}</span>
             <span className="font-bold text-white">
               {progress.done}/{progress.total}
             </span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-white/15">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-white/15 dark:bg-slate-800/15">
             <div
               className="h-full rounded-full bg-orange transition-all"
               style={{ width: `${progress.pct}%` }}
@@ -76,41 +78,41 @@ export default function HomePage() {
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-orange text-white">
             <MessageCircle className="h-5 w-5" />
           </span>
-          <p className="mt-3 text-sm font-extrabold text-navy">{t("home.askAi")}</p>
-          <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
+          <p className="mt-3 text-sm font-extrabold text-navy dark:text-slate-100">{t("home.askAi")}</p>
+          <p className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
             {t("home.askAiDesc")}
           </p>
         </Link>
 
         <Link
           href="/correct"
-          className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-card"
+          className="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 shadow-card"
         >
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-navy text-white">
             <Camera className="h-5 w-5" />
           </span>
-          <p className="mt-3 text-sm font-extrabold text-navy">{t("home.correct")}</p>
-          <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
+          <p className="mt-3 text-sm font-extrabold text-navy dark:text-slate-100">{t("home.correct")}</p>
+          <p className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
             {t("home.correctDesc")}
           </p>
         </Link>
       </section>
 
       {/* Daily goal */}
-      <section className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card">
+      <section className="flex items-center gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 shadow-card">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
           <Zap className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+          <p className="text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
             {t("home.today")}
           </p>
-          <p className="text-sm font-bold text-navy">{t("home.oneLesson")}</p>
-          <p className="text-[11px] text-slate-500">{t("home.streakHint")}</p>
+          <p className="text-sm font-bold text-navy dark:text-slate-100">{t("home.oneLesson")}</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">{t("home.streakHint")}</p>
         </div>
         <span
           className={`grid h-6 w-6 place-items-center rounded-full text-xs font-black ${
-            goalDone ? "bg-emerald-500 text-white" : "bg-slate-100 text-slate-400"
+            goalDone ? "bg-emerald-500 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500"
           }`}
         >
           ✓
@@ -138,7 +140,7 @@ export default function HomePage() {
               <Link
                 key={s.id}
                 href="/lessons"
-                className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-card"
+                className="flex items-center gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-3 shadow-card"
               >
                 <span
                   className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-lg"
@@ -148,10 +150,10 @@ export default function HomePage() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-2">
-                    <p className="truncate text-sm font-bold text-navy">
+                    <p className="truncate text-sm font-bold text-navy dark:text-slate-100">
                       {pickFor(s.id, s.name, state.lang)}
                     </p>
-                    <span className="shrink-0 text-[11px] font-semibold text-slate-400">
+                    <span className="shrink-0 text-[11px] font-semibold text-slate-400 dark:text-slate-500">
                       {done}/{list.length}
                     </span>
                   </div>
@@ -163,17 +165,40 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Weak topics */}
+      {weak.length > 0 && (
+        <section className="rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50 dark:bg-rose-950/30 p-4">
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-rose-700 dark:text-rose-300">
+            À renforcer
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {weak.map((id) => (
+              <Link
+                key={id}
+                href="/lessons"
+                className="rounded-full bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-navy dark:text-slate-100 shadow-card"
+              >
+                {SUBJECTS.find((s) => s.id === id)?.emoji}{" "}
+                {state.lang === "ar"
+                  ? SUBJECTS.find((s) => s.id === id)?.name.ar
+                  : SUBJECTS.find((s) => s.id === id)?.name.fr}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Vault */}
       <Link
         href="/vault"
-        className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card"
+        className="flex items-center gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 shadow-card"
       >
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-orange-soft text-orange-dark">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-orange-soft dark:bg-orange-950/40 text-orange-dark">
           <BookOpenCheck className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-bold text-navy">{t("home.vault")}</p>
-          <p className="text-[11px] text-slate-500">{t("home.vaultDesc")}</p>
+          <p className="text-sm font-bold text-navy dark:text-slate-100">{t("home.vault")}</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">{t("home.vaultDesc")}</p>
         </div>
         <Sparkles className="h-4 w-4 shrink-0 text-orange" />
       </Link>

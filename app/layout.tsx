@@ -51,7 +51,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-dvh bg-slate-50 antialiased">
+      <body className="min-h-dvh bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 antialiased">
         <AppProvider>
           <AppShell>{children}</AppShell>
         </AppProvider>

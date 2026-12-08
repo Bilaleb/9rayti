@@ -77,10 +77,10 @@ export default function CorrectPage() {
   return (
     <div className="fade-up space-y-4">
       <header>
-        <h1 className="flex items-center gap-2 text-xl font-extrabold text-navy">
+        <h1 className="flex items-center gap-2 text-xl font-extrabold text-navy dark:text-slate-100">
           <ScanLine className="h-5 w-5 text-orange" /> {t("correct.title")}
         </h1>
-        <p className="text-sm text-slate-500">{t("correct.sub")}</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">{t("correct.sub")}</p>
       </header>
 
       <input
@@ -101,11 +101,11 @@ export default function CorrectPage() {
 
       {!image ? (
         <div className="card p-4">
-          <div className="grid place-items-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/60 px-4 py-10 text-center">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white text-orange shadow-card">
+          <div className="grid place-items-center rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 px-4 py-10 text-center">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white dark:bg-slate-800 text-orange shadow-card">
               <Camera className="h-6 w-6" />
             </span>
-            <p className="mt-3 text-sm font-bold text-navy">{t("correct.hint")}</p>
+            <p className="mt-3 text-sm font-bold text-navy dark:text-slate-100">{t("correct.hint")}</p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
               <button
                 onClick={() => cameraRef.current?.click()}
@@ -121,7 +121,7 @@ export default function CorrectPage() {
               </button>
             </div>
           </div>
-          <p className="mt-3 flex items-center justify-center gap-1.5 text-[10.5px] text-slate-400">
+          <p className="mt-3 flex items-center justify-center gap-1.5 text-[10.5px] text-slate-400 dark:text-slate-500">
             <ShieldCheck className="h-3.5 w-3.5" /> {t("correct.privacy")}
           </p>
         </div>
@@ -135,7 +135,7 @@ export default function CorrectPage() {
               className="mx-auto max-h-72 w-full object-contain"
             />
             {compressing && (
-              <div className="absolute inset-0 grid place-items-center bg-white/70">
+              <div className="absolute inset-0 grid place-items-center bg-white/70 dark:bg-slate-800/70">
                 <Loader2 className="h-6 w-6 animate-spin text-orange" />
               </div>
             )}
@@ -176,7 +176,7 @@ export default function CorrectPage() {
                 )}
               </button>
             </div>
-            <p className="text-center text-[10px] text-slate-400">
+            <p className="text-center text-[10px] text-slate-400 dark:text-slate-500">
               {t("correct.note")}
             </p>
           </div>

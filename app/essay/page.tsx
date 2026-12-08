@@ -36,12 +36,12 @@ export default function EssayPage() {
 
   return (
     <div className="fade-up space-y-4">
-      <Link href="/more" className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
+      <Link href="/more" className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400">
         <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> Retour
       </Link>
       <header>
-        <h1 className="text-xl font-extrabold text-navy">Correction de dissertation</h1>
-        <p className="text-sm text-slate-500">Colle ta dissertation, l'IA te donne une note et des conseils.</p>
+        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">Correction de dissertation</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Colle ta dissertation, l'IA te donne une note et des conseils.</p>
       </header>
 
       <section className="card p-4 space-y-3">
@@ -50,7 +50,7 @@ export default function EssayPage() {
             <button
               key={s}
               onClick={() => setSubject(s)}
-              className={`rounded-xl border px-3 py-1.5 text-xs font-bold ${subject === s ? "border-orange bg-orange-soft text-orange-dark" : "border-slate-200 text-slate-600"}`}
+              className={`rounded-xl border px-3 py-1.5 text-xs font-bold ${subject === s ? "border-orange bg-orange-soft dark:bg-orange-950/40 text-orange-dark" : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"}`}
             >
               {s === "philo" ? "Philosophie" : "Français"}
             </button>

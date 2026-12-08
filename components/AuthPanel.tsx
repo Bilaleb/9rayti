@@ -51,7 +51,7 @@ export default function AuthPanel() {
 
   if (authUnavailable) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-[11.5px] leading-snug text-slate-500">
+      <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3.5 py-3 text-[11.5px] leading-snug text-slate-500 dark:text-slate-400">
         {t("more.authUnavailable")}
       </div>
     );
@@ -60,9 +60,9 @@ export default function AuthPanel() {
   if (email) {
     return (
       <div className="space-y-2">
-        <p className="flex items-center gap-1.5 text-xs text-slate-600">
+        <p className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
           <ShieldCheck className="h-4 w-4 text-emerald-500" />
-          {t("more.signedInAs")} <strong className="text-navy">{email}</strong>
+          {t("more.signedInAs")} <strong className="text-navy dark:text-slate-100">{email}</strong>
         </p>
         <button
           onClick={async () => {
@@ -78,7 +78,7 @@ export default function AuthPanel() {
 
   return (
     <div className="space-y-2.5">
-      <p className="text-[11.5px] leading-snug text-slate-500">{t("more.guest")}</p>
+      <p className="text-[11.5px] leading-snug text-slate-500 dark:text-slate-400">{t("more.guest")}</p>
 
       <form
         className="space-y-2"
@@ -98,7 +98,7 @@ export default function AuthPanel() {
         }}
       >
         <div className="relative">
-          <Mail className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Mail className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
           <input
             type="email"
             required
@@ -123,7 +123,7 @@ export default function AuthPanel() {
         </button>
       </form>
 
-      <div className="flex items-center gap-2 text-[10px] font-bold uppercase text-slate-300">
+      <div className="flex items-center gap-2 text-[10px] font-bold uppercase text-slate-300 dark:text-slate-400">
         <span className="h-px flex-1 bg-slate-200" />
         {t("more.or")}
         <span className="h-px flex-1 bg-slate-200" />

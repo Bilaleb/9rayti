@@ -27,7 +27,7 @@ html[dir="rtl"] body {
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+    @apply rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800 shadow-card;
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100;
@@ -39,19 +39,19 @@ html[dir="rtl"] body {
     @apply btn bg-navy text-white hover:bg-slate-800;
   }
   .btn-ghost {
-    @apply btn border border-slate-200 bg-white text-navy hover:bg-slate-50;
+    @apply btn border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-navy dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900;
   }
   .chip {
     @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold;
   }
   .input {
-    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-navy outline-none transition placeholder:text-slate-400 focus:border-orange focus:ring-2 focus:ring-orange/20;
+    @apply w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-sm text-navy dark:text-slate-100 outline-none transition placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-orange focus:ring-2 focus:ring-orange/20;
   }
   .section-title {
-    @apply text-base font-bold text-navy;
+    @apply text-base font-bold text-navy dark:text-slate-100;
   }
   .muted {
-    @apply text-sm text-slate-500;
+    @apply text-sm text-slate-500 dark:text-slate-400;
   }
 }
 
@@ -108,21 +108,9 @@ html[dir="rtl"] body {
   scrollbar-width: none;
 }
 
-/* Dark mode (class-based) */
+/* Dark mode uses Tailwind dark: variants (class strategy). */
 html.dark { color-scheme: dark; }
-html.dark body { background: #0f172a; color: #e2e8f0; }
-html.dark .card { background: #1e293b; border-color: #334155; }
-html.dark .bg-white { background-color: #1e293b; }
-html.dark .bg-slate-50,
-html.dark .bg-slate-100,
-html.dark .bg-orange-soft { background-color: #0f172a; }
-html.dark .text-navy { color: #f1f5f9; }
-html.dark .text-slate-500,
-html.dark .text-slate-400 { color: #94a3b8; }
-html.dark .border-slate-200,
-html.dark .border-slate-200\/80 { border-color: #334155; }
-html.dark .input { background: #1e293b; border-color: #334155; color: #f1f5f9; }
-html.dark .btn-ghost { background: #1e293b; border-color: #334155; color: #f1f5f9; }
+
 
 @keyframes fadeUp {
   from {

@@ -13,7 +13,7 @@ export default function MistakesPage() {
   return (
     <div className="fade-up space-y-4">
       <div className="flex items-center justify-between">
-        <Link href="/exam" className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
+        <Link href="/exam" className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400">
           <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> Retour
         </Link>
         {items.length > 0 && (
@@ -26,12 +26,12 @@ export default function MistakesPage() {
         )}
       </div>
       <header>
-        <h1 className="text-xl font-extrabold text-navy">Carnet d'erreurs</h1>
-        <p className="text-sm text-slate-500">{items.length} question(s) à revoir</p>
+        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">Carnet d'erreurs</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">{items.length} question(s) à revoir</p>
       </header>
 
       {items.length === 0 && (
-        <div className="card p-6 text-center text-sm text-slate-500">
+        <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Aucune erreur enregistrée. Bravo !
         </div>
       )}
@@ -39,14 +39,14 @@ export default function MistakesPage() {
       <div className="space-y-3">
         {items.map((m, i) => (
           <details key={i} className="card p-4">
-            <summary className="cursor-pointer text-sm font-bold text-navy">
+            <summary className="cursor-pointer text-sm font-bold text-navy dark:text-slate-100">
               {m.subject} · {m.date}
             </summary>
             <div className="mt-2 space-y-2">
-              <div className="text-sm text-navy">
+              <div className="text-sm text-navy dark:text-slate-100">
                 <MathText>{m.prompt}</MathText>
               </div>
-              <div className="rounded-xl bg-slate-50 p-3">
+              <div className="rounded-xl bg-slate-50 dark:bg-slate-900 p-3">
                 <MathText>{m.solution}</MathText>
               </div>
             </div>

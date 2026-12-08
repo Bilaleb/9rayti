@@ -14,14 +14,14 @@ export default function ExamPage() {
   return (
     <div className="fade-up space-y-4">
       <header>
-        <h1 className="flex items-center gap-2 text-xl font-extrabold text-navy">
+        <h1 className="flex items-center gap-2 text-xl font-extrabold text-navy dark:text-slate-100">
           <Timer className="h-5 w-5 text-orange" /> {t("exam.title")}
         </h1>
-        <p className="text-sm text-slate-500">{t("exam.sub")}</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">{t("exam.sub")}</p>
       </header>
 
       {exams.length === 0 && (
-        <div className="card p-6 text-center text-sm text-slate-500">
+        <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">
           {t("exam.empty")}
         </div>
       )}
@@ -44,10 +44,10 @@ export default function ExamPage() {
                   {subject.emoji}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-sm font-bold leading-snug text-navy">
+                  <h2 className="text-sm font-bold leading-snug text-navy dark:text-slate-100">
                     {pickFor(exam.subject, exam.title, state.lang)}
                   </h2>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] font-semibold text-slate-400">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] font-semibold text-slate-400 dark:text-slate-500">
                     <span className="flex items-center gap-1">
                       <Clock className="h-3 w-3" /> {exam.durationMin} min
                     </span>
@@ -62,7 +62,7 @@ export default function ExamPage() {
                     )}
                   </div>
                 </div>
-                <ChevronRight className="mt-3 h-4 w-4 shrink-0 text-slate-300 rtl:rotate-180" />
+                <ChevronRight className="mt-3 h-4 w-4 shrink-0 text-slate-300 dark:text-slate-400 rtl:rotate-180" />
               </div>
             </Link>
           );

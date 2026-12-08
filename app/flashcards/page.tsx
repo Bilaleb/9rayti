@@ -85,22 +85,22 @@ export default function FlashcardsPage() {
   return (
     <div className="fade-up space-y-4">
       <div className="flex items-center justify-between">
-        <Link href="/lessons" className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
+        <Link href="/lessons" className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400">
           <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> Retour
         </Link>
-        <span className="chip bg-slate-100 text-slate-600">{dueCards.length} à réviser</span>
+        <span className="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">{dueCards.length} à réviser</span>
       </div>
 
       <header>
-        <h1 className="text-xl font-extrabold text-navy">Flashcards</h1>
-        <p className="text-sm text-slate-500">Répétition espacée à partir des checkpoints de leçons.</p>
+        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">Flashcards</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Répétition espacée à partir des checkpoints de leçons.</p>
       </header>
 
       {dueCards.length === 0 ? (
         <div className="card p-6 text-center">
           <p className="text-3xl">🎉</p>
-          <p className="mt-2 text-sm font-bold text-navy">Tout est à jour !</p>
-          <p className="text-xs text-slate-500">Reviens demain pour de nouvelles cartes.</p>
+          <p className="mt-2 text-sm font-bold text-navy dark:text-slate-100">Tout est à jour !</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Reviens demain pour de nouvelles cartes.</p>
           <button onClick={() => { setSrs({}); saveSrs({}); }} className="btn-ghost mt-3">
             <RotateCcw className="h-4 w-4" /> Réinitialiser
           </button>
@@ -113,10 +113,10 @@ export default function FlashcardsPage() {
         </div>
       ) : (
         <div className="card p-5">
-          <p className="mb-1 text-[10.5px] font-bold uppercase tracking-wide text-slate-400">
+          <p className="mb-1 text-[10.5px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
             {idx + 1} / {session.length}
           </p>
-          <div className="text-base font-semibold text-navy">
+          <div className="text-base font-semibold text-navy dark:text-slate-100">
             <MathText>{card.q}</MathText>
           </div>
 

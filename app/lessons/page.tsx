@@ -20,8 +20,8 @@ export default function LessonsPage() {
   return (
     <div className="fade-up space-y-4">
       <header>
-        <h1 className="text-xl font-extrabold text-navy">{t("lessons.title")}</h1>
-        <p className="text-sm text-slate-500">{t("lessons.sub")}</p>
+        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">{t("lessons.title")}</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">{t("lessons.sub")}</p>
       </header>
 
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
@@ -31,7 +31,7 @@ export default function LessonsPage() {
             "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition",
             filter === "all"
               ? "border-navy bg-navy text-white"
-              : "border-slate-200 bg-white text-slate-600"
+              : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
           )}
         >
           {t("lessons.all")}
@@ -44,7 +44,7 @@ export default function LessonsPage() {
               "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition",
               filter === s.id
                 ? "border-navy bg-navy text-white"
-                : "border-slate-200 bg-white text-slate-600"
+                : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
             )}
           >
             {s.emoji} {pickFor(s.id, s.name, state.lang)}
@@ -53,7 +53,7 @@ export default function LessonsPage() {
       </div>
 
       {lessons.length === 0 && (
-        <div className="card p-6 text-center text-sm text-slate-500">
+        <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">
           {t("lessons.empty")}
         </div>
       )}
@@ -67,7 +67,7 @@ export default function LessonsPage() {
             <Link
               key={lesson.slug}
               href={`/lessons/${lesson.slug}`}
-              className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-card"
+              className="flex items-start gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-3.5 shadow-card"
             >
               <span
                 className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-lg"
@@ -77,17 +77,17 @@ export default function LessonsPage() {
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-sm font-bold leading-snug text-navy">
+                  <h2 className="text-sm font-bold leading-snug text-navy dark:text-slate-100">
                     {pickFor(lesson.subject, lesson.title, state.lang)}
                   </h2>
                   {done && (
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                   )}
                 </div>
-                <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-slate-500">
+                <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-slate-500 dark:text-slate-400">
                   {pickFor(lesson.subject, lesson.summary, state.lang)}
                 </p>
-                <div className="mt-1.5 flex items-center gap-2 text-[10.5px] font-semibold text-slate-400">
+                <div className="mt-1.5 flex items-center gap-2 text-[10.5px] font-semibold text-slate-400 dark:text-slate-500">
                   <span className="inline-flex items-center gap-1">
                     <Clock className="h-3 w-3" /> {lesson.minutes}{" "}
                     {t("lessons.minutes")}
@@ -98,13 +98,13 @@ export default function LessonsPage() {
                     </span>
                   )}
                   {done && (
-                    <span className="rounded-full bg-slate-100 px-1.5 py-0.5">
+                    <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5">
                       {t("lessons.done")}
                     </span>
                   )}
                 </div>
               </div>
-              <ChevronRight className="mt-3 h-4 w-4 shrink-0 text-slate-300 rtl:rotate-180" />
+              <ChevronRight className="mt-3 h-4 w-4 shrink-0 text-slate-300 dark:text-slate-400 rtl:rotate-180" />
             </Link>
           );
         })}

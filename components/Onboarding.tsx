@@ -17,7 +17,7 @@ export default function Onboarding() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-navy/60 backdrop-blur-sm sm:items-center">
-      <div className="fade-up max-h-[96dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-white p-5 pb-8 shadow-2xl sm:rounded-3xl">
+      <div className="fade-up max-h-[96dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-white dark:bg-slate-800 p-5 pb-8 shadow-2xl sm:rounded-3xl">
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-slate-200 sm:hidden" />
 
         <div className="mb-5 flex items-center gap-3">
@@ -25,16 +25,16 @@ export default function Onboarding() {
             9
           </span>
           <div>
-            <h1 className="text-xl font-extrabold text-navy">
+            <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">
               {t("onboarding.title")}
             </h1>
-            <p className="text-xs text-slate-500">{t("onboarding.sub")}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{t("onboarding.sub")}</p>
           </div>
         </div>
 
         <div className="space-y-5">
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               {t("onboarding.lang")}
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -46,8 +46,8 @@ export default function Onboarding() {
                   className={cn(
                     "rounded-xl border px-2 py-2.5 text-xs font-bold transition",
                     state.lang === l.id
-                      ? "border-orange bg-orange-soft text-orange-dark"
-                      : "border-slate-200 bg-white text-slate-600"
+                      ? "border-orange bg-orange-soft dark:bg-orange-950/40 text-orange-dark"
+                      : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
                   )}
                 >
                   {l.label}
@@ -57,7 +57,7 @@ export default function Onboarding() {
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               {t("onboarding.level")}
             </p>
             <div className="space-y-2">
@@ -69,8 +69,8 @@ export default function Onboarding() {
                   className={cn(
                     "flex w-full items-center justify-between rounded-xl border px-3.5 py-3 text-start text-sm font-semibold transition",
                     level === l.id
-                      ? "border-orange bg-orange-soft text-navy"
-                      : "border-slate-200 bg-white text-slate-600"
+                      ? "border-orange bg-orange-soft dark:bg-orange-950/40 text-navy dark:text-slate-100"
+                      : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
                   )}
                 >
                   <span>{l.label[state.lang]}</span>
@@ -81,7 +81,7 @@ export default function Onboarding() {
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               {t("onboarding.track")}
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -93,8 +93,8 @@ export default function Onboarding() {
                   className={cn(
                     "flex items-center gap-2 rounded-xl border px-3 py-2.5 text-start text-xs font-semibold transition",
                     track === tr.id
-                      ? "border-orange bg-orange-soft text-navy"
-                      : "border-slate-200 bg-white text-slate-600"
+                      ? "border-orange bg-orange-soft dark:bg-orange-950/40 text-navy dark:text-slate-100"
+                      : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
                   )}
                 >
                   <span className="text-base">{tr.emoji}</span>

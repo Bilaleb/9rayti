@@ -31,12 +31,12 @@ export default function BookmarksPage() {
   return (
     <div className="fade-up space-y-4">
       <header>
-        <h1 className="text-xl font-extrabold text-navy">Favoris & notes</h1>
-        <p className="text-sm text-slate-500">{lessons.length} leçon{lessons.length > 1 ? "s" : ""} sauvegardée{lessons.length > 1 ? "s" : ""}</p>
+        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">Favoris & notes</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">{lessons.length} leçon{lessons.length > 1 ? "s" : ""} sauvegardée{lessons.length > 1 ? "s" : ""}</p>
       </header>
 
       {lessons.length === 0 && (
-        <div className="card p-6 text-center text-sm text-slate-500">
+        <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Aucune leçon sauvegardée. Utilise l'icône 🔖 dans une leçon.
         </div>
       )}
@@ -46,8 +46,8 @@ export default function BookmarksPage() {
           <div key={lesson.slug} className="card p-4">
             <div className="flex items-start justify-between gap-2">
               <Link href={`/lessons/${lesson.slug}`} className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-navy">{state.lang === "ar" ? lesson.title.ar : lesson.title.fr}</p>
-                <p className="text-[11px] text-slate-500">{lesson.minutes} min</p>
+                <p className="text-sm font-bold text-navy dark:text-slate-100">{state.lang === "ar" ? lesson.title.ar : lesson.title.fr}</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">{lesson.minutes} min</p>
               </Link>
               <button
                 onClick={() => { toggleBookmark(lesson.slug); setSlugs(getBookmarks()); }}
@@ -62,7 +62,7 @@ export default function BookmarksPage() {
               onChange={(e) => { setNote(lesson.slug, e.target.value); setNotes((n) => ({ ...n, [lesson.slug]: e.target.value })); }}
               placeholder="Note…"
               rows={2}
-              className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-navy outline-none focus:border-orange"
+              className="mt-2 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-xs text-navy dark:text-slate-100 outline-none focus:border-orange"
             />
           </div>
         ))}

@@ -16,10 +16,10 @@ export default function VaultPage() {
   return (
     <div className="fade-up space-y-4">
       <header>
-        <h1 className="flex items-center gap-2 text-xl font-extrabold text-navy">
+        <h1 className="flex items-center gap-2 text-xl font-extrabold text-navy dark:text-slate-100">
           <BookMarked className="h-5 w-5 text-orange" /> {t("vault.title")}
         </h1>
-        <p className="text-sm text-slate-500">{t("vault.sub")}</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">{t("vault.sub")}</p>
       </header>
 
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
@@ -31,7 +31,7 @@ export default function VaultPage() {
               "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition",
               topic === tr.id
                 ? "border-navy bg-navy text-white"
-                : "border-slate-200 bg-white text-slate-600"
+                : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
             )}
           >
             {tr.emoji} {t(`vault.${tr.id}`)}
@@ -42,9 +42,9 @@ export default function VaultPage() {
       <div className="space-y-3">
         {cards.map((card) => (
           <article key={card.id} className="card overflow-hidden">
-            <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50/70 px-4 py-2.5">
+            <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 dark:bg-slate-900/70 px-4 py-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-orange" />
-              <h2 className="text-sm font-extrabold text-navy">
+              <h2 className="text-sm font-extrabold text-navy dark:text-slate-100">
                 {pick(card.title, state.lang)}
               </h2>
             </div>
@@ -59,7 +59,7 @@ export default function VaultPage() {
         ))}
       </div>
 
-      <p className="pb-1 text-center text-[10.5px] text-slate-400">
+      <p className="pb-1 text-center text-[10.5px] text-slate-400 dark:text-slate-500">
         ★ {t("vault.sub")}
       </p>
     </div>
