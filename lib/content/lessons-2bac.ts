@@ -593,111 +593,6 @@ Exemple : la myopathie de Duchenne est **récessive liée à l'X** : les garçon
     ],
   },
   {
-    slug: "philo-liberte",
-    subject: "philo",
-    levels: ["2bac"],
-    tracks: ["sm", "pc", "svt", "eco", "lettres"],
-    title: {
-      fr: "La liberté",
-      ar: "الحرية",
-      dar: "La liberté",
-    },
-    summary: {
-      fr: "Sommes-nous vraiment libres ? Déterminisme, libre arbitre et responsabilité.",
-      ar: "هل نحن أحرار حقاً؟ الحتمية، الإرادة الحرة والمسؤولية.",
-      dar: "Wach 7na 7rar? Déterminisme, libre arbitre w responsabilité.",
-    },
-    minutes: 6,
-    chunks: [
-      {
-        title: "Être libre, c'est faire ce qu'on veut ?",
-        body: String.raw`La liberté semble d'abord l'absence de contrainte : pouvoir faire ce que l'on désire.
-
-Mais désirer n'est pas choisir. **Spinoza** montre que nous sommes déterminés par des causes (désirs, habitudes, milieu) que nous ignorons souvent. Croire que l'on est libre parce qu'on suit ses désirs est donc une **illusion** : « les hommes se croient libres parce qu'ils sont conscients de leurs désirs et ignorants des causes qui les déterminent. »
-
-**Problème** : si tout est déterminé, la liberté n'est-elle qu'un mot ?`,
-        checkpoint: {
-          q: "Pour Spinoza, l'illusion de la liberté vient de :",
-          options: [
-            "la conscience des causes qui nous déterminent",
-            "l'ignorance des causes qui nous déterminent",
-            "l'absence totale de désirs",
-            "la toute-puissance de la volonté",
-          ],
-          answer: 1,
-          explain:
-            "Les hommes ignorent les causes qui les déterminent, et prennent cette ignorance pour de la liberté.",
-        },
-      },
-      {
-        title: "Le libre arbitre",
-        body: String.raw`Le **libre arbitre** est la capacité de choisir entre plusieurs possibles, indépendamment des causes extérieures.
-
-**Descartes** : la volonté est infinie et peut suspendre le jugement ; c'est en elle que réside la liberté.
-
-**Sartre** : « l'homme est condamné à être libre ». Il n'y a pas de nature humaine qui nous précéderait : nous nous faisons par nos choix. La liberté est totale mais **angoissante**, car elle implique la responsabilité de ce que nous devenons.
-
-> Attention : chez Sartre, la liberté n'est pas faire n'importe quoi ; c'est devoir **choisir** et **assumer**.`,
-        checkpoint: {
-          q: "« L'homme est condamné à être libre » est une idée de :",
-          options: ["Descartes", "Sartre", "Spinoza", "Kant"],
-          answer: 1,
-          explain: "C'est la thèse existentialiste de Sartre : nous sommes responsables de nos choix.",
-        },
-      },
-      {
-        title: "Liberté et responsabilité",
-        body: String.raw`La liberté implique la **responsabilité** : celui qui choisit doit répondre de ses actes devant les autres.
-
-Mais la responsabilité est limitée par des facteurs extérieurs : éducation, conditions sociales, contraintes matérielles. D'où la distinction entre :
-
-- **liberté négative** : absence de contrainte ;
-- **liberté positive** : capacité réelle de réaliser ses choix.
-
-**Méthode de dissertation** :
-1. Thèse : la liberté comme absence de contrainte.
-2. Antithèse : le déterminisme (Spinoza) et les limites sociales.
-3. Synthèse : une liberté située, qui se construit par la conscience et l'action.`,
-        checkpoint: {
-          q: "Quelle formulation correspond à la liberté positive ?",
-          options: [
-            "Personne ne m'empêche de faire ce que je veux",
-            "J'ai les moyens réels de réaliser mes choix",
-            "Je ne subis aucune contrainte extérieure",
-            "Je peux agir sans aucune règle",
-          ],
-          answer: 1,
-          explain:
-            "La liberté positive désigne la capacité effective d'agir, pas seulement l'absence d'obstacle.",
-        },
-      },
-    ],
-    extra: [
-      {
-        q: "Le déterminisme affirme que :",
-        options: [
-          "tout événement a une cause",
-          "l'homme est totalement libre",
-          "rien ne peut être expliqué",
-          "la liberté est une illusion morale",
-        ],
-        answer: 0,
-        explain: "Le déterminisme est l'idée que tout effet a une cause, y compris nos choix.",
-      },
-      {
-        q: "Pour Sartre, choisir engage :",
-        options: [
-          "seulement soi-même",
-          "une responsabilité envers toute l'humanité",
-          "uniquement le passé",
-          "aucune responsabilité",
-        ],
-        answer: 1,
-        explain: "En choisissant, on choisit une image de l'homme : la responsabilité est collective.",
-      },
-    ],
-  },
-  {
     slug: "fr-figures",
     subject: "fr",
     levels: ["2bac"],
@@ -803,14 +698,14 @@ Ces figures soulignent un **conflit**, une **tension** ou une **complexité**.`,
     levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
     title: {
-      fr: "Rhétorique arabe (Balagha)",
+      fr: "الصور البلاغية في اللغة العربية",
       ar: "الصور البلاغية في اللغة العربية",
-      dar: "Balagha (3arbiya)",
+      dar: "الصور البلاغية في اللغة العربية",
     },
     summary: {
       fr: "التشبيه، الاستعارة والكناية : أركانها وطرق التمييز بينها.",
       ar: "التشبيه، الاستعارة والكناية: أركانها وطرق التمييز بينها.",
-      dar: "Tachbih, isti3ara w kinaya: les bases.",
+      dar: "التشبيه والاستعارة والكناية: أركانها وطرق التمييز بينها.",
     },
     minutes: 6,
     chunks: [
