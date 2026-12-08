@@ -1,0 +1,63 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { Search as SearchIcon } from "lucide-react";
+import { useApp } from "@/lib/store";
+import { ALL_LESSONS, EXAMS, VAULT } from "@/lib/content";
+
+type Result = { kind: string; id: string; title: string; href: string; snippet: string };
+
+export default function SearchPage() {
+  const { state } = useApp();
+  const [q, setQ] = useState("");
+
+  const results = useMemo<Result[]>(() => {
+    const term = q.trim().toLowerCase();
+    if (term.length < 2) return [];
+    const out: Result[] = [];
+    for (const l of ALL_LESSONS) {
+      const haystack = [l.title.fr, l.title.ar, l.summary.fr, l.summary.ar, ...l.chunks.map((c) => c.title + " " + c.body)].join(" ").toLowerCase();
+      if (haystack.includes(term)) {
+        out.push({ kind: "Leçon", id: l.slug, title: state.lang === "ar" ? l.title.ar : l.title.fr, href: `/lessons/${l.slug}`, snippet: l.summary.fr.slice(0, 90) });
+      }
+    }
+    for (const e of EXAMS) {
+      const haystack = [e.title.fr, e.title.ar, ...e.questions.map((x) => x.prompt + " " + x.solution)].join(" ").toLowerCase();
+      if (haystack.includes(term)) {
+        out.push({ kind: "Examen", id: e.id, title: state.lang === "ar" ? e.title.ar : e.title.fr, href: `/exam/${e.id}`, snippet: (e.questions[0]?.prompt || "").slice(0, 90) });
+      }
+    }
+    for (const v of VAULT) {
+      const haystack = [v.title.fr, v.title.ar, ...v.rules].join(" ").toLowerCase();
+      if (haystack.includes(term)) {
+        out.push({ kind: "Fiche", id: v.id, title: state.lang === "ar" ? v.title.ar : v.title.fr, href: `/vault`, snippet: (v.rules[0] || "").slice(0, 90) });
+      }
+    }
+    return out.slice(0, 40);
+  }, [q, state.lang]);
+
+  return (
+    <div className="fade-up space-y-4">
+      <header>
+        <h1 className="text-xl font-extrabold text-navy">Recherche</h1>
+      </header>
+      <div className="relative">
+        <SearchIcon className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Mot-clé, notion, formule…" className="input ps-10" autoFocus />
+      </div>
+      {q.trim().length >= 2 && <p className="text-xs text-slate-500">{results.length} résultat(s)</p>}
+      <div className="space-y-2">
+        {results.map((r) => (
+          <Link key={r.kind + r.id} href={r.href} className="card block p-3">
+            <div className="flex items-center gap-2">
+              <span className="chip bg-slate-100 text-slate-600">{r.kind}</span>
+              <p className="text-sm font-bold text-navy">{r.title}</p>
+            </div>
+            <p className="mt-1 line-clamp-2 text-xs text-slate-500">{r.snippet}</p>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}

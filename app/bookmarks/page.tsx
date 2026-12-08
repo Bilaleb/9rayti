@@ -1,0 +1,72 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { Trash2 } from "lucide-react";
+import { useApp } from "@/lib/store";
+import { ALL_LESSONS } from "@/lib/content";
+import { getBookmarks, toggleBookmark, getNote, setNote } from "@/lib/bookmarks";
+
+export default function BookmarksPage() {
+  const { state } = useApp();
+  const [slugs, setSlugs] = useState<string[]>([]);
+  const [notes, setNotes] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    const refresh = () => {
+      const s = getBookmarks();
+      setSlugs(s);
+      const n: Record<string, string> = {};
+      s.forEach((slug) => { n[slug] = getNote(slug); });
+      setNotes(n);
+    };
+    refresh();
+    const onStorage = () => refresh();
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  const lessons = slugs.map((slug) => ALL_LESSONS.find((l) => l.slug === slug)).filter(Boolean) as typeof ALL_LESSONS;
+
+  return (
+    <div className="fade-up space-y-4">
+      <header>
+        <h1 className="text-xl font-extrabold text-navy">Favoris & notes</h1>
+        <p className="text-sm text-slate-500">{lessons.length} leçon{lessons.length > 1 ? "s" : ""} sauvegardée{lessons.length > 1 ? "s" : ""}</p>
+      </header>
+
+      {lessons.length === 0 && (
+        <div className="card p-6 text-center text-sm text-slate-500">
+          Aucune leçon sauvegardée. Utilise l'icône 🔖 dans une leçon.
+        </div>
+      )}
+
+      <div className="space-y-3">
+        {lessons.map((lesson) => (
+          <div key={lesson.slug} className="card p-4">
+            <div className="flex items-start justify-between gap-2">
+              <Link href={`/lessons/${lesson.slug}`} className="min-w-0 flex-1">
+                <p className="text-sm font-bold text-navy">{state.lang === "ar" ? lesson.title.ar : lesson.title.fr}</p>
+                <p className="text-[11px] text-slate-500">{lesson.minutes} min</p>
+              </Link>
+              <button
+                onClick={() => { toggleBookmark(lesson.slug); setSlugs(getBookmarks()); }}
+                aria-label="Retirer"
+                className="grid h-8 w-8 place-items-center rounded-full text-rose-500"
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
+            </div>
+            <textarea
+              value={notes[lesson.slug] || ""}
+              onChange={(e) => { setNote(lesson.slug, e.target.value); setNotes((n) => ({ ...n, [lesson.slug]: e.target.value })); }}
+              placeholder="Note…"
+              rows={2}
+              className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-navy outline-none focus:border-orange"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

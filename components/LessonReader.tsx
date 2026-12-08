@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  Bookmark,
+  BookmarkCheck,
   CheckCircle2,
   Clock,
   RotateCcw,
   XCircle,
 } from "lucide-react";
+import { isBookmarked, toggleBookmark, getNote, setNote } from "@/lib/bookmarks";
 import { useApp } from "@/lib/store";
 import { getSubject, lessonQuiz, SUBJECTS, pickFor } from "@/lib/content";
 import type { Lesson, Question } from "@/lib/types";
@@ -98,6 +101,13 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
     score: number;
     total: number;
   } | null>(null);
+  const [bookmarked, setBookmarked] = useState(false);
+  const [note, setNoteText] = useState("");
+  const [noteOpen, setNoteOpen] = useState(false);
+  useEffect(() => {
+    setBookmarked(isBookmarked(lesson.slug));
+    setNoteText(getNote(lesson.slug));
+  }, [lesson.slug]);
   const passed = quizResult ? quizResult.score >= passMark(quizResult.total) : false;
 
   const subject = getSubject(lesson.subject);
@@ -117,6 +127,17 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
         <span className="chip bg-slate-100 text-slate-600">
           {subject.emoji} {pickFor(subject.id, subject.name, state.lang)}
         </span>
+        <button
+          onClick={() => setBookmarked(toggleBookmark(lesson.slug))}
+          aria-label="Bookmark"
+          className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-navy"
+        >
+          {bookmarked ? (
+            <BookmarkCheck className="h-4 w-4 text-orange" />
+          ) : (
+            <Bookmark className="h-4 w-4" />
+          )}
+        </button>
       </div>
 
       <div>
@@ -229,6 +250,28 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
           )}
         </>
       )}
+
+      <section className="card p-3">
+        <button
+          onClick={() => setNoteOpen((o) => !o)}
+          className="flex w-full items-center justify-between text-xs font-bold text-navy"
+        >
+          <span>📝 Notes</span>
+          <span className="text-slate-400">{noteOpen ? "▲" : "▼"}</span>
+        </button>
+        {noteOpen && (
+          <textarea
+            value={note}
+            onChange={(e) => {
+              setNoteText(e.target.value);
+              setNote(lesson.slug, e.target.value);
+            }}
+            placeholder="Tes notes sur cette leçon…"
+            rows={4}
+            className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-2.5 text-sm text-navy outline-none focus:border-orange"
+          />
+        )}
+      </section>
 
       <p className="pb-1 text-center text-[10.5px] text-slate-400">
         {SUBJECTS.length} matières · disponible hors ligne

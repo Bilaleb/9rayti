@@ -4,10 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   BookMarked,
+  Bookmark,
   Check,
   Globe2,
   GraduationCap,
   Info,
+  Layers,
+  Search,
   Trash2,
   UserRound,
 } from "lucide-react";
@@ -149,6 +152,15 @@ export default function MorePage() {
       <section className="grid grid-cols-1 gap-2">
         <Link href="/vault" className="btn-ghost w-full justify-start">
           <BookMarked className="h-4 w-4 text-orange" /> {t("home.vault")}
+        </Link>
+        <Link href="/search" className="btn-ghost w-full justify-start">
+          <Search className="h-4 w-4 text-orange" /> Recherche
+        </Link>
+        <Link href="/flashcards" className="btn-ghost w-full justify-start">
+          <Layers className="h-4 w-4 text-orange" /> Flashcards
+        </Link>
+        <Link href="/bookmarks" className="btn-ghost w-full justify-start">
+          <Bookmark className="h-4 w-4 text-orange" /> Favoris & notes
         </Link>
         <ShareButton className="btn-navy w-full" />
       </section>

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { WifiOff } from "lucide-react";
 import Header from "./Header";
 import BottomNav from "./BottomNav";
+import InstallPrompt from "./InstallPrompt";
 import Onboarding from "./Onboarding";
 import { useApp } from "@/lib/store";
 
@@ -17,6 +18,20 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     navigator.serviceWorker.register("/sw.js").catch(() => {
       /* offline support is optional */
     });
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const apply = () => {
+      const dark = localStorage.getItem("9rayti:theme") === "dark";
+      document.documentElement.classList.toggle("dark", dark);
+    };
+    apply();
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "9rayti:theme") apply();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   return (
@@ -33,6 +48,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <main className="mx-auto w-full max-w-2xl px-4 pb-28 pt-4">{children}</main>
 
       <BottomNav />
+      <InstallPrompt />
       {ready && <Onboarding />}
     </div>
   );

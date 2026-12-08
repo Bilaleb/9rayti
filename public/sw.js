@@ -1,5 +1,5 @@
 /* 9rayti service worker — offline lessons, vault and quizzes */
-const CACHE = "9rayti-v3";
+const CACHE = "9rayti-v4";
 const MANIFEST = "/sw-manifest";
 
 const PRECACHE = [

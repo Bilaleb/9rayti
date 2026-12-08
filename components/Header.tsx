@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Flame, Hourglass, UserRound } from "lucide-react";
+import { Flame, Hourglass, Moon, Sun, UserRound } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { LANGS } from "@/lib/i18n";
 import { bacDate, daysUntil } from "@/lib/utils";
@@ -11,6 +11,20 @@ import type { Lang } from "@/lib/types";
 export default function Header() {
   const { state, t, setLang, ready } = useApp();
   const [days, setDays] = useState<number | null>(null);
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"));
+  }, []);
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("9rayti:theme", next ? "dark" : "light");
+    } catch {
+      /* ignore */
+    }
+  };
 
   useEffect(() => {
     setDays(daysUntil(bacDate()));
@@ -61,6 +75,14 @@ export default function Header() {
                 ▼
               </span>
             </label>
+
+            <button
+              onClick={toggleTheme}
+              aria-label="Theme"
+              className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-navy"
+            >
+              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
 
             <Link
               href="/more"
