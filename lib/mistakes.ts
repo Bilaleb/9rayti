@@ -21,7 +21,10 @@ export function getMistakes(): Mistake[] {
 export function addMistakes(items: Mistake[]) {
   if (items.length === 0) return;
   const list = getMistakes();
-  const next = [...items, ...list].slice(0, 200);
+  const key = (m: Mistake) => `${m.examId}:${m.questionIndex}`;
+  const seen = new Set(list.map(key));
+  const fresh = items.filter((m) => !seen.has(key(m)));
+  const next = [...fresh, ...list].slice(0, 200);
   try {
     localStorage.setItem(KEY, JSON.stringify(next));
   } catch {
