@@ -77,8 +77,8 @@ async function gemini({
           code: "error",
           message: `Gemini ${res.status}: ${detail.slice(0, 200)}`,
         };
-        // Try next model on 404/not found.
-        if (res.status === 404) continue;
+        // Try next model on transient/not-found errors.
+        if (![400, 401, 403].includes(res.status)) continue;
         return lastError;
       }
 
