@@ -16,6 +16,7 @@ import { LESSONS_MORE } from "./lessons-more";
 import { LESSONS_EXTRA_BAC } from "./lessons-extra-bac";
 import { LESSONS_REMAINING } from "./lessons-remaining";
 import { LESSONS_FINAL_BAC } from "./lessons-final-bac";
+import { LESSONS_COVERAGE } from "./lessons-coverage";
 import { VAULT } from "./vault";
 import { EXAMS } from "./exams";
 import { SUBJECTS } from "./subjects";
@@ -36,6 +37,7 @@ const LESSON_POOL: Lesson[] = [
   ...LESSONS_EXTRA_BAC,
   ...LESSONS_REMAINING,
   ...LESSONS_FINAL_BAC,
+  ...LESSONS_COVERAGE,
 ];
 
 const bySlug = new Map<string, Lesson>();
