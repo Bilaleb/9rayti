@@ -48,7 +48,7 @@ async function gemini({
   for (const model of models) {
     try {
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
+        `https://generativelanguage.googleapis.com/v1/models/${model}:generateContent?key=${key}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -254,4 +254,3 @@ export async function generate(args: GenerateArgs): Promise<AiResult> {
     lastError ?? { ok: false, code: "error", message: "Aucun fournisseur disponible" }
   );
 }
-// force rebuild
