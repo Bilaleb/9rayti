@@ -4,6 +4,8 @@ import { useState } from "react";
 import { BookMarked } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { VAULT, VAULT_TOPICS } from "@/lib/content/vault";
+import { SUBJECTS } from "@/lib/content/subjects";
+import { pickFor } from "@/lib/content/subjects";
 import { pick } from "@/lib/i18n";
 import MathText from "@/components/MathText";
 import { cn } from "@/lib/utils";
@@ -34,7 +36,7 @@ export default function VaultPage() {
                 : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
             )}
           >
-            {tr.emoji} {t(`vault.${tr.id}`)}
+            {tr.emoji} {(["philo","ar"].includes(tr.id)) ? (SUBJECTS.find((s) => s.id === tr.id)?.name.ar ?? t(`vault.${tr.id}`)) : t(`vault.${tr.id}`)}
           </button>
         ))}
       </div>
@@ -45,7 +47,7 @@ export default function VaultPage() {
             <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 dark:bg-slate-900/70 px-4 py-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-orange" />
               <h2 className="text-sm font-extrabold text-navy dark:text-slate-100">
-                {pick(card.title, state.lang)}
+                {pickFor(card.topic as any, card.title, state.lang)}
               </h2>
             </div>
             <ul className="divide-y divide-slate-100">

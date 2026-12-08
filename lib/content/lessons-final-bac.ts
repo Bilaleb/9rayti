@@ -149,7 +149,7 @@ Défis: pauvreté, analphabétisme, dépendance économique (néocolonialisme).`
     levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
     title: { fr: "الأدب العربي: النص والمعنى", ar: "الأدب العربي: النص والمعنى", dar: "الأدب العربي: النص والمعنى" },
-    summary: { fr: "Analyse d'un texte littéraire arabe.", ar: "تحليل نص أدبي عربي.", dar: "Analyse d'un texte littéraire arabe." },
+    summary: { fr: "تحليل نص أدبي عربي.", ar: "تحليل نص أدبي عربي.", dar: "Analyse d'un texte littéraire arabe." },
     minutes: 5,
     chunks: [
       {
@@ -212,7 +212,7 @@ Défis: pauvreté, analphabétisme, dépendance économique (néocolonialisme).`
       },
     ],
     videos: [
-      { title: { fr: "Analyse de texte arabe", ar: "تحليل النص العربي", dar: "Analyse de texte arabe" }, url: "https://www.youtube.com/results?search_query=analyse+texte+arabe+bac" },
+      { title: { fr: "تحليل النص العربي", ar: "تحليل النص العربي", dar: "Analyse de texte arabe" }, url: "https://www.youtube.com/results?search_query=analyse+texte+arabe+bac" },
       { title: { fr: "الصور والأساليب", ar: "الصور والأساليب", dar: "الصور والأساليب" }, url: "https://www.youtube.com/results?search_query=suwar+uslub+bac+arabe" },
       { title: { fr: "القيمة", ar: "القيمة", dar: "القيمة" }, url: "https://www.youtube.com/results?search_query=qima+bac+arabe" },
     ],

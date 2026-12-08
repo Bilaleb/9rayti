@@ -7,7 +7,7 @@ export const LESSONS_REMAINING: Lesson[] = [
     levels: ["1bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
     title: { fr: "النحو: الجملة والفعل", ar: "النحو: الجملة والفعل", dar: "النحو: الجملة والفعل" },
-    summary: { fr: "Types de phrases, temps du verbe et accord.", ar: "أنواع الجمل، أزمنة الفعل والتوافق.", dar: "أنواع الجمل، أزمنة الفعل والتوافق." },
+    summary: { fr: "أنواع الجمل، أزمنة الفعل والتوافق.", ar: "أنواع الجمل، أزمنة الفعل والتوافق.", dar: "أنواع الجمل، أزمنة الفعل والتوافق." },
     minutes: 5,
     chunks: [
       {
@@ -379,7 +379,7 @@ Exemple: grès (sable cimenté), calcaire (coquilles accumulées).`,
     levels: ["1bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
     title: { fr: "النشاط والإبداع", ar: "النشاط والإبداع", dar: "النشاط والإبداع" },
-    summary: { fr: "Le travail, l'art et la technique.", ar: "العمل، الفن والتقنية.", dar: "العمل، الفن والتقنية." },
+    summary: { fr: "العمل، الفن والتقنية.", ar: "العمل، الفن والتقنية.", dar: "العمل، الفن والتقنية." },
     minutes: 6,
     chunks: [
       {

@@ -270,7 +270,7 @@ Conséquence: donc, ainsi, par conséquent.`, checkpoint: { q: "« Cependant » 
     levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
     title: { fr: "النحو: الإعراب", ar: "النحو: الإعراب", dar: "النحو: الإعراب" },
-    summary: { fr: "Les cas grammaticaux.", ar: "الحالات النحوية.", dar: "Les cas grammaticaux." },
+    summary: { fr: "الحالات النحوية.", ar: "الحالات النحوية.", dar: "Les cas grammaticaux." },
     minutes: 5,
     chunks: [
       { title: "الحالات", body: String.raw`**الرفع**: فاعل، مبتدأ، خبر.

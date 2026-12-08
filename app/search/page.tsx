@@ -26,13 +26,13 @@ export default function SearchPage() {
     for (const e of EXAMS) {
       const haystack = [e.title.fr, e.title.ar, ...e.questions.map((x) => x.prompt + " " + x.solution)].join(" ").toLowerCase();
       if (haystack.includes(term)) {
-        out.push({ kind: "Examen", id: e.id, title: state.lang === "ar" ? e.title.ar : e.title.fr, href: `/exam/${e.id}`, snippet: (e.questions[0]?.prompt || "").slice(0, 90) });
+        out.push({ kind: "Examen", id: e.id, title: pickFor(e.subject, e.title, state.lang), href: `/exam/${e.id}`, snippet: (e.questions[0]?.prompt || "").slice(0, 90) });
       }
     }
     for (const v of VAULT) {
       const haystack = [v.title.fr, v.title.ar, ...v.rules].join(" ").toLowerCase();
       if (haystack.includes(term)) {
-        out.push({ kind: "Fiche", id: v.id, title: state.lang === "ar" ? v.title.ar : v.title.fr, href: `/vault`, snippet: (v.rules[0] || "").slice(0, 90) });
+        out.push({ kind: "Fiche", id: v.id, title: pickFor(v.topic, v.title, state.lang), href: `/vault`, snippet: (v.rules[0] || "").slice(0, 90) });
       }
     }
     return out.slice(0, 40);
