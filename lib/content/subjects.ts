@@ -1,4 +1,4 @@
-import type { Localized, SubjectId } from "../types";
+import type { Lang, Localized, SubjectId } from "../types";
 
 export type Subject = {
   id: SubjectId;
@@ -6,7 +6,31 @@ export type Subject = {
   emoji: string;
   color: string;
   bg: string;
+  /**
+   * Matières enseignées en arabe au lycée marocain (philosophie, arabe,
+   * histoire-géographie). Leurs leçons restent en arabe quelle que soit la
+   * langue de l'interface : on ne les traduit jamais en français.
+   */
+  arabicOnly?: boolean;
 };
+
+/** Vrai si la matière est enseignée en arabe : son contenu reste en arabe. */
+export function isArabicSubject(id: SubjectId): boolean {
+  return SUBJECTS.find((s) => s.id === id)?.arabicOnly === true;
+}
+
+/**
+ * Libellé à afficher pour une matière : les matières enseignées en arabe
+ * gardent leur nom et leur contenu arabes, quelle que soit la langue de
+ * l'interface.
+ */
+export function pickFor(
+  id: SubjectId,
+  value: Localized,
+  lang: Lang
+): string {
+  return isArabicSubject(id) ? value.ar : value[lang] ?? value.fr;
+}
 
 export const SUBJECTS: Subject[] = [
   {
@@ -36,6 +60,7 @@ export const SUBJECTS: Subject[] = [
     emoji: "🧠",
     color: "#B45309",
     bg: "#FFFBEB",
+    arabicOnly: true,
   },
   {
     id: "fr",
@@ -50,6 +75,19 @@ export const SUBJECTS: Subject[] = [
     emoji: "🕌",
     color: "#0F766E",
     bg: "#F0FDFA",
+    arabicOnly: true,
+  },
+  {
+    id: "histgeo",
+    name: {
+      fr: "Histoire-Géographie",
+      ar: "التاريخ والجغرافيا",
+      dar: "Tarikh w jougrafiya",
+    },
+    emoji: "🌍",
+    color: "#92400E",
+    bg: "#FEF3C7",
+    arabicOnly: true,
   },
   {
     id: "en",

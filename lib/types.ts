@@ -1,7 +1,15 @@
 export type Lang = "fr" | "ar" | "dar";
 export type Level = "1bac" | "2bac";
 export type Track = "sm" | "pc" | "svt" | "eco" | "lettres";
-export type SubjectId = "math" | "pc" | "svt" | "philo" | "fr" | "ar" | "en";
+export type SubjectId =
+  | "math"
+  | "pc"
+  | "svt"
+  | "philo"
+  | "fr"
+  | "ar"
+  | "en"
+  | "histgeo";
 
 export type Localized = { fr: string; ar: string; dar: string };
 
