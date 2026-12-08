@@ -29,7 +29,7 @@ async function gemini({
   const key = process.env.GEMINI_API_KEY!;
   const models = process.env.GEMINI_MODEL
     ? [process.env.GEMINI_MODEL]
-    : ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+    : ["gemini-3.8-flash"];
 
   const contents = messages.map((m) => ({
     role: m.role === "assistant" ? "model" : "user",
@@ -47,10 +47,13 @@ async function gemini({
   let lastError: AiResult = { ok: false, code: "error", message: "Aucun modèle Gemini disponible" };
   for (const model of models) {
     try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 25000);
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
         {
           method: "POST",
+          signal: controller.signal,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: system }] },
@@ -69,6 +72,7 @@ async function gemini({
           }),
         }
       );
+      clearTimeout(timeout);
 
       if (!res.ok) {
         const detail = await res.text().catch(() => "");
