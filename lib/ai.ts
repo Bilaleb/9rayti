@@ -254,3 +254,4 @@ export async function generate(args: GenerateArgs): Promise<AiResult> {
     lastError ?? { ok: false, code: "error", message: "Aucun fournisseur disponible" }
   );
 }
+// force rebuild
