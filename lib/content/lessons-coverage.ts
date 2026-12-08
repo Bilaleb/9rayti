@@ -6,29 +6,29 @@ export const LESSONS_COVERAGE: Lesson[] = [
     subject: "philo",
     levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
-    title: { fr: "La connaissance", ar: "المعرفة", dar: "La connaissance" },
-    summary: { fr: "Sens, raison, vérité.", ar: "الحس، العقل، الحقيقة.", dar: "Sens, raison, vérité." },
+    title: { fr: "المعرفة", ar: "المعرفة", dar: "المعرفة" },
+    summary: { fr: "الحس، العقل، الحقيقة.", ar: "الحس، العقل، الحقيقة.", dar: "الحس، العقل، الحقيقة." },
     minutes: 6,
     chunks: [
-      { title: "Les sources de la connaissance", body: String.raw`**Empirisme** (Locke, Hume): tout vient de l'expérience sensible.
+      { title: "مصادر المعرفة", body: String.raw`**التجريبية** (Locke، Hume): كل شيء يأتي من الخبرة الحسية.
 
-**Rationalisme** (Descartes, Leibniz): la raison est source de vérité.
+**العقلانية** (Descartes، Leibniz): العقل مصدر الحقيقة.
 
-**Kant**: synthèse — sensibilité + entendement.`, checkpoint: { q: "L'empirisme affirme:", options: ["la raison seule", "l'expérience", "l'intuition", "la foi"], answer: 1, explain: "Expérience sensible." } },
-      { title: "La vérité", body: String.raw`Correspondance: une proposition est vraie si elle correspond à la réalité.
+**Kant**: تركيب — الحساسية + الفهم.`, checkpoint: { q: "التجريبية تؤكد:", options: ["العقل فقط", "الخبرة", "الحدس", "الإيمان"], answer: 1, explain: "الخبرة الحسية." } },
+      { title: "الحقيقة", body: String.raw`**المراسلة**:   إذا تطابقت مع الواقع.
 
-Cohérence: vraie si elle s'accorde avec un système.
+**الاتساق**:   إذا اتسقت مع النظام.
 
-Pragmatique: vraie si elle est utile.`, checkpoint: { q: "La vérité par correspondance:", options: ["utilité", "cohérence", "accord avec la réalité", "consensus"], answer: 2, explain: "Accord avec la réalité." } },
-      { title: "Le doute", body: String.raw`Descartes: douter de tout pour trouver le certain (« Je pense, donc je suis »).
+**العملية (البراغماتية)**:   إذا كانت مفيدة.` , checkpoint: { q: "الحقيقة بالمراسلة:", options: ["ال", "الاتساق", "التوافق مع الواقع", "الإجماع"], answer: 2, explain: "التوافق مع الواقع." } },
+      { title: "الشك", body: String.raw`Descartes: الشك في كل شيء للعثور على اليقين (« أفكر، إذن أنا موجود »).
 
-Le doute méthodique n'est pas le scepticisme, mais un outil.`, checkpoint: { q: "Le cogito est:", options: ["un doute", "une certitude", "une hypothèse", "une opinion"], answer: 1, explain: "Certitude fondamentale." } },
+الشك المنهجي أداة للوصول إلى اليقين.`, checkpoint: { q: "Cogito هو:", options: ["شك", "يقين", "فرضية", "رأي"], answer: 1, explain: "يقين أساسي." } },
     ],
-    extra: [{ q: "Kant synthétise:", options: ["empirisme et rationalisme", "foi et raison", "art et science", "corps et âme"], answer: 0, explain: "Sensibilité + entendement." }],
+    extra: [{ q: "Kant يجمع بين:", options: ["التجريبية والعقلانية", "الإيمان والعقل", "الفن والعلم", "الجسد والروح"], answer: 0, explain: "الحساسية + الفهم." }],
     videos: [
-      { title: { fr: "La connaissance", ar: "المعرفة", dar: "La connaissance" }, url: "https://www.youtube.com/results?search_query=connaissance+bac+philo" },
-      { title: { fr: "Vérité", ar: "الحقيقة", dar: "Vérité" }, url: "https://www.youtube.com/results?search_query=verite+bac+philo" },
-      { title: { fr: "Doute cartésien", ar: "الشك笛卡尔", dar: "Doute cartésien" }, url: "https://www.youtube.com/results?search_query=doute+cartesien+bac" },
+      { title: { fr: "المعرفة", ar: "المعرفة", dar: "المعرفة" }, url: "https://www.youtube.com/results?search_query=connaissance+bac+philo" },
+      { title: { fr: "الحقيقة", ar: "الحقيقة", dar: "الحقيقة" }, url: "https://www.youtube.com/results?search_query=verite+bac+philo" },
+      { title: { fr: "الشك", ar: "الشك", dar: "الشك" }, url: "https://www.youtube.com/results?search_query=doute+cartesien+bac" },
     ],
   },
   {
@@ -36,33 +36,32 @@ Le doute méthodique n'est pas le scepticisme, mais un outil.`, checkpoint: { q:
     subject: "philo",
     levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
-    title: { fr: "La politique", ar: "السياسة", dar: "La politique" },
-    summary: { fr: "État, justice, liberté.", ar: "الدولة، العدالة، الحرية.", dar: "État, justice, liberté." },
+    title: { fr: "السياسة", ar: "السياسة", dar: "ال" },
+    summary: { fr: "الدولة، العدالة، الحرية.", ar: "الدولة، العدالة، الحرية.", dar: "الدولة، العدالة، الحرية." },
     minutes: 6,
     chunks: [
-      { title: "L'État", body: String.raw`Hobbes: l'État protège de la guerre de tous contre tous (Léviathan).
+      { title: "الدولة", body: String.raw`Hobbes: الدولة تحمي من حرب الجميع ضد الجميع (Léviathan).
 
-Locke: l'État protège les droits naturels (vie, liberté, propriété).
+Locke: الدولة تحمي الحقوق الطبيعية (الحياة، الحرية، الملكية).
 
-Rousseau: le contrat social fonde la souveraineté populaire.`, checkpoint: { q: "Rousseau fonde l'État sur:", options: ["la force", "le contrat social", "la religion", "l'économie"], answer: 1, explain: "Contrat social." } },
-      { title: "Justice", body: String.raw`Rawls: la justice comme équité — voile d'ignorance.
+Rousseau: العقد الاجتماعي يؤسس سيادة الشعب.`, checkpoint: { q: "Rousseau يؤسس الدولة على:", options: ["القوة", "العقد الاجتماعي", "الدين", "الاقتصاد"], answer: 1, explain: "العقد الاجتماعي." } },
+      { title: "العدالة", body: String.raw`Rawls: العدالة كإنصاف — حجاب الجهل.
 
-Aristote: justice distributive et corrective.
+Aristote: العدالة التوزيعية والتصحيحية.
 
-> La justice n'est pas l'égalité absolue, mais l'équité.`, checkpoint: { q: "Rawls propose:", options: ["l'utilitarisme", "la justice comme équité", "l'anarchie", "le totalitarisme"], answer: 1, explain: "Justice comme équité." } },
-      { title: "Liberté et autorité", body: String.raw`Liberté positive (Berlin): se réaliser.
+> العدالة ليست المساواة المطلقة، بل الإنصاف.`, checkpoint: { q: "Rawls يقترح:", options: ["النفعية", "العدالة كإنصاف", "اللاسلطوية", "الشمولية"], answer: 1, explain: "العدالة كإنصاف." } },
+      { title: "الحرية والسلطة", body: String.raw`الحرية الإيجابية (Berlin): التحقق.
 
-Liberté négative: absence d'obstacles.
+الحرية السلبية: غياب العوائق.
 
-Tension: liberté individuelle vs autorité de l'État.`, checkpoint: { q: "La liberté négative est:", options: ["se réaliser", "absence d'obstacles", "le pouvoir", "la loi"], answer: 1, explain: "Absence d'obstacles." } },
+التوتر: الحرية الفردية مقابل سلطة الدولة.`, checkpoint: { q: "الحرية السلبية هي:", options: ["التحقق", "غياب العوائق", "السلطة", "القانون"], answer: 1, explain: "غياب العوائق." } },
     ],
-    extra: [{ q: "Hobbes justifie l'État par:", options: ["les droits naturels", "la protection contre le chaos", "la religion", "l'économie"], answer: 1, explain: "Protection contre le chaos." }],
+    extra: [{ q: "Hobbes يبرر الدولة بـ:", options: ["الحقوق الطبيعية", "الحماية من الفوضى", "الدين", "الاقتصاد"], answer: 1, explain: "الحماية من الفوضى." }],
     videos: [
-      { title: { fr: "La politique", ar: "السياسة", dar: "La politique" }, url: "https://www.youtube.com/results?search_query=politique+bac+philo" },
-      { title: { fr: "État et contrat social", ar: "الدولة والعقد", dar: "État et contrat social" }, url: "https://www.youtube.com/results?search_query=etat+contrat+social+bac" },
-      { title: { fr: "Justice Rawls", ar: "العدالة رولز", dar: "Justice Rawls" }, url: "https://www.youtube.com/results?search_query=justice+rawls+bac" },
+      { title: { fr: "ال", ar: "ال", dar: "ال" }, url: "https://www.youtube.com/results?search_query=politique+bac+philo" },
     ],
   },
+
   {
     slug: "histgeo-mondialisation-2bac",
     subject: "histgeo",

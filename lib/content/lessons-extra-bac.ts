@@ -96,17 +96,25 @@ export const LESSONS_EXTRA_BAC: Lesson[] = [
     subject: "philo",
     levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
-    title: { fr: "La politique", ar: "السياسة", dar: "La politique" },
-    summary: { fr: "État, justice et pouvoir.", ar: "الدولة، العدالة والسلطة.", dar: "État, justice et pouvoir." },
+    title: { fr: "السياسة", ar: "السياسة", dar: "السياسة" },
+    summary: { fr: "الدولة، العدالة والسلطة.", ar: "الدولة، العدالة والسلطة.", dar: "الدولة، العدالة والسلطة." },
     minutes: 6,
     chunks: [
-      { title: "L'État", body: String.raw`L'État détient le monopole de la contrainte légitime (Weber).\n\nFonctions : sécurité, justice, services publics.\n\n**Contrat social** : Hobbes, Locke, Rousseau.`, checkpoint: { q: "Selon Weber, l'État détient :", options: ["Le monopole de la richesse", "Le monopole de la contrainte légitime", "Le monopole de l'éducation", "Le monopole de la religion"], answer: 1, explain: "Contrainte légitime." } },
-      { title: "La justice", body: String.raw`Rawls : la justice comme équité.\n\nVoile d'ignorance : choisir les règles sans connaître sa position.\n\n**Égalité** vs **mérite**.`, checkpoint: { q: "Le voile d'ignorance est proposé par :", options: ["Kant", "Rawls", "Marx", "Hobbes"], answer: 1, explain: "Rawls." } },
+      { title: "الدولة", body: String.raw`**الدولة** تملك احتكار **العنف (القوة) المشروع** (Weber).
+
+**وظائفها**: الأمن، العدالة، الخدمات العمومية.
+
+**العقد الاجتماعي**: Hobbes، Locke، Rousseau.`, checkpoint: { q: "حسب Weber، الدولة تملك:", options: ["احتكار الثروة", "احتكار القوة (العنف) المشروع", "احتكار التعليم", "احتكار الدين"], answer: 1, explain: "العنف (القوة) المشروع." } },
+      { title: "العدالة", body: String.raw`Rawls: **العدالة كإنصاف**.
+
+**حجاب الجهل**: اختيار القواعد دون معرفة موقع المرء.
+
+**المساواة** مقابل **الاستحقاق**.`, checkpoint: { q: "حجاب الجهل اقترحه:", options: ["Kant", "Rawls", "Marx", "Hobbes"], answer: 1, explain: "Rawls." } },
     ],
-    extra: [{ q: "Le contrat social selon Rousseau repose sur :", options: ["La force", "La volonté générale", "L'intérêt individuel", "La tradition"], answer: 1, explain: "Volonté générale." }],
+    extra: [{ q: "العقد الاجتماعي حسب Rousseau يرتكز على:", options: ["القوة", "الإرادة العامة", "المصلحة الفردية", "التقاليد"], answer: 1, explain: "الإرادة العامة." }],
     videos: [
-      { title: { fr: "L'État", ar: "الدولة", dar: "L'État" }, url: "https://www.youtube.com/results?search_query=etat+philosophie+bac" },
-      { title: { fr: "La justice", ar: "العدالة", dar: "La justice" }, url: "https://www.youtube.com/results?search_query=justice+rawls+bac" },
+      { title: { fr: "الدولة", ar: "الدولة", dar: "الدولة" }, url: "https://www.youtube.com/results?search_query=etat+philosophie+bac" },
+      { title: { fr: "العدالة", ar: "العدالة", dar: "العدالة" }, url: "https://www.youtube.com/results?search_query=justice+rawls+bac" },
     ],
   },
   {

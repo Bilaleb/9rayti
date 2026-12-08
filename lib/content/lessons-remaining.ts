@@ -384,50 +384,50 @@ Exemple: grès (sable cimenté), calcaire (coquilles accumulées).`,
     chunks: [
       {
         title: "العمل والتقنية",
-        body: String.raw`**العمل** هو نشاط واعٍ يحوّل الطبيعة لتلبية potrzeb.
+        body: String.raw`**العمل** هو نشاط واعٍ يحوّل الطبيعة لتلبية حاجات.
 
-**التقنية** هي مجموعة الأدوات والطرق (savoir-faire) التي يوظفها الإنسان.
+**التقنية** هي مجموعة الأدوات والطرق (معرفة-فعل) التي يوظفها الإنسان.
 
-> التقنية ليست بريئة: هي تُغيّر relationship بين الإنسان والطبيعة.`,
+> التقنية ليست بريئة: هي تُغيّر علاقة بين الإنسان والطبيعة.`,
         checkpoint: {
           q: "التقنية هي:",
           options: ["العلم النظري", "الأدوات والطرق", "الفلسفة", "الفن"],
           answer: 1,
-          explain: "التقنية = savoir-faire + أدوات.",
+          explain: "التقنية = معرفة-فعل + أدوات.",
         },
       },
       {
         title: "الفن والإبداع",
-        body: String.raw`**الفن** ليس mere production: هو إبداع (création) يعبّر عن رؤية للعالم.
+        body: String.raw`**الفن** ليس مجرد إنتاج: هو إبداع يعبّر عن رؤية للعالم.
 
-الفنان لا ينسخ الطبيعة، بل يُعيد خلقها (mimesis متجاوز).
+الفنان لا ينسخ الطبيعة، بل يُعيد خلقها (مimesis متجاوز).
 
-> الفن يحرر: هو شكل من أشكال liberté (Schiller).`,
+> الفن يحرر: هو شكل من أشكال حرية (شيلر).`,
         checkpoint: {
-          q: "الفن differs عن التقنية بـ:",
-          options: ["السرعة", "الإبداع والتعبير", "ال costo ", "الكمية"],
+          q: "الفن يختلف عن التقنية بـ:",
+          options: ["السرعة", "الإبداع والتعبير", "التكلفة ", "الكمية"],
           answer: 1,
           explain: "الفن إبداع، التقنية إنتاج.",
         },
       },
       {
         title: "العمل والاغتراب",
-        body: String.raw`Marx: في العمل الأجنبي (aliénation)، العامل لا يملك منتجه، والعمل يُصبح mere moyens de survie.
+        body: String.raw`ماركس: في العمل الأجنبي (اغتراب)، العامل لا يملك منتجه، والعمل يُصبح مجرد وسائل البقاء.
 
-**الاغتراب** = فقدان relationship الطبيعية between l'homme et son travail.
+**الاغتراب** = فقدان علاقة الطبيعية بين الإنسان وعمله.
 
-> التحرر: إعادة approprier le travail comme expression de soi.`,
+> التحرر: إعادة تملك العمل كتعبير عن الذات.`,
         checkpoint: {
-          q: "الاغتراب chez Marx هو:",
-          options: ["الحرية", "فقدان relationship avec le travail", "الjectories ", "السعادة"],
+          q: "الاغتراب عند ماركس هو:",
+          options: ["الحرية", "فقدان علاقة مع العمل", "الjectories ", "السعادة"],
           answer: 1,
-          explain: "الاغتراب = entfremdung.",
+          explain: "الاغتراب = اغتراب.",
         },
       },
     ],
     extra: [
       {
-        q: "العمل واعٍ implies:",
+        q: "العمل واعٍ يعني:",
         options: ["اللاوعي", "الوعي بالهدف", "السرعة", "الكمية"],
         answer: 1,
         explain: "العمل واعٍ = intention.",
@@ -532,7 +532,7 @@ Challenges: illiteracy, poverty, territorial integrity (Green March 1975).
     chunks: [
       {
         title: "Besoins et richesses",
-        body: String.raw`Un **besoin** est un manque ressenti par l'homme. Les biens et services sont les moyens d'y répondre.
+        body: String.raw`Un **besoin** est un manque ressenti par الإنسان. Les biens et services sont les moyens d'y répondre.
 
 **Rareté**: les ressources sont limitées, les besoins illimités → nécessité de **choisir** (arbitrage).
 
@@ -546,7 +546,7 @@ Challenges: illiteracy, poverty, territorial integrity (Green March 1975).
       },
       {
         title: "Production, distribution, consommation",
-        body: String.raw`- **Production**: création de biens/services.
+        body: String.raw`- **Production**: إبداع de biens/services.
 - **Distribution**: répartition (salaires, profits, rentes, intérêts).
 - **Consommation**: utilisation finale.
 
@@ -748,7 +748,7 @@ Croissance économique = augmentation durable du PIB par habitant.`,
     levels: ["2bac"],
     tracks: ["eco"],
     title: { fr: "Monnaie et politique monétaire", ar: "النقود والسياسة النقدية", dar: "Monnaie et politique monétaire" },
-    summary: { fr: "Fonctions de la monnaie, création monétaire, banque centrale.", ar: "وظائف النقود، خلق النقود، البنك المركزي.", dar: "Fonctions de la monnaie, création monétaire, banque centrale." },
+    summary: { fr: "Fonctions de la monnaie, إبداع monétaire, banque centrale.", ar: "وظائف النقود، خلق النقود، البنك المركزي.", dar: "Fonctions de la monnaie, إبداع monétaire, banque centrale." },
     minutes: 6,
     chunks: [
       {

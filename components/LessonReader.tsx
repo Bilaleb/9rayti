@@ -26,73 +26,6 @@ function passMark(total: number) {
   return Math.ceil(total * 0.6);
 }
 
-function Checkpoint({ q }: { q: Question }) {
-  const { t } = useApp();
-  const [selected, setSelected] = useState<number | null>(null);
-  const revealed = selected !== null;
-
-  return (
-    <div className="mt-4 rounded-2xl border border-orange/25 bg-orange-soft dark:bg-orange-950/40/60 p-3.5">
-      <p className="mb-2 text-[11px] font-black uppercase tracking-wide text-orange-dark">
-        {t("lessons.checkpoint")}
-      </p>
-      <div className="text-sm font-medium text-navy dark:text-slate-100">
-        <MathText>{q.q}</MathText>
-      </div>
-      <div className="mt-2 space-y-1.5">
-        {q.options.map((opt, i) => {
-          const state = !revealed
-            ? "idle"
-            : i === q.answer
-              ? "correct"
-              : i === selected
-                ? "wrong"
-                : "idle";
-          return (
-            <button
-              key={i}
-              type="button"
-              disabled={revealed}
-              onClick={() => setSelected(i)}
-              className={cn(
-                "flex w-full items-center gap-2 rounded-lg border bg-white dark:bg-slate-800 px-3 py-2 text-start text-[13px] transition",
-                state === "idle" && "border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200",
-                state === "correct" && "border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200",
-                state === "wrong" && "border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200"
-              )}
-            >
-              <span className="font-bold text-slate-400 dark:text-slate-500">
-                {String.fromCharCode(65 + i)}
-              </span>
-              <span className="min-w-0 flex-1">
-                <MathText className="text-inherit">{opt}</MathText>
-              </span>
-            </button>
-          );
-        })}
-      </div>
-      {revealed && (
-        <p
-          className={cn(
-            "mt-2 flex items-start gap-1.5 text-xs",
-            selected === q.answer ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300"
-          )}
-        >
-          {selected === q.answer ? (
-            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-          ) : (
-            <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-          )}
-          <span>
-            {selected === q.answer ? t("lessons.correct") : t("lessons.wrong")}{" "}
-            {q.explain}
-          </span>
-        </p>
-      )}
-    </div>
-  );
-}
-
 export default function LessonReader({ lesson }: { lesson: Lesson }) {
   const { state, t, saveQuiz, completeLesson } = useApp();
   const [step, setStep] = useState(0);
@@ -165,7 +98,12 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
             </h2>
             <MathText>{chunk.body}</MathText>
 
-            <Checkpoint key={step} q={chunk.checkpoint} />
+            <Link
+              href="/checkpoint"
+              className="mt-4 inline-flex items-center gap-1 rounded-lg border border-orange/25 bg-orange-soft dark:bg-orange-950/40 px-3 py-2 text-[12px] font-bold text-orange-dark"
+            >
+              🎯 Checkpoint → /checkpoint
+            </Link>
           </article>
 
           <div className="flex gap-2">

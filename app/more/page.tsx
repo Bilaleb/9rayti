@@ -20,7 +20,6 @@ import { useApp } from "@/lib/store";
 import { LANGS, LEVELS, TRACKS } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import ShareButton from "@/components/ShareButton";
-import AuthPanel from "@/components/AuthPanel";
 import type { Lang, Level, Track } from "@/lib/types";
 
 export default function MorePage() {
@@ -161,6 +160,9 @@ export default function MorePage() {
         <Link href="/flashcards" className="btn-ghost w-full justify-start">
           <Layers className="h-4 w-4 text-orange" /> Flashcards
         </Link>
+        <Link href="/checkpoint" className="btn-ghost w-full justify-start">
+          <Check className="h-4 w-4 text-orange" /> Checkpoint
+        </Link>
         <Link href="/bookmarks" className="btn-ghost w-full justify-start">
           <Bookmark className="h-4 w-4 text-orange" /> Favoris & notes
         </Link>
@@ -181,7 +183,9 @@ export default function MorePage() {
         <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
           <UserRound className="h-3.5 w-3.5" /> {t("more.account")}
         </p>
-        <AuthPanel />
+        <Link href="/login" className="btn-navy w-full">
+          {t("more.signin")} / {t("more.signup")}
+        </Link>
       </section>
 
       {/* Reset */}

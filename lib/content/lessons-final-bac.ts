@@ -6,71 +6,71 @@ export const LESSONS_FINAL_BAC: Lesson[] = [
     subject: "philo",
     levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
-    title: { fr: "La morale", ar: "الأخلاق", dar: "La morale" },
-    summary: { fr: "Devoir, bonheur et vertu.", ar: "الواجب، السعادة والفضيلة.", dar: "Devoir, bonheur et vertu." },
+    title: { fr: "الأخلاق", ar: "الأخلاق", dar: "الأخلاق" },
+    summary: { fr: "الواجب، السعادة والفضيلة.", ar: "الواجب، السعادة والفضيلة.", dar: "الواجب، السعادة والفضيلة." },
     minutes: 6,
     chunks: [
       {
-        title: "Le devoir moral",
-        body: String.raw`Kant: le devoir est l'action faite par **respect de la loi morale**, indépendamment des inclinations.
+        title: "الواجب الأخلاقي",
+        body: String.raw`كانت: الواجب هو الفعل المُنجز **احترامًا للقانون الأخلاقي**، بمعزل عن الميول.
 
-L'impératif catégorique: « Agis de telle sorte que la maxime de ton action puisse être érigée en loi universelle. »
+الإمبراطيف القاطع: «تصرف وفق مبدأ يمكن أن يصبح قانونًا كونيًا.»
 
-> Une action bonne par devoir vaut plus qu'une action bonne par inclination.`,
+> الفعل الصالح بدافع الواجب يفوق قيمة الفعل الصالح بدافع الميل.`,
         checkpoint: {
-          q: "L'impératif catégorique est:",
-          options: ["conditionnel", "universel et inconditionnel", "personnel", "relatif"],
+          q: "الإمبراطيف القاطع هو:",
+          options: ["شرطي", "كوني ولا شرطي", "شخصي", "نسبي"],
           answer: 1,
-          explain: "Il s'impose à tout être rationnel, sans condition.",
+          explain: "يُفرض على كل كائن عاقل، دون شرط.",
         },
       },
       {
-        title: "Bonheur et vertu",
-        body: String.raw`Pour Aristote, le bonheur (eudaimonia) est l'activité de l'âme selon la vertu.
+        title: "السعادة والفضيلة",
+        body: String.raw`بالنسبة إلى أرسطو، السعادة (eudaimonia) هي نشاط النفس وفق الفضيلة.
 
-La vertu est un **juste milieu** entre deux excès (courage entre témérité et lâcheté).
+الفضيلة **وسط عادل** بين إفراطين (الشجاعة بين التهور والجبن).
 
-> Le bonheur n'est pas le plaisir, mais l'accomplissement de soi.`,
+> السعادة ليست لذة، بل إنجاز الذات.`,
         checkpoint: {
-          q: "La vertu aristotélicienne est:",
-          options: ["un extrême", "un juste milieu", "une passion", "une habitude mauvaise"],
+          q: "الفضيلة الأرسطية هي:",
+          options: ["إفراط", "وسط عادل", "شور", "عادة سيئة"],
           answer: 1,
-          explain: "Juste milieu entre deux vices.",
+          explain: "وسط عادل بين رذيلتين.",
         },
       },
       {
-        title: "Utilitarisme",
-        body: String.raw`Bentham/Mill: une action est bonne si elle maximise le **bonheur du plus grand nombre**.
+        title: "النفعية",
+        body: String.raw`بنتام/ميل: الفعل صالح إذا عظّم **سعادة أكبر عدد**.
 
-Critiques: peut justifier l'injustice envers une minorité ; difficulté à mesurer le bonheur.
+انتقادات: قد تبرر الظلم بحق少数؛ صعوبة قياس السعادة.
 
-> L'utilitarisme juge les conséquences, pas les intentions.`,
+> النفعية تحكم على العواقب، لا على النوايا.`,
         checkpoint: {
-          q: "L'utilitarisme évalue:",
-          options: ["l'intention", "les conséquences", "le devoir", "la vertu"],
+          q: "النفعية تُقيّم:",
+          options: ["النية", "العواقب", "الواجب", "الفضيلة"],
           answer: 1,
-          explain: "Maximiser le bonheur collectif.",
+          explain: "تعظيم السعادة الجماعية.",
         },
       },
     ],
     extra: [
       {
-        q: "Kant distingue:",
-        options: ["bonheur et devoir", "science et art", "corps et âme", "nature et culture"],
+        q: "يميز كانت بين:",
+        options: ["السعادة والواجب", "العلم والفن", "الجسد والنفس", "الطبيعة والثقافة"],
         answer: 0,
-        explain: "Devoir vs inclination/bonheur.",
+        explain: "الواجب مقابل الميل/السعادة.",
       },
       {
-        q: "L'eudaimonia est:",
-        options: ["le plaisir", "la réalisation de soi", "la richesse", "le pouvoir"],
+        q: "eudaimonia هي:",
+        options: ["اللذة", "إنجاز الذات", "الثروة", "السلطة"],
         answer: 1,
-        explain: "Accomplissement selon la vertu.",
+        explain: "إنجاز وفق الفضيلة.",
       },
     ],
     videos: [
-      { title: { fr: "Le devoir moral", ar: "الواجب الأخلاقي", dar: "Le devoir moral" }, url: "https://www.youtube.com/results?search_query=devoir+moral+kant+bac+philo" },
-      { title: { fr: "Vertu et bonheur", ar: "الفضيلة والسعادة", dar: "Vertu et bonheur" }, url: "https://www.youtube.com/results?search_query=vertu+bonheur+aristote+bac" },
-      { title: { fr: "Utilitarisme", ar: "النفعية", dar: "Utilitarisme" }, url: "https://www.youtube.com/results?search_query=utilitarisme+bac+philo" },
+      { title: { fr: "الواجب الأخلاقي", ar: "الواجب الأخلاقي", dar: "الواجب الأخلاقي" }, url: "https://www.youtube.com/results?search_query=devoir+moral+kant+bac+philo" },
+      { title: { fr: "الفضيلة والسعادة", ar: "الفضيلة والسعادة", dar: "الفضيلة والسعادة" }, url: "https://www.youtube.com/results?search_query=vertu+bonheur+aristote+bac" },
+      { title: { fr: "النفعية", ar: "النفعية", dar: "النفعية" }, url: "https://www.youtube.com/results?search_query=utilitarisme+bac+philo" },
     ],
   },
   {

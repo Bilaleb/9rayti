@@ -6,42 +6,53 @@ export const LESSONS_BAC: Lesson[] = [
     subject: "philo",
     levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
-    title: { fr: "La connaissance", ar: "المعرفة", dar: "La connaissance" },
-    summary: { fr: "Sources et limites de la connaissance humaine.", ar: "مصادر المعرفة وحدودها.", dar: "Sources et limites de la connaissance." },
+    title: { fr: "المعرفة", ar: "المعرفة", dar: "المعرفة" },
+    summary: { fr: "مصادر المعرفة وحدودها.", ar: "مصادر المعرفة وحدودها.", dar: "مصادر المعرفة وحدودها." },
     minutes: 6,
     chunks: [
       {
-        title: "Les sources de la connaissance",
-        body: String.raw`La connaissance peut venir de plusieurs sources :\n\n- **Les sens** : l'expérience sensible.\n- **La raison** : la déduction et le calcul.\n- **L'intuition** : la saisie immédiate.\n- **La tradition** : l'héritage culturel.\n\nChaque source a ses forces et ses limites : les sens peuvent se tromper, la raison peut être abstraite, l'intuition est subjective.`,
+        title: "مصادر المعرفة",
+        body: String.raw`يمكن أن تأتي المعرفة من عدة مصادر:
+
+- **الحواس**: الخبرة الحسية.
+- **العقل**: الاستدلال والحساب.
+- **الحدس**: الإدراك الفوري.
+- **التقليد**: التراث الثقافي.
+
+لكل مصدر قوته وحدوده: الحواس قد تخطئ، والعقل قد يكون تجريدياً، والحدس ذاتي.`,
         checkpoint: {
-          q: "Quelle source de connaissance est la plus liée à l'expérience sensible ?",
-          options: ["La raison", "Les sens", "L'intuition", "La tradition"],
+          q: "أي مصدر للمعرفة مرتبط أكثر بالخبرة الحسية؟",
+          options: ["العقل", "الحواس", "الحدس", "التقليد"],
           answer: 1,
-          explain: "Les sens sont la porte d'entrée de l'expérience sensible.",
+          explain: "الحواس هي بوابة الدخول إلى الخبرة الحسية.",
         },
       },
       {
-        title: "Le doute et la certitude",
-        body: String.raw`Descartes utilise le doute méthodique pour fonder la certitude : « Je pense, donc je suis ».\n\nLe doute n'est pas une fin mais un outil pour distinguer le vrai du faux.\n\n> Une connaissance est certaine lorsqu'elle résiste au doute radical.`,
+        title: "الشك واليقين",
+        body: String.raw`يستخدم ديكارت الشك المنهجي لتأسيس اليقين: «أنا أفكر، إذن أنا موجود».
+
+الشك ليس غاية بل أداة لتمييز الصواب من الخطأ.
+
+> المعرفة يقينية عندما تقاوم الشك الجذري.`,
         checkpoint: {
-          q: "La phrase « Je pense, donc je suis » illustre :",
-          options: ["Le scepticisme", "La certitude fondamentale", "L'empirisme", "Le relativisme"],
+          q: "العبارة «أنا أفكر، إذن أنا موجود» توضح:",
+          options: ["الشكوكية", "اليقين الأساسي", "التجريبية", "النسبية"],
           answer: 1,
-          explain: "C'est le premier principe indubitable posé par Descartes.",
+          explain: "هو أول مبدأ لا يمكن التشكيك فيه وضعه ديكارت.",
         },
       },
     ],
     extra: [
       {
-        q: "L'empirisme affirme que la connaissance vient :",
-        options: ["De la raison seule", "De l'expérience", "De la révélation", "De l'intuition"],
+        q: "تشير التجريبية إلى أن المعرفة تأتي من:",
+        options: ["العقل وحده", "الخبرة", "الوحي", "الحدس"],
         answer: 1,
-        explain: "L'empirisme fait de l'expérience la source principale du savoir.",
+        explain: "التجريبية تجعل من الخبرة المصدر الرئيسي للمعرفة.",
       },
     ],
     videos: [
-      { title: { fr: "La connaissance — chapitre 1", ar: "المعرفة — الفصل 1", dar: "La connaissance — chapitre 1" }, url: "https://www.youtube.com/results?search_query=philosophie+bac+connaissance" },
-      { title: { fr: "Le doute cartésien", ar: "الشك الديكارتي", dar: "Le doute cartésien" }, url: "https://www.youtube.com/results?search_query=doute+cartesien+bac" },
+      { title: { fr: "المعرفة — الفصل 1", ar: "المعرفة — الفصل 1", dar: "المعرفة — الفصل 1" }, url: "https://www.youtube.com/results?search_query=philosophie+bac+connaissance" },
+      { title: { fr: "الشك الديكارتي", ar: "الشك الديكارتي", dar: "الشك الديكارتي" }, url: "https://www.youtube.com/results?search_query=doute+cartesien+bac" },
     ],
   },
   {
@@ -49,50 +60,50 @@ export const LESSONS_BAC: Lesson[] = [
     subject: "philo",
     levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
-    title: { fr: "La liberté", ar: "الحرية", dar: "La liberté" },
-    summary: { fr: "Déterminisme et liberté : le débat philosophique.", ar: "الحتمية والحرية: Debat philosophique.", dar: "Déterminisme et liberté." },
+    title: { fr: "الحرية", ar: "الحرية", dar: "الحرية" },
+    summary: { fr: "الحتمية والحرية", ar: "الحتمية والحرية", dar: "الحتمية والحرية" },
     minutes: 6,
     chunks: [
       {
-        title: "Le déterminisme",
-        body: String.raw`Le déterminisme affirme que tout événement a une cause. Dans ce cadre, la liberté serait une illusion.
+        title: "الحتمية",
+        body: String.raw`تشير الحتمية إلى أن كل حدث له سبب. في هذا الإطار، تكون الحرية وهمًا.
 
-**Exemples** : déterminisme physique, psychologique, social.
+**أمثلة**: حتمية فيزيائية، نفسية، اجتماعية.
 
-> Si tout est causé, peut-on vraiment choisir ?`,
+> إذا كان كل شيء مسبباً، هل يمكننا حقاً الاختيار؟`,
         checkpoint: {
-          q: "Le déterminisme nie :",
-          options: ["La causalité", "La liberté", "La raison", "L'expérience"],
+          q: "تنكر الحتمية:",
+          options: ["السببية", "الحرية", "العقل", "الخبرة"],
           answer: 1,
-          explain: "Le déterminisme met en doute l'existence d'un choix libre.",
+          explain: "الحتمية تشكك في وجود اختيار حر.",
         },
       },
       {
-        title: "La liberté comme autonomie",
-        body: String.raw`Kant définit la liberté comme autonomie : se donner à soi-même sa propre loi.
+        title: "الحرية كاستقلال",
+        body: String.raw`يعرّف كانت الحرية كاستقلال: أن نعطي لأنفسنا قانوننا الخاص.
 
-Être libre, ce n'est pas faire ce que l'on veut, mais agir selon la raison.
+أن تكون حراً لا يعني أن تفعل ما تشاء، بل أن تتصرف وفق العقل.
 
-**Liberté négative** (absence de contrainte) vs **liberté positive** (capacité d'agir).`,
+**حرية سلبية** (غياب القيد) مقابل **حرية إيجابية** (القدرة على الفعل).`,
         checkpoint: {
-          q: "Pour Kant, la liberté est :",
-          options: ["L'absence de lois", "L'autonomie", "Le hasard", "La contrainte"],
+          q: "بالنسبة إلى كانت، الحرية هي:",
+          options: ["غياب القوانين", "الاستقلال", "الصدفة", "القيد"],
           answer: 1,
-          explain: "L'autonomie est la capacité de se donner sa propre loi morale.",
+          explain: "الاستقلال هو القدرة على إعطاء قانون أخلاقي لنفسه.",
         },
       },
     ],
     extra: [
       {
-        q: "Le libre arbitre suppose :",
-        options: ["Une causalité totale", "La possibilité de choisir", "L'absence de raison", "Le hasard pur"],
+        q: "يفترض الإرادة الحرة:",
+        options: ["سببية كلية", " إمكانية الاختيار", "غياب العقل", "صدفة محضة"],
         answer: 1,
-        explain: "Le libre arbitre pose que l'agent peut choisir entre plusieurs options.",
+        explain: "الإرادة الحرة تضع أن الفاعل يمكنه الاختيار بين عدة خيارات.",
       },
     ],
     videos: [
-      { title: { fr: "La liberté — déterminisme", ar: "الحرية — الحتمية", dar: "La liberté — déterminisme" }, url: "https://www.youtube.com/results?search_query=philosophie+bac+liberte+determinisme" },
-      { title: { fr: "Kant et l'autonomie", ar: "كانت والأتمة", dar: "Kant et l'autonomie" }, url: "https://www.youtube.com/results?search_query=kant+liberte+autonomie+bac" },
+      { title: { fr: "الحرية — الحتمية", ar: "الحرية — الحتمية", dar: "الحرية — الحتمية" }, url: "https://www.youtube.com/results?search_query=philosophie+bac+liberte+determinisme" },
+      { title: { fr: "كانت والاستقلال", ar: "كانت والاستقلال", dar: "كانت والاستقلال" }, url: "https://www.youtube.com/results?search_query=kant+liberte+autonomie+bac" },
     ],
   },
 ];

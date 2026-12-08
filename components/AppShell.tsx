@@ -6,6 +6,7 @@ import Header from "./Header";
 import BottomNav from "./BottomNav";
 import InstallPrompt from "./InstallPrompt";
 import Onboarding from "./Onboarding";
+import AuthGuard from "./AuthGuard";
 import { useApp } from "@/lib/store";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -45,6 +46,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
+      <AuthGuard />
       <main className="mx-auto w-full max-w-2xl px-4 pb-28 pt-4">{children}</main>
 
       <BottomNav />
