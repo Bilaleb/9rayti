@@ -15,9 +15,9 @@ type GenerateArgs = {
 
 export function isConfigured(): boolean {
   return Boolean(
-    process.env.GEMINI_API_KEY ||
-      process.env.OPENROUTER_API_KEY ||
-      process.env.OPENAI_API_KEY
+    process.env.GEMINI_API_KEY?.trim() ||
+      process.env.OPENROUTER_API_KEY?.trim() ||
+      process.env.OPENAI_API_KEY?.trim()
   );
 }
 
@@ -26,7 +26,7 @@ async function gemini({
   messages,
   image,
 }: GenerateArgs): Promise<AiResult> {
-  const key = process.env.GEMINI_API_KEY!;
+  const key = (process.env.GEMINI_API_KEY || "").trim();
   const models = process.env.GEMINI_MODEL
     ? [process.env.GEMINI_MODEL]
     : ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
