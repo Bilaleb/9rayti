@@ -9,8 +9,10 @@ import {
   Globe2,
   GraduationCap,
   Info,
+  BarChart3,
   Layers,
   Search,
+  Sparkles,
   Trash2,
   UserRound,
 } from "lucide-react";
@@ -161,6 +163,15 @@ export default function MorePage() {
         </Link>
         <Link href="/bookmarks" className="btn-ghost w-full justify-start">
           <Bookmark className="h-4 w-4 text-orange" /> Favoris & notes
+        </Link>
+        <Link href="/mistakes" className="btn-ghost w-full justify-start">
+          <Trash2 className="h-4 w-4 text-orange" /> Carnet d'erreurs
+        </Link>
+        <Link href="/essay" className="btn-ghost w-full justify-start">
+          <Sparkles className="h-4 w-4 text-orange" /> Correction dissertation
+        </Link>
+        <Link href="/stats" className="btn-ghost w-full justify-start">
+          <BarChart3 className="h-4 w-4 text-orange" /> Statistiques
         </Link>
         <ShareButton className="btn-navy w-full" />
       </section>

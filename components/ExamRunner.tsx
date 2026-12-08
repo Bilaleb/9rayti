@@ -19,6 +19,8 @@ import { useApp } from "@/lib/store";
 import { getSubject, pickFor } from "@/lib/content";
 import type { MockExam } from "@/lib/types";
 import MathText from "./MathText";
+import ShareButton from "./ShareButton";
+import { addMistakes } from "@/lib/mistakes";
 import { cn } from "@/lib/utils";
 
 function mmss(total: number) {
@@ -76,6 +78,18 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
     setFinished(true);
     setPaused(true);
     saveExam(exam.id, score);
+    const items = exam.questions
+      .map((q, i) => ({ q, i }))
+      .filter(({ i }) => marks[i] !== "correct")
+      .map(({ q, i }) => ({
+        examId: exam.id,
+        subject: exam.subject,
+        questionIndex: i,
+        prompt: q.prompt,
+        solution: q.solution,
+        date: new Date().toISOString().slice(0, 10),
+      }));
+    addMistakes(items);
   }
 
   function restart() {
@@ -171,6 +185,7 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
             <Link href="/exam" className="btn-primary flex-1">
               {t("nav.exam")}
             </Link>
+            <ShareButton className="btn-ghost flex-1" />
           </div>
         </div>
 
