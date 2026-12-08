@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Flame, Hourglass, Moon, Sun, UserRound } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { BarChart3, BookMarked, Bookmark, Check, Flame, Hourglass, Layers, Menu, Moon, Search, Sparkles, Sun, Trash2, UserRound, X } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { LANGS } from "@/lib/i18n";
 import { bacDate, daysUntil } from "@/lib/utils";
@@ -12,6 +12,15 @@ export default function Header() {
   const { state, t, setLang, ready } = useApp();
   const [days, setDays] = useState<number | null>(null);
   const [dark, setDark] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, []);
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));
   }, []);
@@ -83,6 +92,42 @@ export default function Header() {
             >
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
+
+            <div className="relative" ref={menuRef}>
+              <button
+                onClick={() => setMenuOpen((v) => !v)}
+                aria-label="Menu"
+                className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
+              >
+                {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              </button>
+              {menuOpen && (
+                <div className="absolute end-0 top-10 z-40 w-56 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 shadow-lg">
+                  {[
+                    { href: "/vault", icon: BookMarked, label: t("home.vault") },
+                    { href: "/search", icon: Search, label: "Recherche" },
+                    { href: "/flashcards", icon: Layers, label: "Flashcards" },
+                    { href: "/checkpoint", icon: Check, label: "Checkpoint" },
+                    { href: "/bookmarks", icon: Bookmark, label: "Favoris & notes" },
+                    { href: "/mistakes", icon: Trash2, label: "Carnet d'erreurs" },
+                    { href: "/essay", icon: Sparkles, label: "Correction dissertation" },
+                    { href: "/stats", icon: BarChart3, label: "Statistiques" },
+                  ].map((it) => {
+                    const Icon = it.icon;
+                    return (
+                      <Link
+                        key={it.href}
+                        href={it.href}
+                        onClick={() => setMenuOpen(false)}
+                        className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-navy dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700"
+                      >
+                        <Icon className="h-4 w-4 text-orange" /> {it.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
 
             <Link
               href="/more"

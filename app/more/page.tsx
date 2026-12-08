@@ -3,16 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  BookMarked,
-  Bookmark,
   Check,
   Globe2,
   GraduationCap,
   Info,
-  BarChart3,
-  Layers,
-  Search,
-  Sparkles,
   Trash2,
   UserRound,
 } from "lucide-react";
@@ -149,32 +143,8 @@ export default function MorePage() {
         </div>
       </section>
 
-      {/* Vault shortcut + share */}
+      {/* Share */}
       <section className="grid grid-cols-1 gap-2">
-        <Link href="/vault" className="btn-ghost w-full justify-start">
-          <BookMarked className="h-4 w-4 text-orange" /> {t("home.vault")}
-        </Link>
-        <Link href="/search" className="btn-ghost w-full justify-start">
-          <Search className="h-4 w-4 text-orange" /> Recherche
-        </Link>
-        <Link href="/flashcards" className="btn-ghost w-full justify-start">
-          <Layers className="h-4 w-4 text-orange" /> Flashcards
-        </Link>
-        <Link href="/checkpoint" className="btn-ghost w-full justify-start">
-          <Check className="h-4 w-4 text-orange" /> Checkpoint
-        </Link>
-        <Link href="/bookmarks" className="btn-ghost w-full justify-start">
-          <Bookmark className="h-4 w-4 text-orange" /> Favoris & notes
-        </Link>
-        <Link href="/mistakes" className="btn-ghost w-full justify-start">
-          <Trash2 className="h-4 w-4 text-orange" /> Carnet d'erreurs
-        </Link>
-        <Link href="/essay" className="btn-ghost w-full justify-start">
-          <Sparkles className="h-4 w-4 text-orange" /> Correction dissertation
-        </Link>
-        <Link href="/stats" className="btn-ghost w-full justify-start">
-          <BarChart3 className="h-4 w-4 text-orange" /> Statistiques
-        </Link>
         <ShareButton className="btn-navy w-full" />
       </section>
 
