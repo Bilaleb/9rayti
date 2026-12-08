@@ -27,7 +27,15 @@ export default function AuthPanel() {
     let client: SupabaseClient;
     try {
       if (!/^https?:\/\//i.test(SUPABASE_URL)) throw new Error("bad url");
-      client = createClient(SUPABASE_URL, SUPABASE_ANON);
+      client = createClient(SUPABASE_URL, SUPABASE_ANON, {
+        auth: {
+          // Use implicit flow so OAuth redirects return tokens in the URL hash,
+          // which the client detects automatically (no separate callback route).
+          flowType: "implicit",
+          detectSessionInUrl: true,
+          persistSession: true,
+        },
+      });
     } catch {
       setAuthUnavailable(true);
       return;
@@ -136,7 +144,7 @@ export default function AuthPanel() {
           setMessage(null);
           const { error } = await supabase.auth.signInWithOAuth({
             provider: "google",
-            options: { redirectTo: window.location.origin },
+            options: { redirectTo: `${window.location.origin}/` },
           });
           setBusy(false);
           if (error) setMessage(error.message || t("more.authError"));
