@@ -124,8 +124,8 @@ export default function FlashcardsPage() {
             <button onClick={() => setRevealed(true)} className="btn-primary mt-4 w-full">Voir la réponse</button>
           ) : (
             <>
-              <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
-                <p className="text-sm font-bold text-emerald-900">
+              <div className="mt-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-3">
+                <p className="text-sm font-bold text-emerald-900 dark:text-emerald-200">
                   <MathText>{card.answer}</MathText>
                 </p>
                 <p className="mt-1 text-xs text-emerald-800">{card.explain}</p>

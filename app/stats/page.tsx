@@ -58,7 +58,9 @@ export default function StatsPage() {
           <ul className="space-y-1.5">
             {weak.map((id) => (
               <li key={id} className="text-sm text-navy dark:text-slate-100">
-                • {SUBJECTS.find((s) => s.id === id)?.emoji} {state.lang === "ar" ? getSubject(id).name.ar : getSubject(id).name.fr}
+                <Link href={`/lessons?subject=${id}`} className="hover:underline">
+                  • {SUBJECTS.find((s) => s.id === id)?.emoji} {state.lang === "ar" ? getSubject(id).name.ar : getSubject(id).name.fr}
+                </Link>
               </li>
             ))}
           </ul>

@@ -182,7 +182,7 @@ export default function ChatPage() {
       </div>
 
       {error && (
-        <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11.5px] leading-snug text-amber-900">
+        <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-[11.5px] leading-snug text-amber-900 dark:text-amber-200">
           {error}
         </div>
       )}
@@ -230,7 +230,7 @@ export default function ChatPage() {
           </button>
         </div>
         {listening && (
-          <p className="px-2 pt-1 text-[10.5px] font-semibold text-rose-500">
+          <p className="px-2 pt-1 text-[10.5px] font-semibold text-rose-500 dark:text-rose-400">
             🎙️ {t("chat.listening")}
           </p>
         )}

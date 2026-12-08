@@ -19,7 +19,7 @@ export default function MistakesPage() {
         {items.length > 0 && (
           <button
             onClick={() => { clearMistakes(); setItems([]); }}
-            className="text-xs font-bold text-rose-500"
+            className="text-xs font-bold text-rose-500 dark:text-rose-400"
           >
             <Trash2 className="inline h-3.5 w-3.5" /> Tout effacer
           </button>

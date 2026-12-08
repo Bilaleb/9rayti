@@ -152,7 +152,7 @@ export default function AuthPanel() {
       </button>
 
       {message && (
-        <p className="rounded-lg bg-amber-50 px-3 py-2 text-[11px] text-amber-800">
+        <p className="rounded-lg bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-[11px] text-amber-800">
           {message}
         </p>
       )}

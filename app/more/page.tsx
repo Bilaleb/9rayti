@@ -189,13 +189,13 @@ export default function MorePage() {
         {!confirmReset ? (
           <button
             onClick={() => setConfirmReset(true)}
-            className="flex w-full items-center justify-center gap-1.5 text-xs font-bold text-rose-500"
+            className="flex w-full items-center justify-center gap-1.5 text-xs font-bold text-rose-500 dark:text-rose-400"
           >
             <Trash2 className="h-3.5 w-3.5" /> {t("more.reset")}
           </button>
         ) : (
           <div className="space-y-2">
-            <p className="text-xs font-semibold text-rose-600">
+            <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">
               {t("more.resetConfirm")}
             </p>
             <div className="flex gap-2">

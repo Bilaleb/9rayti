@@ -56,7 +56,7 @@ export default function ExamPage() {
                       {t("exam.points")}
                     </span>
                     {best !== undefined && (
-                      <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-emerald-700">
+                      <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 text-emerald-700 dark:text-emerald-300">
                         {best}/{exam.totalPoints}
                       </span>
                     )}

@@ -211,7 +211,7 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
           <div
             className={cn(
               "flex items-center gap-1.5 rounded-xl px-3 py-2 font-mono text-base font-black",
-              remaining < 60 ? "bg-rose-50 text-rose-600" : "bg-navy text-white"
+              remaining < 60 ? "bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400" : "bg-navy text-white"
             )}
           >
             <Timer className="h-4 w-4" />
@@ -238,7 +238,7 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
       </div>
 
       {timeUp && (
-        <div className="rounded-xl bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-700">
+        <div className="rounded-xl bg-rose-50 dark:bg-rose-950/40 px-3.5 py-2.5 text-xs font-bold text-rose-700 dark:text-rose-300">
           ⏰ {t("exam.alert")}
         </div>
       )}
@@ -283,7 +283,7 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
                     "flex items-center justify-center gap-1 rounded-xl border px-2 py-2 text-[11.5px] font-bold",
                     marks[i] === "correct"
                       ? "border-emerald-500 bg-emerald-500 text-white"
-                      : "border-emerald-200 bg-emerald-50 text-emerald-700"
+                      : "border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300"
                   )}
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" /> +{q.points}
@@ -293,7 +293,7 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
                   className={cn(
                     "flex items-center justify-center gap-1 rounded-xl border px-2 py-2 text-[11.5px] font-bold",
                     marks[i] === "wrong"
-                      ? "border-rose-400 bg-rose-50 text-rose-700"
+                      ? "border-rose-400 dark:border-rose-600 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300"
                       : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400"
                   )}
                 >

@@ -114,17 +114,17 @@ export default function Quiz({
                 "flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-start text-sm transition",
                 state === "idle" &&
                   "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-orange/50",
-                state === "correct" && "border-emerald-300 bg-emerald-50 text-emerald-900",
-                state === "wrong" && "border-rose-300 bg-rose-50 text-rose-900"
+                state === "correct" && "border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200",
+                state === "wrong" && "border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200"
               )}
             >
               <span
                 className={cn(
                   "mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border text-[10px] font-bold",
                   state === "correct"
-                    ? "border-emerald-400 bg-emerald-500 text-white"
+                    ? "border-emerald-400 dark:border-emerald-600 bg-emerald-500 text-white"
                     : state === "wrong"
-                      ? "border-rose-400 bg-rose-500 text-white"
+                      ? "border-rose-400 dark:border-rose-600 bg-rose-500 text-white"
                       : "border-slate-300 text-slate-500 dark:text-slate-400"
                 )}
               >
@@ -142,7 +142,7 @@ export default function Quiz({
         <div
           className={cn(
             "mt-3 rounded-xl px-3 py-2.5 text-sm",
-            isCorrect ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-900"
+            isCorrect ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200" : "bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200"
           )}
         >
           <p className="flex items-center gap-1.5 font-bold">

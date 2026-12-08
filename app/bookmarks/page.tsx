@@ -52,7 +52,7 @@ export default function BookmarksPage() {
               <button
                 onClick={() => { toggleBookmark(lesson.slug); setSlugs(getBookmarks()); }}
                 aria-label="Retirer"
-                className="grid h-8 w-8 place-items-center rounded-full text-rose-500"
+                className="grid h-8 w-8 place-items-center rounded-full text-rose-500 dark:text-rose-400"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

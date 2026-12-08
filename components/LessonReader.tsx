@@ -57,8 +57,8 @@ function Checkpoint({ q }: { q: Question }) {
               className={cn(
                 "flex w-full items-center gap-2 rounded-lg border bg-white dark:bg-slate-800 px-3 py-2 text-start text-[13px] transition",
                 state === "idle" && "border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200",
-                state === "correct" && "border-emerald-300 bg-emerald-50 text-emerald-900",
-                state === "wrong" && "border-rose-300 bg-rose-50 text-rose-900"
+                state === "correct" && "border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200",
+                state === "wrong" && "border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200"
               )}
             >
               <span className="font-bold text-slate-400 dark:text-slate-500">
@@ -75,7 +75,7 @@ function Checkpoint({ q }: { q: Question }) {
         <p
           className={cn(
             "mt-2 flex items-start gap-1.5 text-xs",
-            selected === q.answer ? "text-emerald-700" : "text-rose-700"
+            selected === q.answer ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300"
           )}
         >
           {selected === q.answer ? (

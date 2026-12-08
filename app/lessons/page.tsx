@@ -1,15 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { CheckCircle2, ChevronRight, Clock } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { SUBJECTS, lessonsFor, pickFor } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-export default function LessonsPage() {
+function LessonsContent() {
   const { state, t, ready } = useApp();
-  const [filter, setFilter] = useState<string>("all");
+  const searchParams = useSearchParams();
+  const [filter, setFilter] = useState<string>(searchParams.get("subject") || "all");
+  useEffect(() => {
+    const s = searchParams.get("subject");
+    if (s) setFilter(s);
+  }, [searchParams]);
 
   if (!ready) return null;
 
@@ -93,7 +99,7 @@ export default function LessonsPage() {
                     {t("lessons.minutes")}
                   </span>
                   {score && (
-                    <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-emerald-700">
+                    <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 text-emerald-700 dark:text-emerald-300">
                       {t("lessons.score")} {score.score}/{score.total}
                     </span>
                   )}
@@ -110,5 +116,13 @@ export default function LessonsPage() {
         })}
       </div>
     </div>
+  );
+}
+
+export default function LessonsPage() {
+  return (
+    <Suspense fallback={null}>
+      <LessonsContent />
+    </Suspense>
   );
 }

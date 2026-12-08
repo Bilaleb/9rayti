@@ -100,7 +100,7 @@ export default function HomePage() {
 
       {/* Daily goal */}
       <section className="flex items-center gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 shadow-card">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600">
           <Zap className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
@@ -167,7 +167,7 @@ export default function HomePage() {
 
       {/* Weak topics */}
       {weak.length > 0 && (
-        <section className="rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50 dark:bg-rose-950/30 p-4">
+        <section className="rounded-2xl border border-rose-200 dark:border-rose-800 dark:border-rose-900/40 bg-rose-50 dark:bg-rose-950/40 dark:bg-rose-950/30 p-4">
           <p className="mb-2 text-xs font-bold uppercase tracking-wide text-rose-700 dark:text-rose-300">
             À renforcer
           </p>
@@ -175,7 +175,7 @@ export default function HomePage() {
             {weak.map((id) => (
               <Link
                 key={id}
-                href="/lessons"
+                href={`/lessons?subject=${id}`}
                 className="rounded-full bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-navy dark:text-slate-100 shadow-card"
               >
                 {SUBJECTS.find((s) => s.id === id)?.emoji}{" "}

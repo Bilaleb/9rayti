@@ -184,7 +184,7 @@ export default function CorrectPage() {
       )}
 
       {error && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[12px] leading-snug text-amber-900">
+        <div className="rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-950/40 px-3.5 py-2.5 text-[12px] leading-snug text-amber-900 dark:text-amber-200">
           {error}
         </div>
       )}

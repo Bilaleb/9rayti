@@ -67,7 +67,7 @@ export default function EssayPage() {
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
           {loading ? "Analyse…" : "Corriger"}
         </button>
-        {error && <p className="text-xs font-semibold text-rose-600">{error}</p>}
+        {error && <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">{error}</p>}
       </section>
 
       {result && (
