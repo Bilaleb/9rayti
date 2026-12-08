@@ -127,7 +127,7 @@ export default function MorePage() {
         <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500">
           <Globe2 className="h-3.5 w-3.5" /> {t("more.lang")}
         </p>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {LANGS.map((l) => (
             <button
               key={l.id}

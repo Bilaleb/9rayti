@@ -4,8 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { CheckCircle2, ChevronRight, Clock } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { SUBJECTS, lessonsFor } from "@/lib/content";
-import { pick } from "@/lib/i18n";
+import { SUBJECTS, lessonsFor, pickFor } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 export default function LessonsPage() {
@@ -48,7 +47,7 @@ export default function LessonsPage() {
                 : "border-slate-200 bg-white text-slate-600"
             )}
           >
-            {s.emoji} {pick(s.name, state.lang)}
+            {s.emoji} {pickFor(s.id, s.name, state.lang)}
           </button>
         ))}
       </div>
@@ -79,14 +78,14 @@ export default function LessonsPage() {
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
                   <h2 className="text-sm font-bold leading-snug text-navy">
-                    {pick(lesson.title, state.lang)}
+                    {pickFor(lesson.subject, lesson.title, state.lang)}
                   </h2>
                   {done && (
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                   )}
                 </div>
                 <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-slate-500">
-                  {pick(lesson.summary, state.lang)}
+                  {pickFor(lesson.subject, lesson.summary, state.lang)}
                 </p>
                 <div className="mt-1.5 flex items-center gap-2 text-[10.5px] font-semibold text-slate-400">
                   <span className="inline-flex items-center gap-1">

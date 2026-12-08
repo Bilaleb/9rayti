@@ -15,8 +15,8 @@ import {
   SUBJECTS,
   lessonsBySubject,
   progressFor,
+  pickFor,
 } from "@/lib/content";
-import { pick } from "@/lib/i18n";
 import ProgressBar from "@/components/ProgressBar";
 import { localDayKey } from "@/lib/utils";
 
@@ -149,7 +149,7 @@ export default function HomePage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="truncate text-sm font-bold text-navy">
-                      {pick(s.name, state.lang)}
+                      {pickFor(s.id, s.name, state.lang)}
                     </p>
                     <span className="shrink-0 text-[11px] font-semibold text-slate-400">
                       {done}/{list.length}

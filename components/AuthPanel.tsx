@@ -17,20 +17,39 @@ export default function AuthPanel() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
+  // A missing or malformed Supabase config must never crash the page.
+  const [authUnavailable, setAuthUnavailable] = useState(
+    !SUPABASE_URL || !SUPABASE_ANON
+  );
+
   useEffect(() => {
     if (!SUPABASE_URL || !SUPABASE_ANON) return;
-    const client = createClient(SUPABASE_URL, SUPABASE_ANON);
+    let client: SupabaseClient;
+    try {
+      if (!/^https?:\/\//i.test(SUPABASE_URL)) throw new Error("bad url");
+      client = createClient(SUPABASE_URL, SUPABASE_ANON);
+    } catch {
+      setAuthUnavailable(true);
+      return;
+    }
     setSupabase(client);
-    void client.auth.getSession().then(({ data }) => {
-      setEmail(data.session?.user.email ?? null);
-    });
-    const { data: sub } = client.auth.onAuthStateChange((_event, session) => {
-      setEmail(session?.user.email ?? null);
-    });
-    return () => sub.subscription.unsubscribe();
+    try {
+      void client.auth
+        .getSession()
+        .then(({ data }) => {
+          setEmail(data.session?.user.email ?? null);
+        })
+        .catch(() => {});
+      const { data: sub } = client.auth.onAuthStateChange((_event, session) => {
+        setEmail(session?.user.email ?? null);
+      });
+      return () => sub.subscription.unsubscribe();
+    } catch {
+      setAuthUnavailable(true);
+    }
   }, []);
 
-  if (!SUPABASE_URL || !SUPABASE_ANON) {
+  if (authUnavailable) {
     return (
       <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-[11.5px] leading-snug text-slate-500">
         {t("more.authUnavailable")}

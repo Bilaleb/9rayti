@@ -37,7 +37,7 @@ export default function Onboarding() {
             <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
               {t("onboarding.lang")}
             </p>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {LANGS.map((l) => (
                 <button
                   key={l.id}

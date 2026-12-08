@@ -64,6 +64,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } catch {
       loaded = DEFAULT_STATE;
     }
+    // The Darija option was removed: fall back to French for old saves.
+    if (loaded.lang !== "fr" && loaded.lang !== "ar") {
+      loaded = { ...loaded, lang: "fr" };
+    }
     const today = todayKey();
     if (loaded.lastVisit !== today) {
       const next = loaded.lastVisit === yesterdayKey() ? loaded.streakCount + 1 : 1;

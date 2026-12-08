@@ -11,8 +11,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { getSubject, lessonQuiz, SUBJECTS } from "@/lib/content";
-import { pick } from "@/lib/i18n";
+import { getSubject, lessonQuiz, SUBJECTS, pickFor } from "@/lib/content";
 import type { Lesson, Question } from "@/lib/types";
 import MathText from "./MathText";
 import Quiz from "./Quiz";
@@ -116,13 +115,13 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
           <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> {t("common.back")}
         </Link>
         <span className="chip bg-slate-100 text-slate-600">
-          {subject.emoji} {pick(subject.name, state.lang)}
+          {subject.emoji} {pickFor(subject.id, subject.name, state.lang)}
         </span>
       </div>
 
       <div>
         <h1 className="text-xl font-extrabold leading-tight text-navy">
-          {pick(lesson.title, state.lang)}
+          {pickFor(lesson.subject, lesson.title, state.lang)}
         </h1>
         <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">
           <Clock className="h-3 w-3" /> {lesson.minutes} {t("lessons.minutes")} ·{" "}

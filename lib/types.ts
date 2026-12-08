@@ -1,4 +1,4 @@
-export type Lang = "fr" | "ar" | "dar";
+export type Lang = "fr" | "ar";
 export type Level = "1bac" | "2bac";
 export type Track = "sm" | "pc" | "svt" | "eco" | "lettres";
 export type SubjectId =
@@ -11,7 +11,7 @@ export type SubjectId =
   | "en"
   | "histgeo";
 
-export type Localized = { fr: string; ar: string; dar: string };
+export type Localized = { fr: string; ar: string; dar?: string };
 
 export type Profile = {
   level: Level;

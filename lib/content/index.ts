@@ -8,14 +8,30 @@ import type {
 } from "../types";
 import { LESSONS_2BAC } from "./lessons-2bac";
 import { LESSONS_1BAC } from "./lessons-1bac";
+import { LESSONS_EXTRA_1BAC } from "./lessons-extra-1bac";
+import { LESSONS_EXTRA_2BAC } from "./lessons-extra-2bac";
+import { LESSONS_ARABIC } from "./lessons-arabic";
 import { VAULT } from "./vault";
 import { EXAMS } from "./exams";
 import { SUBJECTS } from "./subjects";
 
 export { SUBJECTS, VAULT, EXAMS };
-export { getSubject, type Subject } from "./subjects";
+export { getSubject, isArabicSubject, pickFor, type Subject } from "./subjects";
 
-export const ALL_LESSONS: Lesson[] = [...LESSONS_1BAC, ...LESSONS_2BAC];
+// Later arrays win on a slug clash, so the Arabic lessons override their
+// French predecessors (e.g. philo-liberte).
+const LESSON_POOL: Lesson[] = [
+  ...LESSONS_1BAC,
+  ...LESSONS_EXTRA_1BAC,
+  ...LESSONS_2BAC,
+  ...LESSONS_EXTRA_2BAC,
+  ...LESSONS_ARABIC,
+];
+
+const bySlug = new Map<string, Lesson>();
+for (const lesson of LESSON_POOL) bySlug.set(lesson.slug, lesson);
+
+export const ALL_LESSONS: Lesson[] = Array.from(bySlug.values());
 
 export function lessonsFor(profile: Profile | null): Lesson[] {
   if (!profile) return ALL_LESSONS;
@@ -70,4 +86,3 @@ export function progressFor(
   const done = lessonsFor(profile).filter((l) => completed.includes(l.slug)).length;
   return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
 }
-
