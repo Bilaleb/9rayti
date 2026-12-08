@@ -27,7 +27,7 @@ async function gemini({
   image,
 }: GenerateArgs): Promise<AiResult> {
   const key = process.env.GEMINI_API_KEY!;
-  const model = process.env.GEMINI_MODEL || "gemini-1.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
 
   const contents = messages.map((m) => ({
     role: m.role === "assistant" ? "model" : "user",
