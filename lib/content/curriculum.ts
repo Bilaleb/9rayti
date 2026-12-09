@@ -151,6 +151,12 @@ export const EXAM_SPLIT = {
 
 // Thematic module names (official Bac module structure) used for grouping.
 export const SUBJECT_MODULES: Record<string, string[]> = {
+  fr: ["Grammaire", "Littérature", "Expression écrite et orale"],
+  ar: ["النحو والصرف", "البلاغة", "الأدب"],
+  en: ["Grammar", "Reading", "Writing"],
+  eco: ["Microéconomie", "Macroéconomie", "Statistiques"],
+  gestion: ["Comptabilité", "Gestion", "Finance"],
+  si: ["Sciences de l'Ingénieur"],
   islamique: [
     "Madakhil (مداخل)",
     "Sourate Youssef (سورة يوسف)",

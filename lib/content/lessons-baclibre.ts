@@ -9,6 +9,8 @@ export const LESSONS_BACLIBRE: Lesson[] = [
     title: { fr: "Bac Libre : œuvres françaises", ar: "Bac Libre : المؤلفات الفرنسية", dar: "Bac Libre : œuvres" },
     summary: { fr: "Candide, Il était une fois un vieux couple heureux, Le Père Goriot.", ar: "كانديد، كان يا ما كان زوجان عجوزان سعيدان، الأب غوريو.", dar: "Bac Libre œuvres" },
     minutes: 7,
+    module: "Littérature",
+    fiche: { fr: "- Candide (Voltaire) : Conte philosophique satirique. Optimisme de Pangloss. Critique de la société et de la guerre.\n- Il était une fois un vieux couple heureux (Khaïr-Eddine) : Roman marocain. Vieillesse, amour, mémoire, critique sociale.\n- Le Père Goriot (Balzac) : Réalisme. Paris, société, ambition, sacrifice paternel. Vautrin, Rastignac.\n- Langue et production écrite : Figures de style, focalisation, registres, champs lexicaux, texte argumentatif.", ar: "Bac Libre œuvres" },
     chunks: [
       {
         title: "Candide (Voltaire)",
@@ -78,6 +80,8 @@ export const LESSONS_BACLIBRE: Lesson[] = [
     title: { fr: "Bac Libre : traduction scientifique", ar: "Bac Libre : الترجمة العلمية", dar: "Bac Libre : traduction" },
     summary: { fr: "Traduction de termes et textes scientifiques entre arabe et français.", ar: "ترجمة مصطلحات ونصوص علمية بين العربية والفرنسية.", dar: "Bac Libre : traduction" },
     minutes: 5,
+    module: "Littérature",
+    fiche: { fr: "- Stratégies de traduction : Traduction littérale, adaptation, équivalence. Vocabulaire scientifique (math, physique, chimie, SVT).\n- Termes scientifiques : Exemples : dérivée = اشتقاق، force = قوة، cellule = خلية، mole = مول.", ar: "Bac Libre : traduction" },
     chunks: [
       {
         title: "Stratégies de traduction",

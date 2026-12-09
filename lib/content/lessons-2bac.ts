@@ -17,6 +17,8 @@ export const LESSONS_2BAC: Lesson[] = [
       dar: "7seb limite, 7ayed l'indétermination w sta3mel TVI.",
     },
     minutes: 5,
+    module: "Analyse",
+    fiche: { fr: "- Comprendre la limite : Une limite décrit le comportement d'une fonction quand $x$ s'approche d'une valeur. On écrit :\n- Continuité d'une fonction : $f$ est **continue en $a$** si :\n- Lever une indétermination : Trois réflexes selon la forme :", ar: "7seb limite, 7ayed l'indétermination w sta3mel TVI." },
     chunks: [
       {
         title: "Comprendre la limite",
@@ -127,6 +129,8 @@ $$\lim_{x \to +\infty} \frac{2x^2+3}{x^2-x} = \lim_{x \to +\infty} \frac{2 + \fr
       dar: "Nombre dérivé, tangente, dérivées w tableau de variation.",
     },
     minutes: 5,
+    module: "Analyse",
+    fiche: { fr: "- Le nombre dérivé : Le nombre dérivé $f'(a)$ est la **pente de la tangente** à la courbe au point d'abscisse $a$ :\n- Les dérivées à connaître : **Formules de base**\n- Variations et extremum : Le signe de $f'$ donne le sens de variation :", ar: "Nombre dérivé, tangente, dérivées w tableau de variation." },
     chunks: [
       {
         title: "Le nombre dérivé",
@@ -224,6 +228,8 @@ Pour un extremum en $a$ : si $f'$ passe de $+$ à $-$, c'est un **maximum** ; de
       dar: "Forme algébrique, module, argument w forme exponentielle.",
     },
     minutes: 5,
+    module: "Algèbre",
+    fiche: { fr: "- La forme algébrique : Un nombre complexe s'écrit $z = a + ib$ avec $i^2 = -1$.\n- Module et argument : Le module est la distance à l'origine :\n- Forme exponentielle : Avec $r = |z|$ et $\\theta = \\arg(z)$ :", ar: "Forme algébrique, module, argument w forme exponentielle." },
     chunks: [
       {
         title: "La forme algébrique",
@@ -320,6 +326,8 @@ $$z_1 z_2 = r_1 r_2 e^{i(\theta_1+\theta_2)} \qquad z^n = r^n e^{in\theta}$$
       dar: "Célérité, période, longueur d'onde w diffraction.",
     },
     minutes: 5,
+    module: "Optique",
+    fiche: { fr: "- Célérité d'une onde : Une onde transporte de l'**énergie** sans transporter de matière.\n- Période, fréquence et longueur d'onde : Pour une onde périodique :\n- Diffraction : La **diffraction** se produit quand une onde rencontre un obstacle ou une fente dont la dimension $a$ est **comparable à la longueur d'onde** $\\lambda$ ($a \\…", ar: "Célérité, période, longueur d'onde w diffraction." },
     chunks: [
       {
         title: "Célérité d'une onde",
@@ -413,6 +421,8 @@ Application : la diffraction des ondes lumineuses permet de mesurer $\lambda$ av
       dar: "Loi de décroissance, demi-vie w énergie de liaison.",
     },
     minutes: 5,
+    module: "Nucléaire",
+    fiche: { fr: "- Noyau et notation : Un noyau est noté :\n- Loi de décroissance : Le nombre de noyaux radioactifs suit :\n- Énergie de liaison : La masse d'un noyau est **inférieure** à la somme des masses de ses nucléons : c'est le **défaut de masse** $\\Delta m$.", ar: "Loi de décroissance, demi-vie w énergie de liaison." },
     chunks: [
       {
         title: "Noyau et notation",
@@ -509,6 +519,8 @@ L'énergie de liaison par nucléon $E/A$ mesure la **stabilité** du noyau : plu
       dar: "Méiose, brassage chromosomique w transmission.",
     },
     minutes: 6,
+    module: "Génétique",
+    fiche: { fr: "- La méiose en bref : La **méiose** produit 4 cellules haploïdes ($n$ chromosomes) à partir d'une cellule diploïde ($2n$).\n- Monohybridisme : Un **monohybridisme** étudie un seul caractère.\n- Transmission humaine : Un **arbre généalogique** se lit en observant :", ar: "Méiose, brassage chromosomique w transmission." },
     chunks: [
       {
         title: "La méiose en bref",
@@ -608,6 +620,8 @@ Exemple : la myopathie de Duchenne est **récessive liée à l'X** : les garçon
       dar: "Analogie, insistance w opposition: les figures li tkhass.",
     },
     minutes: 5,
+    module: "Littérature",
+    fiche: { fr: "- Figures d'analogie : **La comparaison** rapproche deux réalités avec un outil de comparaison (comme, tel que, ressembler à).\n- Figures d'insistance : **L'anaphore** répète un mot en début de phrase ou de vers.\n- Figures d'opposition : **L'antithèse** oppose deux termes ou deux idées.", ar: "Analogie, insistance w opposition: les figures li tkhass." },
     chunks: [
       {
         title: "Figures d'analogie",
@@ -708,6 +722,8 @@ Ces figures soulignent un **conflit**, une **tension** ou une **complexité**.`,
       dar: "التشبيه والاستعارة والكناية: أركانها وطرق التمييز بينها.",
     },
     minutes: 6,
+    module: "البلاغة",
+    fiche: { fr: "التشبيه، الاستعارة والكناية: أركانها وطرق التمييز بينها.", ar: "- أركان التشبيه : التشبيه هو عقد مقارنة بين شيئين يجمعهما وجه شبه، باستعمال أداة من أدوات التشبيه (الكاف، كأن، مثل، شبه).\n- الاستعارة : الاستعارة تشبيه **حُذف أحد طرفيه** (المشبَّه أو المشبَّه به).\n- الكناية : الكناية لفظ يُطلق ويُراد به لازمُ معناه، مع إمكان إرادة المعنى الحقيقي." },
     chunks: [
       {
         title: "أركان التشبيه",
@@ -802,6 +818,8 @@ Ces figures soulignent un **conflit**, une **tension** ou une **complexité**.`,
       dar: "Structure, linking words and common mistakes at the exam.",
     },
     minutes: 5,
+    module: "Writing",
+    fiche: { fr: "- Structure: intro, body, conclusion : Every Bac essay needs three parts.\n- Linking words : Linking words make your writing smooth and earn marks.\n- Common mistakes to avoid : **1. Mother-tongue transfer.** Don't translate word by word from Arabic or French.", ar: "Structure, linking words and common mistakes at the exam." },
     chunks: [
       {
         title: "Structure: intro, body, conclusion",

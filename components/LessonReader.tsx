@@ -63,6 +63,11 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
         <span className="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
           {subject.emoji} {pickFor(subject.id, subject.name, state.lang)}
         </span>
+        {lesson.module && (
+          <span className="chip bg-orange-soft dark:bg-orange-950/40 text-orange-dark">
+            {t("lessons.module")} · {lesson.module}
+          </span>
+        )}
         <button
           onClick={() => setBookmarked(toggleBookmark(lesson.slug))}
           aria-label="Bookmark"
@@ -82,18 +87,18 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
           className="btn-ghost flex-1 text-xs"
         >
           <FileText className="h-3.5 w-3.5" />{" "}
-          {fullView ? "Mode étape par étape" : "Lecture complète"}
+          {fullView ? t("lessons.stepByStep") : t("lessons.fullView")}
         </button>
         <button onClick={() => window.print()} className="btn-ghost text-xs">
-          <Printer className="h-3.5 w-3.5" /> Imprimer / PDF
+          <Printer className="h-3.5 w-3.5" /> {t("lessons.printPdf")}
         </button>
       </div>
 
       <div className="rounded-xl border border-orange/20 bg-orange-soft/60 p-3 text-[11px] text-slate-600 dark:text-slate-300">
         <Link href="/login" className="font-bold text-orange-dark">
-          Connecte-toi
+          {t("lessons.signIn")}
         </Link>{" "}
-        pour sauvegarder ta progression, tes favoris et tes points faibles.
+        {t("lessons.progressSave")}
       </div>
 
       <div>
@@ -126,7 +131,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
 
           <section className="card p-4" id="fiche">
             <h2 className="mb-2 text-base font-extrabold text-navy dark:text-slate-100">
-              Fiche de synthèse
+              {t("lessons.fiche")}
             </h2>
             <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
               {pickFor(lesson.subject, lesson.summary, state.lang)}
@@ -149,7 +154,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
               }}
               className="btn-primary flex-1"
             >
-              Passer au quiz →
+              {t("lessons.goToQuiz")}
             </button>
           </div>
         </>
@@ -257,7 +262,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
 
       {lesson.videos && lesson.videos.length > 0 && (
         <section className="card p-4">
-          <h2 className="mb-2 text-sm font-extrabold text-navy dark:text-slate-100">🎬 Vidéos</h2>
+          <h2 className="mb-2 text-sm font-extrabold text-navy dark:text-slate-100">🎬 {t("lessons.videos")}</h2>
           <ul className="space-y-1.5">
             {lesson.videos.map((v, i) => (
               <li key={i}>
@@ -283,7 +288,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
           onClick={() => setNoteOpen((o) => !o)}
           className="flex w-full items-center justify-between text-xs font-bold text-navy dark:text-slate-100"
         >
-          <span>📝 Notes</span>
+          <span>📝 {t("lessons.notes")}</span>
           <span className="text-slate-400 dark:text-slate-500">{noteOpen ? "▲" : "▼"}</span>
         </button>
         {noteOpen && (
@@ -293,7 +298,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
               setNoteText(e.target.value);
               setNote(lesson.slug, e.target.value);
             }}
-            placeholder="Tes notes sur cette leçon…"
+            placeholder={t("lessons.notePlaceholder")}
             rows={4}
             className="mt-2 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-sm text-navy dark:text-slate-100 outline-none focus:border-orange"
           />

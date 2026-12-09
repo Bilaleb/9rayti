@@ -9,6 +9,8 @@ export const LESSONS_REMAINING: Lesson[] = [
     title: { fr: "النحو: الجملة والفعل", ar: "النحو: الجملة والفعل", dar: "النحو: الجملة والفعل" },
     summary: { fr: "أنواع الجمل، أزمنة الفعل والتوافق.", ar: "أنواع الجمل، أزمنة الفعل والتوافق.", dar: "أنواع الجمل، أزمنة الفعل والتوافق." },
     minutes: 5,
+    module: "النحو والصرف",
+    fiche: { fr: "أنواع الجمل، أزمنة الفعل والتوافق.", ar: "- أنواع الجمل : **الجملة الفعلية**: تبدأ بفعل (فعل + فاعل + مفعول).\n- أزمنة الفعل : - **الماضي**: وقع قبل وقت التكلم.\n- التوافق : الفاعل والفعل يتوافقان في **العدد** (مفرد/جمع) و**الجنس** (مذكر/مؤنث) في المضارع والأمر." },
     chunks: [
       {
         title: "أنواع الجمل",
@@ -84,6 +86,8 @@ export const LESSONS_REMAINING: Lesson[] = [
     title: { fr: "Reading Comprehension", ar: "Reading Comprehension", dar: "Reading Comprehension" },
     summary: { fr: "Skimming, scanning et inférence.", ar: "Skimming, scanning and inference.", dar: "Skimming, scanning et inférence." },
     minutes: 5,
+    module: "Reading",
+    fiche: { fr: "- Skimming and scanning : **Skimming**: read quickly to get the general idea (title, first/last sentences, headings).\n- Inference : Some answers are not stated explicitly: you must **infer** them from clues.\n- Vocabulary in context : When a word is unknown, use **context clues**: definition, synonym, antonym, example.", ar: "Skimming, scanning et inférence." },
     chunks: [
       {
         title: "Skimming and scanning",
@@ -158,6 +162,8 @@ Example: "The sky darkened and the wind picked up" → infer: a storm is coming.
     title: { fr: "Géométrie dans l'espace", ar: "الهندسة في الفضاء", dar: "Géométrie dans l'espace" },
     summary: { fr: "Vecteurs, droites et plans dans l'espace.", ar: "المتجهات، المستقيمات والمستويات في الفضاء.", dar: "Vecteurs, droites et plans." },
     minutes: 6,
+    module: "Géométrie",
+    fiche: { fr: "- Vecteurs de l'espace : Un vecteur $\\vec{u}$ de l'espace a trois composantes $(x,y,z)$.\n- Droites et plans : Une droite est définie par un point et un vecteur directeur.\n- Orthogonalité : Deux vecteurs sont **orthogonaux** si leur produit scalaire est nul:", ar: "Vecteurs, droites et plans." },
     chunks: [
       {
         title: "Vecteurs de l'espace",
@@ -234,6 +240,8 @@ Une droite est perpendiculaire à un plan si son vecteur directeur est normal au
     title: { fr: "Circuits électriques", ar: "الدوائر الكهربائية", dar: "Circuits électriques" },
     summary: { fr: "Lois d'Ohm, série/parallèle, puissance.", ar: "قانون أوم، التوالي/التوازي، القدرة.", dar: "Lois d'Ohm, série/parallèle, puissance." },
     minutes: 5,
+    module: "Électricité",
+    fiche: { fr: "- Loi d'Ohm : Pour un dipôle ohmique: $U = R\\,I$.\n- Associations : **Série**: $R_{eq}=R_1+R_2+...$ et même courant.\n- Puissance et énergie : Puissance électrique: $P = U\\,I = R\\,I^2 = U^2/R$ (watts).", ar: "Lois d'Ohm, série/parallèle, puissance." },
     chunks: [
       {
         title: "Loi d'Ohm",
@@ -308,6 +316,8 @@ Un fusible protège le circuit: il fond si le courant dépasse sa valeur nominal
     title: { fr: "Phénomènes géologiques externes", ar: "الظواهر الجيولوجية الخارجية", dar: "Phénomènes géologiques externes" },
     summary: { fr: "Érosion, altération et sédimentation.", ar: "النحت، التعرية والترسيب.", dar: "Érosion, altération et sédimentation." },
     minutes: 5,
+    module: "Géologie",
+    fiche: { fr: "- Altération des roches : L'**altération** décompose la roche à la surface sans transport.\n- Érosion et transport : L'**érosion** enlève et transporte les produits de l'altération.\n- Le cycle sédimentaire : Altération → érosion → transport → sédimentation → diagenèse → roche sédimentaire.", ar: "Érosion, altération et sédimentation." },
     chunks: [
       {
         title: "Altération des roches",
@@ -381,6 +391,8 @@ Exemple: grès (sable cimenté), calcaire (coquilles accumulées).`,
     title: { fr: "النشاط والإبداع", ar: "النشاط والإبداع", dar: "النشاط والإبداع" },
     summary: { fr: "العمل، الفن والتقنية.", ar: "العمل، الفن والتقنية.", dar: "العمل، الفن والتقنية." },
     minutes: 6,
+    module: "Notions (المفاهيم)",
+    fiche: { fr: "العمل، الفن والتقنية.", ar: "- العمل والتقنية : **العمل** هو نشاط واعٍ يحوّل الطبيعة لتلبية حاجات.\n- الفن والإبداع : **الفن** ليس مجرد إنتاج: هو إبداع يعبّر عن رؤية للعالم.\n- العمل والاغتراب : ماركس: في العمل الأجنبي (اغتراب)، العامل لا يملك منتجه، والعمل يُصبح مجرد وسائل البقاء." },
     chunks: [
       {
         title: "العمل والتقنية",
@@ -453,6 +465,8 @@ Exemple: grès (sable cimenté), calcaire (coquilles accumulées).`,
     title: { fr: "المغرب والحركة الوطنية", ar: "المغرب والحركة الوطنية", dar: "المغرب والحركة الوطنية" },
     summary: { fr: "الحماية، المقاومة، الاستقلال.", ar: "الحماية، المقاومة، الاستقلال.", dar: "الحماية، المقاومة، الاستقلال." },
     minutes: 6,
+    module: "Maroc (المغرب)",
+    fiche: { fr: "الحماية، المقاومة، الاستقلال.", ar: "- الحماية (1912) : فرض **الحماية** على المغرب (1912) by France (معاهدة فاس).\n- الحركة الوطنية : 1930: ظهور **الحركة الوطنية** (الحزب (الوطني)، الاستقلال) demanding reforms and independence.\n- المغرب بعد الاستقلال : 1956: استقلال. Construction of the modern state: reforms, education, economy." },
     chunks: [
       {
         title: "الحماية (1912)",
@@ -529,6 +543,8 @@ Challenges: illiteracy, poverty, territorial integrity (Green March 1975).
     title: { fr: "Concepts économiques de base", ar: "المفاهيم الاقتصادية الأساسية", dar: "Concepts économiques de base" },
     summary: { fr: "Besoins, biens, services, rareté et choix.", ar: "الحاجات، السلع، الخدمات، الندرة والاختيار.", dar: "Besoins, biens, services, rareté et choix." },
     minutes: 5,
+    module: "Microéconomie",
+    fiche: { fr: "- Besoins et richesses : Un **besoin** est un manque ressenti par الإنسان. Les biens et services sont les moyens d'y répondre.\n- Production, distribution, consommation : - **Production**: إبداع de biens/services.\n- Les agents économiques : - **Ménages**: consomment et épargnent.", ar: "Besoins, biens, services, rareté et choix." },
     chunks: [
       {
         title: "Besoins et richesses",
@@ -602,6 +618,8 @@ Chaque agent a un rôle dans le circuit économique.`,
     title: { fr: "Offre et demande", ar: "العرض والطلب", dar: "Offre et demande" },
     summary: { fr: "Marché, prix d'équilibre, élasticités.", ar: "السوق، سعر التوازن، المرونة.", dar: "Marché, prix d'équilibre, élasticités." },
     minutes: 6,
+    module: "Microéconomie",
+    fiche: { fr: "- La demande : La **demande** exprime la quantité qu'un consommateur veut et peut acheter à un prix donné.\n- L'offre : L'**offre** est la quantité qu'un producteur veut vendre à un prix donné.\n- Élasticité-prix : L'**élasticité-prix de la demande** mesure la sensibilité de la demande au prix:", ar: "Marché, prix d'équilibre, élasticités." },
     chunks: [
       {
         title: "La demande",
@@ -676,6 +694,8 @@ Si $|E_p|>1$: demande élastique ; si $<1$: inélastique.
     title: { fr: "Le circuit économique", ar: "الدورة الاقتصادية", dar: "Le circuit économique" },
     summary: { fr: "Circuit simplifié et complet, fuites et injections.", ar: "الدورة المبسطة والكاملة، التسربات والحقن.", dar: "Circuit simplifié et complet." },
     minutes: 6,
+    module: "Macroéconomie",
+    fiche: { fr: "- Circuit simplifié : Deux agents: ménages et entreprises.\n- Circuit complet : Ajout de l'État, des banques et du reste du monde.\n- PIB et croissance : Le **PIB** mesure la production sur un territoire et une période.", ar: "Circuit simplifié et complet." },
     chunks: [
       {
         title: "Circuit simplifié",
@@ -750,6 +770,8 @@ Croissance économique = augmentation durable du PIB par habitant.`,
     title: { fr: "Monnaie et politique monétaire", ar: "النقود والسياسة النقدية", dar: "Monnaie et politique monétaire" },
     summary: { fr: "Fonctions de la monnaie, إبداع monétaire, banque centrale.", ar: "وظائف النقود، خلق النقود، البنك المركزي.", dar: "Fonctions de la monnaie, إبداع monétaire, banque centrale." },
     minutes: 6,
+    module: "Macroéconomie",
+    fiche: { fr: "- Fonctions de la monnaie : La monnaie remplit trois fonctions:\n- Création monétaire : Les banques commerciales créent de la monnaie par le **crédit** (monnaie scripturale).\n- Politique monétaire : La banque centrale (Bank Al-Maghrib) agit via:", ar: "Fonctions de la monnaie, إبداع monétaire, banque centrale." },
     chunks: [
       {
         title: "Fonctions de la monnaie",
@@ -825,6 +847,8 @@ Politique **expansive** (taux ↓) relance l'activité.`,
     title: { fr: "Croissance et développement", ar: "النمو والتنمية", dar: "Croissance et développement" },
     summary: { fr: "Croissance économique, développement humain, mondialisation.", ar: "النمو الاقتصادي، التنمية البشرية، العولمة.", dar: "Croissance, développement, mondialisation." },
     minutes: 6,
+    module: "Macroéconomie",
+    fiche: { fr: "- Croissance économique : Croissance = augmentation durable de la production (PIB).\n- Développement : Le **développement** = croissance + progrès social (santé, éducation, inégalités).\n- Mondialisation : **Mondialisation**: intégration des économies (commerce, capitaux, information).", ar: "Croissance, développement, mondialisation." },
     chunks: [
       {
         title: "Croissance économique",
@@ -900,6 +924,8 @@ Maroc: accords de libre-échange, zones franches.`,
     title: { fr: "Le plan comptable (PCGE)", ar: "الخطة المحاسبية (PCGE)", dar: "Le plan comptable (PCGE)" },
     summary: { fr: "Classes de comptes et enregistrement.", ar: "فئات الحسابات والتسجيل.", dar: "Classes de comptes et enregistrement." },
     minutes: 5,
+    module: "Comptabilité",
+    fiche: { fr: "- Le PCGE : Le **PCGE** (Plan Comptable Général de l'Entreprise) organise les comptes en 7 classes:\n- Le bilan et le compte de résultat : **Bilan**: Actif = Passif (à un instant).\n- La partie double : Toute opération s'enregistre au **débit** et au **crédit** pour le même montant.", ar: "Classes de comptes et enregistrement." },
     chunks: [
       {
         title: "Le PCGE",
@@ -978,6 +1004,8 @@ Règle: Actif et charges augmentent au débit ; passif, capitaux et produits au 
     title: { fr: "Opérations courantes", ar: "العمليات الجارية", dar: "Opérations courantes" },
     summary: { fr: "Achats, ventes, TVA et règlements.", ar: "المشتريات، المبيعات، TVA والتسوية.", dar: "Achats, ventes, TVA et règlements." },
     minutes: 5,
+    module: "Gestion",
+    fiche: { fr: "- Achats et ventes : **Achat**: débit compte 6 (charge) et crédit 4 (fournisseur) ou trésorerie.\n- La TVA : TVA = montant HT × taux.\n- Règlements : Règlement client: débit trésorerie, crédit client.", ar: "Achats, ventes, TVA et règlements." },
     chunks: [
       {
         title: "Achats et ventes",
@@ -1051,6 +1079,8 @@ L'escompte de règlement est une charge/produit financier.`,
     title: { fr: "Travaux d'inventaire", ar: "أعمال الجرد", dar: "Travaux d'inventaire" },
     summary: { fr: "Amortissements, provisions, régularisation.", ar: "الإهلاك، المخصصات، التسوية.", dar: "Amortissements, provisions, régularisation." },
     minutes: 6,
+    module: "Comptabilité",
+    fiche: { fr: "- Amortissement : L'**amortissement** répartit le coût d'une immobilisation sur sa durée d'usage.\n- Provisions : Une **provision** est une charge probable (risque).\n- Régularisation : Les **charges/produits constatés d'avance** et **à payer** ajustent la période.", ar: "Amortissements, provisions, régularisation." },
     chunks: [
       {
         title: "Amortissement",
@@ -1122,6 +1152,8 @@ PCA: charge de l'exercice mais payée plus tard (passif).`,
     title: { fr: "Comptabilité de gestion (coûts)", ar: "المحاسبة التسييرية (التكاليف)", dar: "Comptabilité de gestion (coûts)" },
     summary: { fr: "Coût de revient, charges directes/indirectes.", ar: "تكلفة الإنتاج، التكاليف المباشرة/غير المباشرة.", dar: "Coût de revient, charges directes/indirectes." },
     minutes: 6,
+    module: "Comptabilité",
+    fiche: { fr: "- Coût de revient : Le **coût de revient** d'un produit = coût d'achat + frais de transport + autres charges.\n- Charges directes et indirectes : **Directes**: liées directement au produit (matières premières, main-d'œuvre directe).\n- Seuil de rentabilité : Le **seuil de rentabilité** est le chiffre d'affaires à partir duquel l'entreprise ne perd plus.", ar: "Coût de revient, charges directes/indirectes." },
     chunks: [
       {
         title: "Coût de revient",
@@ -1194,6 +1226,8 @@ Au-delà du SR: bénéfice.`,
     title: { fr: "Les budgets", ar: "الميزانيات", dar: "Les budgets" },
     summary: { fr: "Budget de trésorerie, d'exploitation, financier.", ar: "ميزانية الخزينة، الاستغلال، المالية.", dar: "Budget de trésorerie, d'exploitation, financier." },
     minutes: 6,
+    module: "Finance",
+    fiche: { fr: "- Budget d'exploitation : Le **budget d'exploitation** prévoit les charges et produits d'exploitation.\n- Budget de trésorerie : Le **budget de trésorerie** prévoit les encaissements et décaissements.\n- Budget financier : Le **budget financier** synthétise: investissements, financements, remboursements.", ar: "Budget de trésorerie, d'exploitation, financier." },
     chunks: [
       {
         title: "Budget d'exploitation",

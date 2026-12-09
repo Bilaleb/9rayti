@@ -17,6 +17,8 @@ export const LESSONS_1BAC: Lesson[] = [
       dar: "Suites arithmétiques, géométriques w les sommes.",
     },
     minutes: 5,
+    module: "Analyse",
+    fiche: { fr: "- Suite arithmétique : Une suite $(u_n)$ est **arithmétique** de raison $r$ si :\n- Suite géométrique : Une suite $(u_n)$ est **géométrique** de raison $q$ ($q \\neq 0$) si :\n- Monotonie et convergence : Pour étudier une suite :", ar: "Suites arithmétiques, géométriques w les sommes." },
     chunks: [
       {
         title: "Suite arithmétique",
@@ -110,6 +112,8 @@ Exemple : $u_n = 1 - \dfrac{1}{n}$ est croissante et majorée par 1, donc elle c
       dar: "Quantité de matière, concentration w dilution.",
     },
     minutes: 5,
+    module: "Mécanique",
+    fiche: { fr: "- Quantité de matière : La quantité de matière $n$ se mesure en **moles** (mol).\n- Concentration : La concentration molaire d'une solution :\n- Dilution : Diluer une solution, c'est ajouter du solvant : la quantité de matière de soluté **ne change pas**.", ar: "Quantité de matière, concentration w dilution." },
     chunks: [
       {
         title: "Quantité de matière",
@@ -206,6 +210,8 @@ $$V_1 = \frac{C_2 V_2}{C_1} = \frac{0{,}1 \times 0{,}1}{1} = 0{,}01\,\text{L} = 
       dar: "Membrane, organites w mitose.",
     },
     minutes: 5,
+    module: "Génétique",
+    fiche: { fr: "- La membrane plasmique : La membrane plasmique est une **bicouche lipidique** qui entoure la cellule.\n- Les organites : Principaux organites de la cellule eucaryote :\n- La mitose : La mitose est la division **conforme** : une cellule mère donne deux cellules filles génétiquement identiques.", ar: "Membrane, organites w mitose." },
     chunks: [
       {
         title: "La membrane plasmique",
@@ -305,6 +311,8 @@ La mitose assure la **croissance** et le **renouvellement** des cellules.`,
       dar: "Thèse, arguments, exemples w connecteurs logiques.",
     },
     minutes: 5,
+    module: "Littérature",
+    fiche: { fr: "- Thèse et arguments : Un texte argumentatif défend une **thèse** (l'idée que l'auteur veut faire admettre) à l'aide d'**arguments** illustrés par des **exemples**.\n- Les connecteurs logiques : Les connecteurs organisent le raisonnement :\n- Construire un plan : Deux plans classiques :", ar: "Thèse, arguments, exemples w connecteurs logiques." },
     chunks: [
       {
         title: "Thèse et arguments",

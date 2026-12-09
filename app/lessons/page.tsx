@@ -43,14 +43,14 @@ function LessonsContent() {
 
       <div className="card flex flex-wrap items-center gap-2 p-3 text-xs font-bold text-navy dark:text-slate-100">
         <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1">
-          {level === "1bac" ? "Régional" : "National"}
+          {level === "1bac" ? t("lessons.regional") : t("lessons.national")}
         </span>
         <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1">
           {TRACKS.find((tr) => tr.id === track)?.label[state.lang] ?? track}
         </span>
         {selectedSubject && coeff !== undefined && (
           <span className="rounded-full bg-orange-soft dark:bg-orange-950/40 px-2.5 py-1 text-orange-dark">
-            Coeff. {coeff}
+            {t("lessons.coeff")} {coeff}
           </span>
         )}
         <span className="text-[10.5px] font-normal text-slate-500 dark:text-slate-400">
@@ -94,56 +94,80 @@ function LessonsContent() {
         </div>
       )}
 
-      <div className="space-y-2.5">
-        {lessons.map((lesson) => {
-          const subject = SUBJECTS.find((s) => s.id === lesson.subject)!;
-          const done = state.completed.includes(lesson.slug);
-          const score = state.quiz[lesson.slug];
-          return (
-            <Link
-              key={lesson.slug}
-              href={`/lessons/${lesson.slug}`}
-              className="flex items-start gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-3.5 shadow-card"
-            >
-              <span
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-lg"
-                style={{ background: subject.bg }}
-              >
-                {subject.emoji}
-              </span>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-sm font-bold leading-snug text-navy dark:text-slate-100">
-                    {pickFor(lesson.subject, lesson.title, state.lang)}
-                  </h2>
-                  {done && (
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                  )}
-                </div>
-                <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-slate-500 dark:text-slate-400">
-                  {pickFor(lesson.subject, lesson.summary, state.lang)}
-                </p>
-                <div className="mt-1.5 flex items-center gap-2 text-[10.5px] font-semibold text-slate-400 dark:text-slate-500">
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3 w-3" /> {lesson.minutes}{" "}
-                    {t("lessons.minutes")}
-                  </span>
-                  {score && (
-                    <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 text-emerald-700 dark:text-emerald-300">
-                      {t("lessons.score")} {score.score}/{score.total}
+      <div className="space-y-4">
+        {(() => {
+          const groups = new Map<string, typeof lessons>();
+          if (filter === "all") {
+            for (const l of lessons) {
+              const subject = SUBJECTS.find((s) => s.id === l.subject)!;
+              const key = pickFor(l.subject, subject.name, state.lang);
+              if (!groups.has(key)) groups.set(key, [] as any);
+              groups.get(key)!.push(l);
+            }
+          } else {
+            for (const l of lessons) {
+              const key = l.module || t("lessons.module");
+              if (!groups.has(key)) groups.set(key, [] as any);
+              groups.get(key)!.push(l);
+            }
+          }
+          return Array.from(groups.entries()).map(([mod, grp]) => (
+            <section key={mod} className="space-y-2.5">
+              <p className="text-[11px] font-black uppercase tracking-wide text-orange">
+                {filter === "all" ? mod : `${t("lessons.module")} · ${mod}`}
+              </p>
+              {grp.map((lesson) => {
+                const subject = SUBJECTS.find((s) => s.id === lesson.subject)!;
+                const done = state.completed.includes(lesson.slug);
+                const score = state.quiz[lesson.slug];
+                return (
+                  <Link
+                    key={lesson.slug}
+                    href={`/lessons/${lesson.slug}`}
+                    className="flex items-start gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-3.5 shadow-card"
+                  >
+                    <span
+                      className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-lg"
+                      style={{ background: subject.bg }}
+                    >
+                      {subject.emoji}
                     </span>
-                  )}
-                  {done && (
-                    <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5">
-                      {t("lessons.done")}
-                    </span>
-                  )}
-                </div>
-              </div>
-              <ChevronRight className="mt-3 h-4 w-4 shrink-0 text-slate-300 dark:text-slate-400 rtl:rotate-180" />
-            </Link>
-          );
-        })}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <h2 className="text-sm font-bold leading-snug text-navy dark:text-slate-100">
+                          {pickFor(lesson.subject, lesson.title, state.lang)}
+                        </h2>
+                        {done && (
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                        )}
+                      </div>
+                      <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-slate-500 dark:text-slate-400">
+                        {pickFor(lesson.subject, lesson.summary, state.lang)}
+                      </p>
+                      <div className="mt-1.5 flex items-center gap-2 text-[10.5px] font-semibold text-slate-400 dark:text-slate-500">
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="h-3 w-3" /> {lesson.minutes}{" "}
+                          {t("lessons.minutes")}
+                        </span>
+                        {score && (
+                          <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 text-emerald-700 dark:text-emerald-300">
+                            {t("lessons.score")} {score.score}/{score.total}
+                          </span>
+                        )}
+                        {done && (
+                          <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5">
+                            {t("lessons.done")}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <ChevronRight className="mt-3 h-4 w-4 shrink-0 text-slate-300 dark:text-slate-400 rtl:rotate-180" />
+                  </Link>
+                );
+              })}
+            </section>
+          ));
+        })()}
       </div>
     </div>
   );

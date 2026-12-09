@@ -17,6 +17,8 @@ export const LESSONS_EXTRA_1BAC: Lesson[] = [
       dar: "Cercle trigonométrique, équations w formules d'addition.",
     },
     minutes: 5,
+    module: "Géométrie",
+    fiche: { fr: "- Le cercle trigonométrique : Sur le cercle trigonométrique (rayon 1), un angle $x$ repère un point de coordonnées :\n- Équations trigonométriques : $$\\cos x = \\cos \\alpha \\iff x = \\alpha + 2k\\pi \\ \\text{ou} \\ x = -\\alpha + 2k\\pi$$\n- Formules d'addition et de duplication : $$\\cos(a+b) = \\cos a\\cos b - \\sin a\\sin b$$", ar: "Cercle trigonométrique, équations w formules d'addition." },
     chunks: [
       {
         title: "Le cercle trigonométrique",
@@ -106,6 +108,8 @@ $$\sin 2x = 2\sin x\cos x$$
       dar: "Moyenne, médiane, quartiles w l'écart-type.",
     },
     minutes: 5,
+    module: "Probabilités & Statistiques",
+    fiche: { fr: "- Moyenne et médiane : La **moyenne** d'une série de valeurs $x_i$ d'effectifs $n_i$ :\n- Quartiles et écart interquartile : Le **premier quartile** $Q_1$ laisse 25 % des valeurs en dessous ; le **troisième** $Q_3$ en laisse 75 % en dessous.\n- Écart-type : La **variance** est la moyenne des carrés des écarts à la moyenne :", ar: "Moyenne, médiane, quartiles w l'écart-type." },
     chunks: [
       {
         title: "Moyenne et médiane",
@@ -194,6 +198,8 @@ Il s'exprime dans la même unité que les données, ce qui le rend facile à int
       dar: "Les forces, loi de Newton w l'équilibre.",
     },
     minutes: 5,
+    module: "Chimie",
+    fiche: { fr: "- Décrire une force : Une **force** est modélisée par un vecteur : point d'application, direction, sens et valeur (en newtons).\n- Deuxième loi de Newton : $$\\sum \\vec{F} = m\\,\\vec{a}$$\n- Équilibre d'un solide : Un solide est en **équilibre** si :", ar: "Les forces, loi de Newton w l'équilibre." },
     chunks: [
       {
         title: "Décrire une force",
@@ -281,6 +287,8 @@ Exemple : un solide posé sur un plan incliné d'angle $\alpha$ reste immobile s
       dar: "Méiose, fécondation w 3adad l'chromosomes.",
     },
     minutes: 5,
+    module: "Génétique",
+    fiche: { fr: "- La méiose : La **méiose** est une division qui produit **4 cellules haploïdes** ($n$ chromosomes) à partir d'une cellule diploïde ($2n$).\n- Brassage génétique : Deux mécanismes créent la diversité :\n- Fécondation et cycle de développement : La **fécondation** rétablit la diploïdie : $n + n = 2n$.", ar: "Méiose, fécondation w 3adad l'chromosomes." },
     chunks: [
       {
         title: "La méiose",
@@ -369,6 +377,8 @@ Chez l'humain : $2n = 46$, donc $n = 23$ dans les gamètes.
       dar: "الدهشة، الشك والسؤال الفلسفي.",
     },
     minutes: 5,
+    module: "Notions (المفاهيم)",
+    fiche: { fr: "الدهشة، الشك المنهجي، والسؤال الفلسفي مقابل الرأي الجاهز.", ar: "- من الدهشة إلى السؤال : بدأت الفلسفة بال**دهشة**: إحساس بأن ما نراه مألوفاً ليس واضحاً كما يبدو.\n- الرأي مقابل المعرفة : **الرأي** حكم سريع مبني على العادة والتربية، بلا حجة.\n- منهج المقال الفلسفي : المقال الفلسفي ثلاث مراحل:" },
     chunks: [
       {
         title: "من الدهشة إلى السؤال",
@@ -457,6 +467,8 @@ Chez l'humain : $2n = 46$, donc $n = 23$ dans les gamètes.
       dar: "الحرب الأولى وأزمة 1929 والحرب الثانية.",
     },
     minutes: 6,
+    module: "Histoire (التاريخ)",
+    fiche: { fr: "الحرب العالمية الأولى، أزمة 1929 وصعود الأنظمة الشمولية ثم الحرب العالمية الثانية.", ar: "- الحرب العالمية الأولى : دارت **الحرب العالمية الأولى** (1914-1918) بين التحالف الثلاثي و**الوفاق الثلاثي** (فرنسا، بريطانيا، روسيا) بعد اغتيال ولي عهد النمسا.\n- أزمة 1929 والأنظمة الشمولية : انهيار بورصة نيويورك (**أكتوبر 1929**) أطلق أخطر أزمة اقتصادية في التاريخ: بطالة جماعية، انهيار الأسعار، وانكماش التجارة.\n- الحرب العالمية الثانية : بدأت الحرب العالمية الثانية (**1939-1945**) بغزو ألمانيا لبولندا، وانتهت بهزيمة المحور بعد معارك حاسمة: ستالينغراد، العلمين، نورماندي." },
     chunks: [
       {
         title: "الحرب العالمية الأولى",

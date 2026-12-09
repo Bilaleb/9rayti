@@ -9,6 +9,8 @@ export const LESSONS_COVERAGE: Lesson[] = [
     title: { fr: "المعرفة", ar: "المعرفة", dar: "المعرفة" },
     summary: { fr: "الحس، العقل، الحقيقة.", ar: "الحس، العقل، الحقيقة.", dar: "الحس، العقل، الحقيقة." },
     minutes: 6,
+    module: "Notions (المفاهيم)",
+    fiche: { fr: "الحس، العقل، الحقيقة.", ar: "- مصادر المعرفة\n- الحقيقة\n- الشك" },
     chunks: [
       { title: "مصادر المعرفة", body: String.raw`**التجريبية** (Locke، Hume): كل شيء يأتي من الخبرة الحسية.
 
@@ -39,6 +41,8 @@ export const LESSONS_COVERAGE: Lesson[] = [
     title: { fr: "السياسة", ar: "السياسة", dar: "ال" },
     summary: { fr: "الدولة، العدالة، الحرية.", ar: "الدولة، العدالة، الحرية.", dar: "الدولة، العدالة، الحرية." },
     minutes: 6,
+    module: "Notions (المفاهيم)",
+    fiche: { fr: "الدولة، العدالة، الحرية.", ar: "- الدولة\n- العدالة\n- الحرية والسلطة" },
     chunks: [
       { title: "الدولة", body: String.raw`Hobbes: الدولة تحمي من حرب الجميع ضد الجميع (Léviathan).
 
@@ -70,6 +74,8 @@ Aristote: العدالة التوزيعية والتصحيحية.
     title: { fr: "La mondialisation", ar: "العولمة", dar: "La mondialisation" },
     summary: { fr: "Flux, acteurs, inégalités.", ar: "التدفقات، الفاعلون، التفاوتات.", dar: "Flux, acteurs, inégalités." },
     minutes: 6,
+    module: "Géographie (الجغرافيا)",
+    fiche: { fr: "Flux, acteurs, inégalités.", ar: "- Les flux\n- Les acteurs\n- Inégalités" },
     chunks: [
       { title: "Les flux", body: String.raw`La mondialisation = intensification des échanges (biens, capitaux, personnes, informations).
 
@@ -104,6 +110,8 @@ Fracture numérique, dumping social et environnemental.
     title: { fr: "La guerre froide", ar: "الحرب الباردة", dar: "La guerre froide" },
     summary: { fr: "Bipolarisation, crises, détente.", ar: "القطبية، الأزمات، الانفراج.", dar: "Bipolarisation, crises, détente." },
     minutes: 6,
+    module: "Histoire (التاريخ)",
+    fiche: { fr: "Bipolarisation, crises, détente.", ar: "- Bipolarisation\n- Les crises\n- La détente" },
     chunks: [
       { title: "Bipolarisation", body: String.raw`Après 1945, deux superpuissances: USA et URSS.
 
@@ -136,6 +144,8 @@ Fin de la guerre froide: chute du mur de Berlin (1989), dissolution de l'URSS (1
     title: { fr: "Immunologie", ar: "علم المناعة", dar: "Immunologie" },
     summary: { fr: "Réponse immunitaire, vaccins.", ar: "الاستجابة المناعية، اللقاحات.", dar: "Réponse immunitaire, vaccins." },
     minutes: 6,
+    module: "Physiologie",
+    fiche: { fr: "- La réponse immunitaire\n- Antigène et anticorps\n- Vaccination", ar: "Réponse immunitaire, vaccins." },
     chunks: [
       { title: "La réponse immunitaire", body: String.raw`**Innée**: barrières, phagocytose, inflammation (rapide, non spécifique).
 
@@ -168,6 +178,8 @@ Stimule la mémoire immunitaire → protection rapide lors de l'infection réell
     title: { fr: "Chimie organique: familles fonctionnelles", ar: "الكيمياء العضوية: المجموعات الوظيفية", dar: "Chimie organique: familles fonctionnelles" },
     summary: { fr: "Alcools, acides, esters.", ar: "الكحولات، الأحماض، الإسترات.", dar: "Alcools, acides, esters." },
     minutes: 5,
+    module: "Chimie",
+    fiche: { fr: "- Les familles\n- Nomenclature\n- Réactions clés", ar: "Alcools, acides, esters." },
     chunks: [
       { title: "Les familles", body: String.raw`**Alcool**: R-OH (groupe hydroxyle).
 
@@ -202,6 +214,8 @@ Numéroter la chaîne pour donner le plus petit indice au groupe fonctionnel.`, 
     title: { fr: "Trigonométrie", ar: "ال三角يات", dar: "Trigonométrie" },
     summary: { fr: "Cercle trigonométrique, formules.", ar: "الدائرة المثلثية، الصيغ.", dar: "Cercle trigonométrique, formules." },
     minutes: 5,
+    module: "Géométrie",
+    fiche: { fr: "- Cercle trigonométrique\n- Formules d'addition\n- Équations trigonométriques", ar: "Cercle trigonométrique, formules." },
     chunks: [
       { title: "Cercle trigonométrique", body: String.raw`Pour un angle $x$, $\cos x$ et $\sin x$ sont les coordonnées du point sur le cercle unité.
 
@@ -234,6 +248,8 @@ Résoudre sur l'intervalle demandé.`, checkpoint: { q: "$\\cos x = \\cos a$:", 
     title: { fr: "L'argumentation", ar: "الحجاج", dar: "L'argumentation" },
     summary: { fr: "Thèse, arguments, figures.", ar: "الThese، الحجج، الصور.", dar: "Thèse, arguments, figures." },
     minutes: 5,
+    module: "Littérature",
+    fiche: { fr: "- Thèse et arguments\n- Les connecteurs\n- Figures de l'argumentation", ar: "Thèse, arguments, figures." },
     chunks: [
       { title: "Thèse et arguments", body: String.raw`Une **thèse** = idée à défendre.
 
@@ -272,6 +288,8 @@ Conséquence: donc, ainsi, par conséquent.`, checkpoint: { q: "« Cependant » 
     title: { fr: "النحو: الإعراب", ar: "النحو: الإعراب", dar: "النحو: الإعراب" },
     summary: { fr: "الحالات النحوية.", ar: "الحالات النحوية.", dar: "Les cas grammaticaux." },
     minutes: 5,
+    module: "النحو والصرف",
+    fiche: { fr: "الحالات النحوية.", ar: "- الحالات\n- الأسماء المبنية\n- الأفعال" },
     chunks: [
       { title: "الحالات", body: String.raw`**الرفع**: فاعل، مبتدأ، خبر.
 
@@ -304,6 +322,8 @@ Conséquence: donc, ainsi, par conséquent.`, checkpoint: { q: "« Cependant » 
     title: { fr: "Reading Comprehension", ar: "Reading Comprehension", dar: "Reading Comprehension" },
     summary: { fr: "Strategies and question types.", ar: "Strategies and question types.", dar: "Strategies and question types." },
     minutes: 5,
+    module: "Reading",
+    fiche: { fr: "- Skimming and scanning\n- Question types\n- Answering tips", ar: "Strategies and question types." },
     chunks: [
       { title: "Skimming and scanning", body: String.raw`**Skimming**: read quickly to get the gist (title, first/last sentences).
 

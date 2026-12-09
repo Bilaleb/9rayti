@@ -9,6 +9,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Équations et inéquations", ar: "المعادلات والمتراجحات", dar: "Équations et inéquations" },
     summary: { fr: "Résoudre équations et inéquations du premier et second degré.", ar: "حل المعادلات والمتراجحات من الدرجة الأولى والثانية.", dar: "Résoudre équations et inéquations du premier et second degré." },
     minutes: 8,
+    module: "Algèbre",
+    fiche: { fr: "- Équations du 1er degré : Une équation du premier degré : ax + b = 0, avec a ≠ 0. Solution : x = -b/a. Pour une inéquation ax + b > 0, on divise par a en gardant le sens si a>0, en in…\n- Équations du 2nd degré : ax² + bx + c = 0. Discriminant Δ = b² - 4ac. Si Δ>0 : deux racines ; Δ=0 : une racine double ; Δ<0 : pas de racine réelle.\n- Inéquations : Pour résoudre ax² + bx + c > 0, on étudie le signe du trinôme selon Δ et le coefficient a.", ar: "Résoudre équations et inéquations du premier et second degré." },
     chunks: [
       {
         title: "Équations du 1er degré",
@@ -72,6 +74,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Dénombrement", ar: "التعداد", dar: "Dénombrement" },
     summary: { fr: "Principes de comptage, arrangements et combinaisons.", ar: "مبادئ العد، الترتيبات والتوافيق.", dar: "Principes de comptage, arrangements et combinaisons." },
     minutes: 8,
+    module: "Algèbre",
+    fiche: { fr: "- Principe additif et multiplicatif : Si deux tâches indépendantes ont m et n façons, le total est m×n (multiplicatif) ou m+n (additif selon les cas).\n- Arrangements : Nombre d'arrangements de p éléments parmi n : A_n^p = n!/(n-p)!.\n- Combinaisons : Combinaisons : C_n^p = n!/(p!(n-p)!).", ar: "Principes de comptage, arrangements et combinaisons." },
     chunks: [
       {
         title: "Principe additif et multiplicatif",
@@ -130,6 +134,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Analyse : limites, dérivation, suites, intégrales", ar: "التحليل: النهايات، الاشتقاق، المتتاليات، التكامل", dar: "Analyse : limites, dérivation, suites, intégrales" },
     summary: { fr: "Limites, continuité, dérivation, suites, log, exp, éq. diff., intégrales.", ar: "النهايات، الاتصال، الاشتقاق، المتتاليات، اللوغاريتم، الأسية، المعادلات التفاضلية، التكامل.", dar: "Limites, continuité, dérivation, suites, log, exp, éq. diff., intégrales." },
     minutes: 8,
+    module: "Algèbre",
+    fiche: { fr: "- Limites et continuité : lim_{x→a} f(x) = L si f(x) approche L. Continuité en a si f(a) définie et limite = f(a).\n- Dérivation : f'(x) = lim (f(x+h)-f(x))/h. Règles : (uv)'=u'v+uv', (u/v)'=(u'v-uv')/v².\n- Suites numériques : Suite u_n. Convergence si limite finie. Suite arithmétique/geometric.\n- Fonctions log et exp : ln'(x)=1/x, exp'(x)=exp(x). ln(xy)=ln x+ln y.\n- Équations différentielles : y' + ay = b. Solution générale : y = y_h + y_p.\n- Calcul intégral : ∫ f(x) dx = F(x)+C. Aire = ∫_a^b f(x) dx.", ar: "Limites, continuité, dérivation, suites, log, exp, éq. diff., intégrales." },
     chunks: [
       {
         title: "Limites et continuité",
@@ -230,6 +236,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Algèbre : complexes, espaces vectoriels, structures", ar: "الجبر: الأعداد العقدية، الفضاءات المتجهية، البنيات", dar: "Algèbre : complexes, espaces vectoriels, structures" },
     summary: { fr: "Nombres complexes, produit scalaire/vectoriel, espaces vectoriels, structures algébriques.", ar: "الأعداد العقدية، الجداء السلمي والمتجهي، الفضاءات المتجهية، البنيات الجبرية.", dar: "Nombres complexes, produit scalaire/vectoriel, espaces vectoriels, structures algébriques." },
     minutes: 8,
+    module: "Géométrie",
+    fiche: { fr: "- Nombres complexes : z = a+ib, module |z|=√(a²+b²), argument arg z. Forme exponentielle z=re^{iθ}.\n- Produit scalaire et vectoriel : Dans l'espace, u·v = |u||v|cos θ. u∧v est perpendiculaire aux deux.\n- Espaces vectoriels : Un espace vectoriel a addition et multiplication par scalaire vérifiant 8 axiomes.\n- Structures algébriques : Groupe : ensemble avec loi associative, neutre, inverse. Anneau, corps.\n- Arithmétique dans Z : Divisibilité, PGCD, PPCM, théorème de Bézout, congruences.", ar: "Nombres complexes, produit scalaire/vectoriel, espaces vectoriels, structures algébriques." },
     chunks: [
       {
         title: "Nombres complexes",
@@ -316,6 +324,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Probabilités et variables aléatoires", ar: "الاحتمالات والمتغيرات العشوائية", dar: "Probabilités et variables aléatoires" },
     summary: { fr: "Calcul des probabilités, variables aléatoires, lois.", ar: "حساب الاحتمالات، المتغيرات العشوائية، القوانين.", dar: "Calcul des probabilités, variables aléatoires, lois." },
     minutes: 8,
+    module: "Probabilités & Statistiques",
+    fiche: { fr: "- Probabilités : P(A∪B)=P(A)+P(B)-P(A∩B). Indépendance : P(A∩B)=P(A)P(B).\n- Variables aléatoires : Espérance E(X)=Σ x_i p_i. Variance V(X)=E(X²)-E(X)².\n- Lois usuelles : Loi binomiale B(n,p) : P(X=k)=C(n,k)p^k(1-p)^{n-k}.", ar: "Calcul des probabilités, variables aléatoires, lois." },
     chunks: [
       {
         title: "Probabilités",
@@ -374,6 +384,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Électricité avancée : RL, RLC, oscillations forcées, modulation", ar: "الكهرباء المتقدمة: RL, RLC، التذبذبات القسرية، تضمين الوسع", dar: "Électricité avancée : RL, RLC, oscillations forcées, modulation" },
     summary: { fr: "Dipôle RL, oscillations libres/forcées RLC, modulation d'amplitude.", ar: "ثنائي القطب RL، التذبذبات الحرة/القسرية RLC، تضمين الوسع.", dar: "Dipôle RL, oscillations libres/forcées RLC, modulation d'amplitude." },
     minutes: 8,
+    module: "Électricité",
+    fiche: { fr: "- Dipôle RL : u_R + u_L = E. Constante de temps τ = L/R. i(t) = (E/R)(1 - e^{-t/τ}).\n- Oscillations libres RLC : Équation : L q'' + R q' + q/C = 0. Pseudo-période dépend de R.\n- Oscillations forcées : En régime sinusoïdal, amplitude dépend de la fréquence d'excitation. Résonance quand ω=ω0.\n- Modulation d'amplitude : s(t) = (A+a(t)) cos(ω_p t). Bande passante = 2 f_max.", ar: "Dipôle RL, oscillations libres/forcées RLC, modulation d'amplitude." },
     chunks: [
       {
         title: "Dipôle RL",
@@ -446,6 +458,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Mécanique : Newton, mouvements, énergie", ar: "الميكانيك: نيوتن، الحركات، الطاقة", dar: "Mécanique : Newton, mouvements, énergie" },
     summary: { fr: "Lois de Newton, chute, mouvements plans, satellites, rotation, oscillants, énergie.", ar: "قوانين نيوتن، السقوط، الحركات المستوية، الأقمار، الدوران، المتذبذبات، الطاقة.", dar: "Lois de Newton, chute, mouvements plans, satellites, rotation, oscillants, énergie." },
     minutes: 8,
+    module: "Mécanique",
+    fiche: { fr: "- Lois de Newton : ΣF = m a. Principe d'inertie, action-réaction.\n- Chute verticale : Avec frottement : m dv/dt = mg - kv. Vitesse limite v_lim = mg/k.\n- Mouvements plans : Projectile : x=v0 cosθ t, y=v0 sinθ t - ½ g t². Particule chargée dans E ou B.\n- Satellites et planètes : Loi de gravitation : F = G m M / r². Orbite circulaire : v = √(GM/r).\n- Rotation d'un solide : ΣM = J dω/dt. Énergie cinétique de rotation Ec = ½ J ω².\n- Aspects énergétiques : Théorème de l'énergie cinétique : ΔEc = Σ W(F). Énergie mécanique conservée si forces conservatrices.", ar: "Lois de Newton, chute, mouvements plans, satellites, rotation, oscillants, énergie." },
     chunks: [
       {
         title: "Lois de Newton",
@@ -546,6 +560,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Chimie : cinétique, équilibres, piles, électrolyse, organique", ar: "الكيمياء: الحركية، التوازنات، الأعمدة، التحليل الكهربائي، العضوية", dar: "Chimie : cinétique, équilibres, piles, électrolyse, organique" },
     summary: { fr: "Cinétique chimique, équilibres, acides-bases, piles, électrolyse, chimie organique.", ar: "الحركية الكيميائية، التوازنات، الأحماض والقواعد، الأعمدة، التحليل الكهربائي، الكيمياء العضوية.", dar: "Cinétique chimique, équilibres, acides-bases, piles, électrolyse, chimie organique." },
     minutes: 8,
+    module: "Électricité",
+    fiche: { fr: "- Cinétique chimique : Vitesse de réaction v = (1/ν_i) d[C_i]/dt. Temps de demi-réaction.\n- Équilibres chimiques : K = [produits]^ν/[réactifs]^ν. Si Q<K, réaction vers produits.\n- Acides et bases : pH = -log[H3O+]. Dosage acido-basique : équivalence quand n_acide = n_base.\n- Piles et électrolyse : Pile : transformation spontanée produit de l'énergie électrique. Électrolyse : forcée.\n- Chimie organique : Estérification : acide + alcool ⇌ ester + eau. Hydrolyse inverse.", ar: "Cinétique chimique, équilibres, acides-bases, piles, électrolyse, chimie organique." },
     chunks: [
       {
         title: "Cinétique chimique",
@@ -632,6 +648,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "SVT 1ère année : reproduction, hérédité, écologie", ar: "علوم الحياة والأرض 1: التوالد، الوراثة، البيئة", dar: "SVT 1ère année : reproduction, hérédité, écologie" },
     summary: { fr: "Reproduction humaine, hérédité humaine, environnement et écologie.", ar: "التوالد عند الإنسان، الوراثة البشرية، البيئة وعلم البيئة.", dar: "Reproduction humaine, hérédité humaine, environnement et écologie." },
     minutes: 8,
+    module: "Génétique",
+    fiche: { fr: "- Reproduction humaine : Gamétogenèse, fécondation, développement embryonnaire, cycle hormonal.\n- Hérédité humaine : Lois de Mendel : ségrégation et indépendance. Groupes sanguins ABO.\n- Environnement et écologie : Écosystème, chaînes alimentaires, cycles de la matière, pollution.", ar: "Reproduction humaine, hérédité humaine, environnement et écologie." },
     chunks: [
       {
         title: "Reproduction humaine",
@@ -690,6 +708,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "SVT 2ème année : génétique, immunologie, géologie", ar: "علوم الحياة والأرض 2: الوراثة، المناعة، الجيولوجيا", dar: "SVT 2ème année : génétique, immunologie, géologie" },
     summary: { fr: "Consommation matière organique, info génétique, génétique humaine, populations, immunologie, géologie.", ar: "استهلاك المادة العضوية، الخبر الوراثي، الوراثة البشرية، وراثة الساكنة، المناعة، الجيولوجيا.", dar: "Consommation matière organique, info génétique, génétique humaine, populations, immunologie, géologie." },
     minutes: 8,
+    module: "Génétique",
+    fiche: { fr: "- Consommation de matière organique : Respiration cellulaire : C6H12O6 + 6O2 → 6CO2 + 6H2O + ATP. Fermentation.\n- Information génétique : ADN, transcription, traduction, code génétique, mutations.\n- Génétique humaine : Méiose, gamètes, aberrations chromosomiques, maladies génétiques.\n- Variation et populations : Sélection naturelle, dérive génétique, équilibre de Hardy-Weinberg.\n- Immunologie : Réponse immunitaire, anticorps, vaccins, allergies, VIH.\n- Géologie : Tectonique des plaques, chaînes de montagnes, métamorphisme.", ar: "Consommation matière organique, info génétique, génétique humaine, populations, immunologie, géologie." },
     chunks: [
       {
         title: "Consommation de matière organique",
@@ -790,6 +810,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "الوضع البشري: الشخص", ar: "الوضع البشري: الشخص", dar: "الوضع البشري: الشخص" },
     summary: { fr: "مجزوءة الوضع البشري: الشخص.", ar: "مجزوءة الوضع البشري: الشخص.", dar: "مجزوءة الوضع البشري: الشخص." },
     minutes: 8,
+    module: "Notions (المفاهيم)",
+    fiche: { fr: "مجزوءة الوضع البشري: الشخص.", ar: "- 概念 الشخص : الشخص هو كائن عاقل، حر، مسؤول، يمتلك وعيا وذاكرة، ويتميز بالكرامة.\n- الوعي والهوية : الوعي (لوك) أساس الهوية الشخصية؛ الذاكرة تربط present بالماضي.\n- الكرامة : الكرامة قيمة مطلقة (كانت)؛ الإنسان غاية في ذاته." },
     chunks: [
       {
         title: "概念 الشخص",
@@ -848,6 +870,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "الوضع البشري: الغير", ar: "الوضع البشري: الغير", dar: "الوضع البشري: الغير" },
     summary: { fr: "مجزوءة الوضع البشري: الغير.", ar: "مجزوءة الوضع البشري: الغير.", dar: "مجزوءة الوضع البشري: الغير." },
     minutes: 8,
+    module: "Notions (المفاهيم)",
+    fiche: { fr: "مجزوءة الوضع البشري: الغير.", ar: "- الغير ومشكلة المعرفة : مشكلة الغير: كيف أعرف أن الآخر واعٍ؟ (سوليبسية، تماثل).\n- الاعتراف : هيغل: الوعي الذاتي يحتاج إلى اعتراف الغير.\n- الحب والصداقة : الحب (أرسطو) صداقة أو رغبة؛ Levinas: مسؤولية لا نهائية أمام الغير." },
     chunks: [
       {
         title: "الغير ومشكلة المعرفة",
@@ -906,6 +930,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "الوضع البشري: التاريخ", ar: "الوضع البشري: التاريخ", dar: "الوضع البشري: التاريخ" },
     summary: { fr: "مجزوءة الوضع البشري: التاريخ.", ar: "مجزوءة الوضع البشري: التاريخ.", dar: "مجزوءة الوضع البشري: التاريخ." },
     minutes: 8,
+    module: "Notions (المفاهيم)",
+    fiche: { fr: "مجزوءة الوضع البشري: التاريخ.", ar: "- طبيعة التاريخ : التاريخ: سلسلة أحداث إنسانية في الزمن. هل هو تقدم أم دورة؟\n- الحرية والضرورة : هل التاريخ محدد (ماركس) أم حر (سارت)?\n- ذاكرة ونسيان : الذاكرة جوهر التاريخ؛ النسيان شرط للحياة (نيتشه)." },
     chunks: [
       {
         title: "طبيعة التاريخ",
@@ -964,6 +990,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "المعرفة: مسألة علمية في العلوم الإنسانية", ar: "المعرفة: مسألة علمية في العلوم الإنسانية", dar: "المعرفة: مسألة علمية في العلوم الإنسانية" },
     summary: { fr: "مجزوءة المعرفة: العلمية في العلوم الإنسانية.", ar: "مجزوءة المعرفة: العلمية في العلوم الإنسانية.", dar: "مجزوءة المعرفة: العلمية في العلوم الإنسانية." },
     minutes: 8,
+    module: "Notions (المفاهيم)",
+    fiche: { fr: "مجزوءة المعرفة: العلمية في العلوم الإنسانية.", ar: "- طبيعة العلوم الإنسانية : هل يمكن تطبيق المنهج التجريبي على الإنسان؟ (ديلتا، فيكو).\n- الفهم والتفسير : Dilthey: Naturwissenschaften vs Geisteswissenschaften (شرح vs فهم).\n- الذات والموضوع : مشكلة الموضوعية في العلوم الإنسانية: الملاحظ-الملاحظ." },
     chunks: [
       {
         title: "طبيعة العلوم الإنسانية",
@@ -1022,6 +1050,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "السياسة: العنف", ar: "السياسة: العنف", dar: "السياسة: العنف" },
     summary: { fr: "مجزوءة السياسة: العنف.", ar: "مجزوءة السياسة: العنف.", dar: "مجزوءة السياسة: العنف." },
     minutes: 8,
+    module: "Notions (المفاهيم)",
+    fiche: { fr: "مجزوءة السياسة: العنف.", ar: "- طبيعة العنف : العنف: إكراه بدني/معنوي. هل هو طبيعي (هوبز) أم اجتماعي؟\n- العنف والسلطة : Arendt: violence ≠ power; power arises from collective action.\n- العنف والقانون : العنف المشروع (ويبر) = سلطة. عنف الدولة." },
     chunks: [
       {
         title: "طبيعة العنف",
@@ -1080,6 +1110,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "الأخلاق: السعادة", ar: "الأخلاق: السعادة", dar: "الأخلاق: السعادة" },
     summary: { fr: "مجزوءة الأخلاق: السعادة.", ar: "مجزوءة الأخلاق: السعادة.", dar: "مجزوءة الأخلاق: السعادة." },
     minutes: 8,
+    module: "Notions (المفاهيم)",
+    fiche: { fr: "مجزوءة الأخلاق: السعادة.", ar: "-  개념 السعادة : السعادة: غاية أخلاقية. أرسطو: εὐδαιμονία = فضيلة + عقل.\n- اللذة والسعادة : اللذة (هيدونيسم) vs السعادة (eudaimonia).\n- السعادة والآخرين : السعادة (Spinoza) فرح + قوة الفعل. التضامن." },
     chunks: [
       {
         title: " 개념 السعادة",
@@ -1138,6 +1170,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Les œuvres au programme", ar: "المؤلفات المقررة", dar: "Les œuvres au programme" },
     summary: { fr: "La Boîte à Merveilles, Antigone, Le Dernier Jour d'un Condamné.", ar: "علبة العجائب، أنتيغون، آخر يوم لمحكوم عليه بالإعدام.", dar: "La Boîte à Merveilles, Antigone, Le Dernier Jour d'un Condamné." },
     minutes: 8,
+    module: "Littérature",
+    fiche: { fr: "- La Boîte à Merveilles : Ahmed Sefrioui : récit autobiographique de l'enfance à Fès.\n- Antigone : Jean Anouilh : tragédie moderne sur le conflit entre loi humaine et loi divine.\n- Le Dernier Jour d'un Condamné : Victor Hugo : plaidoyer contre la peine de mort.", ar: "La Boîte à Merveilles, Antigone, Le Dernier Jour d'un Condamné." },
     chunks: [
       {
         title: "La Boîte à Merveilles",
@@ -1196,6 +1230,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "اللغة العربية: النصوص والبلاغة", ar: "اللغة العربية: النصوص والبلاغة", dar: "اللغة العربية: النصوص والبلاغة" },
     summary: { fr: "أنواع الخطاب، قضايا معاصرة، مفاهيم، قيم.", ar: "أنواع الخطاب، قضايا معاصرة، مفاهيم، قيم.", dar: "أنواع الخطاب، قضايا معاصرة، مفاهيم، قيم." },
     minutes: 8,
+    module: "البلاغة",
+    fiche: { fr: "أنواع الخطاب، قضايا معاصرة، مفاهيم، قيم.", ar: "- أنواع الخطاب : الخطاب الإشهاري، الصحفي، السياسي: أهداف ومميزات.\n- علوم اللغة : التمييز، العدد، الأمر والنهي، الاستفهام، التمني، المصادر، النسبة، الاستعارة، الطباق.\n- التعبير والإنشاء : تحليل صورة، توسيع فكرة، ربط الأفكار، مقارنة واستنتاج." },
     chunks: [
       {
         title: "أنواع الخطاب",
@@ -1254,6 +1290,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "اللغة العربية وآدابها: الشعر والنثر", ar: "اللغة العربية وآدابها: الشعر والنثر", dar: "اللغة العربية وآدابها: الشعر والنثر" },
     summary: { fr: "الشعر الحديث، النثر الحديث، المسرح، المناهج النقدية، المؤلفات.", ar: "الشعر الحديث، النثر الحديث، المسرح، المناهج النقدية، المؤلفات.", dar: "الشعر الحديث، النثر الحديث، المسرح، المناهج النقدية، المؤلفات." },
     minutes: 8,
+    module: "الأدب",
+    fiche: { fr: "الشعر الحديث، النثر الحديث، المسرح، المناهج النقدية، المؤلفات.", ar: "- الشعر الحديث : إحياء النموذج، سؤال الذات، تكسير البنية، تجديد الرؤيا.\n- النثر والمسرح : القصة، المسرحية: بنية، شخصيات، صراع.\n- المناهج النقدية : المنهج الاجتماعي، البنيوي." },
     chunks: [
       {
         title: "الشعر الحديث",
@@ -1312,6 +1350,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "التاريخ والجغرافيا: 1ère année", ar: "التاريخ والجغرافيا: 1ère année", dar: "التاريخ والجغرافيا: 1ère année" },
     summary: { fr: "التحولات في القرن 19، الإمبريالية، الحماية، الجغرافيا: التنمية، المجال المغربي.", ar: "التحولات في القرن 19، الإمبريالية، الحماية، الجغرافيا: التنمية، المجال المغربي.", dar: "التحولات في القرن 19، الإمبريالية، الحماية، الجغرافيا: التنمية، المجال المغربي." },
     minutes: 8,
+    module: "Maroc (المغرب)",
+    fiche: { fr: "التحولات في القرن 19، الإمبريالية، الحماية، الجغرافيا: التنمية، المجال المغربي.", ar: "- التاريخ: 19e siècle : التحولات الاقتصادية والمالية والاجتماعية والفكرية في العالم خلال القرن 19.\n- الحماية بالمغرب : نظام الحماية، الاستغلال الاستعماري، نضال الاستقلال.\n- الجغرافيا: التنمية : مفهوم التنمية، التقسيمات الكبرى، المجال المغربي." },
     chunks: [
       {
         title: "التاريخ: 19e siècle",
@@ -1370,6 +1410,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "التاريخ والجغرافيا: 2ème année", ar: "التاريخ والجغرافيا: 2ème année", dar: "التاريخ والجغرافيا: 2ème année" },
     summary: { fr: "العالم غداة WWI، WWII، الحرب الباردة، تصفية الاستعمار، العولمة.", ar: "العالم غداة WWI، WWII، الحرب الباردة، تصفية الاستعمار، العولمة.", dar: "العالم غداة WWI، WWII، الحرب الباردة، تصفية الاستعمار، العولمة." },
     minutes: 8,
+    module: "Géographie (الجغرافيا)",
+    fiche: { fr: "العالم غداة WWI، WWII، الحرب الباردة، تصفية الاستعمار، العولمة.", ar: "- التاريخ: 20e siècle : WWII، نظام القطبية الثنائية، تصفية الاستعمار، النظام العالمي الجديد.\n- القضية الفلسطينية : سقط الإمبراطورية العثمانية، توغل الاستعمار، القضية الفلسطينية.\n- الجغرافيا: العولمة : العولمة، تفاوت النمو، التحديات السكانية والبيئية." },
     chunks: [
       {
         title: "التاريخ: 20e siècle",
@@ -1428,6 +1470,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "English: reading, grammar, writing", ar: "English: reading, grammar, writing", dar: "English: reading, grammar, writing" },
     summary: { fr: "10 thematic units, grammar and writing.", ar: "10 thematic units, grammar and writing.", dar: "10 thematic units, grammar and writing." },
     minutes: 8,
+    module: "Grammar",
+    fiche: { fr: "- Reading : Skimming, scanning, comprehension questions, vocabulary in context.\n- Grammar : Tenses, modals, passive voice, conditionals, relative clauses.\n- Writing : Essays, emails, reports, reviews. Linking words and coherence.", ar: "10 thematic units, grammar and writing." },
     chunks: [
       {
         title: "Reading",
@@ -1486,6 +1530,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "English 2bac: advanced reading and writing", ar: "English 2bac: advanced reading and writing", dar: "English 2bac: advanced reading and writing" },
     summary: { fr: "Deeper reading comprehension and extended essay writing.", ar: "Deeper reading comprehension and extended essay writing.", dar: "Deeper reading comprehension and extended essay writing." },
     minutes: 8,
+    module: "Grammar",
+    fiche: { fr: "- Advanced reading : Inferential comprehension, author's purpose, tone, critical reading.\n- Advanced grammar : Reported speech, conditionals, phrasal verbs, collocations.\n- Extended writing : Argumentative essays, reports, book/film reviews with evidence.", ar: "Deeper reading comprehension and extended essay writing." },
     chunks: [
       {
         title: "Advanced reading",
@@ -1544,6 +1590,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Économie 1ère année", ar: "الاقتصاد: السنة الأولى", dar: "Économie 1ère année" },
     summary: { fr: "Concepts économiques de base.", ar: "المفاهيم الاقتصادية الأساسية.", dar: "Concepts économiques de base." },
     minutes: 8,
+    module: "Microéconomie",
+    fiche: { fr: "- Concepts de base : Marché, circuit économique, comptabilité nationale.\n- Offre et demande : Équilibre du marché, élasticité.", ar: "Concepts économiques de base." },
     chunks: [
       {
         title: "Concepts de base",
@@ -1588,6 +1636,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Économie générale et statistiques", ar: "الاقتصاد العام والإحصاء", dar: "Économie générale et statistiques" },
     summary: { fr: "Intervention de l'État, échanges extérieurs, développement, mondialisation, statistiques.", ar: "تدخل الدولة، المبادلات الخارجية، التنمية، العولمة، الإحصاء.", dar: "Intervention de l'État, échanges extérieurs, développement, mondialisation, statistiques." },
     minutes: 8,
+    module: "Statistiques",
+    fiche: { fr: "- Intervention de l'État : Inflation, chômage, politique fiscale et monétaire.\n- Échanges extérieurs : Commerce extérieur, balance des paiements, taux de change.\n- Développement et mondialisation : Sous-développement, intégration économique, blocs économiques.\n- Statistiques : Séries à deux variables, régression linéaire, indices.", ar: "Intervention de l'État, échanges extérieurs, développement, mondialisation, statistiques." },
     chunks: [
       {
         title: "Intervention de l'État",
@@ -1660,6 +1710,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "EOAE : organisation et gestion de l'entreprise", ar: "الاقتصاد والتنظيم الإداري للمقاولات", dar: "EOAE : organisation et gestion de l'entreprise" },
     summary: { fr: "Approvisionnement, production, commercial, financier, stratégie, GRH.", ar: "التموين، الإنتاج، التجاري، المالي، الاستراتيجية، تدبير الموارد البشرية.", dar: "Approvisionnement, production, commercial, financier, stratégie, GRH." },
     minutes: 8,
+    module: "Macroéconomie",
+    fiche: { fr: "- Approvisionnement et production : Gestion des stocks, chaîne de production, productivité.\n- Fonction commerciale et marketing : Étude de marché, segmentation, mix marketing.\n- Fonction financière : Financement, investissement, rentabilité.\n- Stratégie et croissance : Stratégies de croissance, diversification, fusion.\n- GRH : Recrutement, formation, motivation, évaluation.", ar: "Approvisionnement, production, commercial, financier, stratégie, GRH." },
     chunks: [
       {
         title: "Approvisionnement et production",
@@ -1746,6 +1798,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Comptabilité et mathématiques financières", ar: "المحاسبة والرياضيات المالية", dar: "Comptabilité et mathématiques financières" },
     summary: { fr: "Travaux de fin d'exercice, analyse comptable, mathématiques financières.", ar: "أشغال نهاية الدورة، التحليل المحاسبي، الرياضيات المالية.", dar: "Travaux de fin d'exercice, analyse comptable, mathématiques financières." },
     minutes: 8,
+    module: "Microéconomie",
+    fiche: { fr: "- Travaux de fin d'exercice : Amortissements, provisions, régularisation charges/produits.\n- Analyse comptable : Tableau de financement, analyse financière du bilan.\n- Mathématiques financières : Intérêts simples/composés, annuités, amortissement.", ar: "Travaux de fin d'exercice, analyse comptable, mathématiques financières." },
     chunks: [
       {
         title: "Travaux de fin d'exercice",
@@ -1804,6 +1858,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Droit : sources, organisation judiciaire, droit commercial et travail", ar: "القانون: المصادر، التنظيم القضائي، التجاري، الشغل", dar: "Droit : sources, organisation judiciaire, droit commercial et travail" },
     summary: { fr: "Sources du droit, organisation judiciaire, droit commercial, droit du travail.", ar: "مصادر القانون، التنظيم القضائي، القانون التجاري، قانون الشغل.", dar: "Sources du droit, organisation judiciaire, droit commercial, droit du travail." },
     minutes: 8,
+    module: "Microéconomie",
+    fiche: { fr: "- Sources du droit : Constitution, lois, règlements, jurisprudence, coutume.\n- Organisation judiciaire : Tribunaux, cours d'appel, Cour de cassation.\n- Droit commercial : Commerçant, fonds de commerce, sociétés.\n- Droit du travail : Contrat de travail, salaire, licenciement, syndicats.", ar: "Sources du droit, organisation judiciaire, droit commercial, droit du travail." },
     chunks: [
       {
         title: "Sources du droit",
@@ -1876,6 +1932,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Gestion financière et marketing", ar: "التسيير المالي والتسويق", dar: "Gestion financière et marketing" },
     summary: { fr: "Financement, investissement, marketing, stratégie.", ar: "التمويل، الاستثمار، التسويق، الاستراتيجية.", dar: "Financement, investissement, marketing, stratégie." },
     minutes: 8,
+    module: "Finance",
+    fiche: { fr: "- Financement : Sources de financement, coût du capital, levier financier.\n- Investissement : Critères VAN, TRI, délai de récupération.\n- Marketing : Segmentation, ciblage, positionnement, mix.", ar: "Financement, investissement, marketing, stratégie." },
     chunks: [
       {
         title: "Financement",
@@ -1934,6 +1992,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Comptabilité avancée", ar: "المحاسبة المتقدمة", dar: "Comptabilité avancée" },
     summary: { fr: "Analyse financière, tableaux de bord, contrôle de gestion.", ar: "التحليل المالي، لوحات القيادة، مراقبة التدبير.", dar: "Analyse financière, tableaux de bord, contrôle de gestion." },
     minutes: 8,
+    module: "Comptabilité",
+    fiche: { fr: "- Analyse financière : Ratios de liquidité, rentabilité, solvabilité.\n- Tableaux de bord : Indicateurs de performance, KPI, suivi budgétaire.\n- Contrôle de gestion : Écarts, coûts standard, responsabilité.", ar: "Analyse financière, tableaux de bord, contrôle de gestion." },
     chunks: [
       {
         title: "Analyse financière",
@@ -1992,6 +2052,8 @@ export const LESSONS_COMPLETE: Lesson[] = [
     title: { fr: "Limites et dérivation (1ère année)", ar: "النهايات والاشتقاق (السنة الأولى)", dar: "Limites w dérivation" },
     summary: { fr: "Limites, continuité et dérivation.", ar: "النهايات، الاتصال والاشتقاق.", dar: "Limites, continuité w dérivation." },
     minutes: 6,
+    module: "Analyse",
+    fiche: { fr: "- Limites : Limite en un point et à l'infini. Formes indéterminées. Limites de référence.\n- Dérivation : Nombre dérivé, fonction dérivée, règles de dérivation. Tangente.", ar: "Limites, continuité w dérivation." },
     chunks: [
       {
         title: "Limites",

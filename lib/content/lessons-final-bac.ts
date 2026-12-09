@@ -9,6 +9,8 @@ export const LESSONS_FINAL_BAC: Lesson[] = [
     title: { fr: "الأخلاق", ar: "الأخلاق", dar: "الأخلاق" },
     summary: { fr: "الواجب، السعادة والفضيلة.", ar: "الواجب، السعادة والفضيلة.", dar: "الواجب، السعادة والفضيلة." },
     minutes: 6,
+    module: "Notions (المفاهيم)",
+    fiche: { fr: "الواجب، السعادة والفضيلة.", ar: "- الواجب الأخلاقي : كانت: الواجب هو الفعل المُنجز **احترامًا للقانون الأخلاقي**، بمعزل عن الميول.\n- السعادة والفضيلة : بالنسبة إلى أرسطو، السعادة (eudaimonia) هي نشاط النفس وفق الفضيلة.\n- النفعية : بنتام/ميل: الفعل صالح إذا عظّم **سعادة أكبر عدد**." },
     chunks: [
       {
         title: "الواجب الأخلاقي",
@@ -81,6 +83,8 @@ export const LESSONS_FINAL_BAC: Lesson[] = [
     title: { fr: "La décolonisation", ar: "إنهاء الاستعمار", dar: "La décolonisation" },
     summary: { fr: "Indépendances, guerres de libération et Tiers-Monde.", ar: "الاستقلال، حروب التحرير والعالم الثالث.", dar: "Indépendances, guerres de libération et Tiers-Monde." },
     minutes: 6,
+    module: "Histoire (التاريخ)",
+    fiche: { fr: "Indépendances, guerres de libération et Tiers-Monde.", ar: "- Les chemins de l'indépendance : Après 1945, les empires coloniaux s'effondrent.\n- Le Tiers-Monde : Le **Tiers-Monde** = pays nouvellement indépendants, non alignés, en développement.\n- Néocolonialisme : Le **néocolonialisme**: domination économique et culturelle sans occupation militaire (multinationales, dette, aide conditionnée)." },
     chunks: [
       {
         title: "Les chemins de l'indépendance",
@@ -151,6 +155,8 @@ Défis: pauvreté, analphabétisme, dépendance économique (néocolonialisme).`
     title: { fr: "الأدب العربي: النص والمعنى", ar: "الأدب العربي: النص والمعنى", dar: "الأدب العربي: النص والمعنى" },
     summary: { fr: "تحليل نص أدبي عربي.", ar: "تحليل نص أدبي عربي.", dar: "Analyse d'un texte littéraire arabe." },
     minutes: 5,
+    module: "الأدب",
+    fiche: { fr: "تحليل نص أدبي عربي.", ar: "- قراءة النص : **القراءة** = فهم المعنى (literal + implicite).\n- الصور والأساليب : **التشبيه**: ربط بـ « كأن/مثل/ك ».\n- القيمة (الدلالة) : **القيمة**: ما يضيفه النص (ästhetique, idéologique, humain)." },
     chunks: [
       {
         title: "قراءة النص",
@@ -225,6 +231,8 @@ Défis: pauvreté, analphabétisme, dépendance économique (néocolonialisme).`
     title: { fr: "Essay Writing", ar: "Essay Writing", dar: "Essay Writing" },
     summary: { fr: "Structure, linking words, thesis.", ar: "Structure, linking words, thesis.", dar: "Structure, linking words, thesis." },
     minutes: 5,
+    module: "Writing",
+    fiche: { fr: "- Structure of an essay : An essay has 3 parts:\n- Linking words : - Addition: furthermore, moreover, in addition.\n- Common mistakes : - No thesis → vague essay.", ar: "Structure, linking words, thesis." },
     chunks: [
       {
         title: "Structure of an essay",
@@ -302,6 +310,8 @@ Défis: pauvreté, analphabétisme, dépendance économique (néocolonialisme).`
     title: { fr: "Géologie interne: montagnes et plaques", ar: "الجيولوجيا الداخلية: الجبال والصفائح", dar: "Géologie interne: montagnes et plaques" },
     summary: { fr: "Tectonique des plaques, orogenèse.", ar: "تكتونيك الصفائح، تكون الجبال.", dar: "Tectonique des plaques, orogenèse." },
     minutes: 6,
+    module: "Géologie",
+    fiche: { fr: "- Tectonique des plaques : La lithosphère est découpée en plaques qui se déplacent sur l'asthénosphère.\n- Orogenèse : La **collision** de plaques continentales forme des chaînes de montagnes (Himalaya, Atlas).\n- Séismes et volcans : Les séismes se concentrent aux frontières de plaques.", ar: "Tectonique des plaques, orogenèse." },
     chunks: [
       {
         title: "Tectonique des plaques",
@@ -375,6 +385,8 @@ Volcans: magmatisme aux zones de subduction et dorsales.
     title: { fr: "Cinématique du point", ar: "الحركية (кинематика)", dar: "Cinématique du point" },
     summary: { fr: "Position, vitesse, accélération.", ar: "الموضع، السرعة، التسارع.", dar: "Position, vitesse, accélération." },
     minutes: 5,
+    module: "Mécanique",
+    fiche: { fr: "- Position et trajectoire : Un point matériel est repéré par son vecteur position $\\vec{OM}(t)$.\n- Vitesse : Vitesse moyenne: $\\vec{v}_m = \\dfrac{\\Delta \\vec{OM}}{\\Delta t}$.\n- Accélération : Accélération: $\\vec{a} = \\dfrac{d\\vec{v}}{dt} = \\dfrac{d^2\\vec{OM}}{dt^2}$.", ar: "Position, vitesse, accélération." },
     chunks: [
       {
         title: "Position et trajectoire",
@@ -447,6 +459,8 @@ Mouvement circulaire uniforme: accélération centripète $a = v^2/R$.`,
     title: { fr: "Logarithme et exponentielle", ar: "اللوغاريتم والأسّي", dar: "Logarithme et exponentielle" },
     summary: { fr: "Fonctions ln et exp, équations.", ar: "دوال ln و exp، المعادلات.", dar: "Fonctions ln et exp, équations." },
     minutes: 5,
+    module: "Algèbre",
+    fiche: { fr: "- Fonction logarithme népérien : $\\ln$ est définie sur $]0, +\\infty[$, strictement croissante.\n- Fonction exponentielle : $\\exp(x)=e^x$ est définie sur $\\mathbb{R}$, strictement positive.\n- Équations et inéquations : $e^x = a \\iff x = \\ln a$ (pour $a>0$).", ar: "Fonctions ln et exp, équations." },
     chunks: [
       {
         title: "Fonction logarithme népérien",
@@ -519,6 +533,8 @@ Inéquation: comme $\ln$ croissante, $\ln x < a \iff x < e^a$.`,
     title: { fr: "L'oral de français", ar: "العرض الشفوي للفرنسية", dar: "L'oral de français" },
     summary: { fr: "Préparation et passage de l'oral.", ar: "التحضير والعرض الشفوي.", dar: "Préparation et passage de l'oral." },
     minutes: 5,
+    module: "Expression écrite et orale",
+    fiche: { fr: "- Préparation : L'oral: lecture d'un texte + explication + entretien.\n- Le passage : Lire à voix haute avec intonation et pauses.\n- Critères d'évaluation : - Prononciation et intonation.", ar: "Préparation et passage de l'oral." },
     chunks: [
       {
         title: "Préparation",

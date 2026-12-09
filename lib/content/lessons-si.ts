@@ -9,6 +9,8 @@ export const LESSONS_SI: Lesson[] = [
     title: { fr: "Sciences de l'Ingénieur 2ème Bac", ar: "علوم المهندس 2ème Bac", dar: "SI 2bac" },
     summary: { fr: "Analyse et conception de systèmes, automatique, mécanique, électronique.", ar: "تحليل وتصميم الأنظمة، الأتمتة، الميكانيك، الإلكترونيات.", dar: "SI 2bac" },
     minutes: 7,
+    module: "Sciences de l'Ingénieur",
+    fiche: { fr: "- Analyse fonctionnelle : Cahier des charges, diagramme pieuvre, fonctions principales/contraintes.\n- Automatique : Boucle ouverte/fermée, régulation PID, capteurs, actionneurs.\n- Mécanique : Transmission de puissance, engrenages, poulies, arbres, roulements.\n- Électronique : Amplificateurs, filtres, convertisseurs, microcontrôleurs.", ar: "SI 2bac" },
     chunks: [
       {
         title: "Analyse fonctionnelle",

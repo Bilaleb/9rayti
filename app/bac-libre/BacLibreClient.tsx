@@ -18,7 +18,7 @@ function LessonList({
   signedIn: boolean;
   limit?: number;
 }) {
-  const { state } = useApp();
+  const { state, t } = useApp();
   const all = ALL_LESSONS.filter(
     (l) => l.subject === subject && l.levels.some((lv) => levels.includes(lv))
   );
@@ -54,7 +54,7 @@ function LessonList({
           href={signedIn ? `/lessons?subject=${subject}` : "/login"}
           className="block text-end text-[11px] font-bold text-orange"
         >
-          Voir les {all.length} leçons
+          {t("bacLibre.seeAllLessons").replace("{n}", String(all.length))}
         </Link>
       )}
     </div>
@@ -62,7 +62,7 @@ function LessonList({
 }
 
 export default function BacLibreClient() {
-  const { state, saveProfile } = useApp();
+  const { state, saveProfile, t } = useApp();
   const profile = state.profile;
   const signedIn = Boolean(profile);
 
@@ -79,17 +79,16 @@ export default function BacLibreClient() {
           <GraduationCap className="h-3.5 w-3.5 text-orange" /> Bac Libre · باك حر
         </span>
         <h1 className="mt-3 text-2xl font-extrabold leading-tight">
-          Réussis ton Bac Libre scientifique
+          {t("bacLibre.heroTitle")}
         </h1>
         <p className="mt-1 text-sm text-slate-300">
-          Parcours PC, SVT et Sciences Maths. Régional en 2ème Bac, sauf
-          Histoire-Géographie en 1ère Bac. National en 2ème Bac.
+          {t("bacLibre.heroSub")}
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {profile ? (
             <>
               <Link href="/lessons" className="inline-flex items-center gap-2 rounded-xl bg-orange px-4 py-2.5 text-sm font-bold text-white">
-                Continuer mes révisions <ArrowRight className="h-4 w-4" />
+                {t("bacLibre.continue")} <ArrowRight className="h-4 w-4" />
               </Link>
               <button
                 onClick={toggleBacLibre}
@@ -97,16 +96,16 @@ export default function BacLibreClient() {
                   profile.bacLibre ? "bg-emerald-500 text-white" : "bg-white/10 text-white"
                 }`}
               >
-                {profile.bacLibre ? "Mode Bac Libre actif ✓" : "Activer le mode Bac Libre"}
+                {profile.bacLibre ? t("bacLibre.active") : t("bacLibre.activate")}
               </button>
             </>
           ) : (
             <>
               <Link href="/login" className="inline-flex items-center gap-2 rounded-xl bg-orange px-4 py-2.5 text-sm font-bold text-white">
-                Créer un compte gratuit <ArrowRight className="h-4 w-4" />
+                {t("more.signup")} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="/login" className="rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white">
-                Se connecter
+                {t("more.signin")}
               </Link>
             </>
           )}
@@ -116,10 +115,10 @@ export default function BacLibreClient() {
       <section className="grid gap-3 sm:grid-cols-2">
         <div className="card p-4">
           <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-orange-dark">
-            <Landmark className="h-4 w-4" /> Examen Régional
+            <Landmark className="h-4 w-4" /> {t("bacLibre.regionalExam")}
           </p>
           <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-            Matières de 2ème Bac + Histoire-Géographie de 1ère Bac.
+            {t("bacLibre.regionalSub")}
           </p>
           <ul className="mt-2 space-y-1.5 text-[12px] text-navy dark:text-slate-100">
             <li>• Français (2ème Bac)</li>
@@ -131,10 +130,10 @@ export default function BacLibreClient() {
         </div>
         <div className="card p-4">
           <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-orange-dark">
-            <Timer className="h-4 w-4" /> Examen National
+            <Timer className="h-4 w-4" /> {t("bacLibre.nationalExam")}
           </p>
           <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-            Toutes les matières de 2ème Bac.
+            {t("bacLibre.nationalSub")}
           </p>
           <ul className="mt-2 space-y-1.5 text-[12px] text-navy dark:text-slate-100">
             <li>• Mathématiques</li>
@@ -152,10 +151,10 @@ export default function BacLibreClient() {
 
       <section className="card p-4">
         <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          <BookOpen className="h-4 w-4 text-orange" /> Aperçu gratuit
+          <BookOpen className="h-4 w-4 text-orange" /> {t("bacLibre.preview")}
         </p>
         <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-          Quelques leçons pour voir le contenu. Crée un compte pour tout lire.
+          {t("bacLibre.previewSub")}
         </p>
         <div className="mt-3 space-y-4">
           <div>
@@ -179,11 +178,10 @@ export default function BacLibreClient() {
 
       <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/40">
         <p className="flex items-center gap-1.5 text-sm font-bold text-emerald-900 dark:text-emerald-200">
-          <CheckCircle2 className="h-4 w-4" /> Inclus dans le mode Bac Libre
+          <CheckCircle2 className="h-4 w-4" /> {t("bacLibre.includedTitle")}
         </p>
         <p className="mt-1 text-xs text-emerald-800 dark:text-emerald-300">
-          Leçons, quiz, flashcards, fiches de révision et statistiques adaptés à
-          ton parcours. Active le mode depuis cette page ou depuis ton profil.
+          {t("bacLibre.includedSub")}
         </p>
       </section>
     </div>
@@ -191,7 +189,7 @@ export default function BacLibreClient() {
 }
 
 function CoefficientsSection() {
-  const { state } = useApp();
+  const { state, t } = useApp();
   const [track, setTrack] = useState(state.profile?.track ?? "pc");
   const tc = TRACK_COEFFICIENTS.find((t) => t.track === track) ?? TRACK_COEFFICIENTS[0];
 
@@ -199,8 +197,8 @@ function CoefficientsSection() {
     <table className="w-full text-[12px]">
       <thead>
         <tr className="border-b border-slate-200 dark:border-slate-700">
-          <th className="py-1.5 text-start font-bold text-slate-500">Matière</th>
-          <th className="py-1.5 text-end font-bold text-slate-500">Coeff.</th>
+          <th className="py-1.5 text-start font-bold text-slate-500">{t("bacLibre.subject")}</th>
+          <th className="py-1.5 text-end font-bold text-slate-500">{t("bacLibre.coeff")}</th>
         </tr>
       </thead>
       <tbody>
@@ -220,7 +218,7 @@ function CoefficientsSection() {
   return (
     <section className="card p-4">
       <p className="mb-2 text-xs font-bold uppercase tracking-wide text-orange-dark">
-        Coefficients par filière
+        {t("bacLibre.coeffTitle")}
       </p>
       <div className="mb-3 flex flex-wrap gap-1.5">
         {TRACK_COEFFICIENTS.map((t) => (
@@ -239,27 +237,27 @@ function CoefficientsSection() {
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <p className="mb-1 text-[11px] font-bold text-slate-500">Régional</p>
+          <p className="mb-1 text-[11px] font-bold text-slate-500">{t("lessons.regional")}</p>
           {renderRows(tc.regional)}
         </div>
         <div>
-          <p className="mb-1 text-[11px] font-bold text-slate-500">National</p>
+          <p className="mb-1 text-[11px] font-bold text-slate-500">{t("lessons.national")}</p>
           {renderRows(tc.national)}
         </div>
       </div>
       <p className="mt-2 text-[10px] text-slate-400">
-        Source : BO 5486 (2006), arrêté 2385.06 — candidats libres. Vérifie ta convocation.
+        {t("bacLibre.coeffSource")}
       </p>
     </section>
   );
 }
 
 function ProvinceSection() {
-  const { state } = useApp();
+  const { state, t } = useApp();
   return (
     <section className="card p-4">
       <p className="mb-1 text-xs font-bold uppercase tracking-wide text-orange-dark">
-        Option arabe ou française (BIOF) selon la province
+        {t("bacLibre.provinceTitle")}
       </p>
       <p className="text-[11px] text-slate-500 dark:text-slate-400">
         {state.lang === "ar" ? PROVINCE_NOTE.summary.ar : PROVINCE_NOTE.summary.fr}
