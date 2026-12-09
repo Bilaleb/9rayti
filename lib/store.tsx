@@ -11,6 +11,9 @@ import {
 import type { AppState, Lang, Level, Profile, Track } from "./types";
 import { translate } from "./i18n";
 import { localDayKey as todayKey } from "./utils";
+import { getSupabase } from "./supabase";
+import { loadCloudState, saveCloudState } from "./cloudSync";
+import { mergeStates } from "./stateMerge";
 
 const STORAGE_KEY = "9rayti:state:v1";
 const PENDING_KEY = "9rayti:sync-pending";
@@ -35,30 +38,6 @@ function loadStoredState(): AppState | null {
   } catch {
     return null;
   }
-}
-
-function mergeStates(current: AppState, incoming: AppState): AppState {
-  const quiz = { ...current.quiz };
-  for (const [slug, result] of Object.entries(incoming.quiz ?? {})) {
-    const previous = quiz[slug];
-    if (!previous || result.score / result.total > previous.score / previous.total) {
-      quiz[slug] = result;
-    }
-  }
-  const exams = { ...current.exams };
-  for (const [id, score] of Object.entries(incoming.exams ?? {})) {
-    exams[id] = Math.max(exams[id] ?? 0, score);
-  }
-  return {
-    ...current,
-    profile: current.profile ?? incoming.profile,
-    completed: Array.from(new Set([...(current.completed ?? []), ...(incoming.completed ?? [])])),
-    quiz,
-    exams,
-    streakCount: Math.max(current.streakCount, incoming.streakCount),
-    lastLessonDate: current.lastLessonDate ?? incoming.lastLessonDate,
-    lastVisit: current.lastVisit ?? incoming.lastVisit,
-  };
 }
 
 type Store = {
@@ -87,6 +66,7 @@ function yesterdayKey() {
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AppState>(DEFAULT_STATE);
   const [ready, setReady] = useState(false);
+  const [cloudReady, setCloudReady] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
 
   useEffect(() => {
@@ -118,6 +98,51 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [state, ready]);
 
+  // Pull account progress once the local state is ready. The save effect waits
+  // for this pull, so local guest progress is never overwritten by the cloud.
+  useEffect(() => {
+    if (!ready) return;
+    let active = true;
+
+    const pull = async () => {
+      const cloud = await loadCloudState();
+      if (!active) return;
+      if (cloud) setState((current) => mergeStates(current, cloud));
+      setCloudReady(true);
+    };
+    void pull();
+
+    const client = getSupabase();
+    if (!client) {
+      setCloudReady(true);
+      return;
+    }
+    const { data: sub } = client.auth.onAuthStateChange((event, session) => {
+      if (event !== "SIGNED_IN" || !session) return;
+      setCloudReady(false);
+      void loadCloudState().then((cloud) => {
+        if (!active) return;
+        if (cloud) setState((current) => mergeStates(current, cloud));
+        setCloudReady(true);
+      });
+    });
+
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+    };
+  }, [ready]);
+
+  // Save progress to the account after a short pause. If the device is
+  // offline, saveCloudState returns false and the pending marker stays set.
+  useEffect(() => {
+    if (!ready || !cloudReady) return;
+    const timer = setTimeout(() => {
+      void saveCloudState(state);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [state, ready, cloudReady]);
+
   useEffect(() => {
     setIsOnline(navigator.onLine);
 
@@ -128,7 +153,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setIsOnline(true);
       try {
         const stored = loadStoredState();
-        if (stored) setState((current) => mergeStates(current, stored));
+        setState((current) => {
+          const merged = stored ? mergeStates(current, stored) : current;
+          // Push the queued offline progress to the account after reconnecting.
+          void saveCloudState(merged);
+          return merged;
+        });
         localStorage.removeItem(PENDING_KEY);
       } catch {
         /* ignore */

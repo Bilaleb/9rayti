@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { LogIn, LogOut, Mail, ShieldCheck } from "lucide-react";
 import { useApp } from "@/lib/store";
+import { getSupabase } from "@/lib/supabase";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -25,20 +26,8 @@ export default function AuthPanel() {
   );
 
   useEffect(() => {
-    if (!SUPABASE_URL || !SUPABASE_ANON) return;
-    let client: SupabaseClient;
-    try {
-      if (!/^https?:\/\//i.test(SUPABASE_URL)) throw new Error("bad url");
-      client = createClient(SUPABASE_URL, SUPABASE_ANON, {
-        auth: {
-          // Use implicit flow so OAuth redirects return tokens in the URL hash,
-          // which the client detects automatically (no separate callback route).
-          flowType: "implicit",
-          detectSessionInUrl: true,
-          persistSession: true,
-        },
-      });
-    } catch {
+    const client = getSupabase();
+    if (!client) {
       setAuthUnavailable(true);
       return;
     }
