@@ -1219,7 +1219,9 @@ export const LESSONS_COMPLETE: Lesson[] = [
     module: "Littérature",
     fiche: { fr: String.raw`- La Boîte à Merveilles : Ahmed Sefrioui : récit autobiographique de l'enfance à Fès.
 - Antigone : Jean Anouilh : tragédie moderne sur le conflit entre loi humaine et loi divine.
-- Le Dernier Jour d'un Condamné : Victor Hugo : plaidoyer contre la peine de mort.`, ar: String.raw`La Boîte à Merveilles, Antigone, Le Dernier Jour d'un Condamné.` },
+- Le Dernier Jour d'un Condamné : Victor Hugo : plaidoyer contre la peine de mort.`, ar: String.raw`- علبة العجائب: أحمد سفريوي: سرد سيرة ذاتية عن الطفولة في فاس.
+- أنتيغون: جان أنوي: مأساة حديثة حول الصراع بين القانون البشري والقانون الإلهي.
+- آخر يوم لمحكوم عليه بالإعدام: فيكتور هوغو: مرافعة ضد عقوبة الإعدام.` },
     chunks: [
       {
         title: "La Boîte à Merveilles",

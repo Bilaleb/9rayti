@@ -13,7 +13,10 @@ export const LESSONS_SI: Lesson[] = [
     fiche: { fr: String.raw`- Analyse fonctionnelle : Cahier des charges, diagramme pieuvre, fonctions principales/contraintes.
 - Automatique : Boucle ouverte/fermée, régulation PID, capteurs, actionneurs.
 - Mécanique : Transmission de puissance, engrenages, poulies, arbres, roulements.
-- Électronique : Amplificateurs, filtres, convertisseurs, microcontrôleurs.`, ar: String.raw`SI 2bac` },
+- Électronique : Amplificateurs, filtres, convertisseurs, microcontrôleurs.`, ar: String.raw`- التحليل الوظيفي: دفتر التحملات، مخطط الأخطبوط، الوظائف الرئيسية/القيود.
+- الأتمتة: حلقة مفتوحة/مغلقة، تنظيم PID، مستشعرات، مشغلات.
+- الميكانيك: نقل القدرة، تروس، بكرات، محاور، محامل.
+- الإلكترونيات: مكبرات، مرشحات، محولات، متحكمات دقيقة.` },
     chunks: [
       {
         title: "Analyse fonctionnelle",

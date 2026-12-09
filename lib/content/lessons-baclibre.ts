@@ -13,7 +13,10 @@ export const LESSONS_BACLIBRE: Lesson[] = [
     fiche: { fr: String.raw`- Candide (Voltaire) : Conte philosophique satirique. Optimisme de Pangloss. Critique de la société…
 - Il était une fois un vieux couple heureux (Khaïr-Eddine) : Roman marocain. Vieillesse, amour…
 - Le Père Goriot (Balzac) : Réalisme. Paris, société, ambition, sacrifice paternel. Vautrin…
-- Langue et production écrite : Figures de style, focalisation, registres, champs lexicaux, texte…`, ar: String.raw`Bac Libre œuvres` },
+- Langue et production écrite : Figures de style, focalisation, registres, champs lexicaux, texte…`, ar: String.raw`- كانديد (فولتير): حكاية فلسفية ساخرة. تفاؤل بانغلوس. نقد المجتمع والحرب.
+- كان يا ما كان زوجان عجوزان سعيدان (خير الدين): رواية مغربية. الشيخوخة، الحب، الذاكرة.
+- الأب غوريو (بالزاك): واقعية. باريس، المجتمع، الطموح، تضحية الأب.
+- لغة وإنتاج كتابي: صور أسلوبية، بؤرة سردية، سجلات، حقول معجمية.` },
     chunks: [
       {
         title: "Candide (Voltaire)",
@@ -85,7 +88,8 @@ export const LESSONS_BACLIBRE: Lesson[] = [
     minutes: 5,
     module: "Littérature",
     fiche: { fr: String.raw`- Stratégies de traduction : Traduction littérale, adaptation, équivalence. Vocabulaire…
-- Termes scientifiques : Exemples : dérivée = اشتقاق، force = قوة، cellule = خلية، mole = مول.`, ar: String.raw`Bac Libre : traduction` },
+- Termes scientifiques : Exemples : dérivée = اشتقاق، force = قوة، cellule = خلية، mole = مول.`, ar: String.raw`- استراتيجيات الترجمة: ترجمة حرفية، تكييف، معادلة. مفردات.
+- مصطلحات علمية: مشتقة = dérivée، قوة = force، خلية = cellule، مول = mole.` },
     chunks: [
       {
         title: "Stratégies de traduction",

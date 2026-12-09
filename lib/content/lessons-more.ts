@@ -95,7 +95,8 @@ export const LESSONS_MORE: Lesson[] = [
     minutes: 6,
     module: "Littérature",
     fiche: { fr: String.raw`- Le classicisme
-- Le romantisme`, ar: String.raw`Mouvements et auteurs.` },
+- Le romantisme`, ar: String.raw`- الكلاسيكية: XVIIe: النظام، العقل، القواعد. كورني، راسين، موليير.
+- الرومانسية: XIXe: العاطفة، الطبيعة، الأنا. هوغو، لامارتين، ميسيه.` },
     chunks: [
       { title: "Le classicisme", body: String.raw`XVIIe siècle : ordre, raison, règles (bienséance, vraisemblance).\n\nAuteurs : Corneille, Racine, Molière.\n\n**Thèmes** : le devoir, la passion, le pouvoir.`, checkpoint: { q: "Le classicisme privilégie : ", options: ["L'émotion brute", "La raison et l'ordre", "La nature", "Le surnaturel"], answer: 1, explain: "Raison et ordre sont au cœur du classicisme." } },
       { title: "Le romantisme", body: String.raw`XIXe siècle : émotion, nature, moi.\n\nAuteurs : Hugo, Lamartine, Musset.\n\n**Thèmes** : la liberté, le sublime, la mélancolie.`, checkpoint: { q: "Le romantisme met en avant : ", options: ["La raison", "L'émotion et la nature", "La science", "La règle"], answer: 1, explain: "Émotion et nature." } },
