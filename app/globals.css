@@ -125,3 +125,9 @@ html.dark { color-scheme: dark; }
 .fade-up {
   animation: fadeUp 0.28s ease-out both;
 }
+
+@media print {
+  nav, .bottom-nav, header, button { display: none !important; }
+  body { background: white !important; color: black !important; }
+  .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+}

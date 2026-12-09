@@ -6,6 +6,8 @@ import { useSearchParams } from "next/navigation";
 import { CheckCircle2, ChevronRight, Clock } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { SUBJECTS, lessonsFor, pickFor } from "@/lib/content";
+import { TRACKS } from "@/lib/i18n";
+import { coefficientForSubject, coefficientsForTrack, EXAM_SPLIT } from "@/lib/content/curriculum";
 import { cn } from "@/lib/utils";
 
 function LessonsContent() {
@@ -23,12 +25,40 @@ function LessonsContent() {
   const withLessons = SUBJECTS.filter((s) => all.some((l) => l.subject === s.id));
   const lessons = all.filter((l) => filter === "all" || l.subject === filter);
 
+  const profile = state.profile;
+  const level = profile?.level ?? "2bac";
+  const track = profile?.track ?? "pc";
+  const examType = level === "1bac" ? "regional" : "national";
+  const selectedSubject = filter !== "all" ? (filter as any) : null;
+  const coeff = selectedSubject
+    ? coefficientForSubject(track, selectedSubject, level)
+    : undefined;
+
   return (
     <div className="fade-up space-y-4">
       <header>
         <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">{t("lessons.title")}</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">{t("lessons.sub")}</p>
       </header>
+
+      <div className="card flex flex-wrap items-center gap-2 p-3 text-xs font-bold text-navy dark:text-slate-100">
+        <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1">
+          {level === "1bac" ? "Régional" : "National"}
+        </span>
+        <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1">
+          {TRACKS.find((tr) => tr.id === track)?.label[state.lang] ?? track}
+        </span>
+        {selectedSubject && coeff !== undefined && (
+          <span className="rounded-full bg-orange-soft dark:bg-orange-950/40 px-2.5 py-1 text-orange-dark">
+            Coeff. {coeff}
+          </span>
+        )}
+        <span className="text-[10.5px] font-normal text-slate-500 dark:text-slate-400">
+          {examType === "regional"
+            ? EXAM_SPLIT.regional[state.lang === "ar" ? "ar" : "fr"]
+            : EXAM_SPLIT.national[state.lang === "ar" ? "ar" : "fr"]}
+        </span>
+      </div>
 
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
         <button

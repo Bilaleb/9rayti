@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { ArrowRight, BookOpen, CheckCircle2, GraduationCap, Landmark, Timer } from "lucide-react";
 import { ALL_LESSONS, pickFor, SUBJECTS } from "@/lib/content";
+import { TRACK_COEFFICIENTS, PROVINCE_NOTE } from "@/lib/content/curriculum";
 import { useApp } from "@/lib/store";
 
 function LessonList({
@@ -144,6 +146,10 @@ export default function BacLibreClient() {
         </div>
       </section>
 
+      <CoefficientsSection />
+
+      <ProvinceSection />
+
       <section className="card p-4">
         <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
           <BookOpen className="h-4 w-4 text-orange" /> Aperçu gratuit
@@ -181,5 +187,90 @@ export default function BacLibreClient() {
         </p>
       </section>
     </div>
+  );
+}
+
+function CoefficientsSection() {
+  const { state } = useApp();
+  const [track, setTrack] = useState(state.profile?.track ?? "pc");
+  const tc = TRACK_COEFFICIENTS.find((t) => t.track === track) ?? TRACK_COEFFICIENTS[0];
+
+  const renderRows = (rows: typeof tc.regional) => (
+    <table className="w-full text-[12px]">
+      <thead>
+        <tr className="border-b border-slate-200 dark:border-slate-700">
+          <th className="py-1.5 text-start font-bold text-slate-500">Matière</th>
+          <th className="py-1.5 text-end font-bold text-slate-500">Coeff.</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r, i) => (
+          <tr key={i} className="border-b border-slate-100 dark:border-slate-800">
+            <td className="py-1.5 text-navy dark:text-slate-100">
+              {state.lang === "ar" ? r.label.ar : r.label.fr}
+              {r.note && <span className="ms-1 text-[10px] text-slate-400">({r.note})</span>}
+            </td>
+            <td className="py-1.5 text-end font-bold text-orange">{r.coeff}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+
+  return (
+    <section className="card p-4">
+      <p className="mb-2 text-xs font-bold uppercase tracking-wide text-orange-dark">
+        Coefficients par filière
+      </p>
+      <div className="mb-3 flex flex-wrap gap-1.5">
+        {TRACK_COEFFICIENTS.map((t) => (
+          <button
+            key={t.track}
+            onClick={() => setTrack(t.track)}
+            className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+              track === t.track
+                ? "border-navy bg-navy text-white"
+                : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
+            }`}
+          >
+            {state.lang === "ar" ? t.label.ar : t.label.fr}
+          </button>
+        ))}
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div>
+          <p className="mb-1 text-[11px] font-bold text-slate-500">Régional</p>
+          {renderRows(tc.regional)}
+        </div>
+        <div>
+          <p className="mb-1 text-[11px] font-bold text-slate-500">National</p>
+          {renderRows(tc.national)}
+        </div>
+      </div>
+      <p className="mt-2 text-[10px] text-slate-400">
+        Source : BO 5486 (2006), arrêté 2385.06 — candidats libres. Vérifie ta convocation.
+      </p>
+    </section>
+  );
+}
+
+function ProvinceSection() {
+  const { state } = useApp();
+  return (
+    <section className="card p-4">
+      <p className="mb-1 text-xs font-bold uppercase tracking-wide text-orange-dark">
+        Option arabe ou française (BIOF) selon la province
+      </p>
+      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+        {state.lang === "ar" ? PROVINCE_NOTE.summary.ar : PROVINCE_NOTE.summary.fr}
+      </p>
+      <p className="mt-2 text-[10px] text-slate-400">
+        Données mises à jour le {PROVINCE_NOTE.updated}. Source officielle :{" "}
+        <a href={PROVINCE_NOTE.source} target="_blank" rel="noopener noreferrer" className="text-orange underline">
+          portail de candidature MEN
+        </a>
+        . Les données sont indicatives ; vérifie sur le portail avant de confirmer ton inscription.
+      </p>
+    </section>
   );
 }

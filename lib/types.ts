@@ -49,6 +49,10 @@ export type Lesson = {
   minutes: number;
   chunks: Chunk[];
   extra: Question[];
+  /** Thematic module / unit name (official Bac module structure). */
+  module?: string;
+  /** Structured summary sheet (Fiche de synthèse) content. */
+  fiche?: Localized;
   /** Vidéos explicatives, une par chapitre de la leçon. */
   videos?: { title: Localized; url: string }[];
 };

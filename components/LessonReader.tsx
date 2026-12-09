@@ -9,6 +9,8 @@ import {
   BookmarkCheck,
   CheckCircle2,
   Clock,
+  FileText,
+  Printer,
   RotateCcw,
   XCircle,
 } from "lucide-react";
@@ -37,6 +39,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
   const [bookmarked, setBookmarked] = useState(false);
   const [note, setNoteText] = useState("");
   const [noteOpen, setNoteOpen] = useState(false);
+  const [fullView, setFullView] = useState(false);
   useEffect(() => {
     setBookmarked(isBookmarked(lesson.slug));
     setNoteText(getNote(lesson.slug));
@@ -73,6 +76,26 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
         </button>
       </div>
 
+      <div className="flex flex-wrap gap-2">
+        <button
+          onClick={() => setFullView((v) => !v)}
+          className="btn-ghost flex-1 text-xs"
+        >
+          <FileText className="h-3.5 w-3.5" />{" "}
+          {fullView ? "Mode étape par étape" : "Lecture complète"}
+        </button>
+        <button onClick={() => window.print()} className="btn-ghost text-xs">
+          <Printer className="h-3.5 w-3.5" /> Imprimer / PDF
+        </button>
+      </div>
+
+      <div className="rounded-xl border border-orange/20 bg-orange-soft/60 p-3 text-[11px] text-slate-600 dark:text-slate-300">
+        <Link href="/login" className="font-bold text-orange-dark">
+          Connecte-toi
+        </Link>{" "}
+        pour sauvegarder ta progression, tes favoris et tes points faibles.
+      </div>
+
       <div>
         <h1 className="text-xl font-extrabold leading-tight text-navy dark:text-slate-100">
           {pickFor(lesson.subject, lesson.title, state.lang)}
@@ -87,7 +110,50 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
         />
       </div>
 
-      {!isQuizStep ? (
+      {fullView ? (
+        <>
+          {lesson.chunks.map((c, i) => (
+            <article key={i} className="card p-4">
+              <p className="text-[11px] font-black uppercase tracking-wide text-orange">
+                {i + 1} / {lesson.chunks.length}
+              </p>
+              <h2 className="mb-2 mt-0.5 text-base font-extrabold text-navy dark:text-slate-100">
+                {c.title}
+              </h2>
+              <MathText>{c.body}</MathText>
+            </article>
+          ))}
+
+          <section className="card p-4" id="fiche">
+            <h2 className="mb-2 text-base font-extrabold text-navy dark:text-slate-100">
+              Fiche de synthèse
+            </h2>
+            <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
+              {pickFor(lesson.subject, lesson.summary, state.lang)}
+            </p>
+            {lesson.fiche && (
+              <MathText>{pickFor(lesson.subject, lesson.fiche, state.lang)}</MathText>
+            )}
+            <ul className="mt-2 list-disc space-y-1 ps-5 text-sm text-navy dark:text-slate-100">
+              {lesson.chunks.map((c, i) => (
+                <li key={i}>{c.title}</li>
+              ))}
+            </ul>
+          </section>
+
+          <div className="flex gap-2">
+            <button
+              onClick={() => {
+                setFullView(false);
+                setStep(lesson.chunks.length);
+              }}
+              className="btn-primary flex-1"
+            >
+              Passer au quiz →
+            </button>
+          </div>
+        </>
+      ) : !isQuizStep ? (
         <>
           <article className="card p-4">
             <p className="text-[11px] font-black uppercase tracking-wide text-orange">

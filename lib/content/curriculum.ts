@@ -1,0 +1,166 @@
+import type { SubjectId, Track } from "../types";
+
+export type ExamType = "regional" | "national";
+
+export type CoeffRow = {
+  subject: SubjectId | string;
+  label: { fr: string; ar: string };
+  coeff: number;
+  note?: string;
+};
+
+export type TrackCoefficients = {
+  track: Track;
+  label: { fr: string; ar: string };
+  regional: CoeffRow[];
+  national: CoeffRow[];
+};
+
+export const TRACK_COEFFICIENTS: TrackCoefficients[] = [
+  {
+    track: "pc",
+    label: { fr: "Sciences Physiques (PC)", ar: "علوم فيزيائية" },
+    regional: [
+      { subject: "ar", label: { fr: "Langue arabe", ar: "اللغة العربية" }, coeff: 2 },
+      { subject: "fr", label: { fr: "Français", ar: "الفرنسية" }, coeff: 4 },
+      { subject: "islamique", label: { fr: "Éducation islamique", ar: "التربية الإسلامية" }, coeff: 2 },
+      { subject: "histgeo", label: { fr: "Histoire-Géographie", ar: "التاريخ والجغرافيا" }, coeff: 2 },
+      { subject: "fr", label: { fr: "Traduction (candidats libres)", ar: "الترجمة" }, coeff: 2 },
+      { subject: "pc", label: { fr: "Éducation physique", ar: "التربية البدنية" }, coeff: 1, note: "Sous réserve de dispense" },
+    ],
+    national: [
+      { subject: "math", label: { fr: "Mathématiques", ar: "الرياضيات" }, coeff: 7 },
+      { subject: "pc", label: { fr: "Physique-Chimie", ar: "الفيزياء والكيمياء" }, coeff: 7 },
+      { subject: "svt", label: { fr: "SVT", ar: "علوم الحياة والأرض" }, coeff: 5 },
+      { subject: "philo", label: { fr: "Philosophie", ar: "الفلسفة" }, coeff: 2 },
+      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة étrangère الثانية" }, coeff: 2 },
+    ],
+  },
+  {
+    track: "sm",
+    label: { fr: "Sciences Maths (SM)", ar: "علوم رياضية" },
+    regional: [
+      { subject: "ar", label: { fr: "Langue arabe", ar: "اللغة العربية" }, coeff: 2 },
+      { subject: "fr", label: { fr: "Français", ar: "الفرنسية" }, coeff: 4 },
+      { subject: "islamique", label: { fr: "Éducation islamique", ar: "التربية الإسلامية" }, coeff: 2 },
+      { subject: "histgeo", label: { fr: "Histoire-Géographie", ar: "التاريخ والجغرافيا" }, coeff: 2 },
+      { subject: "fr", label: { fr: "Traduction (candidats libres)", ar: "الترجمة" }, coeff: 2 },
+      { subject: "pc", label: { fr: "Éducation physique", ar: "التربية البدنية" }, coeff: 1, note: "Sous réserve de dispense" },
+    ],
+    national: [
+      { subject: "math", label: { fr: "Mathématiques", ar: "الرياضيات" }, coeff: 9 },
+      { subject: "pc", label: { fr: "Physique-Chimie", ar: "الفيزياء والكيمياء" }, coeff: 7 },
+      { subject: "svt", label: { fr: "SVT", ar: "علوم الحياة والأرض" }, coeff: 3 },
+      { subject: "philo", label: { fr: "Philosophie", ar: "الفلسفة" }, coeff: 2 },
+      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة étrangère الثانية" }, coeff: 2 },
+    ],
+  },
+  {
+    track: "svt",
+    label: { fr: "SVT", ar: "علوم الحياة والأرض" },
+    regional: [
+      { subject: "ar", label: { fr: "Langue arabe", ar: "اللغة العربية" }, coeff: 2 },
+      { subject: "fr", label: { fr: "Français", ar: "الفرنسية" }, coeff: 4 },
+      { subject: "islamique", label: { fr: "Éducation islamique", ar: "التربية الإسلامية" }, coeff: 2 },
+      { subject: "histgeo", label: { fr: "Histoire-Géographie", ar: "التاريخ والجغرافيا" }, coeff: 2 },
+      { subject: "fr", label: { fr: "Traduction (candidats libres)", ar: "الترجمة" }, coeff: 2 },
+      { subject: "pc", label: { fr: "Éducation physique", ar: "التربية البدنية" }, coeff: 1, note: "Sous réserve de dispense" },
+    ],
+    national: [
+      { subject: "math", label: { fr: "Mathématiques", ar: "الرياضيات" }, coeff: 7 },
+      { subject: "svt", label: { fr: "SVT", ar: "علوم الحياة والأرض" }, coeff: 7 },
+      { subject: "pc", label: { fr: "Physique-Chimie", ar: "الفيزياء والكيمياء" }, coeff: 5 },
+      { subject: "philo", label: { fr: "Philosophie", ar: "الفلسفة" }, coeff: 2 },
+      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة étrangère الثانية" }, coeff: 2 },
+    ],
+  },
+  {
+    track: "eco",
+    label: { fr: "Économie & Gestion", ar: "علوم اقتصادية" },
+    regional: [
+      { subject: "ar", label: { fr: "Langue arabe", ar: "اللغة العربية" }, coeff: 2 },
+      { subject: "fr", label: { fr: "Français", ar: "الفرنسية" }, coeff: 3 },
+      { subject: "islamique", label: { fr: "Éducation islamique", ar: "التربية الإسلامية" }, coeff: 2 },
+      { subject: "histgeo", label: { fr: "Histoire-Géographie", ar: "التاريخ والجغرافيا" }, coeff: 3 },
+      { subject: "eco", label: { fr: "Droit", ar: "القانون" }, coeff: 1 },
+      { subject: "gestion", label: { fr: "Informatique de gestion", ar: "المعلوميات التدبيرية" }, coeff: 1 },
+      { subject: "pc", label: { fr: "Éducation physique", ar: "التربية البدنية" }, coeff: 1, note: "Sous réserve de dispense" },
+    ],
+    national: [
+      { subject: "eco", label: { fr: "Économie générale et statistique", ar: "الاقتصاد العام والإحصاء" }, coeff: 6 },
+      { subject: "math", label: { fr: "Mathématiques", ar: "الرياضيات" }, coeff: 4 },
+      { subject: "gestion", label: { fr: "Comptabilité", ar: "المحاسبة" }, coeff: 4 },
+      { subject: "gestion", label: { fr: "Organisation des entreprises", ar: "تنظيم المقاولات" }, coeff: 3 },
+      { subject: "philo", label: { fr: "Philosophie", ar: "الفلسفة" }, coeff: 2 },
+      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة étrangère الثانية" }, coeff: 2 },
+    ],
+  },
+  {
+    track: "lettres",
+    label: { fr: "Lettres & Sciences Humaines", ar: "الآداب والعلوم الإنسانية" },
+    regional: [
+      { subject: "fr", label: { fr: "Français", ar: "الفرنسية" }, coeff: 4 },
+      { subject: "math", label: { fr: "Mathématiques", ar: "الرياضيات" }, coeff: 1 },
+      { subject: "islamique", label: { fr: "Éducation islamique", ar: "التربية الإسلامية" }, coeff: 2 },
+      { subject: "pc", label: { fr: "Éducation physique", ar: "التربية البدنية" }, coeff: 1, note: "Sous réserve de dispense" },
+    ],
+    national: [
+      { subject: "ar", label: { fr: "Arabe et littérature", ar: "العربية والأدب" }, coeff: 4 },
+      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة étrangère الثانية" }, coeff: 4 },
+      { subject: "histgeo", label: { fr: "Histoire-Géographie", ar: "التاريخ والجغرافيا" }, coeff: 3 },
+      { subject: "philo", label: { fr: "Philosophie", ar: "الفلسفة" }, coeff: 3 },
+    ],
+  },
+];
+
+export function coefficientsForTrack(track: Track): TrackCoefficients | undefined {
+  return TRACK_COEFFICIENTS.find((t) => t.track === track);
+}
+
+export function coefficientForSubject(
+  track: Track,
+  subject: SubjectId,
+  level: "1bac" | "2bac"
+): number | undefined {
+  const tc = coefficientsForTrack(track);
+  if (!tc) return undefined;
+  const rows = level === "1bac" ? tc.regional : tc.national;
+  const row = rows.find((r) => r.subject === subject);
+  return row?.coeff;
+}
+
+export const PROVINCE_NOTE = {
+  updated: "14 novembre 2026",
+  source: "https://candidaturesbac.men.gov.ma/DemandeCandidature/Index",
+  summary: {
+    fr: "La disponibilité de l'option arabe ou française (BIOF) varie selon la province. Certaines provinces (ex. Oriental) n'offrent que l'option française (BIOF) pour les filières scientifiques. Vérifie toujours sur le portail officiel avant de confirmer ton inscription.",
+    ar: "يختلف توفر الخيار العربي أو الفرنسي (BIOF) حسب الإقليم. بعض الأقاليم (مثل الجهة الشرقية) تقدم فقط الخيار الفرنسي (BIOF) للمسالك العلمية. تحقق دائماً من البوابة الرسمية قبل تأكيد ترشيحك.",
+  },
+};
+
+export const EXAM_SPLIT = {
+  regional: {
+    fr: "Examen Régional (1ère Bac pour l'Histoire-Géographie, 2ème Bac pour les autres matières régionales)",
+    ar: "الامتحان الجهوي (الأولى باك للتاريخ والجغرافيا، الثانية باك لبقية المواد الجهوية)",
+  },
+  national: {
+    fr: "Examen National (2ème Bac)",
+    ar: "الامتحان الوطني (الثانية باك)",
+  },
+};
+
+// Thematic module names (official Bac module structure) used for grouping.
+export const SUBJECT_MODULES: Record<string, string[]> = {
+  islamique: [
+    "Madakhil (مداخل)",
+    "Sourate Youssef (سورة يوسف)",
+    "Sourate Yassine (سورة يس)",
+    "Maqasid & Charia (مقاصد الشريعة)",
+    "Ijtihad & Tajdid (الاجتهاد والتجديد)",
+  ],
+  philo: ["Majzou'at (المجزوءات)", "Notions (المفاهيم)", "Textes (النصوص)"],
+  histgeo: ["Histoire (التاريخ)", "Géographie (الجغرافيا)", "Maroc (المغرب)"],
+  math: ["Analyse", "Algèbre", "Géométrie", "Probabilités & Statistiques"],
+  pc: ["Mécanique", "Électricité", "Optique", "Chimie", "Nucléaire"],
+  svt: ["Génétique", "Géologie", "Écologie", "Physiologie"],
+};
