@@ -156,10 +156,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setState((current) => {
           const merged = stored ? mergeStates(current, stored) : current;
           // Push the queued offline progress to the account after reconnecting.
-          void saveCloudState(merged);
+          // Keep the pending marker until the account really accepts the save.
+          void saveCloudState(merged).then((ok) => {
+            if (ok) {
+              try {
+                localStorage.removeItem(PENDING_KEY);
+              } catch {
+                /* ignore */
+              }
+            }
+          });
           return merged;
         });
-        localStorage.removeItem(PENDING_KEY);
       } catch {
         /* ignore */
       }
