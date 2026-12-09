@@ -10,7 +10,8 @@ export const LESSONS_EXTRA_BAC: Lesson[] = [
     summary: { fr: "Primitives et calcul d'aires.", ar: "الأوليات وحساب المساحات.", dar: "Primitives et calcul d'aires." },
     minutes: 6,
     module: "Analyse",
-    fiche: { fr: "- Primitives\n- Aire sous la courbe", ar: "Primitives et calcul d'aires." },
+    fiche: { fr: String.raw`- Primitives
+- Aire sous la courbe`, ar: String.raw`Primitives et calcul d'aires.` },
     chunks: [
       { title: "Primitives", body: String.raw`Une primitive de $f$ est $F$ telle que $F'=f$.\n\nPrimitives usuelles :\n- $\\int x^n dx = \\frac{x^{n+1}}{n+1}$\n- $\\int \\frac{1}{x} dx = \\ln|x|$\n- $\\int e^x dx = e^x$`, checkpoint: { q: "Une primitive de $2x$ est :", options: ["$x^2$", "$2x^2$", "$x^2+5$", "$x$"], answer: 2, explain: "Dérivée de $x^2+5$ est $2x$." } },
       { title: "Aire sous la courbe", body: String.raw`L'aire entre $a$ et $b$ :\n\n$$\\int_a^b f(x)\\,dx = F(b)-F(a)$$\n\nSi $f\\ge0$, c'est l'aire géométrique.`, checkpoint: { q: "$\\int_0^1 x\\,dx$ vaut :", options: ["$0$", "$1/2$", "$1$", "$2$"], answer: 1, explain: "$[x^2/2]_0^1=1/2$." } },
@@ -30,7 +31,8 @@ export const LESSONS_EXTRA_BAC: Lesson[] = [
     summary: { fr: "Lois de probabilité et variables aléatoires.", ar: "قوانين الاحتمال والمتغيرات العشوائية.", dar: "Probabilités et variables aléatoires." },
     minutes: 6,
     module: "Probabilités & Statistiques",
-    fiche: { fr: "- Probabilité conditionnelle\n- Variable aléatoire", ar: "Probabilités et variables aléatoires." },
+    fiche: { fr: String.raw`- Probabilité conditionnelle
+- Variable aléatoire`, ar: String.raw`Probabilités et variables aléatoires.` },
     chunks: [
       { title: "Probabilité conditionnelle", body: String.raw`$P(A|B)=\\frac{P(A\\cap B)}{P(B)}$.\n\nDeux événements indépendants : $P(A\\cap B)=P(A)P(B)$.`, checkpoint: { q: "Si $P(A)=0.5$, $P(B)=0.4$, indépendants, $P(A\\cap B)=$", options: ["0.9", "0.2", "0.1", "0.5"], answer: 1, explain: "$0.5\\times0.4=0.2$." } },
       { title: "Variable aléatoire", body: String.raw`Espérance $E(X)=\\sum x_i p_i$.\n\nVariance $V(X)=E(X^2)-E(X)^2$.`, checkpoint: { q: "Pour $X\\in\\{0,1\\}$ avec $P(X=1)=0.3$, $E(X)=$", options: ["0.3", "0.7", "1", "0"], answer: 0, explain: "$0\\times0.7+1\\times0.3=0.3$." } },
@@ -50,7 +52,8 @@ export const LESSONS_EXTRA_BAC: Lesson[] = [
     summary: { fr: "Lois de Newton et mouvements.", ar: "قوانين نيوتن والحركة.", dar: "Lois de Newton et mouvements." },
     minutes: 6,
     module: "Mécanique",
-    fiche: { fr: "- Les 3 lois de Newton\n- Mouvement rectiligne", ar: "Lois de Newton et mouvements." },
+    fiche: { fr: String.raw`- Les 3 lois de Newton
+- Mouvement rectiligne`, ar: String.raw`Lois de Newton et mouvements.` },
     chunks: [
       { title: "Les 3 lois de Newton", body: String.raw`1. **Inertie** : un corps conserve son état.\n2. **PFD** : $\\sum \\vec F = m\\vec a$.\n3. **Action-réaction** : forces opposées.`, checkpoint: { q: "Le principe fondamental de la dynamique est :", options: ["$\\sum F=ma$", "$E=mc^2$", "$F=ma/2$", "$a=F/m^2$"], answer: 0, explain: "$\\sum \\vec F=m\\vec a$." } },
       { title: "Mouvement rectiligne", body: String.raw`Accélération constante : $x(t)=x_0+v_0 t+\\frac12 a t^2$.\n\nVitesse : $v(t)=v_0+a t$.`, checkpoint: { q: "Si $a=0$, le mouvement est :", options: ["Uniformément accéléré", "Uniforme", "Circular", "Oscillant"], answer: 1, explain: "Accélération nulle → vitesse constante." } },
@@ -70,7 +73,8 @@ export const LESSONS_EXTRA_BAC: Lesson[] = [
     summary: { fr: "pH, titrage et équilibre.", ar: "pH، المعايرة والتوازن.", dar: "pH, titrage et équilibre." },
     minutes: 6,
     module: "Chimie",
-    fiche: { fr: "- Le pH\n- Titrage", ar: "pH, titrage et équilibre." },
+    fiche: { fr: String.raw`- Le pH
+- Titrage`, ar: String.raw`pH, titrage et équilibre.` },
     chunks: [
       { title: "Le pH", body: String.raw`$\\mathrm{pH} = -\\log[\\mathrm{H_3O^+}]$.\n\n- pH < 7 : acide\n- pH = 7 : neutre\n- pH > 7 : basique`, checkpoint: { q: "Un pH de 3 correspond à :", options: ["Une base", "Un acide", "Neutre", "Impossible"], answer: 1, explain: "pH < 7 → acide." } },
       { title: "Titrage", body: String.raw`À l'équivalence : $n_{\\text{acide}} = n_{\\text{base}}$.\n\nPoint d'équivalence : changement brusque de pH.`, checkpoint: { q: "À l'équivalence d'un titrage acide-base :", options: ["pH=0", "pH=7 toujours", "Les quantités sont équivalentes", "La réaction s'arrête"], answer: 2, explain: "Quantités chimiquement équivalentes." } },
@@ -90,7 +94,8 @@ export const LESSONS_EXTRA_BAC: Lesson[] = [
     summary: { fr: "Fréquences alléliques et équilibre de Hardy-Weinberg.", ar: "تواتر الأليلات وتوازن هاردي-وينبرغ.", dar: "Fréquences alléliques et Hardy-Weinberg." },
     minutes: 6,
     module: "Génétique",
-    fiche: { fr: "- Fréquences alléliques\n- Hardy-Weinberg", ar: "Fréquences alléliques et Hardy-Weinberg." },
+    fiche: { fr: String.raw`- Fréquences alléliques
+- Hardy-Weinberg`, ar: String.raw`Fréquences alléliques et Hardy-Weinberg.` },
     chunks: [
       { title: "Fréquences alléliques", body: String.raw`Pour un gène à 2 allèles A et a :\n\n$p+q=1$ où $p=f(A)$, $q=f(a)$.\n\nGénotypes : $p^2 + 2pq + q^2 = 1$.`, checkpoint: { q: "Si $p=0.6$, alors $q=$", options: ["0.4", "0.6", "1.2", "0.36"], answer: 0, explain: "$q=1-p=0.4$." } },
       { title: "Hardy-Weinberg", body: String.raw`À l'équilibre, les fréquences restent constantes si :\n- pas de sélection\n- pas de mutation\n- pas de migration\n- population grande\n- accouplements aléatoires`, checkpoint: { q: "L'équilibre de Hardy-Weinberg suppose :", options: ["Sélection naturelle", "Population petite", "Absence de sélection", "Mutation fréquente"], answer: 2, explain: "Pas de sélection." } },
@@ -110,7 +115,8 @@ export const LESSONS_EXTRA_BAC: Lesson[] = [
     summary: { fr: "الدولة، العدالة والسلطة.", ar: "الدولة، العدالة والسلطة.", dar: "الدولة، العدالة والسلطة." },
     minutes: 6,
     module: "Notions (المفاهيم)",
-    fiche: { fr: "الدولة، العدالة والسلطة.", ar: "- الدولة\n- العدالة" },
+    fiche: { fr: String.raw`الدولة، العدالة والسلطة.`, ar: String.raw`- الدولة
+- العدالة` },
     chunks: [
       { title: "الدولة", body: String.raw`**الدولة** تملك احتكار **العنف (القوة) المشروع** (Weber).
 
@@ -138,7 +144,8 @@ export const LESSONS_EXTRA_BAC: Lesson[] = [
     summary: { fr: "النحو، الصرف والبلاغة.", ar: "النحو، الصرف والبلاغة.", dar: "النحو، الصرف والبلاغة." },
     minutes: 6,
     module: "البلاغة",
-    fiche: { fr: "النحو، الصرف والبلاغة.", ar: "- البلاغة\n- النقد الأدبي" },
+    fiche: { fr: String.raw`النحو، الصرف والبلاغة.`, ar: String.raw`- البلاغة
+- النقد الأدبي` },
     chunks: [
       { title: "البلاغة", body: String.raw`البلاغة هي إفهام المعنى على أكمل وجه.\n\nأركانها: المعنى، اللفظ، الموافقة.\n\n**الصور**: تشبيه، استعارة، كناية.`, checkpoint: { q: "البلاغة تعني:", options: ["الإعراب", "الإفهام على أكمل وجه", "التصريف", "الصرف"], answer: 1, explain: "إفهام المعنى على أكمل وجه." } },
       { title: "النقد الأدبي", body: String.raw`النقد: تقويم النص وتحليله.\n\n- مدرسة تقليدية\n- مدرسة حديثة\n\n**المقاييس**: الفكرة، الشكل، الأسلوب.`, checkpoint: { q: "النقد الأدبي يهتم ب:", options: ["الإملاء", "تقويم النص وتحليله", "الخط", "الصرف"], answer: 1, explain: "تقويم النص وتحليله." } },
@@ -158,7 +165,8 @@ export const LESSONS_EXTRA_BAC: Lesson[] = [
     summary: { fr: "Thèmes fréquents et expressions utiles.", ar: "المواضيع الشائعة والتعبيرات.", dar: "Thèmes fréquents et expressions utiles." },
     minutes: 5,
     module: "Reading",
-    fiche: { fr: "- Education\n- Environment", ar: "Thèmes fréquents et expressions utiles." },
+    fiche: { fr: String.raw`- Education
+- Environment`, ar: String.raw`Thèmes fréquents et expressions utiles.` },
     chunks: [
       { title: "Education", body: String.raw`**Key words**: compulsory, curriculum, literacy, dropout, scholarship.\n\n**Expressions**: *to pursue higher education*, *to bridge the gap*.`, checkpoint: { q: "A student who leaves school early is a:", options: ["graduate", "dropout", "scholar", "teacher"], answer: 1, explain: "dropout." } },
       { title: "Environment", body: String.raw`**Key words**: pollution, sustainable, renewable, biodiversity, carbon footprint.\n\n**Expressions**: *to tackle climate change*, *to raise awareness*.`, checkpoint: { q: "Energy from the sun is:", options: ["fossil", "renewable", "nuclear", "thermal"], answer: 1, explain: "renewable." } },
@@ -178,7 +186,8 @@ export const LESSONS_EXTRA_BAC: Lesson[] = [
     summary: { fr: "Accords, temps et règles d'orthographe.", ar: "التوافق، الأزمنة وقواعد الإملاء.", dar: "Accords, temps et règles d'orthographe." },
     minutes: 6,
     module: "Grammaire",
-    fiche: { fr: "- Les accords\n- Les temps", ar: "Accords, temps et règles d'orthographe." },
+    fiche: { fr: String.raw`- Les accords
+- Les temps`, ar: String.raw`Accords, temps et règles d'orthographe.` },
     chunks: [
       { title: "Les accords", body: String.raw`- Accord du participe passé avec l'auxiliaire avoir : COD placé avant.\n- Accord du sujet avec le verbe.\n\nExemple : *Les fleurs que j'ai cueillies*.`, checkpoint: { q: "« Les lettres que j'ai écrites » : accord ?", options: ["écrit", "écrite", "écrites", "écris"], answer: 2, explain: "COD 'lettres' placé avant → écrites." } },
       { title: "Les temps", body: String.raw`- Passé composé : action achevée.\n- Imparfait : description, habitude.\n- Plus-que-parfait : antériorité.\n\n**Concordance des temps** dans le discours indirect.`, checkpoint: { q: "Pour une description au passé, on utilise :", options: ["Le passé composé", "L'imparfait", "Le futur", "Le présent"], answer: 1, explain: "L'imparfait." } },
@@ -198,7 +207,8 @@ export const LESSONS_EXTRA_BAC: Lesson[] = [
     summary: { fr: "Territoire, population et développement.", ar: "التراب، السكان والتنمية.", dar: "Territoire, population et développement." },
     minutes: 6,
     module: "Maroc (المغرب)",
-    fiche: { fr: "Territoire, population et développement.", ar: "- Le territoire\n- Population et développement" },
+    fiche: { fr: String.raw`Territoire, population et développement.`, ar: String.raw`- Le territoire
+- Population et développement` },
     chunks: [
       { title: "Le territoire", body: String.raw`Le Maroc : carrefour entre Méditerranée, Atlantique et Sahara.\n\n- Chaînes de montagnes : Atlas, Rif.\n- Climats variés.\n- Ressources : phosphates, agriculture.`, checkpoint: { q: "La chaîne de montagnes principale du Maroc est :", options: ["Les Alpes", "L'Atlas", "Les Pyrénées", "Le Rif seul"], answer: 1, explain: "L'Atlas." } },
       { title: "Population et développement", body: String.raw`Urbanisation croissante, métropolisation (Casablanca).\n\nDéfis : emploi, logement, inégalités régionales.\n\n**Politiques** : développement régional, infrastructures.`, checkpoint: { q: "La plus grande métropole du Maroc est :", options: ["Rabat", "Fès", "Casablanca", "Marrakech"], answer: 2, explain: "Casablanca." } },

@@ -10,7 +10,8 @@ export const LESSONS_MORE: Lesson[] = [
     summary: { fr: "États, sociétés et enjeux au Maghreb.", ar: "الدول والمجتمعات والرهانات في المغرب.", dar: "États, sociétés et enjeux au Maghreb." },
     minutes: 6,
     module: "Maroc (المغرب)",
-    fiche: { fr: "États, sociétés et enjeux au Maghreb.", ar: "- Formation des États\n- Enjeux économiques" },
+    fiche: { fr: String.raw`États, sociétés et enjeux au Maghreb.`, ar: String.raw`- Formation des États
+- Enjeux économiques` },
     chunks: [
       { title: "Formation des États", body: String.raw`Après les indépendances, les États maghrébins se construisent autour de nouveaux régimes politiques.\n\n- Maroc : monarchie constitutionnelle.\n- Algérie : république.\n- Tunisie : république.\n\nLes défis : développement, éducation, emploi.`, checkpoint: { q: "Le Maroc est : ", options: ["Une république", "Une monarchie constitutionnelle", "Un empire", "Une fédération"], answer: 1, explain: "Le Maroc est une monarchie constitutionnelle." } },
       { title: "Enjeux économiques", body: String.raw`Les économies maghrébines dépendent des ressources naturelles (pétrole, phosphates) et de l'agriculture.\n\nLa coopération régionale (UMA) reste limitée.\n\n**Défis** : chômage des jeunes, diversification.`, checkpoint: { q: "L'UMA désigne : ", options: ["Union du Maghreb arabe", "Union monétaire africaine", "Organisation des Nations unies", "Union européenne"], answer: 0, explain: "L'UMA est l'Union du Maghreb arabe." } },
@@ -30,7 +31,8 @@ export const LESSONS_MORE: Lesson[] = [
     summary: { fr: "Guerre froide, décolonisation et mondialisation.", ar: "الحرب الباردة، التحرر والعالمية.", dar: "Guerre froide, décolonisation et mondialisation." },
     minutes: 6,
     module: "Histoire (التاريخ)",
-    fiche: { fr: "Guerre froide, décolonisation et mondialisation.", ar: "- La guerre froide\n- La décolonisation" },
+    fiche: { fr: String.raw`Guerre froide, décolonisation et mondialisation.`, ar: String.raw`- La guerre froide
+- La décolonisation` },
     chunks: [
       { title: "La guerre froide", body: String.raw`Opposition entre les États-Unis et l'URSS de 1947 à 1991.\n\n- Blocs militaires : OTAN vs Pacte de Varsovie.\n- Crises : Berlin, Cuba.\n- Course aux armements.`, checkpoint: { q: "La guerre froide oppose : ", options: ["France et Allemagne", "USA et URSS", "Chine et Japon", "UK et Italie"], answer: 1, explain: "USA contre URSS." } },
       { title: "La décolonisation", body: String.raw`Les empires coloniaux se démantèlent après 1945.\n\n- Inde (1947), Indonésie, Algérie (1962).\n- Bandung (1955) : solidarité afro-asiatique.\n- Nouveaux États à l'ONU.`, checkpoint: { q: "La conférence de Bandung a lieu en : ", options: ["1945", "1955", "1965", "1975"], answer: 1, explain: "Bandung, 1955." } },
@@ -50,7 +52,8 @@ export const LESSONS_MORE: Lesson[] = [
     summary: { fr: "الإعراب والتصريف.", ar: "الإعراب والتصريف.", dar: "الإعراب والتصريف." },
     minutes: 6,
     module: "النحو والصرف",
-    fiche: { fr: "الإعراب والتصريف.", ar: "- الإعراب\n- التصريف" },
+    fiche: { fr: String.raw`الإعراب والتصريف.`, ar: String.raw`- الإعراب
+- التصريف` },
     chunks: [
       { title: "الإعراب", body: String.raw`الإعراب هو تغيير أواخر الكلمات حسب موقعها في الجملة.\n\n- الرفع: فاعل، مبتدأ.\n- النصب: مفعول به.\n- الجر: بعد حرف جر.\n\n**العلامات**: ضمة، فتحة، كسرة.`, checkpoint: { q: "علامة المفعول به هي:", options: ["الضمة", "الفتحة", "الكسرة", "السكون"], answer: 1, explain: "المفعول به منصوب، علامته الفتحة." } },
       { title: "التصريف", body: String.raw`التصريف هو تغيير بنية الكلمة (الجذر والوزن).\n\nمثال: ك-ت-ب → كاتب، مكتوب، كتاب.\n\n**الأوزان** تدل على المعنى (اسم فاعل، اسم مفعول).`, checkpoint: { q: "اسم الفاعل من 'درس' هو:", options: ["مدرس", "درس", "دارس", "مدرسون"], answer: 2, explain: "اسم الفاعل: دارس." } },
@@ -70,7 +73,8 @@ export const LESSONS_MORE: Lesson[] = [
     summary: { fr: "Tenses, conditionals and reported speech.", ar: "الأزمنة، الشرط والكلام المنقول.", dar: "Tenses, conditionals and reported speech." },
     minutes: 6,
     module: "Grammar",
-    fiche: { fr: "- Tenses\n- Conditionals", ar: "Tenses, conditionals and reported speech." },
+    fiche: { fr: String.raw`- Tenses
+- Conditionals`, ar: String.raw`Tenses, conditionals and reported speech.` },
     chunks: [
       { title: "Tenses", body: String.raw`**Present simple** for habits and facts: *I study every day.*\n\n**Past simple** for finished events: *I studied yesterday.*\n\n**Present perfect** for experiences: *I have studied English for 3 years.*\n\n**Future** with *will* or *going to*.`, checkpoint: { q: "Which tense is used for a finished past action?", options: ["Present simple", "Past simple", "Present perfect", "Future"], answer: 1, explain: "Past simple is for completed past events." } },
       { title: "Conditionals", body: String.raw`- **Zero**: If + present, present (facts).\n- **First**: If + present, will + base (real future).\n- **Second**: If + past, would + base (unreal present).\n- **Third**: If + past perfect, would have + past participle (unreal past).`, checkpoint: { q: "'If I were rich, I would travel' is a:", options: ["First conditional", "Second conditional", "Third conditional", "Zero conditional"], answer: 1, explain: "Unreal present → second conditional." } },
@@ -90,7 +94,8 @@ export const LESSONS_MORE: Lesson[] = [
     summary: { fr: "Mouvements et auteurs du programme.", ar: "الحركات والمؤلفون.", dar: "Mouvements et auteurs." },
     minutes: 6,
     module: "Littérature",
-    fiche: { fr: "- Le classicisme\n- Le romantisme", ar: "Mouvements et auteurs." },
+    fiche: { fr: String.raw`- Le classicisme
+- Le romantisme`, ar: String.raw`Mouvements et auteurs.` },
     chunks: [
       { title: "Le classicisme", body: String.raw`XVIIe siècle : ordre, raison, règles (bienséance, vraisemblance).\n\nAuteurs : Corneille, Racine, Molière.\n\n**Thèmes** : le devoir, la passion, le pouvoir.`, checkpoint: { q: "Le classicisme privilégie : ", options: ["L'émotion brute", "La raison et l'ordre", "La nature", "Le surnaturel"], answer: 1, explain: "Raison et ordre sont au cœur du classicisme." } },
       { title: "Le romantisme", body: String.raw`XIXe siècle : émotion, nature, moi.\n\nAuteurs : Hugo, Lamartine, Musset.\n\n**Thèmes** : la liberté, le sublime, la mélancolie.`, checkpoint: { q: "Le romantisme met en avant : ", options: ["La raison", "L'émotion et la nature", "La science", "La règle"], answer: 1, explain: "Émotion et nature." } },
@@ -110,7 +115,8 @@ export const LESSONS_MORE: Lesson[] = [
     summary: { fr: "Suites arithmétiques et géométriques.", ar: "المتتاليات الحسابية والهندسية.", dar: "Suites arithmétiques et géométriques." },
     minutes: 5,
     module: "Analyse",
-    fiche: { fr: "- Suites arithmétiques\n- Suites géométriques", ar: "Suites arithmétiques et géométriques." },
+    fiche: { fr: String.raw`- Suites arithmétiques
+- Suites géométriques`, ar: String.raw`Suites arithmétiques et géométriques.` },
     chunks: [
       { title: "Suites arithmétiques", body: String.raw`Une suite arithmétique a une raison $r$ constante : $u_{n+1}=u_n+r$.\n\nTerme général : $u_n = u_0 + n r$.\n\nSomme : $S_n = \\frac{(n+1)(u_0+u_n)}{2}$.`, checkpoint: { q: "Si $u_0=2$ et $r=3$, alors $u_3=$", options: ["8", "11", "14", "5"], answer: 1, explain: "$u_3=2+3\\times3=11$." } },
       { title: "Suites géométriques", body: String.raw`Suite géométrique : $u_{n+1}=q u_n$.\n\nTerme général : $u_n = u_0 q^n$.\n\nSomme (si $q\\neq1$) : $S_n = u_0\\frac{1-q^{n+1}}{1-q}$.`, checkpoint: { q: "Si $u_0=1$ et $q=2$, alors $u_4=$", options: ["8", "16", "32", "4"], answer: 1, explain: "$u_4=1\\times2^4=16$." } },
@@ -130,7 +136,8 @@ export const LESSONS_MORE: Lesson[] = [
     summary: { fr: "RC, RL, RLC et lois de Kirchhoff.", ar: "RC, RL, RLC وقوانين كيرخوف.", dar: "RC, RL, RLC et lois de Kirchhoff." },
     minutes: 6,
     module: "Électricité",
-    fiche: { fr: "- Lois de Kirchhoff\n- Circuit RC", ar: "RC, RL, RLC et lois de Kirchhoff." },
+    fiche: { fr: String.raw`- Lois de Kirchhoff
+- Circuit RC`, ar: String.raw`RC, RL, RLC et lois de Kirchhoff.` },
     chunks: [
       { title: "Lois de Kirchhoff", body: String.raw`- **Nœud** : somme des intensités = 0.\n- **Maille** : somme des tensions = 0.\n\nCes lois permettent d'analyser tout circuit.`, checkpoint: { q: "La loi des nœuds exprime : ", options: ["Conservation de l'énergie", "Conservation de la charge", "Conservation de la masse", "Conservation du moment"], answer: 1, explain: "Conservation de la charge." } },
       { title: "Circuit RC", body: String.raw`Charge d'un condensateur : $q(t)=Q_{\\max}(1-e^{-t/\\tau})$ avec $\\tau=RC$.\n\nDécharge : $q(t)=Q_{\\max}e^{-t/\\tau}$.\n\n$\tau$ est la constante de temps.`, checkpoint: { q: "La constante de temps d'un circuit RC est : ", options: ["$R+C$", "$R/C$", "$RC$", "$1/RC$"], answer: 2, explain: "$\\tau = RC$." } },
@@ -150,7 +157,8 @@ export const LESSONS_MORE: Lesson[] = [
     summary: { fr: "Défenses de l'organisme et vaccination.", ar: "دفاعات организм والتطعيم.", dar: "Défenses de l'organisme et vaccination." },
     minutes: 6,
     module: "Physiologie",
-    fiche: { fr: "- Immunité innée\n- Immunité adaptative", ar: "Défenses de l'organisme et vaccination." },
+    fiche: { fr: String.raw`- Immunité innée
+- Immunité adaptative`, ar: String.raw`Défenses de l'organisme et vaccination.` },
     chunks: [
       { title: "Immunité innée", body: String.raw`Première ligne de défense : barrières physiques, phagocytose, inflammation.\n\nNon spécifique, rapide.`, checkpoint: { q: "L'immunité innée est : ", options: ["Spécifique", "Non spécifique", "Lente", "Mémoire"], answer: 1, explain: "Non spécifique." } },
       { title: "Immunité adaptative", body: String.raw`Lymphocytes B et T, anticorps, mémoire immunitaire.\n\nVaccination : stimulation de la mémoire.`, checkpoint: { q: "Les anticorps sont produits par : ", options: ["Les lymphocytes T", "Les lymphocytes B", "Les phagocytes", "Les plaquettes"], answer: 1, explain: "Lymphocytes B." } },

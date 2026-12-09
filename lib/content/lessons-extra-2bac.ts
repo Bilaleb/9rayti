@@ -18,7 +18,9 @@ export const LESSONS_EXTRA_2BAC: Lesson[] = [
     },
     minutes: 6,
     module: "Analyse",
-    fiche: { fr: "- Qu'est-ce qu'une primitive ? : $F$ est une **primitive** de $f$ sur un intervalle si $F' = f$ sur cet intervalle.\n- Intégrale définie et aire : Si $F$ est une primitive de $f$, alors :\n- Valeur moyenne et intégration par parties : La **valeur moyenne** de $f$ sur $[a,b]$ est :", ar: "7seb primitive, intégrale w l'aire ta7t l'moun7ana." },
+    fiche: { fr: String.raw`- Qu'est-ce qu'une primitive ? : $F$ est une **primitive** de $f$ sur un intervalle si $F' = f$ sur…
+- Intégrale définie et aire : Si $F$ est une primitive de $f$, alors :
+- Valeur moyenne et intégration par parties : La **valeur moyenne** de $f$ sur $[a,b]$ est :`, ar: String.raw`7seb primitive, intégrale w l'aire ta7t l'moun7ana.` },
     chunks: [
       {
         title: "Qu'est-ce qu'une primitive ?",
@@ -124,7 +126,9 @@ On la choisit quand le produit mélange deux familles : $x e^x$, $x \ln x$, $x \
     },
     minutes: 6,
     module: "Probabilités & Statistiques",
-    fiche: { fr: "- Probabilité conditionnelle : $P(A|B)$ est la probabilité de $A$ **sachant** que $B$ est réalisé :\n- Indépendance : Deux événements $A$ et $B$ sont **indépendants** si :\n- Variable aléatoire et espérance : Une **variable aléatoire** $X$ associe un nombre à chaque issue.", ar: "Probabilité conditionnelle, arbre, indépendance w l'espérance." },
+    fiche: { fr: String.raw`- Probabilité conditionnelle : $P(A|B)$ est la probabilité de $A$ **sachant** que $B$ est réalisé :
+- Indépendance : Deux événements $A$ et $B$ sont **indépendants** si :
+- Variable aléatoire et espérance : Une **variable aléatoire** $X$ associe un nombre à chaque issue.`, ar: String.raw`Probabilité conditionnelle, arbre, indépendance w l'espérance.` },
     chunks: [
       {
         title: "Probabilité conditionnelle",
@@ -215,7 +219,9 @@ Un jeu est **équitable** si $E(X) = 0$ : en moyenne, on ne gagne ni ne perd rie
     },
     minutes: 5,
     module: "Électricité",
-    fiche: { fr: "- Le condensateur : Un condensateur stocke de la charge :\n- Réponse à un échelon : Lors de la charge sous une tension $E$, la tension suit :\n- Énergie emmagasinée : L'énergie stockée dans un condensateur est :", ar: "Charge w décharge dyal condensateur, tau w l'énergie." },
+    fiche: { fr: String.raw`- Le condensateur : Un condensateur stocke de la charge :
+- Réponse à un échelon : Lors de la charge sous une tension $E$, la tension suit :
+- Énergie emmagasinée : L'énergie stockée dans un condensateur est :`, ar: String.raw`Charge w décharge dyal condensateur, tau w l'énergie.` },
     chunks: [
       {
         title: "Le condensateur",
@@ -309,7 +315,9 @@ Elle est restituée lors de la décharge : c'est le principe du flash d'appareil
     },
     minutes: 5,
     module: "Chimie",
-    fiche: { fr: "- pH et couples acide/base : Le pH mesure l'acidité d'une solution :\n- Dosage et équivalence : Un **dosage** fait réagir une solution titrante de concentration connue avec la solution à doser.\n- Acide fort, acide faible : Un **acide fort** est totalement dissocié dans l'eau : $[H_3O^+] = C$, donc $pH = -\\log C$.", ar: "pH, couples acide/base w l'équivalence dyal dosage." },
+    fiche: { fr: String.raw`- pH et couples acide/base : Le pH mesure l'acidité d'une solution :
+- Dosage et équivalence : Un **dosage** fait réagir une solution titrante de concentration connue…
+- Acide fort, acide faible : Un **acide fort** est totalement dissocié dans l'eau : $[H_3O^+] = C$…`, ar: String.raw`pH, couples acide/base w l'équivalence dyal dosage.` },
     chunks: [
       {
         title: "pH et couples acide/base",
@@ -405,7 +413,9 @@ Un **acide faible** ne l'est que partiellement : le pH est plus élevé que $-\l
     },
     minutes: 6,
     module: "Physiologie",
-    fiche: { fr: "- Reconnaître le non-soi : L'organisme distingue le **soi** (ses propres molécules) du **non-soi** (agents pathogènes, greffons).\n- Réponse humorale et réponse cellulaire : **Réponse humorale** : les lymphocytes B se différencient en plasmocytes qui produisent des **anticorps** circulants. Elle neutralise les antigènes libres (t…\n- Le VIH et le SIDA : Le **VIH** infecte les lymphocytes T4, véritables chefs d'orchestre de la réponse immunitaire.", ar: "Réponse humorale w cellulaire, mémoire immunitaire w VIH." },
+    fiche: { fr: String.raw`- Reconnaître le non-soi : L'organisme distingue le **soi** (ses propres molécules) du **non-soi**…
+- Réponse humorale et réponse cellulaire : **Réponse humorale** : les lymphocytes B se…
+- Le VIH et le SIDA : Le **VIH** infecte les lymphocytes T4, véritables chefs d'orchestre de la…`, ar: String.raw`Réponse humorale w cellulaire, mémoire immunitaire w VIH.` },
     chunks: [
       {
         title: "Reconnaître le non-soi",
@@ -502,7 +512,9 @@ En les détruisant, le virus affaiblit progressivement les défenses : c'est l'*
     },
     minutes: 5,
     module: "Écologie",
-    fiche: { fr: "- Biotope, biocénose, écosystème : Un **écosystème** est l'ensemble formé par le **biotope** (milieu physique : sol, eau, climat) et la **biocénose** (êtres vivants qui l'habitent).\n- Le flux d'énergie : L'énergie pénètre dans l'écosystème par la **photosynthèse**, puis se propage de maillon en maillon.\n- Cycles de la matière et équilibres : Contrairement à l'énergie, la matière **se recycle** : les cycles du carbone, de l'azote et de l'eau font circuler les éléments entre le vivant et le milieu.", ar: "Chaînes alimentaires, pyramides w les cycles de la matière." },
+    fiche: { fr: String.raw`- Biotope, biocénose, écosystème : Un **écosystème** est l'ensemble formé par le **biotope**…
+- Le flux d'énergie : L'énergie pénètre dans l'écosystème par la **photosynthèse**, puis se propage…
+- Cycles de la matière et équilibres : Contrairement à l'énergie, la matière **se recycle** : les…`, ar: String.raw`Chaînes alimentaires, pyramides w les cycles de la matière.` },
     chunks: [
       {
         title: "Biotope, biocénose, écosystème",
@@ -589,7 +601,9 @@ Un écosystème est **stable** quand il retrouve son équilibre après une pertu
     },
     minutes: 6,
     module: "Littérature",
-    fiche: { fr: "- Comprendre le sujet : Avant d'écrire, repère dans le sujet :\n- L'introduction et le plan : L'introduction compte trois mouvements :\n- Développer et conclure : Chaque paragraphe suit le schéma **argument → exemple littéraire → explication → lien avec la question**.", ar: "Analyse sujet, plan w rédaction dyal intro/dev/conclu." },
+    fiche: { fr: String.raw`- Comprendre le sujet : Avant d'écrire, repère dans le sujet :
+- L'introduction et le plan : L'introduction compte trois mouvements :
+- Développer et conclure : Chaque paragraphe suit le schéma **argument → exemple littéraire →…`, ar: String.raw`Analyse sujet, plan w rédaction dyal intro/dev/conclu.` },
     chunks: [
       {
         title: "Comprendre le sujet",
@@ -694,7 +708,9 @@ La **conclusion** fait le bilan des réponses, ne propose pas d'idée nouvelle, 
     },
     minutes: 5,
     module: "Grammar",
-    fiche: { fr: "- Past simple vs present perfect : **Past simple** = action terminée, moment passé précisé :\n- Future forms : - **will** : décision spontanée, prédiction, promesse.\n- Common exam mistakes : 1. **Third person -s** : *she **works***, not *she work*.", ar: "Present perfect, past simple w futur: khtar l'temps s7i7." },
+    fiche: { fr: String.raw`- Past simple vs present perfect : **Past simple** = action terminée, moment passé précisé :
+- Future forms : - **will** : décision spontanée, prédiction, promesse.
+- Common exam mistakes : 1. **Third person -s** : *she **works***, not *she work*.`, ar: String.raw`Present perfect, past simple w futur: khtar l'temps s7i7.` },
     chunks: [
       {
         title: "Past simple vs present perfect",
@@ -786,7 +802,9 @@ Signal words : **yesterday, last week, in 2010** → past simple. **already, eve
     },
     minutes: 6,
     module: "الأدب",
-    fiche: { fr: "الفكرة العامة، الأفكار الأساسية، الحقول الدلالية والأسلوب.", ar: "- الفكرة العامة والأفكار الأساسية : **الفكرة العامة** هي المعنى الكلي للنص، تُصاغ في جملة واحدة اسمية، دون تفاصيل ودون سرد.\n- الحقول الدلالية : **الحقل الدلالي** مجموعة ألفاظ تتصل بمعنى واحد مشترك (حقل الحرب، حقل الطبيعة، حقل العلم...).\n- الأسلوب والخصائص الفنية : لتحليل الأسلوب نتحدث عن:" },
+    fiche: { fr: String.raw`الفكرة العامة، الأفكار الأساسية، الحقول الدلالية والأسلوب.`, ar: String.raw`- الفكرة العامة والأفكار الأساسية : **الفكرة العامة** هي المعنى الكلي للنص، تُصاغ في جملة واحدة…
+- الحقول الدلالية : **الحقل الدلالي** مجموعة ألفاظ تتصل بمعنى واحد مشترك (حقل الحرب، حقل الطبيعة،…
+- الأسلوب والخصائص الفنية : - **الأسلوب**: خبري (تقرير) أو إنشائي (أمر، استفهام، تعجب، نداء).` },
     chunks: [
       {
         title: "الفكرة العامة والأفكار الأساسية",
@@ -888,7 +906,9 @@ Signal words : **yesterday, last week, in 2010** → past simple. **already, eve
     },
     minutes: 6,
     module: "Notions (المفاهيم)",
-    fiche: { fr: "هل المعرفة انعكاس للواقع أم بناء للعقل؟ إشكال الحقيقة والتجربة والحدس.", ar: "- الوعي: بين الذات والموضوع : **الوعي** هو حضور الذات أمام نفسها وأمام العالم؛ وهو شرط أولي لكل معرفة.\n- المعرفة: حس أم عقل؟ : **الاتجاه التجريبي** (لوك، هيوم): كل معرفة أصلها **الحس والتجربة**؛ العقل صفحة بيضاء تنقش عليها الحواس.\n- الحقيقة ومعاييرها : **الحقيقة** مطابقة الفكر للواقع. لكن كيف نتحقق من هذه المطابقة؟" },
+    fiche: { fr: String.raw`هل المعرفة انعكاس للواقع أم بناء للعقل؟ إشكال الحقيقة والتجربة والحدس.`, ar: String.raw`- الوعي: بين الذات والموضوع : **الوعي** هو حضور الذات أمام نفسها وأمام العالم؛ وهو شرط أولي لكل…
+- المعرفة: حس أم عقل؟ : **الاتجاه التجريبي** (لوك، هيوم): كل معرفة أصلها **الحس والتجربة**؛ العقل…
+- الحقيقة ومعاييرها : **الحقيقة** مطابقة الفكر للواقع. لكن كيف نتحقق من هذه المطابقة؟` },
     chunks: [
       {
         title: "الوعي: بين الذات والموضوع",
@@ -988,7 +1008,9 @@ Signal words : **yesterday, last week, in 2010** → past simple. **already, eve
     },
     minutes: 6,
     module: "Histoire (التاريخ)",
-    fiche: { fr: "الحرب الباردة، القطبية الثنائية، حركة عدم الانحياز وتفكك الاتحاد السوفياتي.", ar: "- من التحالف إلى القطبية الثنائية : خرج العالم من الحرب العالمية الثانية بموازين قوى جديدة: **الولايات المتحدة** و**الاتحاد السوفياتي** قوتان عظميان، وأوروبا منهارة اقتصادياً.\n- أزمات الحرب الباردة : تعددت الأزمات التي كادت تشعل حرباً عالمية:\n- الاستقلالات وتفكك القطب الشرقي : استفادت شعوب المستعمرات من ضعف الاستعمار بعد الحرب، فانتشرت **حركات التحرر** في آسيا وإفريقيا، ومنها **المغرب** الذي نال استقلاله سنة 1956." },
+    fiche: { fr: String.raw`الحرب الباردة، القطبية الثنائية، حركة عدم الانحياز وتفكك الاتحاد السوفياتي.`, ar: String.raw`- من التحالف إلى القطبية الثنائية : خرج العالم من الحرب العالمية الثانية بموازين قوى جديدة…
+- أزمات الحرب الباردة : تعددت الأزمات التي كادت تشعل حرباً عالمية:
+- الاستقلالات وتفكك القطب الشرقي : استفادت شعوب المستعمرات من ضعف الاستعمار بعد الحرب، فانتشرت…` },
     chunks: [
       {
         title: "من التحالف إلى القطبية الثنائية",
@@ -1077,7 +1099,9 @@ Signal words : **yesterday, last week, in 2010** → past simple. **already, eve
     },
     minutes: 6,
     module: "Maroc (المغرب)",
-    fiche: { fr: "المبادلات العالمية، الفوارق بين الشمال والجنوب، ومؤشرات التنمية.", ar: "- العولمة: تعريف وعوامل : **العولمة** هي توسع المبادلات (بضائع، رؤوس أموال، معلومات، أشخاص) على المستوى العالمي، وترابط الاقتصادات.\n- الفوارق بين الشمال والجنوب : تعكس الخريطة الاقتصادية للعالم **ثلاثة أقطاب** أساسية: الولايات المتحدة، أوروبا الغربية، اليابان، مع صعود الصين والهند والبرازيل.\n- المغرب في مواجهة العولمة : انخرط المغرب في العولمة عبر **اتفاقيات التبادل الحر**، وتطوير البنيات (الميناء، الطرق السيارة، الطاقة)، وجذب الاستثمار." },
+    fiche: { fr: String.raw`المبادلات العالمية، الفوارق بين الشمال والجنوب، ومؤشرات التنمية.`, ar: String.raw`- العولمة: تعريف وعوامل : **العولمة** هي توسع المبادلات (بضائع، رؤوس أموال، معلومات، أشخاص) على…
+- الفوارق بين الشمال والجنوب : تعكس الخريطة الاقتصادية للعالم **ثلاثة أقطاب** أساسية: الولايات…
+- المغرب في مواجهة العولمة : انخرط المغرب في العولمة عبر **اتفاقيات التبادل الحر**، وتطوير البنيات…` },
     chunks: [
       {
         title: "العولمة: تعريف وعوامل",

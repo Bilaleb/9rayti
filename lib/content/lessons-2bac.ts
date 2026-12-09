@@ -18,7 +18,9 @@ export const LESSONS_2BAC: Lesson[] = [
     },
     minutes: 5,
     module: "Analyse",
-    fiche: { fr: "- Comprendre la limite : Une limite décrit le comportement d'une fonction quand $x$ s'approche d'une valeur. On écrit :\n- Continuité d'une fonction : $f$ est **continue en $a$** si :\n- Lever une indétermination : Trois réflexes selon la forme :", ar: "7seb limite, 7ayed l'indétermination w sta3mel TVI." },
+    fiche: { fr: String.raw`- Comprendre la limite : Une limite décrit le comportement d'une fonction quand $x$ s'approche…
+- Continuité d'une fonction : $f$ est **continue en $a$** si :
+- Lever une indétermination : Trois réflexes selon la forme :`, ar: String.raw`7seb limite, 7ayed l'indétermination w sta3mel TVI.` },
     chunks: [
       {
         title: "Comprendre la limite",
@@ -130,7 +132,9 @@ $$\lim_{x \to +\infty} \frac{2x^2+3}{x^2-x} = \lim_{x \to +\infty} \frac{2 + \fr
     },
     minutes: 5,
     module: "Analyse",
-    fiche: { fr: "- Le nombre dérivé : Le nombre dérivé $f'(a)$ est la **pente de la tangente** à la courbe au point d'abscisse $a$ :\n- Les dérivées à connaître : **Formules de base**\n- Variations et extremum : Le signe de $f'$ donne le sens de variation :", ar: "Nombre dérivé, tangente, dérivées w tableau de variation." },
+    fiche: { fr: String.raw`- Le nombre dérivé : Le nombre dérivé $f'(a)$ est la **pente de la tangente** à la courbe au point…
+- Les dérivées à connaître : $$(x^n)' = n x^{n-1} \qquad (\sqrt{x})' = \frac{1}{2\sqrt{x}} \qquad…
+- Variations et extremum : Le signe de $f'$ donne le sens de variation :`, ar: String.raw`Nombre dérivé, tangente, dérivées w tableau de variation.` },
     chunks: [
       {
         title: "Le nombre dérivé",
@@ -229,7 +233,9 @@ Pour un extremum en $a$ : si $f'$ passe de $+$ à $-$, c'est un **maximum** ; de
     },
     minutes: 5,
     module: "Algèbre",
-    fiche: { fr: "- La forme algébrique : Un nombre complexe s'écrit $z = a + ib$ avec $i^2 = -1$.\n- Module et argument : Le module est la distance à l'origine :\n- Forme exponentielle : Avec $r = |z|$ et $\\theta = \\arg(z)$ :", ar: "Forme algébrique, module, argument w forme exponentielle." },
+    fiche: { fr: String.raw`- La forme algébrique : Un nombre complexe s'écrit $z = a + ib$ avec $i^2 = -1$.
+- Module et argument : Le module est la distance à l'origine :
+- Forme exponentielle : Avec $r = |z|$ et $\theta = \arg(z)$ :`, ar: String.raw`Forme algébrique, module, argument w forme exponentielle.` },
     chunks: [
       {
         title: "La forme algébrique",
@@ -327,7 +333,9 @@ $$z_1 z_2 = r_1 r_2 e^{i(\theta_1+\theta_2)} \qquad z^n = r^n e^{in\theta}$$
     },
     minutes: 5,
     module: "Optique",
-    fiche: { fr: "- Célérité d'une onde : Une onde transporte de l'**énergie** sans transporter de matière.\n- Période, fréquence et longueur d'onde : Pour une onde périodique :\n- Diffraction : La **diffraction** se produit quand une onde rencontre un obstacle ou une fente dont la dimension $a$ est **comparable à la longueur d'onde** $\\lambda$ ($a \\…", ar: "Célérité, période, longueur d'onde w diffraction." },
+    fiche: { fr: String.raw`- Célérité d'une onde : Une onde transporte de l'**énergie** sans transporter de matière.
+- Période, fréquence et longueur d'onde : Pour une onde périodique :
+- Diffraction : La **diffraction** se produit quand une onde rencontre un obstacle ou une fente…`, ar: String.raw`Célérité, période, longueur d'onde w diffraction.` },
     chunks: [
       {
         title: "Célérité d'une onde",
@@ -422,7 +430,9 @@ Application : la diffraction des ondes lumineuses permet de mesurer $\lambda$ av
     },
     minutes: 5,
     module: "Nucléaire",
-    fiche: { fr: "- Noyau et notation : Un noyau est noté :\n- Loi de décroissance : Le nombre de noyaux radioactifs suit :\n- Énergie de liaison : La masse d'un noyau est **inférieure** à la somme des masses de ses nucléons : c'est le **défaut de masse** $\\Delta m$.", ar: "Loi de décroissance, demi-vie w énergie de liaison." },
+    fiche: { fr: String.raw`- Noyau et notation : - $Z$ : numéro atomique (nombre de protons)
+- Loi de décroissance : Le nombre de noyaux radioactifs suit :
+- Énergie de liaison : La masse d'un noyau est **inférieure** à la somme des masses de ses nucléons…`, ar: String.raw`Loi de décroissance, demi-vie w énergie de liaison.` },
     chunks: [
       {
         title: "Noyau et notation",
@@ -520,7 +530,9 @@ L'énergie de liaison par nucléon $E/A$ mesure la **stabilité** du noyau : plu
     },
     minutes: 6,
     module: "Génétique",
-    fiche: { fr: "- La méiose en bref : La **méiose** produit 4 cellules haploïdes ($n$ chromosomes) à partir d'une cellule diploïde ($2n$).\n- Monohybridisme : Un **monohybridisme** étudie un seul caractère.\n- Transmission humaine : Un **arbre généalogique** se lit en observant :", ar: "Méiose, brassage chromosomique w transmission." },
+    fiche: { fr: String.raw`- La méiose en bref : La **méiose** produit 4 cellules haploïdes ($n$ chromosomes) à partir d'une…
+- Monohybridisme : Un **monohybridisme** étudie un seul caractère.
+- Transmission humaine : Un **arbre généalogique** se lit en observant :`, ar: String.raw`Méiose, brassage chromosomique w transmission.` },
     chunks: [
       {
         title: "La méiose en bref",
@@ -621,7 +633,9 @@ Exemple : la myopathie de Duchenne est **récessive liée à l'X** : les garçon
     },
     minutes: 5,
     module: "Littérature",
-    fiche: { fr: "- Figures d'analogie : **La comparaison** rapproche deux réalités avec un outil de comparaison (comme, tel que, ressembler à).\n- Figures d'insistance : **L'anaphore** répète un mot en début de phrase ou de vers.\n- Figures d'opposition : **L'antithèse** oppose deux termes ou deux idées.", ar: "Analogie, insistance w opposition: les figures li tkhass." },
+    fiche: { fr: String.raw`- Figures d'analogie : **La comparaison** rapproche deux réalités avec un outil de comparaison…
+- Figures d'insistance : **L'anaphore** répète un mot en début de phrase ou de vers.
+- Figures d'opposition : **L'antithèse** oppose deux termes ou deux idées.`, ar: String.raw`Analogie, insistance w opposition: les figures li tkhass.` },
     chunks: [
       {
         title: "Figures d'analogie",
@@ -723,7 +737,9 @@ Ces figures soulignent un **conflit**, une **tension** ou une **complexité**.`,
     },
     minutes: 6,
     module: "البلاغة",
-    fiche: { fr: "التشبيه، الاستعارة والكناية: أركانها وطرق التمييز بينها.", ar: "- أركان التشبيه : التشبيه هو عقد مقارنة بين شيئين يجمعهما وجه شبه، باستعمال أداة من أدوات التشبيه (الكاف، كأن، مثل، شبه).\n- الاستعارة : الاستعارة تشبيه **حُذف أحد طرفيه** (المشبَّه أو المشبَّه به).\n- الكناية : الكناية لفظ يُطلق ويُراد به لازمُ معناه، مع إمكان إرادة المعنى الحقيقي." },
+    fiche: { fr: String.raw`التشبيه، الاستعارة والكناية: أركانها وطرق التمييز بينها.`, ar: String.raw`- أركان التشبيه : التشبيه هو عقد مقارنة بين شيئين يجمعهما وجه شبه، باستعمال أداة من أدوات التشبيه…
+- الاستعارة : الاستعارة تشبيه **حُذف أحد طرفيه** (المشبَّه أو المشبَّه به).
+- الكناية : الكناية لفظ يُطلق ويُراد به لازمُ معناه، مع إمكان إرادة المعنى الحقيقي.` },
     chunks: [
       {
         title: "أركان التشبيه",
@@ -819,7 +835,9 @@ Ces figures soulignent un **conflit**, une **tension** ou une **complexité**.`,
     },
     minutes: 5,
     module: "Writing",
-    fiche: { fr: "- Structure: intro, body, conclusion : Every Bac essay needs three parts.\n- Linking words : Linking words make your writing smooth and earn marks.\n- Common mistakes to avoid : **1. Mother-tongue transfer.** Don't translate word by word from Arabic or French.", ar: "Structure, linking words and common mistakes at the exam." },
+    fiche: { fr: String.raw`- Structure: intro, body, conclusion : Every Bac essay needs three parts.
+- Linking words : Linking words make your writing smooth and earn marks.
+- Common mistakes to avoid : **1. Mother-tongue transfer.** Don't translate word by word from…`, ar: String.raw`Structure, linking words and common mistakes at the exam.` },
     chunks: [
       {
         title: "Structure: intro, body, conclusion",
