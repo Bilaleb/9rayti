@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { WifiOff } from "lucide-react";
 import Header from "./Header";
 import BottomNav from "./BottomNav";
@@ -11,6 +12,11 @@ import { useApp } from "@/lib/store";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const { isOnline, t, ready } = useApp();
+  const pathname = usePathname();
+  const isPublicPage =
+    pathname === "/login" ||
+    pathname === "/bac-libre" ||
+    pathname === "/offline";
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -49,9 +55,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <AuthGuard />
       <main className="mx-auto w-full max-w-2xl px-4 pb-28 pt-4">{children}</main>
 
-      <BottomNav />
+      {!isPublicPage && <BottomNav />}
       <InstallPrompt />
-      {ready && <Onboarding />}
+      {ready && !isPublicPage && <Onboarding />}
     </div>
   );
 }

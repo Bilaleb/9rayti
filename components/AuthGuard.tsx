@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { getSupabase } from "@/lib/supabase";
 
 const GUEST_KEY = "9rayti:guest";
+const PUBLIC_PATHS = ["/login", "/bac-libre", "/offline"];
 
 export default function AuthGuard() {
   const pathname = usePathname();
@@ -13,7 +14,7 @@ export default function AuthGuard() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (pathname === "/login") {
+    if (PUBLIC_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`))) {
       setChecked(true);
       return;
     }

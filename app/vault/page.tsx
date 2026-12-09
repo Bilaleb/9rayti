@@ -4,9 +4,7 @@ import { useState } from "react";
 import { BookMarked } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { VAULT, VAULT_TOPICS } from "@/lib/content/vault";
-import { SUBJECTS } from "@/lib/content/subjects";
-import { pickFor } from "@/lib/content/subjects";
-import { pick } from "@/lib/i18n";
+import { getSubject, pickFor } from "@/lib/content/subjects";
 import MathText from "@/components/MathText";
 import { cn } from "@/lib/utils";
 
@@ -25,20 +23,23 @@ export default function VaultPage() {
       </header>
 
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
-        {VAULT_TOPICS.map((tr) => (
-          <button
-            key={tr.id}
-            onClick={() => setTopic(tr.id)}
-            className={cn(
-              "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition",
-              topic === tr.id
-                ? "border-navy bg-navy text-white"
-                : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
-            )}
-          >
-            {tr.emoji} {(["philo","ar"].includes(tr.id)) ? (SUBJECTS.find((s) => s.id === tr.id)?.name.ar ?? t(`vault.${tr.id}`)) : t(`vault.${tr.id}`)}
-          </button>
-        ))}
+        {VAULT_TOPICS.map((tr) => {
+          const subject = getSubject(tr.id);
+          return (
+            <button
+              key={tr.id}
+              onClick={() => setTopic(tr.id)}
+              className={cn(
+                "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition",
+                topic === tr.id
+                  ? "border-navy bg-navy text-white"
+                  : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+              )}
+            >
+              {subject.emoji} {pickFor(subject.id, subject.name, state.lang)}
+            </button>
+          );
+        })}
       </div>
 
       <div className="space-y-3">

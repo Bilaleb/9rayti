@@ -221,6 +221,163 @@ export const VAULT: VaultCard[] = [
       "القافية: آخر ساكنين مع ما قبلهما",
     ],
   },
+  // --- Nouvelles matières : fiches de révision ---
+  {
+    id: "islamique-yasin",
+    topic: "islamique",
+    title: L("سورة يس: القيم والأحكام", "سورة يس: القيم والأحكام"),
+    rules: [
+      "سورة يس تُسمى قلب القرآن.",
+      "تثبت العقيدة: البعث والحشر والحساب.",
+      "تدعو إلى التفكر في الكون وآيات الله.",
+      "تستنبط منها قيم الصبر واليقين والمسؤولية.",
+    ],
+  },
+  {
+    id: "islamique-maqasid",
+    topic: "islamique",
+    title: L("مقاصد الشريعة", "مقاصد الشريعة"),
+    rules: [
+      "حفظ الدين: أول المقاصد الضرورية.",
+      "حفظ النفس: حق الحياة والسلامة.",
+      "حفظ العقل: منع كل ما يفسده.",
+      "حفظ النسل: حماية الأسرة والنسب.",
+      "حفظ المال: حماية الملكية والكسب الحلال.",
+    ],
+  },
+  {
+    id: "si-analyse",
+    topic: "si",
+    title: L("Analyse fonctionnelle", "التحليل الوظيفي"),
+    rules: [
+      "Cahier des charges / دفتر التحملات = besoin + contraintes.",
+      "Diagramme pieuvre / مخطط الأخطبوط = fonctions + liens.",
+      "Fonction principale / وظيفة رئيسية = service rendu.",
+      "Contrainte / قيد = limite imposée au système.",
+    ],
+  },
+  {
+    id: "si-automatique",
+    topic: "si",
+    title: L("Automatique & mécanique", "الأتمتة والميكانيك"),
+    rules: [
+      "Boucle ouverte / حلقة مفتوحة : pas de retour.",
+      "Boucle fermée / حلقة مغلقة : capteur + comparaison.",
+      "PID = proportionnel + intégral + dérivé / تناسبي + تكاملي + اشتقاقي.",
+      "Engrenage / ترس : rapport $r = Z_2 / Z_1$.",
+    ],
+  },
+  {
+    id: "eco-offre-demande",
+    topic: "eco",
+    title: L("Offre & demande", "العرض والطلب"),
+    rules: [
+      "Offre ↑ ⇒ prix ↓ / العرض ↑ ⇒ السعر ↓.",
+      "Demande ↑ ⇒ prix ↑ / الطلب ↑ ⇒ السعر ↑.",
+      "Équilibre / توازن : offre = demande.",
+      "Élasticité / مرونة : sensibilité au prix.",
+    ],
+  },
+  {
+    id: "eco-pib",
+    topic: "eco",
+    title: L("PIB & inflation", "الناتج الداخلي الخام والتضخم"),
+    rules: [
+      "PIB / الناتج الداخلي الخام = richesse produite.",
+      "Croissance / نمو = variation du PIB.",
+      "Inflation / تضخم = hausse générale des prix.",
+      "Chômage / بطالة = population active sans emploi.",
+    ],
+  },
+  {
+    id: "gestion-bilan",
+    topic: "gestion",
+    title: L("Bilan", "الميزانية"),
+    rules: [
+      "Actif = emplois / الأصول = الاستخدامات.",
+      "Passif = ressources / الخصوم = الموارد.",
+      "Actif = Passif / الأصول = الخصوم.",
+      "Bilan / الميزانية = صورة في تاريخ محدد.",
+    ],
+  },
+  {
+    id: "gestion-resultat",
+    topic: "gestion",
+    title: L("Compte de résultat", "حساب النتيجة"),
+    rules: [
+      "Produits - Charges = Résultat / الإيرادات - المصاريف = النتيجة.",
+      "Résultat > 0 = bénéfice / ربح.",
+      "Résultat < 0 = perte / خسارة.",
+      "Chiffre d'affaires / رقم المعاملات = ventes.",
+    ],
+  },
+  {
+    id: "histgeo-guerre-froide",
+    topic: "histgeo",
+    title: L("الحرب الباردة", "الحرب الباردة"),
+    rules: [
+      "1947: مبدأ ترومان ومشروع مارشال.",
+      "1949: تأسيس حلف شمال الأطلسي.",
+      "1962: أزمة كوبا.",
+      "1989: سقوط جدار برلين.",
+    ],
+  },
+  {
+    id: "histgeo-mondialisation",
+    topic: "histgeo",
+    title: L("العولمة", "العولمة"),
+    rules: [
+      "العولمة: تدفق السلع والخدمات ورؤوس الأموال.",
+      "الشركات المتعددة الجنسيات: فاعل أساسي.",
+      "المناطق الصناعية: الصين وجنوب شرق آسيا.",
+      "التحديات: التفاوت والفقر والبيئة.",
+    ],
+  },
+  {
+    id: "en-passive",
+    topic: "en",
+    title: L("Passive voice", "Passive voice"),
+    rules: [
+      "Form: be + past participle.",
+      "Present: is / are + V3.",
+      "Past: was / were + V3.",
+      "Use: focus on the action, not the doer.",
+    ],
+  },
+  {
+    id: "en-writing",
+    topic: "en",
+    title: L("Writing: linking words", "Writing: linking words"),
+    rules: [
+      "Addition: moreover, in addition.",
+      "Contrast: however, although.",
+      "Cause: because, due to.",
+      "Conclusion: to sum up, in conclusion.",
+    ],
+  },
+  {
+    id: "fr-baclibre-oeuvres",
+    topic: "fr",
+    title: L("Bac Libre : œuvres", "باك حر: المؤلفات"),
+    rules: [
+      "Candide = conte philosophique (Voltaire) / كانديد = قصة فلسفية (فولتير).",
+      "Le Père Goriot = réalisme (Balzac) / الأب غوريو = الواقعية (بلزاك).",
+      "Il était une fois un vieux couple heureux = roman marocain (Khaïr-Eddine).",
+      "Argumentation = thèse + arguments + exemples.",
+    ],
+  },
+  {
+    id: "fr-traduction",
+    topic: "fr",
+    title: L("Traduction scientifique", "الترجمة العلمية"),
+    rules: [
+      "Dérivée = اشتقاق.",
+      "Force = قوة.",
+      "Cellule = خلية.",
+      "Mole = مول.",
+    ],
+  },
+
 ];
 
 export const VAULT_TOPICS = [
@@ -230,4 +387,10 @@ export const VAULT_TOPICS = [
   { id: "fr", emoji: "🇫🇷" },
   { id: "philo", emoji: "🧠" },
   { id: "ar", emoji: "🕌" },
+  { id: "histgeo", emoji: "🌍" },
+  { id: "en", emoji: "🇬🇧" },
+  { id: "eco", emoji: "📈" },
+  { id: "gestion", emoji: "🧾" },
+  { id: "islamique", emoji: "☪️" },
+  { id: "si", emoji: "⚙️" },
 ] as const;

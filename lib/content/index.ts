@@ -55,6 +55,14 @@ export const ALL_LESSONS: Lesson[] = Array.from(bySlug.values());
 
 export function lessonsFor(profile: Profile | null): Lesson[] {
   if (!profile) return ALL_LESSONS;
+  // Bac Libre: 2ème Bac subjects + the 1ère Bac History-Geography
+  // curriculum (the only 1ère Bac subject in the regional exam).
+  if (profile.bacLibre) {
+    return ALL_LESSONS.filter((l) => {
+      if (l.subject === "histgeo") return l.levels.includes("1bac");
+      return l.levels.includes("2bac") && l.tracks.includes(profile.track);
+    });
+  }
   return ALL_LESSONS.filter(
     (l) =>
       l.levels.includes(profile.level) && l.tracks.includes(profile.track)

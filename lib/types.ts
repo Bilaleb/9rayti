@@ -22,6 +22,8 @@ export type Profile = {
   track: Track;
   name: string;
   onboarded: boolean;
+  /** Mode candidat libre : 2ème Bac + Histoire-Géographie de 1ère Bac. */
+  bacLibre?: boolean;
 };
 
 export type Question = {
@@ -53,7 +55,7 @@ export type Lesson = {
 
 export type VaultCard = {
   id: string;
-  topic: "math" | "pc" | "svt" | "fr" | "philo" | "ar";
+  topic: SubjectId;
   title: Localized;
   rules: string[];
 };

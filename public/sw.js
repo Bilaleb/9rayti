@@ -1,14 +1,20 @@
-/* 9rayti service worker — offline lessons, vault and quizzes */
-const CACHE = "9rayti-v4";
+/* 9rayti service worker — offline lessons, vault, flashcards and quizzes */
+const CACHE = "9rayti-v5";
 const MANIFEST = "/sw-manifest";
+const NAV_TIMEOUT_MS = 4000;
 
 const PRECACHE = [
   "/",
   "/chat",
   "/correct",
   "/lessons",
+  "/flashcards",
+  "/checkpoint",
   "/vault",
   "/exam",
+  "/bac-libre",
+  "/stats",
+  "/offline",
   "/more",
   "/manifest.webmanifest",
   "/icon.svg",
@@ -21,8 +27,8 @@ async function precache(cache) {
   // Individual adds: one failure must not break the whole install.
   await Promise.allSettled(PRECACHE.map((url) => cache.add(url)));
 
-  // The lesson and exam slugs come from the app itself, so new content
-  // is precached without editing this file.
+  // Lesson and exam slugs come from the app itself, so new content is
+  // precached without editing this file.
   try {
     const response = await fetch(MANIFEST, { cache: "no-store" });
     if (!response.ok) return;
@@ -61,6 +67,12 @@ self.addEventListener("message", (event) => {
   if (event.data === "SKIP_WAITING") self.skipWaiting();
 });
 
+function putInCache(request, response) {
+  if (!response || !response.ok) return;
+  const copy = response.clone();
+  caches.open(CACHE).then((cache) => cache.put(request, copy));
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -73,21 +85,29 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(async () => {
-          const cached =
-            (await caches.match(request)) ||
-            (await caches.match(url.pathname)) ||
-            (await caches.match("/"));
-          return cached || Response.error();
-        })
+      (async () => {
+        const network = fetch(request)
+          .then((response) => {
+            putInCache(request, response);
+            return response;
+          })
+          .catch(() => null);
+
+        // Do not block a slow connection forever: use the cached page
+        // after a short wait, then update it in the background.
+        const timeout = new Promise((resolve) =>
+          setTimeout(() => resolve(null), NAV_TIMEOUT_MS)
+        );
+        const fresh = await Promise.race([network, timeout]);
+        if (fresh) return fresh;
+
+        const cached =
+          (await caches.match(request)) ||
+          (await caches.match(url.pathname)) ||
+          (await caches.match("/")) ||
+          (await caches.match("/offline"));
+        return cached || Response.error();
+      })()
     );
     return;
   }
@@ -103,10 +123,7 @@ self.addEventListener("fetch", (event) => {
         (cached) =>
           cached ||
           fetch(request).then((response) => {
-            if (response.ok) {
-              const copy = response.clone();
-              caches.open(CACHE).then((cache) => cache.put(request, copy));
-            }
+            putInCache(request, response);
             return response;
           })
       )

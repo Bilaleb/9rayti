@@ -13,6 +13,7 @@ import { translate } from "./i18n";
 import { localDayKey as todayKey } from "./utils";
 
 const STORAGE_KEY = "9rayti:state:v1";
+const PENDING_KEY = "9rayti:sync-pending";
 
 const DEFAULT_STATE: AppState = {
   profile: null,
@@ -25,6 +26,40 @@ const DEFAULT_STATE: AppState = {
   exams: {},
   soundOn: true,
 };
+
+function loadStoredState(): AppState | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return { ...DEFAULT_STATE, ...(JSON.parse(raw) as Partial<AppState>) };
+  } catch {
+    return null;
+  }
+}
+
+function mergeStates(current: AppState, incoming: AppState): AppState {
+  const quiz = { ...current.quiz };
+  for (const [slug, result] of Object.entries(incoming.quiz ?? {})) {
+    const previous = quiz[slug];
+    if (!previous || result.score / result.total > previous.score / previous.total) {
+      quiz[slug] = result;
+    }
+  }
+  const exams = { ...current.exams };
+  for (const [id, score] of Object.entries(incoming.exams ?? {})) {
+    exams[id] = Math.max(exams[id] ?? 0, score);
+  }
+  return {
+    ...current,
+    profile: current.profile ?? incoming.profile,
+    completed: Array.from(new Set([...(current.completed ?? []), ...(incoming.completed ?? [])])),
+    quiz,
+    exams,
+    streakCount: Math.max(current.streakCount, incoming.streakCount),
+    lastLessonDate: current.lastLessonDate ?? incoming.lastLessonDate,
+    lastVisit: current.lastVisit ?? incoming.lastVisit,
+  };
+}
 
 type Store = {
   state: AppState;
@@ -55,15 +90,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [isOnline, setIsOnline] = useState(true);
 
   useEffect(() => {
-    let loaded: AppState = DEFAULT_STATE;
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        loaded = { ...DEFAULT_STATE, ...(JSON.parse(raw) as Partial<AppState>) };
-      }
-    } catch {
-      loaded = DEFAULT_STATE;
-    }
+    let loaded: AppState = loadStoredState() ?? DEFAULT_STATE;
     // The Darija option was removed: fall back to French for old saves.
     if (loaded.lang !== "fr" && loaded.lang !== "ar") {
       loaded = { ...loaded, lang: "fr" };
@@ -81,6 +108,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (!ready) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (typeof navigator !== "undefined" && !navigator.onLine) {
+        localStorage.setItem(PENDING_KEY, "1");
+      } else {
+        localStorage.removeItem(PENDING_KEY);
+      }
     } catch {
       /* storage full or blocked */
     }
@@ -88,13 +120,47 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setIsOnline(navigator.onLine);
-    const on = () => setIsOnline(true);
-    const off = () => setIsOnline(false);
+
+    // When the connection returns, merge the queued local changes with the
+    // current state. Completed lessons are united; quiz and exam scores keep
+    // the best result. This makes offline progress safe across tabs.
+    const on = () => {
+      setIsOnline(true);
+      try {
+        const stored = loadStoredState();
+        if (stored) setState((current) => mergeStates(current, stored));
+        localStorage.removeItem(PENDING_KEY);
+      } catch {
+        /* ignore */
+      }
+    };
+    const off = () => {
+      setIsOnline(false);
+      try {
+        localStorage.setItem(PENDING_KEY, "1");
+      } catch {
+        /* ignore */
+      }
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== STORAGE_KEY) return;
+      const raw = event.newValue;
+      if (!raw) return;
+      try {
+        const incoming = JSON.parse(raw) as AppState;
+        setState((current) => mergeStates(current, incoming));
+      } catch {
+        /* ignore malformed data */
+      }
+    };
+
     window.addEventListener("online", on);
     window.addEventListener("offline", off);
+    window.addEventListener("storage", onStorage);
     return () => {
       window.removeEventListener("online", on);
       window.removeEventListener("offline", off);
+      window.removeEventListener("storage", onStorage);
     };
   }, []);
 
@@ -153,6 +219,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setState(DEFAULT_STATE);
     try {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(PENDING_KEY);
     } catch {
       /* ignore */
     }

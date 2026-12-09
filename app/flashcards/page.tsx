@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, RotateCcw } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { ALL_LESSONS } from "@/lib/content";
+import { lessonsFor, pickFor } from "@/lib/content";
+import { FLASHCARDS } from "@/lib/content/flashcards";
 import MathText from "@/components/MathText";
 
 type Card = { id: string; slug: string; subject: string; q: string; answer: string; explain: string };
@@ -29,15 +30,28 @@ export default function FlashcardsPage() {
   const [revealed, setRevealed] = useState(false);
 
   const cards = useMemo<Card[]>(() => {
+    const lessons = lessonsFor(state.profile);
     const out: Card[] = [];
-    for (const l of ALL_LESSONS) {
+    for (const l of lessons) {
       const qs = [...l.chunks.map((c) => c.checkpoint), ...l.extra];
       qs.forEach((q, i) => {
         out.push({ id: `${l.slug}:${i}`, slug: l.slug, subject: l.subject, q: q.q, answer: q.options[q.answer], explain: q.explain });
       });
     }
+    const subjects = new Set(lessons.map((l) => l.subject));
+    for (const f of FLASHCARDS) {
+      if (state.profile && !subjects.has(f.subject)) continue;
+      out.push({
+        id: `deck:${f.id}`,
+        slug: "",
+        subject: f.subject,
+        q: pickFor(f.subject, f.q, state.lang),
+        answer: pickFor(f.subject, f.answer, state.lang),
+        explain: pickFor(f.subject, f.explain, state.lang),
+      });
+    }
     return out;
-  }, []);
+  }, [state.profile, state.lang]);
 
   useEffect(() => { setSrs(loadSrs()); }, []);
 
