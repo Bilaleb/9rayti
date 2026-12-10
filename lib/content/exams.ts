@@ -334,4 +334,283 @@ Le stimulus étire le muscle → activation du fuseau neuromusculaire (récepteu
       },
     ],
   },
+  {
+    id: "fr-national-2bac",
+    subject: "fr",
+    levels: ["2bac"],
+    tracks: ["sm", "pc", "svt", "eco", "lettres"],
+    title: {
+      fr: "Français · Épreuve nationale (étude de texte)",
+      ar: "الفرنسية · الامتحان الوطني (دراسة نص)",
+      dar: "Français · Examen national",
+    },
+    durationMin: 180,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Compréhension (8 pts).** Lisez le texte :
+
+« Le vieux couple habitait une maison de terre au bord de l'oued. Chaque matin, l'homme sortait avant le soleil pour travailler son champ. La femme préparait le thé et regardait l'eau passer. Ils ne possédaient presque rien, mais ils ne se plaignaient jamais. Le village entier venait chercher conseil chez eux. »
+
+1. Relevez le champ lexical de la simplicité (2 pts).
+2. Quelle est la figure de style dans « regardait l'eau passer » ? (2 pts)
+3. Dégagez la thèse du texte (4 pts).`,
+        points: 8,
+        solution: String.raw`**Barème :** champ lexical 2 pts · figure 2 pts · thèse 4 pts.
+
+1. « presque rien », « maison de terre », « ne se plaignaient jamais ».
+2. Métaphore / image de la vie qui passe.
+3. La richesse morale et la sagesse valent plus que la richesse matérielle.`,
+      },
+      {
+        prompt: String.raw`**Langue (6 pts).**
+
+1. Donnez la nature et la fonction de « qui » dans : « une maison qui domine l'oued » (2 pts).
+2. Transformez au discours indirect : « Il déclara : “Je reviendrai demain.” » (2 pts).
+3. Employez « bien que » dans une phrase au subjonctif (2 pts).`,
+        points: 6,
+        solution: String.raw`**Barème :** 2 pts par question.
+
+1. Pronom relatif, sujet du verbe « domine ».
+2. Il déclara qu'il reviendrait le lendemain.
+3. Bien qu'il soit fatigué, il continue à travailler.`,
+      },
+      {
+        prompt: String.raw`**Production écrite (6 pts).** « La lecture est-elle encore utile à l'heure du numérique ? » Rédigez un paragraphe argumenté d'environ 12 lignes.`,
+        points: 6,
+        solution: String.raw`**Barème :** thèse 1 pt · deux arguments 3 pts · exemples 1 pt · langue 1 pt.
+
+Attendu : introduction de la thèse, deux arguments illustrés (accès au savoir, concentration, esprit critique), conclusion nuancée.`,
+      },
+    ],
+  },
+  {
+    id: "ar-national-2bac",
+    subject: "ar",
+    levels: ["2bac"],
+    tracks: ["sm", "pc", "svt", "eco", "lettres"],
+    title: {
+      fr: "اللغة العربية · الامتحان الوطني",
+      ar: "اللغة العربية · الامتحان الوطني",
+      dar: "العربية · الامتحان الوطني",
+    },
+    durationMin: 180,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**النص (10 ن).** اقرأ النص التالي:
+
+« إن اللغة ليست أداة تواصل فقط، بل هي وعاء الفكر وذاكرة الأمة. بها يحفظ الإنسان تراثه، وبها يبني مستقبله. ومن أضاع لغته فقد أضاع طرفاً من هويته، وظل يبحث عن نفسه في لغات الآخرين ».
+
+1. استخرج الفكرة العامة للنص (3 ن).
+2. حدد الحقل الدلالي للغة في النص (2 ن).
+3. اشرح قول الكاتب: « بها يحفظ الإنسان تراثه » (5 ن).`,
+        points: 10,
+        solution: String.raw`**سلم التنقيط:** الفكرة 3 ن · الحقل 2 ن · الشرح 5 ن.
+
+1. اللغة وعاء الفكر وذاكرة الأمة، والحفاظ عليها حفاظ على الهوية.
+2. ألفاظ: التواصل، الفكر، الذاكرة، التراث، الهوية.
+3. اللغة تحفظ النصوص والمعارف والأمثال، فيتوارثها الأجيال ويصل الماضي بالحاضر.`,
+      },
+      {
+        prompt: String.raw`**اللغة (5 ن).**
+
+1. أعرب كلمة « الفكر » في: « اللغة وعاء الفكر » (2 ن).
+2. حدد نوع الصورة في: « أضاع لغته » وبيّن أثرها (3 ن).`,
+        points: 5,
+        solution: String.raw`**سلم التنقيط:** الإعراب 2 ن · الصورة 3 ن.
+
+1. مضاف إليه مجرور وعلامة جره الكسرة.
+2. استعارة / كناية عن فقدان الهوية؛ أثرها تقوية المعنى وتجسيده.`,
+      },
+      {
+        prompt: String.raw`**التعبير (5 ن).** اكتب فقرة من عشرة أسطر حول: «دور اللغة العربية في بناء الهوية الوطنية».`,
+        points: 5,
+        solution: String.raw`**سلم التنقيط:** الأطروحة 1 ن · الحجج 2 ن · الأمثلة 1 ن · اللغة 1 ن.
+
+ينتظر: مقدمة موجزة، حجتان مع مثالين، خاتمة تركيبية.`,
+      },
+    ],
+  },
+  {
+    id: "islamique-national-2bac",
+    subject: "islamique",
+    levels: ["2bac"],
+    tracks: ["sm", "pc", "svt", "eco", "lettres"],
+    title: {
+      fr: "التربية الإسلامية · الامتحان الوطني",
+      ar: "التربية الإسلامية · الامتحان الوطني",
+      dar: "التربية الإسلامية · الامتحان الوطني",
+    },
+    durationMin: 120,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**السؤال 1 (10 ن).** قال الله تعالى: «وَلَقَدْ كَرَّمْنَا بَنِي آدَمَ» (الإسراء: 70).
+
+1. اشرح دلالة التكريم في الآية (4 ن).
+2. استخرج منها مبدأ من مبادئ الشريعة الإسلامية (3 ن).
+3. بيّن كيف يحقق هذا المبدأ حق النفس وحق الغير (3 ن).`,
+        points: 10,
+        solution: String.raw`**سلم التنقيط:** الشرح 4 ن · المبدأ 3 ن · التحقيق 3 ن.
+
+1. التكريم يشمل الجسد والعقل والكرامة، دون تمييز بين الناس.
+2. مبدأ حفظ الكرامة / مقاصد الشريعة.
+3. حق النفس: الاحترام والاعتدال؛ حق الغير: عدم الإيذاء والمساواة.`,
+      },
+      {
+        prompt: String.raw`**السؤال 2 (10 ن).** «الاجتهاد والتجديد ضرورة لمواكبة قضايا العصر.»
+
+1. عرّف الاجتهاد (3 ن).
+2. اذكر شرطين من شروطه (3 ن).
+3. أعط مثالاً لقضية معاصرة تحتاج إلى اجتهاد، مع تبرير (4 ن).`,
+        points: 10,
+        solution: String.raw`**سلم التنقيط:** التعريف 3 ن · الشرطان 3 ن · المثال 4 ن.
+
+1. بذل الجهد في استنباط الحكم الشرعي من أدلته.
+2. العلم بالقرآن والسنة، معرفة اللغة وأصول الفقه.
+3. مثال: المداواة والتلقيح أو المعاملات الرقمية؛ لتغير الوقائع وظهور مستجدات.`,
+      },
+    ],
+  },
+  {
+    id: "en-national-2bac",
+    subject: "en",
+    levels: ["2bac"],
+    tracks: ["sm", "pc", "svt", "eco", "lettres"],
+    title: {
+      fr: "English · National exam",
+      ar: "English · National exam",
+      dar: "English · National exam",
+    },
+    durationMin: 120,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Reading comprehension (10 pts).** Read the text:
+
+“Many students today learn online. They can watch lessons at their own pace and repeat them as often as they need. However, online learning requires discipline: without a teacher nearby, some students delay their work. The best results come when digital tools support, rather than replace, the classroom.”
+
+1. What are two advantages of online learning? (3 pts)
+2. Why does online learning require discipline? (3 pts)
+3. What is the author's conclusion? (4 pts)`,
+        points: 10,
+        solution: String.raw`**Marking:** 3 + 3 + 4.
+
+1. Students can watch lessons at their own pace and repeat them.
+2. There is no teacher nearby to keep them on track, so some delay their work.
+3. Digital tools should support the classroom, not replace it.`,
+      },
+      {
+        prompt: String.raw`**Language (5 pts).**
+
+1. Put the verb in the correct form: “If she (study) harder, she would pass.” (2 pts)
+2. Rewrite in the passive voice: “The teacher explains the lesson.” (2 pts)
+3. Complete with the right linking word: “He was tired, ___ he finished the work.” (1 pt)`,
+        points: 5,
+        solution: String.raw`**Marking:** 2 + 2 + 1.
+
+1. studied (second conditional).
+2. The lesson is explained by the teacher.
+3. yet / but.`,
+      },
+      {
+        prompt: String.raw`**Writing (5 pts).** Write a short paragraph (about 10 lines) about the advantages and disadvantages of online learning.`,
+        points: 5,
+        solution: String.raw`**Marking:** content 2 pts · organisation 1 pt · vocabulary 1 pt · grammar 1 pt.
+
+Expected: a clear topic sentence, two advantages, one disadvantage, and a conclusion.`,
+      },
+    ],
+  },
+  {
+    id: "eco-national-2bac",
+    subject: "eco",
+    levels: ["2bac"],
+    tracks: ["eco"],
+    title: {
+      fr: "Économie & Gestion · Épreuve nationale",
+      ar: "الاقتصاد والتسيير · الامتحان الوطني",
+      dar: "Économie · Examen national",
+    },
+    durationMin: 120,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Étude de cas (10 pts).** Une entreprise fabrique 2 000 unités par mois. Coût fixe : 40 000 DH. Coût variable unitaire : 30 DH. Prix de vente : 55 DH.
+
+1. Calculez le coût total mensuel (3 pts).
+2. Calculez le résultat mensuel (3 pts).
+3. Déterminez le seuil de rentabilité en quantité (4 pts).`,
+        points: 10,
+        solution: String.raw`**Barème :** 3 + 3 + 4.
+
+1. $CT = 40\,000 + 30\times2\,000 = 100\,000$ DH.
+2. $R = 55\times2\,000 - 100\,000 = 10\,000$ DH.
+3. Marge unitaire $=55-30=25$ DH ; seuil $=40\,000/25=1\,600$ unités.`,
+      },
+      {
+        prompt: String.raw`**Question de cours (6 pts).** Expliquez la différence entre croissance et développement, et donnez deux indicateurs du développement.`,
+        points: 6,
+        solution: String.raw`**Barème :** distinction 3 pts · deux indicateurs 3 pts.
+
+La croissance est l'augmentation durable de la production (PIB). Le développement est un ensemble de transformations qualitatives (santé, éducation, niveau de vie). Indicateurs : IDH, espérance de vie, taux de scolarisation.`,
+      },
+      {
+        prompt: String.raw`**Analyse (4 pts).** Le PIB d'un pays augmente de 4 % mais le chômage augmente aussi. Comment expliquer cette situation ?`,
+        points: 4,
+        solution: String.raw`**Barème :** cause 2 pts · exemple 2 pts.
+
+La croissance peut être capitalistique (machines) et ne pas créer d'emplois ; la population active peut augmenter plus vite que les emplois ; le secteur informel peut absorber la main-d'œuvre.`,
+      },
+    ],
+  },
+  {
+    id: "fr-regional-1bac",
+    subject: "fr",
+    levels: ["1bac"],
+    tracks: ["sm", "pc", "svt", "eco", "lettres"],
+    title: {
+      fr: "Français · Régional 1ère Bac",
+      ar: "الفرنسية · الجهوي الأولى باك",
+      dar: "Français · Régional 1ère Bac",
+    },
+    durationMin: 120,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Compréhension (10 pts).** Lisez le texte :
+
+« La ville moderne grandit vite. Les immeubles remplacent les jardins, et les voitures occupent les rues. Pourtant, les habitants cherchent encore un coin de nature pour respirer. Un parc n'est pas un luxe : c'est un besoin. »
+
+1. Relevez le champ lexical de la ville (3 pts).
+2. Quelle opposition structure le texte ? (3 pts)
+3. Dégagez l'idée principale (4 pts).`,
+        points: 10,
+        solution: String.raw`**Barème :** 3 + 3 + 4.
+
+1. immeubles, rues, voitures, ville.
+2. Ville / nature.
+3. La nature en ville est une nécessité, pas un luxe.`,
+      },
+      {
+        prompt: String.raw`**Langue (5 pts).**
+
+1. Donnez la fonction de « qui » dans : « un parc qui respire » (2 pts).
+2. Mettez au pluriel : « un immeuble remplace un jardin » (2 pts).
+3. Donnez un synonyme de « luxe » (1 pt).`,
+        points: 5,
+        solution: String.raw`**Barème :** 2 + 2 + 1.
+
+1. Sujet du verbe « respire ».
+2. Des immeubles remplacent des jardins.
+3. Superflu, richesse inutile.`,
+      },
+      {
+        prompt: String.raw`**Production écrite (5 pts).** «Faut-il préserver la nature en ville ?» Répondez en une dizaine de lignes.`,
+        points: 5,
+        solution: String.raw`**Barème :** thèse 1 pt · arguments 2 pts · exemple 1 pt · langue 1 pt.`,
+      },
+    ],
+  },
 ];

@@ -174,6 +174,11 @@ const MODULE_AR: Record<string, string> = {
   Comptabilité: "المحاسبة",
   Gestion: "التسيير",
   Finance: "المالية",
+  "Maroc (المغرب)": "المغرب",
+  "Histoire (التاريخ)": "التاريخ",
+  "Géographie (الجغرافيا)": "الجغرافيا",
+  "Notions (المفاهيم)": "المفاهيم",
+  "Madakhil (مداخل)": "مداخل",
 };
 
 export function moduleLabel(module: string, lang: "fr" | "ar"): string {

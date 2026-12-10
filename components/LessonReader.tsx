@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { isBookmarked, toggleBookmark, getNote, setNote } from "@/lib/bookmarks";
 import { useApp } from "@/lib/store";
-import { getSubject, lessonQuiz, SUBJECTS, pickFor } from "@/lib/content";
+import { getSubject, isArabicSubject, lessonQuiz, SUBJECTS, pickFor } from "@/lib/content";
 import type { Lesson, Question } from "@/lib/types";
 import MathText from "./MathText";
 import Quiz from "./Quiz";
@@ -42,6 +42,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
   const [noteOpen, setNoteOpen] = useState(false);
   const [fullView, setFullView] = useState(false);
   const useArabicChunk = state.lang === "ar";
+  const contentLang = isArabicSubject(lesson.subject) ? "ar" : state.lang;
   useEffect(() => {
     setBookmarked(isBookmarked(lesson.slug));
     setNoteText(getNote(lesson.slug));
@@ -74,7 +75,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
         </span>
         {lesson.module && (
           <span className="chip bg-orange-soft dark:bg-orange-950/40 text-orange-dark">
-            {t("lessons.module")} · {moduleLabel(lesson.module, state.lang)}
+            {t("lessons.module")} · {moduleLabel(lesson.module, contentLang)}
           </span>
         )}
         <button
@@ -197,7 +198,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
               href="/checkpoint"
               className="mt-4 inline-flex items-center gap-1 rounded-lg border border-orange/25 bg-orange-soft dark:bg-orange-950/40 px-3 py-2 text-[12px] font-bold text-orange-dark"
             >
-              🎯 Checkpoint → /checkpoint
+              🎯 {t("lessons.checkpoint")} →
             </Link>
           </article>
 
@@ -233,7 +234,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
 
           {!quizResult ? (
             <Quiz
-              questions={lessonQuiz(lesson, state.lang)}
+              questions={lessonQuiz(lesson, contentLang)}
               onComplete={(score, total) => {
                 saveQuiz(lesson.slug, score, total);
                 if (score >= passMark(total)) completeLesson(lesson.slug);
@@ -330,7 +331,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
       </section>
 
       <p className="pb-1 text-center text-[10.5px] text-slate-400 dark:text-slate-500">
-        {SUBJECTS.length} matières · disponible hors ligne
+        {SUBJECTS.length} {t("lessons.subjects")} · {t("lessons.offline")}
       </p>
     </div>
   );

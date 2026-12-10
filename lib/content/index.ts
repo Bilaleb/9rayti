@@ -22,7 +22,9 @@ import { LESSONS_ISLAMIQUE } from "./lessons-islamique";
 import { LESSONS_BACLIBRE } from "./lessons-baclibre";
 import { LESSONS_SI } from "./lessons-si";
 import { LESSONS_COMPLETE } from "./lessons-complete";
+import { LESSONS_ALLOSCHOOL } from "./lessons-alloschool";
 import { ARABIC_CHUNKS } from "./arabic-chunks";
+import { ARABIC_LESSON_OVERRIDES } from "./arabic-overrides";
 import { ARABIC_QUIZZES } from "./arabic-quizzes";
 import { VAULT } from "./vault";
 import { EXAMS } from "./exams";
@@ -46,6 +48,7 @@ const LESSON_POOL: Lesson[] = [
   ...LESSONS_FINAL_BAC,
   ...LESSONS_COVERAGE,
   ...LESSONS_COMPLETE,
+  ...LESSONS_ALLOSCHOOL,
   ...LESSONS_ISLAMIQUE,
   ...LESSONS_BACLIBRE,
   ...LESSONS_SI,
@@ -55,6 +58,23 @@ const bySlug = new Map<string, Lesson>();
 for (const lesson of LESSON_POOL) bySlug.set(lesson.slug, lesson);
 
 export const ALL_LESSONS: Lesson[] = Array.from(bySlug.values());
+
+// Arabic-only subjects must stay Arabic in every UI language. Replace the
+// lessons that still had French/English text with their Arabic version.
+for (const lesson of ALL_LESSONS) {
+  const override = ARABIC_LESSON_OVERRIDES[lesson.slug];
+  if (!override) continue;
+  lesson.title.ar = override.title;
+  lesson.summary.ar = override.summary;
+  lesson.chunks.forEach((chunk, i) => {
+    const c = override.chunks[i];
+    if (!c) return;
+    chunk.title = c.title;
+    chunk.body = c.body;
+    chunk.checkpoint = c.checkpoint;
+  });
+  if (override.extra.length === lesson.extra.length) lesson.extra = override.extra;
+}
 
 // Attach Arabic chunk translations for Math, PC and SVT lessons.
 for (const lesson of ALL_LESSONS) {
