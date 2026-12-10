@@ -1,5 +1,5 @@
 /* 9rayti service worker — offline lessons, vault, flashcards and quizzes */
-const CACHE = "9rayti-v5";
+const CACHE = "9rayti-v7";
 const MANIFEST = "/sw-manifest";
 const NAV_TIMEOUT_MS = 4000;
 
@@ -17,10 +17,13 @@ const PRECACHE = [
   "/offline",
   "/more",
   "/manifest.webmanifest",
-  "/icon.svg",
+  "/icon.png",
+  "/favicon-32.png",
   "/icon-192.png",
   "/icon-512.png",
+  "/icon-1024.png",
   "/icon-maskable-512.png",
+  "/apple-touch-icon.png",
 ];
 
 async function precache(cache) {

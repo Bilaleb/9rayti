@@ -47,6 +47,7 @@ type Store = {
   isOnline: boolean;
   setLang: (lang: Lang) => void;
   saveProfile: (profile: Profile) => void;
+  setProfileName: (name: string) => void;
   setLevel: (level: Level) => void;
   setTrack: (track: Track) => void;
   completeLesson: (slug: string) => void;
@@ -118,7 +119,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     const { data: sub } = client.auth.onAuthStateChange((event, session) => {
-      if (event !== "SIGNED_IN" || !session) return;
+      if (!session) return;
+      if (event !== "SIGNED_IN") return;
       setCloudReady(false);
       void loadCloudState().then((cloud) => {
         if (!active) return;
@@ -216,6 +218,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setState((s) => ({ ...s, profile: { ...profile, onboarded: true } }));
   }, []);
 
+  const setProfileName = useCallback((name: string) => {
+    const clean = name.trim();
+    if (!clean) return;
+    setState((s) => {
+      if (s.profile) return { ...s, profile: { ...s.profile, name: clean } };
+      return {
+        ...s,
+        profile: { level: "2bac", track: "pc", name: clean, onboarded: false },
+      };
+    });
+  }, []);
+
   const setLevel = useCallback((level: Level) => {
     setState((s) =>
       s.profile ? { ...s, profile: { ...s.profile, level } } : s
@@ -271,6 +285,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       isOnline,
       setLang,
       saveProfile,
+      setProfileName,
       setLevel,
       setTrack,
       completeLesson,
@@ -284,6 +299,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       isOnline,
       setLang,
       saveProfile,
+      setProfileName,
       setLevel,
       setTrack,
       completeLesson,

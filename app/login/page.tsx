@@ -4,10 +4,12 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { getSupabase } from "@/lib/supabase";
+import { useApp } from "@/lib/store";
 import AuthPanel from "@/components/AuthPanel";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { t } = useApp();
 
   useEffect(() => {
     const client = getSupabase();
@@ -33,11 +35,16 @@ export default function LoginPage() {
   return (
     <div className="fade-up mx-auto w-full max-w-md space-y-4 pt-8">
       <div className="text-center">
-        <span className="grid h-14 w-14 mx-auto place-items-center rounded-2xl bg-orange text-2xl font-black text-white shadow-[0_4px_12px_rgba(249,115,22,0.35)]">
-          9
-        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/icon.png"
+          alt="9rayti"
+          width={56}
+          height={56}
+          className="mx-auto h-14 w-14 rounded-2xl object-cover shadow-[0_4px_12px_rgba(249,115,22,0.35)]"
+        />
         <h1 className="mt-3 text-2xl font-extrabold text-navy dark:text-slate-100">9rayti</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">Ma t7fedch l'fikra… 3ich-ha!</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">{t("app.tagline")}</p>
       </div>
 
       <div className="card p-4">
@@ -45,11 +52,11 @@ export default function LoginPage() {
       </div>
 
       <button onClick={continueAsGuest} className="btn-ghost w-full">
-        Continuer en mode invité
+        {t("login.guest")}
       </button>
 
       <p className="text-center text-[11px] text-slate-400 dark:text-slate-500">
-        <Link href="/" className="font-bold text-orange">Retour à l'accueil</Link>
+        <Link href="/" className="font-bold text-orange">{t("login.backHome")}</Link>
       </p>
     </div>
   );

@@ -2,18 +2,24 @@
 
 import { useEffect, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { LogIn, LogOut, Mail, ShieldCheck } from "lucide-react";
+import { LogIn, LogOut, Mail, ShieldCheck, UserRound } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { getSupabase } from "@/lib/supabase";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
+function formatAuthError(error: { message?: string; status?: number; code?: string } | null, t: (k: string) => string) {
+  if (!error) return null;
+  return `${error.message || t("more.authError")}${error.status ? ` (status ${error.status})` : ""}${error.code ? ` [${error.code}]` : ""}`;
+}
+
 export default function AuthPanel() {
-  const { t } = useApp();
+  const { t, setProfileName } = useApp();
   const [supabase, setSupabase] = useState<SupabaseClient | null>(null);
   const [email, setEmail] = useState<string | null>(null);
   const [form, setForm] = useState({ email: "", password: "" });
+  const [username, setUsername] = useState("");
   const [mode, setMode] = useState<"in" | "up">("in");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -107,18 +113,44 @@ export default function AuthPanel() {
         onSubmit={async (e) => {
           e.preventDefault();
           if (!supabase) return;
+          const cleanUsername = username.trim();
+          if (mode === "up" && cleanUsername.length < 3) {
+            setMessage(t("more.usernameInvalid"));
+            return;
+          }
           setBusy(true);
           setMessage(null);
           const { error } =
             mode === "in"
               ? await supabase.auth.signInWithPassword(form)
-              : await supabase.auth.signUp(form);
+              : await supabase.auth.signUp({
+                  ...form,
+                  options: { data: { username: cleanUsername } },
+                });
           setBusy(false);
-          if (error) setMessage(`${error.message || t("more.authError")}${error.status ? ` (status ${error.status})` : ""}${error.code ? ` [${error.code}]` : ""}`);
-          else if (mode === "up")
-            setMessage("Compte créé — vérifie ton email si la confirmation est activée.");
+          if (error) setMessage(formatAuthError(error, t) ?? t("more.authError"));
+          else if (mode === "up") {
+            setProfileName(cleanUsername);
+            setMessage(t("more.signupDone"));
+          }
         }}
       >
+        {mode === "up" && (
+          <div className="relative">
+            <UserRound className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+            <input
+              type="text"
+              required
+              minLength={3}
+              maxLength={30}
+              autoComplete="username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder={t("more.username")}
+              className="input ps-10"
+            />
+          </div>
+        )}
         <div className="relative">
           <Mail className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
           <input
@@ -161,7 +193,7 @@ export default function AuthPanel() {
             options: { redirectTo: `${window.location.origin}/` },
           });
           setBusy(false);
-          if (error) setMessage(`${error.message || t("more.authError")}${error.status ? ` (status ${error.status})` : ""}${error.code ? ` [${error.code}]` : ""}`);
+          if (error) setMessage(formatAuthError(error, t) ?? t("more.authError"));
         }}
         disabled={busy}
         className="btn-ghost w-full"
@@ -172,6 +204,7 @@ export default function AuthPanel() {
       <button
         onClick={() => {
           setMode((m) => (m === "in" ? "up" : "in"));
+          setUsername("");
           setMessage(null);
         }}
         className="w-full text-center text-[11px] font-bold text-orange"
@@ -186,7 +219,7 @@ export default function AuthPanel() {
       )}
 
       <details className="text-[10.5px] text-slate-500 dark:text-slate-400">
-        <summary className="cursor-pointer font-bold">Diagnose auth</summary>
+        <summary className="cursor-pointer font-bold">{t("more.diagnose")}</summary>
         <div className="mt-1 space-y-1.5">
           <button
             type="button"
@@ -226,7 +259,7 @@ export default function AuthPanel() {
             }}
             className="btn-ghost w-full text-[10.5px]"
           >
-            {checking ? "Checking…" : "Run auth status check"}
+            {checking ? t("more.checking") : t("more.runCheck")}
           </button>
           {diag && (
             <pre className="whitespace-pre-wrap rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1.5 text-[10px] leading-snug break-words">
