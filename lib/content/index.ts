@@ -21,6 +21,7 @@ import { LESSONS_ISLAMIQUE } from "./lessons-islamique";
 import { LESSONS_BACLIBRE } from "./lessons-baclibre";
 import { LESSONS_SI } from "./lessons-si";
 import { LESSONS_COMPLETE } from "./lessons-complete";
+import { ARABIC_CHUNKS } from "./arabic-chunks";
 import { VAULT } from "./vault";
 import { EXAMS } from "./exams";
 import { SUBJECTS } from "./subjects";
@@ -52,6 +53,15 @@ const bySlug = new Map<string, Lesson>();
 for (const lesson of LESSON_POOL) bySlug.set(lesson.slug, lesson);
 
 export const ALL_LESSONS: Lesson[] = Array.from(bySlug.values());
+
+// Attach Arabic chunk translations for Math, PC and SVT lessons.
+for (const lesson of ALL_LESSONS) {
+  const ar = ARABIC_CHUNKS[lesson.slug];
+  if (!ar) continue;
+  lesson.chunks.forEach((chunk, i) => {
+    if (ar[i]) chunk.ar = { title: ar[i].title, body: ar[i].body };
+  });
+}
 
 export function lessonsFor(profile: Profile | null): Lesson[] {
   if (!profile) return ALL_LESSONS;

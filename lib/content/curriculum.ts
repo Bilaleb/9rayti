@@ -149,6 +149,38 @@ export const EXAM_SPLIT = {
   },
 };
 
+// Arabic labels for the module names used on the lesson cards.
+const MODULE_AR: Record<string, string> = {
+  Analyse: "التحليل",
+  Algèbre: "الجبر",
+  Géométrie: "الهندسة",
+  "Probabilités & Statistiques": "الاحتمالات والإحصاء",
+  Mécanique: "الميكانيك",
+  Électricité: "الكهرباء",
+  Optique: "البصريات",
+  Chimie: "الكيمياء",
+  Nucléaire: "النووي",
+  Génétique: "الوراثة",
+  Géologie: "الجيولوجيا",
+  Écologie: "البيئة",
+  Physiologie: "الفيزيولوجيا",
+  "Sciences de l'Ingénieur": "علوم المهندس",
+  Grammaire: "القواعد",
+  Littérature: "الأدب",
+  "Expression écrite et orale": "التعبير الكتابي والشفوي",
+  Microéconomie: "الاقتصاد الجزئي",
+  Macroéconomie: "الاقتصاد الكلي",
+  Statistiques: "الإحصاء",
+  Comptabilité: "المحاسبة",
+  Gestion: "التسيير",
+  Finance: "المالية",
+};
+
+export function moduleLabel(module: string, lang: "fr" | "ar"): string {
+  if (lang !== "ar") return module;
+  return MODULE_AR[module] ?? module;
+}
+
 // Thematic module names (official Bac module structure) used for grouping.
 export const SUBJECT_MODULES: Record<string, string[]> = {
   fr: ["Grammaire", "Littérature", "Expression écrite et orale"],

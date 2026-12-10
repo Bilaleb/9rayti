@@ -7,7 +7,7 @@ import { CheckCircle2, ChevronRight, Clock } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { SUBJECTS, lessonsFor, pickFor } from "@/lib/content";
 import { TRACKS } from "@/lib/i18n";
-import { coefficientForSubject, coefficientsForTrack, EXAM_SPLIT } from "@/lib/content/curriculum";
+import { coefficientForSubject, coefficientsForTrack, EXAM_SPLIT, moduleLabel } from "@/lib/content/curriculum";
 import { cn } from "@/lib/utils";
 
 function LessonsContent() {
@@ -106,7 +106,9 @@ function LessonsContent() {
             }
           } else {
             for (const l of lessons) {
-              const key = l.module || t("lessons.module");
+              const key = l.module
+                ? moduleLabel(l.module, state.lang)
+                : t("lessons.module");
               if (!groups.has(key)) groups.set(key, [] as any);
               groups.get(key)!.push(l);
             }

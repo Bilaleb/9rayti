@@ -21,6 +21,7 @@ import type { Lesson, Question } from "@/lib/types";
 import MathText from "./MathText";
 import Quiz from "./Quiz";
 import ProgressBar from "./ProgressBar";
+import { moduleLabel } from "@/lib/content/curriculum";
 import { cn } from "@/lib/utils";
 
 // A lesson counts as validated from 60 % of its quiz (3/5 for the usual quiz).
@@ -48,6 +49,13 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
   const passed = quizResult ? quizResult.score >= passMark(quizResult.total) : false;
 
   const subject = getSubject(lesson.subject);
+  const ficheText = lesson.fiche
+    ? pickFor(lesson.subject, lesson.fiche, state.lang)
+    : "";
+  const isArabicScience =
+    useArabicChunk && (["math", "pc", "svt"] as string[]).includes(lesson.subject);
+  const showFicheBody =
+    !isArabicScience || /[\u0600-\u06FF]/.test(ficheText);
   const totalSteps = lesson.chunks.length + 1;
   const isQuizStep = step === lesson.chunks.length;
   const chunk = lesson.chunks[step];
@@ -66,7 +74,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
         </span>
         {lesson.module && (
           <span className="chip bg-orange-soft dark:bg-orange-950/40 text-orange-dark">
-            {t("lessons.module")} · {lesson.module}
+            {t("lessons.module")} · {moduleLabel(lesson.module, state.lang)}
           </span>
         )}
         <button
@@ -140,8 +148,8 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
             <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
               {pickFor(lesson.subject, lesson.summary, state.lang)}
             </p>
-            {lesson.fiche && (
-              <MathText>{pickFor(lesson.subject, lesson.fiche, state.lang)}</MathText>
+            {lesson.fiche && showFicheBody && (
+              <MathText>{ficheText}</MathText>
             )}
             <ul className="mt-2 list-disc space-y-1 ps-5 text-sm text-navy dark:text-slate-100">
               {lesson.chunks.map((c, i) => (
