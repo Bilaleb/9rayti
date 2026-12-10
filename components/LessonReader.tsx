@@ -228,12 +228,12 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
         <>
           <div className="card p-4">
             <h2 className="text-base font-extrabold text-navy dark:text-slate-100">{t("lessons.quiz")}</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">5 questions · {lesson.minutes} min</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">5 {t("lessons.questions")} · {lesson.minutes} {t("lessons.minutes")}</p>
           </div>
 
           {!quizResult ? (
             <Quiz
-              questions={lessonQuiz(lesson)}
+              questions={lessonQuiz(lesson, state.lang)}
               onComplete={(score, total) => {
                 saveQuiz(lesson.slug, score, total);
                 if (score >= passMark(total)) completeLesson(lesson.slug);

@@ -1,4 +1,5 @@
 import type {
+  Lang,
   Lesson,
   Profile,
   Question,
@@ -22,6 +23,7 @@ import { LESSONS_BACLIBRE } from "./lessons-baclibre";
 import { LESSONS_SI } from "./lessons-si";
 import { LESSONS_COMPLETE } from "./lessons-complete";
 import { ARABIC_CHUNKS } from "./arabic-chunks";
+import { ARABIC_QUIZZES } from "./arabic-quizzes";
 import { VAULT } from "./vault";
 import { EXAMS } from "./exams";
 import { SUBJECTS } from "./subjects";
@@ -63,6 +65,22 @@ for (const lesson of ALL_LESSONS) {
   });
 }
 
+// Attach Arabic quiz translations (checkpoints and extra questions).
+for (const lesson of ALL_LESSONS) {
+  const quiz = ARABIC_QUIZZES[lesson.slug];
+  if (!quiz) continue;
+  lesson.chunks.forEach((chunk, i) => {
+    const checkpoint = quiz.checkpoints[i];
+    if (!checkpoint) return;
+    chunk.ar = {
+      title: chunk.ar?.title ?? chunk.title,
+      body: chunk.ar?.body ?? chunk.body,
+      checkpoint,
+    };
+  });
+  if (quiz.extra.length > 0) lesson.extraAr = quiz.extra;
+}
+
 export function lessonsFor(profile: Profile | null): Lesson[] {
   if (!profile) return ALL_LESSONS;
   // Bac Libre: 2ème Bac subjects + the 1ère Bac History-Geography
@@ -90,8 +108,14 @@ export function findLesson(slug: string): Lesson | undefined {
   return ALL_LESSONS.find((l) => l.slug === slug);
 }
 
-export function lessonQuiz(lesson: Lesson): Question[] {
-  const q = [...lesson.chunks.map((c) => c.checkpoint), ...lesson.extra];
+export function lessonQuiz(lesson: Lesson, lang: Lang = "fr"): Question[] {
+  const q =
+    lang === "ar"
+      ? [
+          ...lesson.chunks.map((c) => c.ar?.checkpoint ?? c.checkpoint),
+          ...(lesson.extraAr ?? lesson.extra),
+        ]
+      : [...lesson.chunks.map((c) => c.checkpoint), ...lesson.extra];
   return q.slice(0, 5);
 }
 

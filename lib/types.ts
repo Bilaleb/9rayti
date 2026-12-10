@@ -38,7 +38,7 @@ export type Chunk = {
   body: string;
   checkpoint: Question;
   /** Arabic translation of the chunk (used for Arabic-language students). */
-  ar?: { title: string; body: string };
+  ar?: { title: string; body: string; checkpoint?: Question };
 };
 
 export type Lesson = {
@@ -51,6 +51,8 @@ export type Lesson = {
   minutes: number;
   chunks: Chunk[];
   extra: Question[];
+  /** Arabic versions of the extra quiz questions. */
+  extraAr?: Question[];
   /** Thematic module / unit name (official Bac module structure). */
   module?: string;
   /** Structured summary sheet (Fiche de synthèse) content. */

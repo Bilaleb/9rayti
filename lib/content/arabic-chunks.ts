@@ -1006,3 +1006,137 @@ $p^2$: $AA$، $2pq$: $Aa$، $q^2$: $aa$.
     },
   ],
 };
+
+// Corrections: these chunks were out of step with their French originals.
+function setAr(slug: string, i: number, title: string, body: string) {
+  if (ARABIC_CHUNKS[slug]?.[i]) ARABIC_CHUNKS[slug][i] = { title, body };
+}
+
+setAr("math-probabilites", 1, "المتغير العشوائي", String.raw`الأمل الرياضي: $E(X)=\sum x_i p_i$.
+
+التباين: $V(X)=E(X^2)-E(X)^2$.`);
+
+setAr("pc-mecanique", 1, "الحركة المستقيمة", String.raw`تسارع ثابت: $x(t)=x_0+v_0 t+\frac12 a t^2$.
+
+السرعة: $v(t)=v_0+a t$.`);
+
+setAr("pc-chimie-acides", 0, "الـ pH", String.raw`$\mathrm{pH} = -\log[\mathrm{H_3O^+}]$.
+
+- pH < 7: حمضي
+- pH = 7: متعادل
+- pH > 7: قاعدي`);
+setAr("pc-chimie-acides", 1, "المعايرة", String.raw`عند التكافؤ: $n_{\text{حمض}} = n_{\text{قاعدة}}$.
+
+نقطة التكافؤ: تغير مفاجئ في pH.`);
+
+setAr("math-geometrie-1bac", 2, "التعامد", String.raw`متجهتان **متعامدتان** إذا كان جداؤهما السلمي منعدماً:
+
+$$\vec{u}\cdot\vec{v}=x x' + y y' + z z' = 0$$
+
+يكون مستقيم عمودياً على مستوٍ إذا كان متجهته الموجهة ناظمية للمستوي.
+
+> جداء سلمي موجب ⇒ زاوية حادة؛ سالب ⇒ زاوية منفرجة.`);
+
+setAr("pc-electricite-1bac", 0, "قانون أوم", String.raw`لثنائي قطب أومي: $U = R\,I$.
+
+- $U$ بالفولت (V)
+- $R$ بالأوم (Ω)
+- $I$ بالأمبير (A)
+
+مقاومة سلك تعتمد على طوله ومقطعه ومقاوميته النوعية: $R = \rho L/S$.`);
+setAr("pc-electricite-1bac", 1, "التركيب", String.raw`**التوالي**: $R_{eq}=R_1+R_2+...$ والتيار نفسه.
+
+**التوازي**: $\frac{1}{R_{eq}}=\frac{1}{R_1}+\frac{1}{R_2}+...$ والتوتر نفسه.
+
+> في التوازي، المقاومة المكافئة أصغر من أصغر مقاومة.`);
+
+setAr("svt-geologie-externe-1bac", 0, "تجوية الصخور", String.raw`**التجوية** تفكك الصخرة في السطح دون نقل.
+
+- **فيزيائية**: التجمد والذوبان، التمدد الحراري.
+- **كيميائية**: الذوبان، الأكسدة (مثل الفلسبار → طين).
+
+> التجوية تهيئ الصخرة للتآكل.`);
+setAr("svt-geologie-externe-1bac", 1, "التآكل والنقل", String.raw`**التآكل** يزيل وينقل نواتج التجوية.
+
+العوامل: الماء (الجريان، الأنهار)، الريح، الجليد (المثالج)، الجاذبية (الانهيارات).
+
+**الترسيب**: ترسب الجسيمات في المنخفضات (الأحواض) حيث تشكل طبقات.`);
+setAr("svt-geologie-externe-1bac", 2, "الدورة الرسوبية", String.raw`تجوية → تآكل → نقل → ترسيب → تحجر → صخرة رسوبية.
+
+**التحجر** يضغط ويلحم الرواسب لتصبح صخرة.
+
+مثال: الحجر الرملي (رمل ملتحم)، الكلس (أصداف متراكمة).`);
+
+setAr("pc-cinematique-2bac", 0, "الموضع والمسار", String.raw`تُحدد نقطة مادية بمتجهة موضعها $\vec{OM}(t)$.
+
+**المسار** هو مجموعة المواضع المتتالية.
+
+المعلم: $(O, \vec{i}, \vec{j})$ (ثنائي) أو مع $\vec{k}$ (ثلاثي).`);
+setAr("pc-cinematique-2bac", 1, "السرعة", String.raw`السرعة المتوسطة: $\vec{v}_m = \dfrac{\Delta \vec{OM}}{\Delta t}$.
+
+السرعة اللحظية: $\vec{v} = \dfrac{d\vec{OM}}{dt}$.
+
+بالإحداثيات: $\vec{v} = \dot{x}\vec{i} + \dot{y}\vec{j}$.`);
+setAr("pc-cinematique-2bac", 2, "التسارع", String.raw`التسارع: $\vec{a} = \dfrac{d\vec{v}}{dt} = \dfrac{d^2\vec{OM}}{dt^2}$.
+
+حركة مستقيمة منتظمة: $\vec{a} = \vec{0}$.
+
+حركة دائرية منتظمة: تسارع مركزي $a = v^2/R$.`);
+
+setAr("svt-immunologie-2bac", 0, "الاستجابة المناعية", String.raw`**فطرية**: حواجز، بلعمة، التهاب (سريعة، غير نوعية).
+
+**مكتسبة**: لمفاويات B (أجسام مضادة) و T (قاتلة)، نوعية، بذاكرة.
+
+> الذاكرة المناعية = حماية دائمة.`);
+setAr("svt-immunologie-2bac", 1, "مولد الضد والجسم المضاد", String.raw`**مولد الضد** يطلق الاستجابة.
+
+**الجسم المضاد** يرتبط بمولد الضد (نوعية).
+
+المركب المناعي: مولد ضد-جسم مضاد → تعطيل/إقصاء.`);
+setAr("svt-immunologie-2bac", 2, "التلقيح", String.raw`اللقاح يقدم مولد ضد (موهن/مثبط/مؤتلف) دون مرض.
+
+ينشط الذاكرة المناعية → حماية سريعة عند العدوى الحقيقية.
+
+> اللقاح = وقاية، لا علاج.`);
+
+setAr("math-trigonometrie-2bac", 0, "الدائرة المثلثية", String.raw`من أجل زاوية $x$، $\cos x$ و $\sin x$ هما إحداثيا النقطة على الدائرة الوحدة.
+
+$\cos^2 x + \sin^2 x = 1$.
+
+$\tan x = \sin x / \cos x$.`);
+setAr("math-trigonometrie-2bac", 1, "صيغ الجمع", String.raw`$\cos(a+b) = \cos a \cos b - \sin a \sin b$.
+
+$\sin(a+b) = \sin a \cos b + \cos a \sin b$.
+
+$\tan(a+b) = \frac{\tan a + \tan b}{1 - \tan a \tan b}$.`);
+
+setAr("math-1bac-denombrement", 1, "الترتيبات", String.raw`عدد ترتيبات $p$ عنصراً من $n$: $A_n^p = n!/(n-p)!$.`);
+setAr("math-1bac-denombrement", 2, "التوافيق", String.raw`التوافيق: $C_n^p = n!/(p!(n-p)!)$.`);
+
+setAr("math-2bac-analyse", 3, "الدالتان اللوغاريتمية والأسية", String.raw`$\ln'(x)=1/x$، $\exp'(x)=\exp(x)$. $\ln(xy)=\ln x+\ln y$.`);
+setAr("math-2bac-analyse", 4, "المعادلات التفاضلية", String.raw`$y' + ay = b$. الحل العام: $y = y_h + y_p$.`);
+setAr("math-2bac-analyse", 5, "الحساب التكاملي", String.raw`$\int f(x) dx = F(x)+C$. المساحة = $\int_a^b f(x) dx$.`);
+
+setAr("math-2bac-algebre", 1, "الجداء السلمي والجداء المتجهي", String.raw`في الفضاء، $u\cdot v = |u||v|\cos \theta$. $u\wedge v$ عمودي على كليهما.`);
+setAr("math-2bac-algebre", 3, "البنيات الجبرية", String.raw`زمرة: مجموعة مع قانون تجميعي، محايد، مقلوب. حلقة، حقل.`);
+setAr("math-2bac-algebre", 4, "الحساب في Z", String.raw`القابلية للقسمة، PGCD، PPCM، مبرهنة بيزو، التطابقات.`);
+
+setAr("math-2bac-probabilites", 2, "القوانين الشائعة", String.raw`قانون ذات الحدين $B(n,p)$: $P(X=k)=C(n,k)p^k(1-p)^{n-k}$.`);
+
+setAr("pc-2bac-mecanique", 1, "السقوط العمودي", String.raw`مع الاحتكاك: $m\,dv/dt = mg - kv$. السرعة الحدية $v_{lim} = mg/k$.`);
+setAr("pc-2bac-mecanique", 2, "الحركات المستوية", String.raw`قذيفة: $x=v_0\cos\theta\, t$، $y=v_0\sin\theta\, t - \frac12 g t^2$. جسيم مشحون في E أو B.`);
+setAr("pc-2bac-mecanique", 3, "الأقمار والكواكب", String.raw`قانون الجذب: $F = G m M / r^2$. مدار دائري: $v = \sqrt{GM/r}$.`);
+setAr("pc-2bac-mecanique", 4, "دوران جسم صلب", String.raw`$\Sigma M = J\, d\omega/dt$. طاقة الدوران الحركية $E_c = \frac12 J \omega^2$.`);
+setAr("pc-2bac-mecanique", 5, "الجوانب الطاقية", String.raw`مبرهنة الطاقة الحركية: $\Delta E_c = \Sigma W(F)$. الطاقة الميكانيكية تنحفظ إذا كانت القوى محافظة.`);
+
+setAr("pc-2bac-chimie", 2, "الأحماض والقواعد", String.raw`pH = -log[H3O+]. معايرة حمض-قاعدة: التكافؤ عندما n_حمض = n_قاعدة.`);
+setAr("pc-2bac-chimie", 3, "الأعمدة والتحليل الكهربائي", String.raw`العمود: تحول تلقائي ينتج طاقة كهربائية. التحليل الكهربائي: قسري.`);
+
+setAr("svt-1bac", 0, "التكاثر البشري", String.raw`تكوين الأعراس، الإلقاح، التطور الجنيني، الدورة الهرمونية.`);
+
+setAr("svt-2bac", 0, "استهلاك المادة العضوية", String.raw`التنفس الخلوي: C6H12O6 + 6O2 → 6CO2 + 6H2O + ATP. التخمر.`);
+setAr("svt-2bac", 1, "المعلومة الوراثية", String.raw`ADN، النسخ، الترجمة، الشفرة الوراثية، الطفرات.`);
+setAr("svt-2bac", 2, "الوراثة البشرية", String.raw`الانقسام الاختزالي، الأعراس، الشذوذات الصبغية، الأمراض الوراثية.`);
+setAr("svt-2bac", 3, "التنوع والجماعات", String.raw`الانتخاب الطبيعي، الانحراف الوراثي، توازن هاردي-واينبرغ.`);
+setAr("svt-2bac", 4, "المناعة", String.raw`الاستجابة المناعية، الأجسام المضادة، اللقاحات، الحساسية، VIH.`);
+setAr("svt-2bac", 5, "الجيولوجيا", String.raw`تكتونية الصفائح، السلاسل الجبلية، التحول.`);
