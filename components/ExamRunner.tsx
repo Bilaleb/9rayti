@@ -308,6 +308,12 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
         </div>
       )}
 
+      {!timeUp && remaining > 0 && remaining <= 300 && (
+        <div className="rounded-xl bg-amber-50 dark:bg-amber-950/40 px-3.5 py-2.5 text-xs font-bold text-amber-700 dark:text-amber-300">
+          ⚠️ {t("exam.timeLeft")} : {mmss(remaining)}
+        </div>
+      )}
+
       {exam.questions.map((q, i) => (
         <article key={i} className="card p-4">
           <div className="mb-2 flex items-center justify-between">

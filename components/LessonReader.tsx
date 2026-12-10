@@ -17,6 +17,13 @@ import {
 import { isBookmarked, toggleBookmark, getNote, setNote } from "@/lib/bookmarks";
 import { useApp } from "@/lib/store";
 import {
+  saveLessonOffline,
+  isLessonOffline,
+  removeLessonOffline,
+  queueQuizResult,
+  getLessonOffline,
+} from "@/lib/offlineDb";
+import {
   getSubject,
   isArabicSubject,
   isEnglishSubject,
@@ -36,8 +43,9 @@ function passMark(total: number) {
   return Math.ceil(total * 0.6);
 }
 
-export default function LessonReader({ lesson }: { lesson: Lesson }) {
-  const { state, t, saveQuiz, completeLesson } = useApp();
+export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson }) {
+  const { state, t, saveQuiz, completeLesson, isOnline } = useApp();
+  const [lesson, setLesson] = useState<Lesson>(lessonProp);
   const [step, setStep] = useState(0);
   const [answered, setAnswered] = useState(false);
   const [quizResult, setQuizResult] = useState<{
@@ -48,6 +56,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
   const [note, setNoteText] = useState("");
   const [noteOpen, setNoteOpen] = useState(false);
   const [fullView, setFullView] = useState(false);
+  const [savedOffline, setSavedOffline] = useState(false);
   const useArabicChunk = state.lang === "ar";
   const contentLang = isArabicSubject(lesson.subject)
     ? "ar"
@@ -57,7 +66,16 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
   useEffect(() => {
     setBookmarked(isBookmarked(lesson.slug));
     setNoteText(getNote(lesson.slug));
-  }, [lesson.slug]);
+    isLessonOffline(lesson.slug).then(setSavedOffline).catch(() => {});
+    const offline = typeof navigator === "undefined" || !navigator.onLine;
+    if (offline) {
+      getLessonOffline(lesson.slug)
+        .then((copy) => {
+          if (copy) setLesson(copy as Lesson);
+        })
+        .catch(() => {});
+    }
+  }, [lesson.slug, isOnline]);
   const passed = quizResult ? quizResult.score >= passMark(quizResult.total) : false;
 
   const subject = getSubject(lesson.subject);
@@ -99,6 +117,29 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
           ) : (
             <Bookmark className="h-4 w-4" />
           )}
+        </button>
+        <button
+          onClick={async () => {
+            try {
+              if (savedOffline) {
+                await removeLessonOffline(lesson.slug);
+                setSavedOffline(false);
+              } else {
+                await saveLessonOffline(lesson);
+                setSavedOffline(true);
+              }
+            } catch {
+              /* ignore */
+            }
+          }}
+          aria-label="Save offline"
+          className={`grid h-8 w-8 place-items-center rounded-full ${
+            savedOffline
+              ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+              : "bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
+          }`}
+        >
+          {savedOffline ? "✓" : "⬇"}
         </button>
       </div>
 
@@ -250,6 +291,14 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
                 saveQuiz(lesson.slug, score, total);
                 if (score >= passMark(total)) completeLesson(lesson.slug);
                 setQuizResult({ score, total });
+                if (typeof navigator !== "undefined" && !navigator.onLine) {
+                  void queueQuizResult({
+                    slug: lesson.slug,
+                    score,
+                    total,
+                    date: new Date().toISOString().slice(0, 10),
+                  });
+                }
               }}
             />
           ) : (
@@ -267,6 +316,11 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
                   {t("lessons.passMark")}
                 </p>
               )}
+              <div className="mt-3 flex gap-2">
+                <Link href="/vault" className="btn-ghost flex-1 text-xs">
+                  {t("home.vault")}
+                </Link>
+              </div>
               <div className="mt-4 flex gap-2">
                 {passed ? (
                   <>

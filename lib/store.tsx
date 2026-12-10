@@ -166,6 +166,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
               } catch {
                 /* ignore */
               }
+              // Clear any quiz results queued in IndexedDB while offline.
+              import("./offlineDb").then((m) => m.clearPendingQuizzes()).catch(() => {});
             }
           });
           return merged;
