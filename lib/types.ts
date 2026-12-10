@@ -37,6 +37,8 @@ export type Chunk = {
   title: string;
   body: string;
   checkpoint: Question;
+  /** Arabic translation of the chunk (used for Arabic-language students). */
+  ar?: { title: string; body: string };
 };
 
 export type Lesson = {

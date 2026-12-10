@@ -20,7 +20,9 @@ export const LESSONS_2BAC: Lesson[] = [
     module: "Analyse",
     fiche: { fr: String.raw`- Comprendre la limite : Une limite décrit le comportement d'une fonction quand $x$ s'approche…
 - Continuité d'une fonction : $f$ est **continue en $a$** si :
-- Lever une indétermination : Trois réflexes selon la forme :`, ar: String.raw`7seb limite, 7ayed l'indétermination w sta3mel TVI.` },
+- Lever une indétermination : Trois réflexes selon la forme :`, ar: String.raw`- النهاية: التعويض المباشر ورفع حالات عدم التعيين.
+- الاتصال: $\lim_{x\to a}f(x)=f(a)$.
+- TVI: وجود حل عند تغير الإشارة مع الاتصال.` },
     chunks: [
       {
         title: "Comprendre la limite",
@@ -40,6 +42,25 @@ $$\lim_{x \to 2} (3x^2 - 1) = 3(2)^2 - 1 = 11$$
 - $0 \times \infty$
 
 Dès que tu vois l'une d'elles, il faut **transformer** l'expression (factoriser, conjugué, simplifier) avant de calculer.`,
+        ar: {
+          title: "فهم النهاية",
+          body: String.raw`تصف النهاية سلوك دالة عندما يقترب $x$ من قيمة ما. نكتب:
+
+$$\lim_{x \to a} f(x) = L$$
+
+**الطريقة الأولى — التعويض المباشر.** إذا كانت $f$ معرفة في $a$، نعوض:
+
+$$\lim_{x \to 2} (3x^2 - 1) = 3(2)^2 - 1 = 11$$
+
+**حالات عدم التعيين الأربع** التي يجب التعرف عليها فوراً:
+
+- $\dfrac{0}{0}$
+- $\dfrac{\infty}{\infty}$
+- $\infty - \infty$
+- $0 \times \infty$
+
+بمجرد رؤية إحداها، يجب **تحويل** العبارة (التحليل، المرافق، التبسيط) قبل الحساب.`,
+        },
         checkpoint: {
           q: String.raw`$\lim_{x \to 1} \dfrac{x^2-1}{x-1}$ vaut :`,
           options: ["$0$", "$1$", "$2$", "$+\infty$"],
@@ -58,6 +79,18 @@ Autrement dit : on peut tracer la courbe sans lever le crayon.
 **Théorème des valeurs intermédiaires (TVI).** Si $f$ est continue sur $[a,b]$ et si $k$ est compris entre $f(a)$ et $f(b)$, alors l'équation $f(x)=k$ admet **au moins une solution** dans $[a,b]$.
 
 > Astuce examen : le TVI sert surtout à justifier l'existence d'une solution, puis on ajoute la stricte monotonie pour l'**unicité**.`,
+        ar: {
+          title: "اتصال دالة",
+          body: String.raw`تكون $f$ **متصلة في $a$** إذا:
+
+$$\lim_{x \to a} f(x) = f(a)$$
+
+بعبارة أخرى: يمكن رسم المنحنى دون رفع القلم.
+
+**مبرهنة القيم الوسيطية (TVI).** إذا كانت $f$ متصلة على $[a,b]$ وكان $k$ محصوراً بين $f(a)$ و $f(b)$، فإن المعادلة $f(x)=k$ تقبل **حلاً واحداً على الأقل** في $[a,b]$.
+
+> نصيحة الامتحان: تُستعمل TVI خصوصاً لإثبات وجود حل، ثم نضيف الرتابة الصارمة من أجل **الوحدانية**.`,
+        },
         checkpoint: {
           q: "Le TVI permet d'affirmer que $f(x)=0$ admet une solution dans $[a,b]$ lorsque :",
           options: [
@@ -86,6 +119,22 @@ $$\lim_{x \to 0} \frac{\sqrt{x+1}-1}{x} = \lim_{x \to 0} \frac{x}{x(\sqrt{x+1}+1
 Exemple en $+\infty$ :
 
 $$\lim_{x \to +\infty} \frac{2x^2+3}{x^2-x} = \lim_{x \to +\infty} \frac{2 + \frac{3}{x^2}}{1 - \frac{1}{x}} = 2$$`,
+        ar: {
+          title: "رفع حالة عدم التعيين",
+          body: String.raw`ثلاث ردود فعل حسب الشكل:
+
+1. **كثيرات الحدود**: التحليل بالحد ذي الدرجة الأعلى.
+2. **الجذور المربعة**: الضرب في العبارة المرافقة.
+3. **خوارج نسبية**: تحليل البسط والمقام.
+
+مثال بالمرافق:
+
+$$\lim_{x \to 0} \frac{\sqrt{x+1}-1}{x} = \lim_{x \to 0} \frac{x}{x(\sqrt{x+1}+1)} = \frac{1}{2}$$
+
+مثال عند $+\infty$:
+
+$$\lim_{x \to +\infty} \frac{2x^2+3}{x^2-x} = \lim_{x \to +\infty} \frac{2 + \frac{3}{x^2}}{1 - \frac{1}{x}} = 2$$`,
+        },
         checkpoint: {
           q: String.raw`$\lim_{x \to +\infty} \dfrac{5x^3 - x}{2x^3 + 7}$ vaut :`,
           options: ["$0$", "$\dfrac{5}{2}$", "$+\infty$", "$\dfrac{2}{5}$"],
@@ -134,7 +183,9 @@ $$\lim_{x \to +\infty} \frac{2x^2+3}{x^2-x} = \lim_{x \to +\infty} \frac{2 + \fr
     module: "Analyse",
     fiche: { fr: String.raw`- Le nombre dérivé : Le nombre dérivé $f'(a)$ est la **pente de la tangente** à la courbe au point…
 - Les dérivées à connaître : $$(x^n)' = n x^{n-1} \qquad (\sqrt{x})' = \frac{1}{2\sqrt{x}} \qquad…
-- Variations et extremum : Le signe de $f'$ donne le sens de variation :`, ar: String.raw`Nombre dérivé, tangente, dérivées w tableau de variation.` },
+- Variations et extremum : Le signe de $f'$ donne le sens de variation :`, ar: String.raw`- العدد المشتق: $f'(a)$ ميل المماس.
+- المشتقات: $(x^n)'=nx^{n-1}$، $(\sqrt{x})'=\frac{1}{2\sqrt{x}}$، $(e^x)'=e^x$، $(\ln x)'=\frac{1}{x}$.
+- التغيرات: إشارة $f'$ تعطي الرتابة والقيم الحدية.` },
     chunks: [
       {
         title: "Le nombre dérivé",
@@ -147,6 +198,18 @@ La tangente au point $(a, f(a))$ a pour équation :
 $$y = f'(a)(x-a) + f(a)$$
 
 Exemple : $f(x)=x^2$, donc $f'(x)=2x$ et $f'(3)=6$.`,
+        ar: {
+          title: "العدد المشتق",
+          body: String.raw`العدد المشتق $f'(a)$ هو **ميل المماس** للمنحنى عند النقطة ذات الأفصول $a$:
+
+$$f'(a) = \lim_{h \to 0} \frac{f(a+h)-f(a)}{h}$$
+
+المماس عند النقطة $(a, f(a))$ معادلته:
+
+$$y = f'(a)(x-a) + f(a)$$
+
+مثال: $f(x)=x^2$، إذن $f'(x)=2x$ و $f'(3)=6$.`,
+        },
         checkpoint: {
           q: "$f(x)=x^2$. La pente de la tangente en $x=3$ vaut :",
           options: ["$3$", "$6$", "$9$", "$2$"],
@@ -169,6 +232,22 @@ $$(uv)' = u'v + uv' \qquad \left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$$
 $$(u\circ v)' = v' \times u'(v)$$
 
 > Erreur classique : $(uv)' \neq u'v'$. C'est la formule du produit, pas une simple multiplication.`,
+        ar: {
+          title: "المشتقات الواجب معرفتها",
+          body: String.raw`**الصيغ الأساسية**
+
+$$(x^n)' = n x^{n-1} \qquad (\sqrt{x})' = \frac{1}{2\sqrt{x}} \qquad \left(\frac{1}{x}\right)' = -\frac{1}{x^2}$$
+
+$$(\ln x)' = \frac{1}{x} \qquad (e^x)' = e^x$$
+
+**العمليات**
+
+$$(uv)' = u'v + uv' \qquad \left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$$
+
+$$(u\circ v)' = v' \times u'(v)$$
+
+> خطأ شائع: $(uv)' \neq u'v'$. إنها صيغة الجداء وليست ضرباً بسيطاً.`,
+        },
         checkpoint: {
           q: "$f(x)=x^3 - 3x$. Quelle est $f'(x)$ ?",
           options: ["$3x^2-3$", "$3x^2-3x$", "$x^2-3$", "$3x-3$"],
@@ -187,6 +266,18 @@ $$(u\circ v)' = v' \times u'(v)$$
 Pour un extremum en $a$ : si $f'$ passe de $+$ à $-$, c'est un **maximum** ; de $-$ à $+$, un **minimum**.
 
 **Méthode** : calculer $f'$, étudier son signe dans un tableau, puis conclure sur les variations et les extremums.`,
+        ar: {
+          title: "التغيرات والقيم الحدية",
+          body: String.raw`إشارة $f'$ تعطي اتجاه التغير:
+
+- $f' > 0$ على مجال $\Rightarrow f$ **تزايدية**
+- $f' < 0$ على مجال $\Rightarrow f$ **تناقصية**
+- $f' = 0$ مع تغير الإشارة $\Rightarrow$ **قيمة حدية محلية**
+
+من أجل قيمة حدية في $a$: إذا انتقلت $f'$ من $+$ إلى $-$ فهي **قيمة عظمى**؛ ومن $-$ إلى $+$ فهي **قيمة صغرى**.
+
+**الطريقة**: احسب $f'$، ادرس إشارتها في جدول، ثم استنتج التغيرات والقيم الحدية.`,
+        },
         checkpoint: {
           q: "Si $f'$ passe de négative à positive en $a$, alors $f(a)$ est :",
           options: ["un maximum local", "un minimum local", "un point d'inflexion", "une asymptote"],
@@ -235,7 +326,9 @@ Pour un extremum en $a$ : si $f'$ passe de $+$ à $-$, c'est un **maximum** ; de
     module: "Algèbre",
     fiche: { fr: String.raw`- La forme algébrique : Un nombre complexe s'écrit $z = a + ib$ avec $i^2 = -1$.
 - Module et argument : Le module est la distance à l'origine :
-- Forme exponentielle : Avec $r = |z|$ et $\theta = \arg(z)$ :`, ar: String.raw`Forme algébrique, module, argument w forme exponentielle.` },
+- Forme exponentielle : Avec $r = |z|$ et $\theta = \arg(z)$ :`, ar: String.raw`- الشكل الجبري: $z=a+ib$ مع $i^2=-1$.
+- المعيار: $|z|=\sqrt{a^2+b^2}$ والعمدة $\theta$.
+- الشكل الأسي: $z=re^{i\theta}$.` },
     chunks: [
       {
         title: "La forme algébrique",
@@ -248,6 +341,18 @@ Pour un extremum en $a$ : si $f'$ passe de $+$ à $-$, c'est un **maximum** ; de
 **Calculs** : on additionne partie réelle avec partie réelle, et on utilise $i^2=-1$ pour simplifier.
 
 $$(2+3i)(1-i) = 2 - 2i + 3i - 3i^2 = 5 + i$$`,
+        ar: {
+          title: "الشكل الجبري",
+          body: String.raw`يُكتب العدد العقدي $z = a + ib$ حيث $i^2 = -1$.
+
+- $a = \operatorname{Re}(z)$ (الجزء الحقيقي)
+- $b = \operatorname{Im}(z)$ (الجزء التخيلي)
+- $\bar{z} = a - ib$ (المرافق)
+
+**الحساب**: نجمع الجزء الحقيقي مع الحقيقي، ونستعمل $i^2=-1$ للتبسيط.
+
+$$(2+3i)(1-i) = 2 - 2i + 3i - 3i^2 = 5 + i$$`,
+        },
         checkpoint: {
           q: "$(1+i)^2$ vaut :",
           options: ["$2$", "$2i$", "$1+2i$", "$0$"],
@@ -268,6 +373,20 @@ $$\cos\theta = \frac{a}{|z|}, \qquad \sin\theta = \frac{b}{|z|}$$
 Propriétés utiles : $|z_1 z_2| = |z_1||z_2|$ et $\arg(z_1 z_2) = \arg z_1 + \arg z_2$.
 
 Exemple : $|3+4i| = \sqrt{9+16} = 5$.`,
+        ar: {
+          title: "المعيار والعمدة",
+          body: String.raw`المعيار هو المسافة إلى المبدأ:
+
+$$|z| = \sqrt{a^2+b^2}$$
+
+العمدة $\theta$ هي الزاوية مع محور الأعداد الحقيقية، وتُعرَّف بـ:
+
+$$\cos\theta = \frac{a}{|z|}, \qquad \sin\theta = \frac{b}{|z|}$$
+
+خصائص مفيدة: $|z_1 z_2| = |z_1||z_2|$ و $\arg(z_1 z_2) = \arg z_1 + \arg z_2$.
+
+مثال: $|3+4i| = \sqrt{9+16} = 5$.`,
+        },
         checkpoint: {
           q: "$|3+4i|$ vaut :",
           options: ["$7$", "$5$", "$25$", "$1$"],
@@ -288,6 +407,20 @@ $$z_1 z_2 = r_1 r_2 e^{i(\theta_1+\theta_2)} \qquad z^n = r^n e^{in\theta}$$
 **Formule d'Euler** : $e^{i\pi} = -1$ et $e^{i\pi/2} = i$.
 
 > Pense à toujours ramener l'argument dans $]-\pi, \pi]$ pour comparer deux écritures.`,
+        ar: {
+          title: "الشكل الأسي",
+          body: String.raw`مع $r = |z|$ و $\theta = \arg(z)$:
+
+$$z = r(\cos\theta + i\sin\theta) = r e^{i\theta}$$
+
+هذا الشكل يبسط الجداءات والقوى والجذور:
+
+$$z_1 z_2 = r_1 r_2 e^{i(\theta_1+\theta_2)} \qquad z^n = r^n e^{in\theta}$$
+
+**صيغة أويلر**: $e^{i\pi} = -1$ و $e^{i\pi/2} = i$.
+
+> تذكر دائماً إرجاع العمدة إلى $]-\pi, \pi]$ لمقارنة كتابتين.`,
+        },
         checkpoint: {
           q: "La forme exponentielle de $z = 1+i$ est :",
           options: [
@@ -335,7 +468,9 @@ $$z_1 z_2 = r_1 r_2 e^{i(\theta_1+\theta_2)} \qquad z^n = r^n e^{in\theta}$$
     module: "Optique",
     fiche: { fr: String.raw`- Célérité d'une onde : Une onde transporte de l'**énergie** sans transporter de matière.
 - Période, fréquence et longueur d'onde : Pour une onde périodique :
-- Diffraction : La **diffraction** se produit quand une onde rencontre un obstacle ou une fente…`, ar: String.raw`Célérité, période, longueur d'onde w diffraction.` },
+- Diffraction : La **diffraction** se produit quand une onde rencontre un obstacle ou une fente…`, ar: String.raw`- السرعة: $v=d/\Delta t$.
+- الدور والتردد وطول الموجة: $f=1/T$ و $\lambda=v/f$.
+- الانعراج: عندما يكون بعد الفتحة قريباً من $\lambda$.` },
     chunks: [
       {
         title: "Célérité d'une onde",
@@ -348,6 +483,18 @@ $$v = \frac{d}{\Delta t}$$
 Exemple : une onde parcourt $12\,\text{m}$ en $0{,}04\,\text{s}$, donc $v = 300\,\text{m/s}$.
 
 **À retenir** : la célérité dépend du milieu, pas de l'amplitude de l'onde.`,
+        ar: {
+          title: "سرعة انتشار موجة",
+          body: String.raw`تنقل الموجة **الطاقة** دون نقل المادة.
+
+السرعة $v$ هي المسافة المقطوعة في الثانية:
+
+$$v = \frac{d}{\Delta t}$$
+
+مثال: موجة تقطع $12\,\text{m}$ في $0{,}04\,\text{s}$، إذن $v = 300\,\text{m/s}$.
+
+**للحفظ**: تعتمد السرعة على الوسط لا على سعة الموجة.`,
+        },
         checkpoint: {
           q: "Une onde parcourt 6 m en 0,02 s. Sa célérité est :",
           options: ["$120\\,\\text{m/s}$", "$300\\,\\text{m/s}$", "$0{,}12\\,\\text{m/s}$", "$30\\,\\text{m/s}$"],
@@ -368,6 +515,20 @@ $$f = \frac{1}{T} \qquad \lambda = vT = \frac{v}{f}$$
 **Onde progressive** : la perturbation se répète identique à elle-même après une durée $T$ et une distance $\lambda$.
 
 Exemple : $f = 50\,\text{Hz}$, $v = 340\,\text{m/s}$ donne $\lambda = 340/50 = 6{,}8\,\text{m}$.`,
+        ar: {
+          title: "الدور والتردد وطول الموجة",
+          body: String.raw`بالنسبة لموجة دورية:
+
+$$f = \frac{1}{T} \qquad \lambda = vT = \frac{v}{f}$$
+
+- $T$: الدور بالثواني (s)
+- $f$: التردد بالهرتز (Hz)
+- $\lambda$: طول الموجة بالمتر (m)
+
+**الموجة التقدمية**: يتكرر الاضطراب مطابقاً لنفسه بعد مدة $T$ ومسافة $\lambda$.
+
+مثال: $f = 50\,\text{Hz}$، $v = 340\,\text{m/s}$ يعطي $\lambda = 340/50 = 6{,}8\,\text{m}$.`,
+        },
         checkpoint: {
           q: "$v = 340\\,\\text{m/s}$ et $f = 170\\,\\text{Hz}$. La longueur d'onde vaut :",
           options: ["$2\\,\\text{m}$", "$0{,}5\\,\\text{m}$", "$170\\,\\text{m}$", "$5\\,\\text{m}$"],
@@ -384,6 +545,16 @@ Conséquence : l'onde s'étale derrière l'obstacle. Plus $a$ est petit, plus l'
 > C'est pour cela qu'on entend la musique derrière un mur (grandes longueurs d'onde) mais qu'on ne voit pas à travers (longueurs d'onde très petites).
 
 Application : la diffraction des ondes lumineuses permet de mesurer $\lambda$ avec un réseau.`,
+        ar: {
+          title: "الانعراج",
+          body: String.raw`يحدث **الانعراج** عندما تصادف موجة حاجزاً أو شقاً بُعده $a$ **قريب من طول الموجة** $\lambda$ ($a \lesssim \lambda$).
+
+النتيجة: تنتشر الموجة خلف الحاجز. كلما صغر $a$ زاد الانتشار.
+
+> لذلك نسمع الموسيقى خلف جدار (أطوال موجية كبيرة) لكننا لا نرى عبره (أطوال موجية صغيرة جداً).
+
+تطبيق: انعراج الموجات الضوئية يسمح بقياس $\lambda$ بواسطة شبكة.`,
+        },
         checkpoint: {
           q: "La diffraction est nettement visible quand :",
           options: [
@@ -432,7 +603,9 @@ Application : la diffraction des ondes lumineuses permet de mesurer $\lambda$ av
     module: "Nucléaire",
     fiche: { fr: String.raw`- Noyau et notation : - $Z$ : numéro atomique (nombre de protons)
 - Loi de décroissance : Le nombre de noyaux radioactifs suit :
-- Énergie de liaison : La masse d'un noyau est **inférieure** à la somme des masses de ses nucléons…`, ar: String.raw`Loi de décroissance, demi-vie w énergie de liaison.` },
+- Énergie de liaison : La masse d'un noyau est **inférieure** à la somme des masses de ses nucléons…`, ar: String.raw`- النواة: $^{A}_{Z}X$ و $N=A-Z$.
+- قانون التناقص: $N(t)=N_0e^{-\lambda t}$ و $t_{1/2}=\frac{\ln 2}{\lambda}$.
+- طاقة الربط: $E=\Delta m\,c^2$.` },
     chunks: [
       {
         title: "Noyau et notation",
@@ -447,6 +620,20 @@ $$^{A}_{Z}\mathrm{X}$$
 **Isotopes** : même $Z$, mais des $A$ différents. Exemple : $^{235}_{92}\mathrm{U}$ et $^{238}_{92}\mathrm{U}$.
 
 Les radioactivités $\alpha$, $\beta^-$ et $\beta^+$ transforment le noyau en respectant les lois de conservation (charge et nombre de masse).`,
+        ar: {
+          title: "النواة والترميز",
+          body: String.raw`تُرمز للنواة بـ:
+
+$$^{A}_{Z}\mathrm{X}$$
+
+- $Z$: العدد الذري (عدد البروتونات)
+- $A$: عدد الكتلة (البروتونات + النيوترونات)
+- النيوترونات: $N = A - Z$
+
+**النظائر**: نفس $Z$ ولكن $A$ مختلفة. مثال: $^{235}_{92}\mathrm{U}$ و $^{238}_{92}\mathrm{U}$.
+
+النشاطات الإشعاعية $\alpha$ و $\beta^-$ و $\beta^+$ تحول النواة مع احترام قوانين الحفظ (الشحنة وعدد الكتلة).`,
+        },
         checkpoint: {
           q: "Combien de neutrons contient $^{235}_{92}\\mathrm{U}$ ?",
           options: ["$92$", "$143$", "$235$", "$327$"],
@@ -469,6 +656,22 @@ $$t_{1/2} = \frac{\ln 2}{\lambda}$$
 Propriété pratique : après $n$ demi-vies, il reste $N_0/2^n$.
 
 Exemple : après $3$ demi-vies, il reste $N_0/8$.`,
+        ar: {
+          title: "قانون التناقص",
+          body: String.raw`يتبع عدد النوى المشعة:
+
+$$N(t) = N_0\, e^{-\lambda t}$$
+
+حيث $\lambda$ الثابت الإشعاعي.
+
+**نصف العمر** $t_{1/2}$ هو المدة التي يختفي بعدها نصف النوى:
+
+$$t_{1/2} = \frac{\ln 2}{\lambda}$$
+
+خاصية عملية: بعد $n$ أنصاف عمر يبقى $N_0/2^n$.
+
+مثال: بعد $3$ أنصاف عمر يبقى $N_0/8$.`,
+        },
         checkpoint: {
           q: "Après 2 demi-vies, la fraction de noyaux restants est :",
           options: ["$1/2$", "$1/4$", "$1/8$", "$1$"],
@@ -485,6 +688,16 @@ $$E_{\text{liaison}} = \Delta m \cdot c^2$$
 Conversion utile : $1\,\mathrm{u} = 931{,}5\,\text{MeV}/c^2$.
 
 L'énergie de liaison par nucléon $E/A$ mesure la **stabilité** du noyau : plus elle est grande, plus le noyau est stable.`,
+        ar: {
+          title: "طاقة الربط",
+          body: String.raw`كتلة النواة **أقل** من مجموع كتل مكوناتها: هذا هو **نقص الكتلة** $\Delta m$.
+
+$$E_{\text{liaison}} = \Delta m \cdot c^2$$
+
+تحويل مفيد: $1\,\mathrm{u} = 931{,}5\,\text{MeV}/c^2$.
+
+طاقة الربط لكل نوية $E/A$ تقيس **استقرار** النواة: كلما كانت أكبر كانت النواة أكثر استقراراً.`,
+        },
         checkpoint: {
           q: "L'énergie de liaison d'un noyau vient du fait que :",
           options: [
@@ -532,7 +745,9 @@ L'énergie de liaison par nucléon $E/A$ mesure la **stabilité** du noyau : plu
     module: "Génétique",
     fiche: { fr: String.raw`- La méiose en bref : La **méiose** produit 4 cellules haploïdes ($n$ chromosomes) à partir d'une…
 - Monohybridisme : Un **monohybridisme** étudie un seul caractère.
-- Transmission humaine : Un **arbre généalogique** se lit en observant :`, ar: String.raw`Méiose, brassage chromosomique w transmission.` },
+- Transmission humaine : Un **arbre généalogique** se lit en observant :`, ar: String.raw`- الانقسام المنصف: 4 خلايا أحادية الصيغة.
+- التخليط: بين الصبغيات وداخلها (العبور).
+- الانتقال: الهجينة الأحادية والنسب 3:1 وقراءة شجرة النسب.` },
     chunks: [
       {
         title: "La méiose en bref",
@@ -545,6 +760,18 @@ Deux divisions successives :
 
 **Brassage interchromosomique** : orientation aléatoire des paires d'homologues en métaphase I.
 **Brassage intrachromosomique** : crossing-over en prophase I, qui échange des segments entre chromatides homologues.`,
+        ar: {
+          title: "الانقسام المنصف باختصار",
+          body: String.raw`الـ **انقسام المنصف** ينتج 4 خلايا أحادية الصيغة الصبغية ($n$ صبغي) انطلاقاً من خلية ثنائية الصيغة ($2n$).
+
+انقسامان متتاليان:
+
+1. **اختزالي**: انفصال الصبغيات المتماثلة → $n$ صبغيات مضاعفة.
+2. **متساوٍ**: انفصال الصبغيات الشقيقة → $n$ صبغيات بسيطة.
+
+**التخليط بين الصبغيات**: توزيع عشوائي لأزواج المتماثلات في الطور الاستوائي I.
+**التخليط داخل الصبغي**: العبور في الطور التمهيدي I، الذي يتبادل قطعاً بين الصبغيات المتماثلة.`,
+        },
         checkpoint: {
           q: "Le crossing-over a lieu pendant :",
           options: ["la prophase I", "la métaphase II", "l'anaphase II", "la télophase II"],
@@ -564,6 +791,18 @@ $$3/4 \text{ dominant} : 1/4 \text{ récessif}$$
 soit un rapport phénotypique $3:1$.
 
 **Test-cross** : croiser un individu de phénotype dominant avec un homozygote récessif. Si toute la descendance est homogène, l'individu testé était homozygote ; si 50/50, il était hétérozygote.`,
+        ar: {
+          title: "الهجينة الأحادية",
+          body: String.raw`**الهجينة الأحادية** تدرس صفة واحدة.
+
+تزويج فردين متماثلين: $F_1$ 100% هجين. ثم $F_1 \times F_1$ يعطي في $F_2$:
+
+$$3/4 \text{ سائد} : 1/4 \text{ متنحي}$$
+
+أي نسبة ظاهرية $3:1$.
+
+**الاختبار التبادلي (Test-cross)**: تزويج فرد ذي نمط ظاهري سائد مع متماثل متنحٍ. إذا كانت الذرية كلها متجانسة فالفرد المختبر متماثل؛ وإذا كانت 50/50 فهو هجين.`,
+        },
         checkpoint: {
           q: "Le croisement $F_1 \\times F_1$ de deux hétérozygotes donne en $F_2$ :",
           options: ["$1:1$", "$3:1$", "$9:3:3:1$", "$1:2:1$ en phénotypes"],
@@ -582,6 +821,18 @@ soit un rapport phénotypique $3:1$.
 Exemple : la myopathie de Duchenne est **récessive liée à l'X** : les garçons sont beaucoup plus touchés, car ils n'ont qu'un X.
 
 > Astuce : commence toujours par te demander « est-ce que le caractère est lié au sexe ? » — les fréquences chez les garçons et les filles orientent la réponse.`,
+        ar: {
+          title: "الانتقال البشري",
+          body: String.raw`تُقرأ **شجرة النسب** بملاحظة:
+
+- الانتقال **جسدي** أو مرتبط بالجنس؛
+- الصفة **السائدة** (تظهر في كل جيل) أو **المتنحية** (تقفز أجيالاً)؛
+- آباء الطفل المصاب.
+
+مثال: الحثل العضلي لديوشين **متنحٍ مرتبط بالـ X**: يصيب الذكور أكثر بكثير لأن لديهم X واحداً فقط.
+
+> نصيحة: ابدأ دائماً بالسؤال «هل الصفة مرتبطة بالجنس؟» — التكرارات عند الذكور والإناث توجه الجواب.`,
+        },
         checkpoint: {
           q: "Un caractère qui touche surtout les garçons est probablement :",
           options: [

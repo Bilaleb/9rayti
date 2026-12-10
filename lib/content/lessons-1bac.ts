@@ -20,7 +20,9 @@ export const LESSONS_1BAC: Lesson[] = [
     module: "Analyse",
     fiche: { fr: String.raw`- Suite arithmétique : Une suite $(u_n)$ est **arithmétique** de raison $r$ si :
 - Suite géométrique : Une suite $(u_n)$ est **géométrique** de raison $q$ ($q \neq 0$) si :
-- Monotonie et convergence : 1. Calculer $u_{n+1} - u_n$ : si c'est positif, la suite est…`, ar: String.raw`Suites arithmétiques, géométriques w les sommes.` },
+- Monotonie et convergence : 1. Calculer $u_{n+1} - u_n$ : si c'est positif, la suite est…`, ar: String.raw`- المتتالية الحسابية: $u_{n+1}=u_n+r$ والحد العام $u_n=u_0+nr$.
+- المتتالية الهندسية: $u_{n+1}=q\,u_n$ والحد العام $u_n=u_0 q^n$.
+- الرتابة والتقارب: التزايدية والمحدودة من الأعلى تتقارب.` },
     chunks: [
       {
         title: "Suite arithmétique",
@@ -37,6 +39,22 @@ Somme des $n$ premiers termes :
 $$S = \frac{(\text{premier} + \text{dernier}) \times \text{nombre de termes}}{2}$$
 
 Exemple : $u_0 = 3$, $r = 2$, donc $u_{10} = 3 + 10 \times 2 = 23$.`,
+        ar: {
+          title: "المتتالية الحسابية",
+          body: String.raw`تكون المتتالية $(u_n)$ **حسابية** أساسها $r$ إذا:
+
+$$u_{n+1} = u_n + r$$
+
+الحد العام:
+
+$$u_n = u_0 + n r \qquad \text{أو} \qquad u_n = u_p + (n-p)r$$
+
+مجموع الحدود $n$ الأولى:
+
+$$S = \frac{(\text{الأول} + \text{الأخير}) \times \text{عدد الحدود}}{2}$$
+
+مثال: $u_0 = 3$، $r = 2$، إذن $u_{10} = 3 + 10 \times 2 = 23$.`,
+        },
         checkpoint: {
           q: "$u_0 = 5$ et $r = 3$. Que vaut $u_4$ ?",
           options: ["$12$", "$17$", "$20$", "$15$"],
@@ -59,6 +77,22 @@ Somme (pour $q \neq 1$) :
 $$S = u_0 \times \frac{1 - q^{n+1}}{1 - q}$$
 
 **Convergence** : si $|q| < 1$, alors $q^n \to 0$ et la suite converge vers 0.`,
+        ar: {
+          title: "المتتالية الهندسية",
+          body: String.raw`تكون المتتالية $(u_n)$ **هندسية** أساسها $q$ ($q \neq 0$) إذا:
+
+$$u_{n+1} = q \times u_n$$
+
+الحد العام:
+
+$$u_n = u_0 \times q^n$$
+
+المجموع (من أجل $q \neq 1$):
+
+$$S = u_0 \times \frac{1 - q^{n+1}}{1 - q}$$
+
+**التقارب**: إذا كان $|q| < 1$، فإن $q^n \to 0$ والمتتالية تتقارب نحو 0.`,
+        },
         checkpoint: {
           q: "$u_0 = 2$ et $q = 3$. Que vaut $u_3$ ?",
           options: ["$18$", "$54$", "$24$", "$81$"],
@@ -75,6 +109,16 @@ $$S = u_0 \times \frac{1 - q^{n+1}}{1 - q}$$
 3. Une suite **croissante et majorée** converge (théorème de convergence monotone).
 
 Exemple : $u_n = 1 - \dfrac{1}{n}$ est croissante et majorée par 1, donc elle converge vers 1.`,
+        ar: {
+          title: "الرتابة والتقارب",
+          body: String.raw`لدراسة متتالية:
+
+1. احسب $u_{n+1} - u_n$: إذا كان موجباً فالمتتالية **تزايدية**.
+2. أو قارن $\dfrac{u_{n+1}}{u_n}$ مع 1 (الحدود موجبة).
+3. المتتالية **التزايدية والمحدودة من الأعلى** تتقارب (مبرهنة التقارب الرتيب).
+
+مثال: $u_n = 1 - \dfrac{1}{n}$ تزايدية ومحدودة من الأعلى بـ 1، إذن تتقارب نحو 1.`,
+        },
         checkpoint: {
           q: "Une suite croissante et majorée :",
           options: ["diverge", "converge", "est constante", "est géométrique"],
@@ -117,7 +161,9 @@ Exemple : $u_n = 1 - \dfrac{1}{n}$ est croissante et majorée par 1, donc elle c
     module: "Mécanique",
     fiche: { fr: String.raw`- Quantité de matière : La quantité de matière $n$ se mesure en **moles** (mol).
 - Concentration : La concentration molaire d'une solution :
-- Dilution : Diluer une solution, c'est ajouter du solvant : la quantité de matière de soluté **ne…`, ar: String.raw`Quantité de matière, concentration w dilution.` },
+- Dilution : Diluer une solution, c'est ajouter du solvant : la quantité de matière de soluté **ne…`, ar: String.raw`- كمية المادة: $n=m/M$ وبالنسبة للغاز $n=V/V_m$.
+- التركيز: $C=n/V$ و $C_m=m/V$.
+- التخفيف: $C_1V_1=C_2V_2$ وكمية المادة ثابتة.` },
     chunks: [
       {
         title: "Quantité de matière",
@@ -132,6 +178,20 @@ Pour un gaz, dans les conditions normales :
 $$n = \frac{V}{V_m} \qquad V_m = 24\,\text{L/mol}$$
 
 Exemple : $18\,\text{g}$ d'eau, $M = 18\,\text{g/mol}$ ⇒ $n = 1\,\text{mol}$.`,
+        ar: {
+          title: "كمية المادة",
+          body: String.raw`تُقاس كمية المادة $n$ بـ **المول** (mol).
+
+$$n = \frac{m}{M}$$
+
+حيث $m$ الكتلة بالغرام و $M$ الكتلة المولية بـ g/mol.
+
+بالنسبة للغاز، في الشروط النظامية:
+
+$$n = \frac{V}{V_m} \qquad V_m = 24\,\text{L/mol}$$
+
+مثال: $18\,\text{g}$ من الماء، $M = 18\,\text{g/mol}$ ⇒ $n = 1\,\text{mol}$.`,
+        },
         checkpoint: {
           q: "Combien de moles dans 36 g d'eau ($M = 18\\,\\text{g/mol}$) ?",
           options: ["$0{,}5$", "$1$", "$2$", "$18$"],
@@ -152,6 +212,20 @@ La concentration massique :
 $$C_m = \frac{m}{V} = C \times M$$
 
 Exemple : $0{,}5\,\text{mol}$ de sel dans $2\,\text{L}$ d'eau ⇒ $C = 0{,}25\,\text{mol/L}$.`,
+        ar: {
+          title: "التركيز",
+          body: String.raw`التركيز المولي لمحلول:
+
+$$C = \frac{n}{V}$$
+
+حيث $n$ بالمول و $V$ باللتر. يُعبَّر عنه بـ mol/L.
+
+التركيز الكتلي:
+
+$$C_m = \frac{m}{V} = C \times M$$
+
+مثال: $0{,}5\,\text{mol}$ من الملح في $2\,\text{L}$ من الماء ⇒ $C = 0{,}25\,\text{mol/L}$.`,
+        },
         checkpoint: {
           q: "$0{,}2\\,\\text{mol}$ dans $500\\,\\text{mL}$ de solution : $C$ vaut :",
           options: ["$0{,}1\\,\\text{mol/L}$", "$0{,}4\\,\\text{mol/L}$", "$0{,}2\\,\\text{mol/L}$", "$2\\,\\text{mol/L}$"],
@@ -170,6 +244,18 @@ $$C_1 V_1 = C_2 V_2$$
 Exemple : préparer $100\,\text{mL}$ de solution à $0{,}1\,\text{mol/L}$ à partir d'une solution à $1\,\text{mol/L}$ :
 
 $$V_1 = \frac{C_2 V_2}{C_1} = \frac{0{,}1 \times 0{,}1}{1} = 0{,}01\,\text{L} = 10\,\text{mL}$$`,
+        ar: {
+          title: "التخفيف",
+          body: String.raw`تخفيف محلول يعني إضافة مذيب: كمية مادة المذاب **لا تتغير**.
+
+$$C_1 V_1 = C_2 V_2$$
+
+(حيث 1 = المحلول الأم، 2 = المحلول الابن)
+
+مثال: تحضير $100\,\text{mL}$ من محلول بـ $0{,}1\,\text{mol/L}$ انطلاقاً من محلول بـ $1\,\text{mol/L}$:
+
+$$V_1 = \frac{C_2 V_2}{C_1} = \frac{0{,}1 \times 0{,}1}{1} = 0{,}01\,\text{L} = 10\,\text{mL}$$`,
+        },
         checkpoint: {
           q: "Lors d'une dilution, quelle grandeur reste constante ?",
           options: [
@@ -217,7 +303,9 @@ $$V_1 = \frac{C_2 V_2}{C_1} = \frac{0{,}1 \times 0{,}1}{1} = 0{,}01\,\text{L} = 
     module: "Génétique",
     fiche: { fr: String.raw`- La membrane plasmique : La membrane plasmique est une **bicouche lipidique** qui entoure la…
 - Les organites : Principaux organites de la cellule eucaryote :
-- La mitose : La mitose est la division **conforme** : une cellule mère donne deux cellules filles…`, ar: String.raw`Membrane, organites w mitose.` },
+- La mitose : La mitose est la division **conforme** : une cellule mère donne deux cellules filles…`, ar: String.raw`- الغشاء البلازمي: طبقة دهنية مزدوجة نفاذة انتقائياً.
+- العضيات: النواة، الميتوكوندري، الشبكة الإندوبلازمية، غولجي، البلاستيدة.
+- الانقسام الخيطي: انقسام مطابق يضمن النمو والتجديد.` },
     chunks: [
       {
         title: "La membrane plasmique",
@@ -231,6 +319,19 @@ Deux types de transports :
 - **actif** : avec consommation d'énergie (ATP), contre le gradient.
 
 > La membrane est aussi le siège de la reconnaissance cellulaire grâce aux protéines de surface.`,
+        ar: {
+          title: "الغشاء البلازمي",
+          body: String.raw`الغشاء البلازمي **طبقة دهنية مزدوجة** تحيط بالخلية.
+
+وهو **نفاذ انتقائي**: يسمح بمرور بعض الجزيئات (الماء، الغازات) ويمنع أخرى.
+
+نوعان من النقل:
+
+- **سلبي**: دون طاقة، في اتجاه التدرج (الانتشار)؛
+- **نشط**: باستهلاك الطاقة (ATP)، عكس التدرج.
+
+> الغشاء أيضاً مقر التعرف الخلوي بفضل بروتينات السطح.`,
+        },
         checkpoint: {
           q: "Le transport actif se distingue du transport passif par :",
           options: [
@@ -254,6 +355,18 @@ Deux types de transports :
 - **Chloroplaste** (végétaux) : photosynthèse.
 
 La cellule végétale possède en plus une **paroi** et des chloroplastes.`,
+        ar: {
+          title: "العضيات",
+          body: String.raw`العضيات الرئيسية للخلية حقيقية النواة:
+
+- **النواة**: تحتوي على الـ ADN وتوجه نشاط الخلية.
+- **الميتوكوندري**: إنتاج الطاقة (ATP) بالتنفس.
+- **الشبكة الإندوبلازمية**: تركيب البروتينات والدهون.
+- **جهاز غولجي**: نضج البروتينات ونقلها.
+- **البلاستيدة الخضراء** (النباتات): التركيب الضوئي.
+
+تمتلك الخلية النباتية إضافة إلى ذلك **جداراً** وبلاستيدات خضراء.`,
+        },
         checkpoint: {
           q: "Quel organite produit l'ATP par respiration ?",
           options: ["le noyau", "la mitochondrie", "le Golgi", "le ribosome"],
@@ -273,6 +386,19 @@ Quatre phases :
 4. **Télophase** : formation de deux noyaux, puis cytodiérèse.
 
 La mitose assure la **croissance** et le **renouvellement** des cellules.`,
+        ar: {
+          title: "الانقسام الخيطي",
+          body: String.raw`الانقسام الخيطي انقسام **مطابق**: خلية أم تعطي خليتين بنتين متطابقتين وراثياً.
+
+أربع مراحل:
+
+1. **الطور التمهيدي**: تكثف الصبغيات.
+2. **الطور الاستوائي**: اصطفاف على الصفيحة الاستوائية.
+3. **الطور الانفصالي**: انفصال الصبغيات نحو القطبين.
+4. **الطور النهائي**: تشكل نواتين ثم انقسام السيتوبلازم.
+
+يضمن الانقسام الخيطي **النمو** و**تجديد** الخلايا.`,
+        },
         checkpoint: {
           q: "Les chromosomes s'alignent sur la plaque équatoriale pendant :",
           options: ["la prophase", "la métaphase", "l'anaphase", "la télophase"],

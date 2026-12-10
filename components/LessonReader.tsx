@@ -40,6 +40,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
   const [note, setNoteText] = useState("");
   const [noteOpen, setNoteOpen] = useState(false);
   const [fullView, setFullView] = useState(false);
+  const useArabicChunk = state.lang === "ar";
   useEffect(() => {
     setBookmarked(isBookmarked(lesson.slug));
     setNoteText(getNote(lesson.slug));
@@ -93,6 +94,9 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
           <Printer className="h-3.5 w-3.5" /> {t("lessons.printPdf")}
         </button>
       </div>
+      <p className="text-[10.5px] text-slate-400 dark:text-slate-500">
+        {t("lessons.sourceNote")}
+      </p>
 
       <div className="rounded-xl border border-orange/20 bg-orange-soft/60 p-3 text-[11px] text-slate-600 dark:text-slate-300">
         <Link href="/login" className="font-bold text-orange-dark">
@@ -123,9 +127,9 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
                 {i + 1} / {lesson.chunks.length}
               </p>
               <h2 className="mb-2 mt-0.5 text-base font-extrabold text-navy dark:text-slate-100">
-                {c.title}
+                {useArabicChunk && c.ar ? c.ar.title : c.title}
               </h2>
-              <MathText>{c.body}</MathText>
+              <MathText>{useArabicChunk && c.ar ? c.ar.body : c.body}</MathText>
             </article>
           ))}
 
@@ -141,9 +145,21 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
             )}
             <ul className="mt-2 list-disc space-y-1 ps-5 text-sm text-navy dark:text-slate-100">
               {lesson.chunks.map((c, i) => (
-                <li key={i}>{c.title}</li>
+                <li key={i}>{useArabicChunk && c.ar ? c.ar.title : c.title}</li>
               ))}
             </ul>
+            <div className="mt-3 flex flex-wrap items-center gap-1 border-t border-slate-200 pt-2 text-[11px] text-slate-500 dark:border-slate-700 dark:text-slate-400">
+              <span className="font-bold">{t("lessons.source")} :</span>
+              <a
+                href="https://www.alloschool.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-orange-dark underline"
+              >
+                AlloSchool
+              </a>
+              <span>— alloschool.com</span>
+            </div>
           </section>
 
           <div className="flex gap-2">
@@ -165,9 +181,9 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
               {step + 1} / {lesson.chunks.length}
             </p>
             <h2 className="mb-2 mt-0.5 text-base font-extrabold text-navy dark:text-slate-100">
-              {chunk.title}
+              {useArabicChunk && chunk.ar ? chunk.ar.title : chunk.title}
             </h2>
-            <MathText>{chunk.body}</MathText>
+            <MathText>{useArabicChunk && chunk.ar ? chunk.ar.body : chunk.body}</MathText>
 
             <Link
               href="/checkpoint"
