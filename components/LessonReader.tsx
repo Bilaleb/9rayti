@@ -16,7 +16,14 @@ import {
 } from "lucide-react";
 import { isBookmarked, toggleBookmark, getNote, setNote } from "@/lib/bookmarks";
 import { useApp } from "@/lib/store";
-import { getSubject, isArabicSubject, lessonQuiz, SUBJECTS, pickFor } from "@/lib/content";
+import {
+  getSubject,
+  isArabicSubject,
+  isEnglishSubject,
+  lessonQuiz,
+  SUBJECTS,
+  pickFor,
+} from "@/lib/content";
 import type { Lesson, Question } from "@/lib/types";
 import MathText from "./MathText";
 import Quiz from "./Quiz";
@@ -42,7 +49,11 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
   const [noteOpen, setNoteOpen] = useState(false);
   const [fullView, setFullView] = useState(false);
   const useArabicChunk = state.lang === "ar";
-  const contentLang = isArabicSubject(lesson.subject) ? "ar" : state.lang;
+  const contentLang = isArabicSubject(lesson.subject)
+    ? "ar"
+    : isEnglishSubject(lesson.subject)
+      ? "fr"
+      : state.lang;
   useEffect(() => {
     setBookmarked(isBookmarked(lesson.slug));
     setNoteText(getNote(lesson.slug));

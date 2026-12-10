@@ -23,6 +23,8 @@ import { LESSONS_BACLIBRE } from "./lessons-baclibre";
 import { LESSONS_SI } from "./lessons-si";
 import { LESSONS_COMPLETE } from "./lessons-complete";
 import { LESSONS_ALLOSCHOOL } from "./lessons-alloschool";
+import { LESSONS_ALLOSCHOOL_HUMANITIES } from "./lessons-alloschool-humanities";
+import { LESSONS_ALLOSCHOOL_ENGLISH } from "./lessons-alloschool-english";
 import { ARABIC_CHUNKS } from "./arabic-chunks";
 import { ARABIC_LESSON_OVERRIDES } from "./arabic-overrides";
 import { ARABIC_QUIZZES } from "./arabic-quizzes";
@@ -31,7 +33,13 @@ import { EXAMS } from "./exams";
 import { SUBJECTS } from "./subjects";
 
 export { SUBJECTS, VAULT, EXAMS };
-export { getSubject, isArabicSubject, pickFor, type Subject } from "./subjects";
+export {
+  getSubject,
+  isArabicSubject,
+  isEnglishSubject,
+  pickFor,
+  type Subject,
+} from "./subjects";
 
 // Later arrays win on a slug clash, so the Arabic lessons override their
 // French predecessors (e.g. philo-liberte).
@@ -49,6 +57,8 @@ const LESSON_POOL: Lesson[] = [
   ...LESSONS_COVERAGE,
   ...LESSONS_COMPLETE,
   ...LESSONS_ALLOSCHOOL,
+  ...LESSONS_ALLOSCHOOL_HUMANITIES,
+  ...LESSONS_ALLOSCHOOL_ENGLISH,
   ...LESSONS_ISLAMIQUE,
   ...LESSONS_BACLIBRE,
   ...LESSONS_SI,
