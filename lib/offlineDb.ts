@@ -16,9 +16,6 @@ function openDb(): Promise<IDBDatabase> {
       if (!db.objectStoreNames.contains("vault")) {
         db.createObjectStore("vault", { keyPath: "id" });
       }
-      if (!db.objectStoreNames.contains("pendingQuizzes")) {
-        db.createObjectStore("pendingQuizzes", { keyPath: "id", autoIncrement: true });
-      }
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -75,37 +72,4 @@ export async function listOfflineLessons(): Promise<string[]> {
   });
 }
 
-export async function queueQuizResult(payload: {
-  slug: string;
-  score: number;
-  total: number;
-  date: string;
-}): Promise<void> {
-  const db = await openDb();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction("pendingQuizzes", "readwrite");
-    tx.objectStore("pendingQuizzes").add(payload);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}
 
-export async function getPendingQuizzes(): Promise<any[]> {
-  const db = await openDb();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction("pendingQuizzes", "readonly");
-    const req = tx.objectStore("pendingQuizzes").getAll();
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
-}
-
-export async function clearPendingQuizzes(): Promise<void> {
-  const db = await openDb();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction("pendingQuizzes", "readwrite");
-    tx.objectStore("pendingQuizzes").clear();
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}

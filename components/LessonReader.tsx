@@ -20,7 +20,6 @@ import {
   saveLessonOffline,
   isLessonOffline,
   removeLessonOffline,
-  queueQuizResult,
   getLessonOffline,
 } from "@/lib/offlineDb";
 import {
@@ -291,14 +290,6 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
                 saveQuiz(lesson.slug, score, total);
                 if (score >= passMark(total)) completeLesson(lesson.slug);
                 setQuizResult({ score, total });
-                if (typeof navigator !== "undefined" && !navigator.onLine) {
-                  void queueQuizResult({
-                    slug: lesson.slug,
-                    score,
-                    total,
-                    date: new Date().toISOString().slice(0, 10),
-                  });
-                }
               }}
             />
           ) : (
