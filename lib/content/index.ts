@@ -25,6 +25,9 @@ import { LESSONS_COMPLETE } from "./lessons-complete";
 import { LESSONS_ALLOSCHOOL } from "./lessons-alloschool";
 import { LESSONS_ALLOSCHOOL_HUMANITIES } from "./lessons-alloschool-humanities";
 import { LESSONS_ALLOSCHOOL_ENGLISH } from "./lessons-alloschool-english";
+import { LESSONS_ISLAMIQUE_CHAPTERS } from "./lessons-islamique-chapters";
+import { LESSONS_ARABIC_CHAPTERS } from "./lessons-arabic-chapters";
+import { cleanArabicText } from "./arabic-cleanup";
 import { ARABIC_CHUNKS } from "./arabic-chunks";
 import { ARABIC_LESSON_OVERRIDES } from "./arabic-overrides";
 import { ARABIC_QUIZZES } from "./arabic-quizzes";
@@ -60,6 +63,8 @@ const LESSON_POOL: Lesson[] = [
   ...LESSONS_ALLOSCHOOL_HUMANITIES,
   ...LESSONS_ALLOSCHOOL_ENGLISH,
   ...LESSONS_ISLAMIQUE,
+  ...LESSONS_ISLAMIQUE_CHAPTERS,
+  ...LESSONS_ARABIC_CHAPTERS,
   ...LESSONS_BACLIBRE,
   ...LESSONS_SI,
 ];
@@ -84,6 +89,14 @@ for (const lesson of ALL_LESSONS) {
     chunk.checkpoint = c.checkpoint;
   });
   if (override.extra.length === lesson.extra.length) lesson.extra = override.extra;
+}
+
+// Remove the Latin words and French labels that older Arabic-only lessons
+// still contained, so their text and quizzes are fully Arabic.
+for (const lesson of ALL_LESSONS) {
+  if (["islamique", "histgeo", "philo", "ar"].includes(lesson.subject)) {
+    cleanArabicText(lesson);
+  }
 }
 
 // Attach Arabic chunk translations for Math, PC and SVT lessons.

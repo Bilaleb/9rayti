@@ -209,7 +209,7 @@ export default function LessonReader({ lesson }: { lesson: Lesson }) {
               href="/checkpoint"
               className="mt-4 inline-flex items-center gap-1 rounded-lg border border-orange/25 bg-orange-soft dark:bg-orange-950/40 px-3 py-2 text-[12px] font-bold text-orange-dark"
             >
-              🎯 {t("lessons.checkpoint")} →
+              🎯 {isArabicSubject(lesson.subject) ? "سؤال سريع" : t("lessons.checkpoint")} →
             </Link>
           </article>
 
