@@ -4,7 +4,8 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Mic, RotateCcw, Send, Sparkles, Square } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { SUBJECTS, pickFor } from "@/lib/content";
+import { SUBJECTS, pickFor, findLesson } from "@/lib/content";
+import { weakSubjects } from "@/lib/weakTopics";
 import type { SubjectId } from "@/lib/types";
 import MathText from "@/components/MathText";
 import { cn } from "@/lib/utils";
@@ -15,11 +16,19 @@ function ChatContent() {
   const { state, t, isOnline } = useApp();
   const searchParams = useSearchParams();
   const [subject, setSubject] = useState<SubjectId | null>(null);
+  const [lessonTitle, setLessonTitle] = useState<string | null>(null);
 
   useEffect(() => {
     const s = searchParams.get("subject");
     if (s && SUBJECTS.some((x) => x.id === s)) setSubject(s as SubjectId);
-  }, [searchParams]);
+    const lslug = searchParams.get("lesson");
+    if (lslug) {
+      const l = findLesson(lslug);
+      if (l) setLessonTitle(pickFor(l.subject, l.title, state.lang));
+    } else {
+      setLessonTitle(null);
+    }
+  }, [searchParams, state.lang]);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -63,6 +72,8 @@ function ChatContent() {
           lang: state.lang,
           subject,
           profile: state.profile,
+          lessonTitle,
+          weakTopics: weakSubjects(state, state.profile),
         }),
       });
       const data = await res.json();

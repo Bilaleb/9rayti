@@ -113,6 +113,19 @@ export default function StatsPage() {
         </section>
       )}
 
+      <section className="card p-4">
+        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Plan d'étude du jour</p>
+        <ul className="space-y-1.5 text-sm text-navy dark:text-slate-100">
+          {(weak.length ? weak : perSubject.filter((x) => x.done < x.total).map((x) => x.s.id as any))
+            .slice(0, 2)
+            .map((id: any) => (
+              <li key={id}>• Réviser {SUBJECTS.find((s) => s.id === id)?.emoji} {pickFor(id, getSubject(id).name, state.lang)}</li>
+            ))}
+          <li>• Terminer une leçon non complétée</li>
+          <li>• Faire 5 flashcards</li>
+        </ul>
+      </section>
+
       <p className="text-[10.5px] text-slate-400 dark:text-slate-500">Continue à t'entraîner pour faire monter ces chiffres !</p>
     </div>
   );

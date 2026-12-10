@@ -21,6 +21,7 @@ import type { MockExam } from "@/lib/types";
 import MathText from "./MathText";
 import ShareButton from "./ShareButton";
 import { addMistakes } from "@/lib/mistakes";
+import { enqueueSrs } from "@/lib/srs";
 import { cn } from "@/lib/utils";
 
 function mmss(total: number) {
@@ -29,17 +30,27 @@ function mmss(total: number) {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
+const EXAM_STORAGE_KEY = (id: string) => `9rayti:exam:${id}:v1`;
+
 export default function ExamRunner({ exam }: { exam: MockExam }) {
   const { state, t, saveExam } = useApp();
   const subject = getSubject(exam.subject);
 
-  const [started, setStarted] = useState(false);
-  const [remaining, setRemaining] = useState(exam.durationMin * 60);
-  const [paused, setPaused] = useState(false);
-  const [timeUp, setTimeUp] = useState(false);
-  const [revealed, setRevealed] = useState<Record<number, boolean>>({});
-  const [marks, setMarks] = useState<Record<number, "correct" | "wrong">>({});
-  const [finished, setFinished] = useState(false);
+  const initial = (() => {
+    try {
+      const raw = localStorage.getItem(EXAM_STORAGE_KEY(exam.id));
+      if (raw) return JSON.parse(raw) as any;
+    } catch { /* ignore */ }
+    return null;
+  })();
+
+  const [started, setStarted] = useState<boolean>(initial?.started ?? false);
+  const [remaining, setRemaining] = useState<number>(initial?.remaining ?? exam.durationMin * 60);
+  const [paused, setPaused] = useState<boolean>(initial?.paused ?? false);
+  const [timeUp, setTimeUp] = useState<boolean>(initial?.timeUp ?? false);
+  const [revealed, setRevealed] = useState<Record<number, boolean>>(initial?.revealed ?? {});
+  const [marks, setMarks] = useState<Record<number, "correct" | "wrong">>(initial?.marks ?? {});
+  const [finished, setFinished] = useState<boolean>(initial?.finished ?? false);
 
   useEffect(() => {
     if (!started || paused || finished) return;
@@ -63,6 +74,16 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
     return () => clearInterval(timer);
   }, [started, paused, finished, exam.questions]);
 
+  // Persist in-progress exam state so a mobile reload never loses progress.
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        EXAM_STORAGE_KEY(exam.id),
+        JSON.stringify({ started, remaining, paused, timeUp, revealed, marks, finished })
+      );
+    } catch { /* ignore */ }
+  }, [exam.id, started, remaining, paused, timeUp, revealed, marks, finished]);
+
   const score = useMemo(
     () =>
       exam.questions.reduce(
@@ -78,6 +99,7 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
     setFinished(true);
     setPaused(true);
     saveExam(exam.id, score);
+    try { localStorage.removeItem(EXAM_STORAGE_KEY(exam.id)); } catch { /* ignore */ }
     const items = exam.questions
       .map((q, i) => ({ q, i }))
       .filter(({ i }) => marks[i] !== "correct")
@@ -90,9 +112,13 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
         date: new Date().toISOString().slice(0, 10),
       }));
     addMistakes(items);
+    for (const it of items) {
+      enqueueSrs({ id: `${it.examId}:${it.questionIndex}`, kind: "mistake", subject: it.subject, title: it.prompt.slice(0, 60) });
+    }
   }
 
   function restart() {
+    try { localStorage.removeItem(EXAM_STORAGE_KEY(exam.id)); } catch { /* ignore */ }
     setStarted(false);
     setRemaining(exam.durationMin * 60);
     setPaused(false);
@@ -190,16 +216,55 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
         </div>
 
         <div className="space-y-3">
-          {exam.questions.map((q, i) => (
-            <article key={i} className="card p-4">
-              <p className="mb-2 text-xs font-bold text-orange-dark">
-                {t("exam.total").replace("Total", "Question")} {i + 1} · {q.points}{" "}
-                {t("exam.points")}
-              </p>
-              <MathText>{q.solution}</MathText>
-            </article>
-          ))}
+          {exam.questions.map((q, i) => {
+            const mark = marks[i];
+            const earned = mark === "correct" ? q.points : 0;
+            return (
+              <article key={i} className="card p-4">
+                <div className="mb-2 flex items-center justify-between">
+                  <p className="text-xs font-bold text-orange-dark">
+                    {t("exam.total").replace("Total", "Question")} {i + 1} · {q.points}{" "}
+                    {t("exam.points")}
+                  </p>
+                  <span
+                    className={cn(
+                      "rounded-full px-2 py-0.5 text-[10.5px] font-bold",
+                      mark === "correct"
+                        ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+                        : "bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
+                    )}
+                  >
+                    {mark === "correct" ? `+${earned}` : `0/${q.points}`}
+                  </span>
+                </div>
+                <p className="mb-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  {"Votre réponse"} : {" "}
+                  {mark === "correct" ? "✓" : mark === "wrong" ? "✗" : "—"}
+                </p>
+                <MathText>{q.solution}</MathText>
+              </article>
+            );
+          })}
         </div>
+        <button
+          onClick={() => {
+            const items = exam.questions
+              .map((q, i) => ({ q, i }))
+              .filter(({ i }) => marks[i] !== "correct")
+              .map(({ q, i }) => ({
+                examId: exam.id,
+                subject: exam.subject,
+                questionIndex: i,
+                prompt: q.prompt,
+                solution: q.solution,
+                date: new Date().toISOString().slice(0, 10),
+              }));
+            addMistakes(items);
+          }}
+          className="btn-ghost w-full"
+        >
+          {t("mistakes.add") ?? "Ajouter les questions ratées au Carnet d'erreurs"}
+        </button>
       </div>
     );
   }

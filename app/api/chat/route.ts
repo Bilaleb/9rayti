@@ -24,6 +24,8 @@ export async function POST(request: Request) {
     lang?: string;
     subject?: string;
     profile?: { level?: "1bac" | "2bac"; track?: string };
+    lessonTitle?: string;
+    weakTopics?: string[];
   };
 
   try {
@@ -71,9 +73,16 @@ export async function POST(request: Request) {
   const subjectLine = subjectId
     ? `Matière concernée : ${subjectId}.`
     : "";
+  const lessonLine = body.lessonTitle
+    ? `Chapitre actif : ${body.lessonTitle}. Adapte tes explications à ce chapitre.`
+    : "";
+  const weakLine =
+    Array.isArray(body.weakTopics) && body.weakTopics.length
+      ? `Points faibles de l'élève : ${body.weakTopics.join(", ")}. Insiste sur ces points si pertinent.`
+      : "";
 
   const result = await generate({
-    system: `${tutorSystemPrompt(body.profile)}\n${subjectLine}\n\n${languageHint}`,
+    system: `${tutorSystemPrompt(body.profile)}\n${subjectLine}\n${lessonLine}\n${weakLine}\n\n${languageHint}`,
     messages,
   });
 
