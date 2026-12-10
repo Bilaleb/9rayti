@@ -613,4 +613,263 @@ La croissance peut être capitalistique (machines) et ne pas créer d'emplois ; 
       },
     ],
   },
+  {
+    id: "pc-regional-1bac",
+    subject: "pc",
+    levels: ["1bac"],
+    tracks: ["sm", "pc", "svt"],
+    title: {
+      fr: "Physique-Chimie · Régional 1ère Bac",
+      ar: "الفيزياء والكيمياء · الجهوي الأولى باك",
+      dar: "Physique-Chimie · Régional 1ère Bac",
+    },
+    durationMin: 90,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Exercice 1 (7 pts).** Une voiture démarre du repos avec une accélération constante a = 2 m/s².
+
+1. Calculer sa vitesse au bout de 5 s.
+2. Calculer la distance parcourue pendant ces 5 s.
+3. Elle freine ensuite avec une décélération de 4 m/s² à partir de v = 10 m/s. Calculer la distance d'arrêt.`,
+        points: 7,
+        solution: String.raw`**Barème :** vitesse 2 pts · distance 2 pts · arrêt 3 pts.
+
+1. v = a t = 2 × 5 = 10 m/s.
+2. x = ½ a t² = ½ × 2 × 25 = 25 m.
+3. v² = 2 a' d ⇒ d = v²/(2×4) = 100/8 = 12,5 m.
+
+> Convertir les unités avant de calculer.`,
+      },
+      {
+        prompt: String.raw`**Exercice 2 (7 pts).** Un générateur de f.é.m. E = 12 V et de résistance interne r = 2 Ω alimente un résistor R = 10 Ω.
+
+1. Calculer l'intensité du courant.
+2. Calculer la tension aux bornes de R.
+3. Calculer l'énergie dissipée dans R pendant 5 min.`,
+        points: 7,
+        solution: String.raw`**Barème :** intensité 2 pts · tension 2 pts · énergie 3 pts.
+
+1. I = E/(R+r) = 12/12 = 1 A.
+2. U_R = R I = 10 × 1 = 10 V.
+3. P = R I² = 10 W ; E = P t = 10 × 300 = 3000 J.
+
+> Ne pas oublier de convertir les minutes en secondes.`,
+      },
+      {
+        prompt: String.raw`**Exercice 3 (6 pts).** On dissout m = 5,85 g de NaCl (M = 58,5 g/mol) dans 500 mL d'eau.
+
+1. Calculer la quantité de matière de NaCl.
+2. Calculer la concentration molaire.
+3. Calculer la concentration massique.`,
+        points: 6,
+        solution: String.raw`**Barème :** n 2 pts · C 2 pts · C_m 2 pts.
+
+1. n = m/M = 5,85/58,5 = 0,1 mol.
+2. C = n/V = 0,1/0,5 = 0,2 mol/L.
+3. C_m = m/V = 5,85/0,5 = 11,7 g/L.
+
+> Convertir les mL en L avant de diviser.`,
+      },
+    ],
+  },
+  {
+    id: "svt-regional-1bac",
+    subject: "svt",
+    levels: ["1bac"],
+    tracks: ["sm", "pc", "svt"],
+    title: {
+      fr: "SVT · Régional 1ère Bac",
+      ar: "علوم الحياة والأرض · الجهوي الأولى باك",
+      dar: "SVT · Régional 1ère Bac",
+    },
+    durationMin: 75,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Biologie cellulaire (8 pts).** Décrivez la structure d'une cellule eucaryote animale et le rôle de ses principaux organites (noyau, mitochondries, réticulum endoplasmique, appareil de Golgi).`,
+        points: 8,
+        solution: String.raw`**Barème :** membrane 1 pt · noyau 2 pts · mitochondries 2 pts · RE 2 pts · Golgi 1 pt.
+
+- Membrane plasmique : protection et échanges.
+- Noyau : contient l'ADN, contrôle les activités.
+- Mitochondries : respiration cellulaire, production d'ATP.
+- Réticulum endoplasmique : synthèse des protéines (rugueux) et des lipides (lisse).
+- Appareil de Golgi : modification, tri et export des protéines.
+
+> Citer la fonction énergétique des mitochondries est indispensable.`,
+      },
+      {
+        prompt: String.raw`**Génétique (6 pts).** Un caractère récessif (albinisme) est étudié chez l'homme. Deux parents non albinos ont un enfant albinos.
+
+1. Quels sont les génotypes des parents ? Justifier.
+2. Quelle est la probabilité d'avoir un deuxième enfant albinos ?
+3. Réaliser l'échiquier de croisement.`,
+        points: 6,
+        solution: String.raw`**Barème :** génotypes 2 pts · probabilité 2 pts · échiquier 2 pts.
+
+1. Les deux parents sont hétérozygotes Aa (porteurs sains).
+2. Probabilité d'un enfant aa = 1/4 = 25 %.
+3. Échiquier : Aa × Aa ⇒ 1/4 AA, 1/2 Aa, 1/4 aa.
+
+> Un enfant albinos de parents non albinos prouve que le caractère est récessif.`,
+      },
+      {
+        prompt: String.raw`**Écologie (6 pts).** Définissez la chaîne alimentaire et la pyramide des biomasses. Expliquez pourquoi la pyramide est toujours décroissante du producteur au super-prédateur.`,
+        points: 6,
+        solution: String.raw`**Barème :** définitions 2 pts · explication 4 pts.
+
+- Chaîne alimentaire : succession d'êtres vivants où chacun se nourrit du précédent.
+- Pyramide des biomasses : représentation de la biomasse à chaque niveau trophique.
+- Décroissance : à chaque transfert, ~90 % de l'énergie est perdue (respiration, chaleur), donc la biomasse diminue.
+
+> Le rendement énergétique d'environ 10 % explique la forme de la pyramide.`,
+      },
+    ],
+  },
+  {
+    id: "ar-regional-1bac",
+    subject: "ar",
+    levels: ["1bac"],
+    tracks: ["sm", "pc", "svt", "eco", "lettres"],
+    title: {
+      fr: "اللغة العربية · الجهوي الأولى باك",
+      ar: "اللغة العربية · الجهوي الأولى باك",
+      dar: "اللغة العربية · الجهوي الأولى باك",
+    },
+    durationMin: 120,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**النص (10 ن).** اقرأ النص:
+
+«العلم نور يضيء دروب الحياة، ومن تعلّم عرف قدر نفسه وقدر الآخرين. إن طالب العلم لا ييأس من الصعوبات، بل يجعل منها سلماً للارتقاء.»
+
+1. استخرج الفكرة العامة (3 ن).
+2. حدد الحقل الدلالي للعلم (2 ن).
+3. اشرح قول الكاتب: « يجعل منها سلماً للارتقاء » (5 ن).`,
+        points: 10,
+        solution: String.raw`**سلم التنقيط:** الفكرة 3 ن · الحقل 2 ن · الشرح 5 ن.
+
+1. العلم نور يضيء الحياة، وطالب العلم يرتقي بالصعوبات.
+2. ألفاظ: علم، تعلّم، طالب العلم، الارتقاء.
+3. الصعوبات ليست عائقاً بل وسيلة للتقدم والنمو، بفضل المثابرة والعزيمة.`,
+      },
+      {
+        prompt: String.raw`**اللغة (5 ن).**
+
+1. أعرب « نور » في: « العلم نور » (2 ن).
+2. حدد نوع الصورة في: « سلماً للارتقاء » (3 ن).`,
+        points: 5,
+        solution: String.raw`**سلم التنقيط:** الإعراب 2 ن · الصورة 3 ن.
+
+1. خبر مرفوع وعلامة رفعه الضمة.
+2. استعارة / تشبيه مكثف : الصعوبات تشبيهها بسلم، أثرها تقوية المعنى.`,
+      },
+      {
+        prompt: String.raw`**التعبير (5 ن).** اكتب فقرة من عشرة أسطر حول: « دور العلم في بناء شخصية الطالب ».`,
+        points: 5,
+        solution: String.raw`**سلم التنقيط:** الأطروحة 1 ن · الحجج 2 ن · الأمثلة 1 ن · اللغة 1 ن.
+
+ينتظر: مقدمة، حجتان مع مثالين، خاتمة تركيبية.`,
+      },
+    ],
+  },
+  {
+    id: "islamique-regional-1bac",
+    subject: "islamique",
+    levels: ["1bac"],
+    tracks: ["sm", "pc", "svt", "eco", "lettres"],
+    title: {
+      fr: "التربية الإسلامية · الجهوي الأولى باك",
+      ar: "التربية الإسلامية · الجهوي الأولى باك",
+      dar: "التربية الإسلامية · الجهوي الأولى باك",
+    },
+    durationMin: 120,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**السؤال 1 (10 ن).** قال الله تعالى: «وَقُل رَّبِّ زِدْنِي عِلْماً» (طه: 114).
+
+1. اشرح دلالة الآية (4 ن).
+2. استخرج منها مبدأ تربوياً (3 ن).
+3. بيّن كيف يُطبق هذا المبدأ في حياة الطالب (3 ن).`,
+        points: 10,
+        solution: String.raw`**سلم التنقيط:** الشرح 4 ن · المبدأ 3 ن · التطبيق 3 ن.
+
+1. الدعاء بزيادة العلم، والاعتراف بأن العلم هبة من الله.
+2. مبدأ التعلم المستمر والتساؤل (طلب العلم).
+3. المثابرة، التواضع، الاستفادة من كل فرصة للتعلم.`,
+      },
+      {
+        prompt: String.raw`**السؤال 2 (10 ن).** «العمل والجد هما مفتاح النجاح.» 
+
+1. عرّف مفهوم «الجد» (3 ن).
+2. اذكر حديثاً أو آية تؤيد الفكرة (3 ن).
+3. أعط مثالاً من حياة صحابي أو عالم مسلم يجسد الجد (4 ن).`,
+        points: 10,
+        solution: String.raw`**سلم التنقيط:** التعريف 3 ن · النص 3 ن · المثال 4 ن.
+
+1. الجد = بذل الجهد والمثابرة في العمل.
+2. مثال: «إن الله يحب إذا عمل أحدكم عملاً أن يتقنه» أو «ما أكل أحد طعاماً قط خيراً من أن يأكل من عمل يده».
+3. مثال: عمر بن الخطاب في إدارته، أو ابن سينا في دراسته.`,
+      },
+    ],
+  },
+  {
+    id: "histgeo-regional-1bac",
+    subject: "histgeo",
+    levels: ["1bac"],
+    tracks: ["sm", "pc", "svt", "eco", "lettres"],
+    title: {
+      fr: "التاريخ والجغرافيا · الجهوي الأولى باك",
+      ar: "التاريخ والجغرافيا · الجهوي الأولى باك",
+      dar: "التاريخ والجغرافيا · الجهوي الأولى باك",
+    },
+    durationMin: 120,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**السؤال 1 (12 ن).** «المغرب في عهد الحماية (1912-1956) شهد تحولات عميقة.» ناقش هذه الفكرة في مقال منظم، مستنداً إلى التحولات الإدارية والاقتصادية والاجتماعية.`,
+        points: 12,
+        solution: String.raw`**سلم تنقيط إرشادي:** طرح 2 ن · تحليل 7 ن · تركيب 3 ن.
+
+**المقدمة**
+- طرح: 1912-1956 فترة حماية.
+- إشكال: أي تحولات؟
+- تصميم.
+
+**1. التحولات الإدارية**
+- إدخال الإدارة الحديثة، التقسيم الترابي.
+
+**2. التحولات الاقتصادية**
+- استخراج المعادن، فوسفاط، فلاحة استعمارية.
+
+**3. التحولات الاجتماعية**
+- تحضر، تعليم، مقاومة.
+
+**الخاتمة**
+الحماية أحدثت تحولات ولكن خلّفت تفاوتات.
+
+> تُكسب النقط في إبراز الإشكال ودقة المراجع.`,
+      },
+      {
+        prompt: String.raw`**السؤال 2 (8 ن).** عرّف مفهوم «التنمية الترابية» وحلل أسباب التفاوتات الترابية في المغرب، مع إعطاء مثال لسياسة ترابية.`,
+        points: 8,
+        solution: String.raw`**سلم تنقيط إرشادي:** تعريف 2 ن · تحليل 4 ن · مثال 2 ن.
+
+**التعريف**
+- التنمية الترابية = توازن مكاني.
+
+**الأسباب**
+- تركيز الاستثمارات في بعض جهات.
+- عوامل تاريخية وجغرافية.
+
+**مثال**
+- مخطط تهيئة التراب أو المبادرة الوطنية للتنمية البشرية.
+
+> الكلمات المتوقعة: تهيئة، تفاوتات، جهوية.`,
+      },
+    ],
+  },
 ];
