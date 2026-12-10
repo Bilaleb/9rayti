@@ -325,7 +325,10 @@ Conséquence: donc, ainsi, par conséquent.`, checkpoint: { q: "« Cependant » 
 
 **الأمر**: مجزوم.`, checkpoint: { q: "الفعل المضارع:", options: ["مبني", "معرب", "مجزوم دائماً", "منصوب دائماً"], answer: 1, explain: "معرب." } },
     ],
-    extra: [{ q: "الفاعل:", options: ["منصوب", "مرفوع", "مجرور", "مبني"], answer: 1, explain: "مرفوع." }],
+    extra: [
+      { q: "الفاعل:", options: ["منصوب", "مرفوع", "مجرور", "مبني"], answer: 1, explain: "الفاعل مرفوع." },
+      { q: "الحال:", options: ["منصوب", "مرفوع", "مجرور", "مبني"], answer: 0, explain: "الحال منصوب." },
+    ],
     videos: [
       { title: { fr: "الإعراب", ar: "الإعراب", dar: "الإعراب" }, url: "https://www.youtube.com/results?search_query=اعراب+bac+arabe" },
       { title: { fr: "الحالات", ar: "الحالات", dar: "الحالات" }, url: "https://www.youtube.com/results?search_query=حالات+نحو+bac" },
