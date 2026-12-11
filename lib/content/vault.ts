@@ -1183,6 +1183,27 @@ export const VAULT: VaultCard[] = [
     ["svt"]
   ),
   B(
+    "svt-2bac-genetique-humaine",
+    "svt",
+    "Génétique humaine",
+    "الوراثة البشرية",
+    [
+      "Arbre généalogique : suit un caractère sur plusieurs générations",
+      "Transmission autosomale dominante : un parent atteint suffit",
+      "Transmission autosomale récessive : parents sains, enfant malade",
+      "Transmission liée à l'X : plus fréquente chez les garçons",
+      "Consanguinité : risque élevé de maladies récessives",
+    ],
+    [
+      "شجرة النسب: تتبع صفة عبر عدة أجيال",
+      "الانتقال الجسمي السائد: يكفي أحد الأبوين مصاباً",
+      "الانتقال الجسمي المتنحي: أبوان سليمان وطفل مصاب",
+      "الانتقال المرتبط بالصبغي X: أكثر شيوعاً عند الذكور",
+      "زواج الأقارب: خطر مرتفع للأمراض المتنحية",
+    ],
+    ["2bac"]
+  ),
+  B(
     "svt-2bac-genie",
     "svt",
     "Génie génétique",
@@ -3296,8 +3317,175 @@ export const VAULT: VaultCard[] = [
     [],
     ["2bac"]
   ),
+  B(
+    "en-1bac-unit1-education",
+    "en",
+    "Unit 1 - Education (1ère Bac)",
+    "Unit 1 - Education (1ère Bac)",
+    [
+      "School subjects, facilities and activities.",
+      "Seeking and giving advice: you should, why don't you.",
+      "Past simple and past continuous: while, when.",
+      "Writing: personal profile.",
+    ],
+    [],
+    ["1bac"]
+  ),
+  B(
+    "en-1bac-unit2-society",
+    "en",
+    "Unit 2 - Society (1ère Bac)",
+    "Unit 2 - Society (1ère Bac)",
+    [
+      "Social problems: poverty, exclusion, family.",
+      "Modal verbs: should, must, have to.",
+      "Relative clauses: who, which, that.",
+      "Writing: a paragraph with topic sentence.",
+    ],
+    [],
+    ["1bac"]
+  ),
+  B(
+    "en-1bac-unit3-health",
+    "en",
+    "Unit 3 - Health and welfare (1ère Bac)",
+    "Unit 3 - Health and welfare (1ère Bac)",
+    [
+      "Health services, habits and lifestyle.",
+      "First conditional: if + present, will.",
+      "Advice: had better, ought to.",
+      "Vocabulary: illness, treatment, prevention.",
+    ],
+    [],
+    ["1bac"]
+  ),
+  B(
+    "en-1bac-unit4-environment",
+    "en",
+    "Unit 4 - Environment and ecology (1ère Bac)",
+    "Unit 4 - Environment and ecology (1ère Bac)",
+    [
+      "Environmental problems: pollution, deforestation.",
+      "Passive voice: is caused, was damaged.",
+      "Cause and effect: because, so, as a result.",
+      "Solutions: recycling, renewable energy.",
+    ],
+    [],
+    ["1bac"]
+  ),
+  B(
+    "en-1bac-unit5-entertainment",
+    "en",
+    "Unit 5 - Entertainment (1ère Bac)",
+    "Unit 5 - Entertainment (1ère Bac)",
+    [
+      "Leisure activities: sport, music, cinema.",
+      "Comparatives and superlatives.",
+      "Preferences: prefer, would rather.",
+      "Writing: film or book review.",
+    ],
+    [],
+    ["1bac"]
+  ),
+  B(
+    "en-1bac-unit6-media",
+    "en",
+    "Unit 6 - Mass media (1ère Bac)",
+    "Unit 6 - Mass media (1ère Bac)",
+    [
+      "Media: press, radio, television, internet.",
+      "Reported speech: tense shift.",
+      "Fact and opinion.",
+      "Influence of media on people.",
+    ],
+    [],
+    ["1bac"]
+  ),
+  B(
+    "en-1bac-unit7-celebrations",
+    "en",
+    "Unit 7 - Celebrations (1ère Bac)",
+    "Unit 7 - Celebrations (1ère Bac)",
+    [
+      "Moroccan and world celebrations.",
+      "Future forms: will, going to, present continuous.",
+      "Inviting, accepting and congratulating.",
+      "Writing: invitation card.",
+    ],
+    [],
+    ["1bac"]
+  ),
+  B(
+    "en-1bac-unit8-heritage",
+    "en",
+    "Unit 8 - Our cultural heritage (1ère Bac)",
+    "Unit 8 - Our cultural heritage (1ère Bac)",
+    [
+      "Heritage: monuments, crafts, music, food.",
+      "Articles and determiners.",
+      "Asking for and giving opinion.",
+      "Preserving heritage for the future.",
+    ],
+    [],
+    ["1bac"]
+  ),
+  B(
+    "en-1bac-unit9-human-rights",
+    "en",
+    "Unit 9 - Human rights (1ère Bac)",
+    "Unit 9 - Human rights (1ère Bac)",
+    [
+      "Basic human rights and dignity.",
+      "Present perfect: have/has + past participle.",
+      "Obligation and prohibition: must, must not.",
+      "Writing: argumentative paragraph.",
+    ],
+    [],
+    ["1bac"]
+  ),
+  B(
+    "en-1bac-unit10-travel",
+    "en",
+    "Unit 10 - Travel and holiday (1ère Bac)",
+    "Unit 10 - Travel and holiday (1ère Bac)",
+    [
+      "Travel: booking, transport, accommodation.",
+      "Past simple: regular and irregular verbs.",
+      "Plans: going to, will.",
+      "Writing: postcard or email.",
+    ],
+    [],
+    ["1bac"]
+  ),
+  B(
+    "en-1bac-past-habits",
+    "en",
+    "Past habits and narration",
+    "Past habits and narration",
+    [
+      "Used to + verb: past habit.",
+      "Past simple: finished actions.",
+      "Past continuous: action in progress.",
+      "Link: when, while, then.",
+    ],
+    [],
+    ["1bac"]
+  ),
+  B(
+    "en-1bac-reported-speech",
+    "en",
+    "Reported speech",
+    "Reported speech",
+    [
+      "Present → past: \"I am tired\" → he said he was tired.",
+      "Pronouns and possessives change.",
+      "Time words change: now → then, today → that day.",
+      "Say + no object; tell + object.",
+    ],
+    [],
+    ["1bac"]
+  ),
 
-  // ------------------------------------------------------ Sciences de l'ingénieur
   B(
     "si-analyse",
     "si",
