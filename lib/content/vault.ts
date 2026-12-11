@@ -2573,10 +2573,10 @@ export const VAULT: VaultCard[] = [
       "التشخيص: إعطاء صفات إنسانية",
       "الطباق: الجمع بين المعنى وضده، والمفارقة اللفظية: تضاد داخل عبارة",
       "التكرار: إعادة لفظ في بداية الجمل",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   B(
     "fr-connecteurs",
     "fr",
@@ -2595,10 +2595,10 @@ export const VAULT: VaultCard[] = [
       "النتيجة: إذن، بالتالي",
       "التعارض: لكن، غير أن، في المقابل",
       "التوضيح: مثلاً، على وجه الخصوص",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   B(
     "fr-argumentation",
     "fr",
@@ -2615,10 +2615,10 @@ export const VAULT: VaultCard[] = [
       "استعمال الروابط المنطقية ضروري",
       "الأنماط: الجدالي، التعليمي، الساخر",
       "التسليم: صحيح أن… لكن",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   B(
     "fr-commentaire",
     "fr",
@@ -2635,10 +2635,10 @@ export const VAULT: VaultCard[] = [
       "العرض: محوران أو ثلاثة مع الشواهد",
       "الخاتمة: حصيلة + انفتاح",
       "حلّل الأسلوب ولا تكتف بذكره",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   B(
     "fr-dissertation",
     "fr",
@@ -2655,10 +2655,10 @@ export const VAULT: VaultCard[] = [
       "الخطة الموضوعية: عدة جوانب",
       "كل فقرة = فكرة + حجة + مثال",
       "انتقال بين الأجزاء",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   B(
     "fr-resume",
     "fr",
@@ -2675,10 +2675,10 @@ export const VAULT: VaultCard[] = [
       "أعد الصياغة بأسلوبك",
       "احترم ترتيب النص",
       "أشر إلى عدد الكلمات",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   B(
     "fr-1bac-oeuvres",
     "fr",
@@ -2735,10 +2735,10 @@ export const VAULT: VaultCard[] = [
       "الأب غوريو = الواقعية (بلزاك)",
       "كان يا ما كان = رواية مغربية (خير الدين)",
       "الحجاج = أطروحة + حجج + أمثلة",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   B(
     "fr-traduction",
     "fr",
@@ -2755,10 +2755,197 @@ export const VAULT: VaultCard[] = [
       "Force تعني القوة",
       "Cellule تعني الخلية",
       "Mole تعني المول",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
+
+  B(
+    "fr-regional-comprehension",
+    "fr",
+    "Compréhension de texte (régional)",
+    "فهم النص (الجهوي)",
+    [
+      "Lire le texte deux fois : sens global, puis détails",
+      "Repérer l'auteur, le type de texte et la thèse",
+      "Répondre avec des phrases complètes, sans recopier tout le texte",
+      "Justifier chaque réponse par une citation entre guillemets",
+      "Surveiller le nombre de lignes demandé pour chaque question",
+    ],
+    [
+      "اقرأ النص مرتين: الفهم العام ثم التفاصيل",
+      "تحديد الكاتب ونوع النص والأطروحة",
+      "أجب بجمل تامة دون نقل النص كله",
+      "برّر كل جواب بشاهد بين مزدوجتين",
+      "احترم عدد الأسطر المطلوب في كل سؤال",
+    ],
+    undefined,
+    ALL_TRACKS
+  ),
+  B(
+    "fr-regional-production",
+    "fr",
+    "Production écrite (régional)",
+    "الإنتاج الكتابي (الجهوي)",
+    [
+      "Introduction : sujet posé + thèse annoncée",
+      "Développement : 2 ou 3 arguments, chacun avec un exemple",
+      "Conclusion : bilan + ouverture",
+      "Connecteurs obligatoires : d'abord, ensuite, enfin, cependant, donc",
+      "Barème : fond, organisation, langue",
+    ],
+    [
+      "المقدمة: طرح الموضوع + الإعلان عن الأطروحة",
+      "العرض: حجتان أو ثلاثة، لكل واحدة مثال",
+      "الخاتمة: حصيلة + انفتاح",
+      "روابط إلزامية: أولا، بعد ذلك، أخيرا، غير أن، إذن",
+      "سلم التنقيط: المضمون، التنظيم، اللغة",
+    ],
+    undefined,
+    ALL_TRACKS
+  ),
+  B(
+    "fr-regional-langue",
+    "fr",
+    "Langue (régional)",
+    "اللغة (الجهوي)",
+    [
+      "Lexique : chercher un synonyme ou un antonyme dans le contexte",
+      "Transformations : voix passive, discours indirect, nominalisation",
+      "Figures : métaphore, comparaison, personnification, hyperbole",
+      "Repérer la fonction grammaticale avant de répondre",
+      "Relire la phrase complète après chaque transformation",
+    ],
+    [
+      "المعجم: ابحث عن المرادف أو المضاد من السياق",
+      "التحويلات: المبني للمجهول، الكلام غير المباشر، الاشتقاق الاسمي",
+      "الصور البلاغية: الاستعارة، التشبيه، التشخيص، المبالغة",
+      "حدد الوظيفة النحوية قبل الجواب",
+      "أعد قراءة الجملة كاملة بعد كل تحويل",
+    ],
+    undefined,
+    ALL_TRACKS
+  ),
+  B(
+    "fr-oeuvre-boite-merveilles",
+    "fr",
+    "La Boîte à merveilles (Sefrioui)",
+    "صندوق العجائب (السفريوي)",
+    [
+      "Ahmed Sefrioui, 1954, roman autobiographique",
+      "Narrateur : Sidi Mohamed, enfant de six ans",
+      "Lieux : Dar Chouafa, le msid, le bain maure",
+      "Personnages : Lalla Zoubida, Sidi Abdeslam, Zineb, Lalla Aïcha, Fatma Bziouya",
+      "Thèmes : enfance, pauvreté, superstition, solidarité du quartier",
+      "Passages clés : le msid, la voyante, la boîte aux trésors",
+    ],
+    [
+      "أحمد السفريوي، 1954، رواية سيرة ذاتية",
+      "الراوي: سيدي محمد، طفل في السادسة",
+      "الأماكن: دار الشوافة، الكتاب، الحمام",
+      "الشخصيات: لالة زبيدة، سيدي عبد السلام، زينب، لالة عائشة، فاطمة بزيوة",
+      "المواضيع: الطفولة، الفقر، الخرافة، تضامن الحي",
+      "مقاطع أساسية: الكتاب، العرافة، صندوق العجائب",
+    ],
+    ["1bac"],
+    ALL_TRACKS
+  ),
+  B(
+    "fr-oeuvre-antigone",
+    "fr",
+    "Antigone (Anouilh)",
+    "أنتيغون (أنويه)",
+    [
+      "Jean Anouilh, 1944, tragédie moderne",
+      "Antigone enterre son frère contre l'ordre de Créon",
+      "Personnages : Antigone, Créon, Ismène, Hémon, la nourrice, le chœur",
+      "Thèmes : révolte, pouvoir, devoir familial, fatalité",
+      "Passages clés : le prologue, la confrontation Antigone-Créon, le dénouement",
+      "Tragédie : les personnages connaissent leur sort dès le début",
+    ],
+    [
+      "جان أنويه، 1944، مأساة حديثة",
+      "أنتيغون تدفن أخاها خلافاً لأمر كريون",
+      "الشخصيات: أنتيغون، كريون، إيسمين، هيمون، المربية، الجوقة",
+      "المواضيع: التمرد، السلطة، الواجب العائلي، القدر",
+      "مقاطع أساسية: الافتتاح، المواجهة بين أنتيغون وكريون، الخاتمة",
+      "المأساة: الشخصيات تعرف مصيرها منذ البداية",
+    ],
+    ["1bac"],
+    ALL_TRACKS
+  ),
+  B(
+    "fr-oeuvre-dernier-jour",
+    "fr",
+    "Le Dernier Jour d'un condamné (Hugo)",
+    "آخر يوم لمحكوم عليه بالإعدام (هوغو)",
+    [
+      "Victor Hugo, 1829, roman à thèse",
+      "Narrateur anonyme : un condamné à mort",
+      "Plaidoyer contre la peine de mort",
+      "Personnages : le condamné, Marie, l'abbé, le geôlier, les forçats",
+      "Thèmes : injustice sociale, angoisse, temps qui fuit, humanité du condamné",
+      "Parcours : Bicêtre, la Conciergerie, l'Hôtel de Ville, la place de Grève",
+    ],
+    [
+      "فيكتور هوغو، 1829، رواية ذات أطروحة",
+      "الراوي مجهول: محكوم عليه بالإعدام",
+      "دفاع ضد عقوبة الإعدام",
+      "الشخصيات: المحكوم، ماري، الأب، السجان، المسجونون",
+      "المواضيع: الظلم الاجتماعي، القلق، مرور الوقت، إنسانية المحكوم",
+      "المسار: بيسيتر، الكونسيرجري، دار البلدية، ساحة الغريف",
+    ],
+    ["2bac"],
+    ALL_TRACKS
+  ),
+  B(
+    "fr-traduction-methode",
+    "fr",
+    "Traduction : méthode",
+    "الترجمة: المنهجية",
+    [
+      "Thème : français vers arabe ; version : arabe vers français",
+      "Lire la phrase entière avant de traduire",
+      "Traduire le sens, jamais mot à mot",
+      "Respecter le temps du verbe et le registre",
+      "Relire et vérifier l'accord, le genre et le nombre",
+      "Faux amis : 'actuellement' = حالياً, pas 'actuellement' = actualité",
+    ],
+    [
+      "الترجمة إلى العربية: من الفرنسية؛ وإلى الفرنسية: من العربية",
+      "اقرأ الجملة كاملة قبل الترجمة",
+      "ترجم المعنى ولا تترجم كلمة بكلمة",
+      "احترم زمن الفعل ومستوى اللغة",
+      "أعد القراءة وتحقق من المطابقة والجنس والعدد",
+      "احذر الكلمات المضللة: 'actuellement' تعني حالياً",
+    ],
+    undefined,
+    ALL_TRACKS
+  ),
+  B(
+    "fr-traduction-pratique",
+    "fr",
+    "Traduction : entraînement",
+    "الترجمة: تدريب",
+    [
+      "« Le texte traite de la pollution. » = يعالج النص موضوع التلوث.",
+      "« Les élèves doivent lire ce roman. » = على التلاميذ قراءة هذه الرواية.",
+      "« Il a été condamné à mort. » = حُكم عليه بالإعدام.",
+      "« La peine de mort est injuste. » = عقوبة الإعدام ظالمة.",
+      "« Malgré sa pauvreté, il garde l'espoir. » = رغم فقره، يحتفظ بالأمل.",
+      "Traduire le sens, puis relire l'accord et le registre",
+    ],
+    [
+      "« Le texte traite de la pollution. » = يعالج النص موضوع التلوث.",
+      "« Les élèves doivent lire ce roman. » = على التلاميذ قراءة هذه الرواية.",
+      "« Il a été condamné à mort. » = حُكم عليه بالإعدام.",
+      "« La peine de mort est injuste. » = عقوبة الإعدام ظالمة.",
+      "« Malgré sa pauvreté, il garde l'espoir. » = رغم فقره، يحتفظ بالأمل.",
+      "ترجم المعنى ثم أعد القراءة للتحقق من المطابقة والمستوى",
+    ],
+    undefined,
+    ALL_TRACKS
+  ),
 
   // ------------------------------------------------------------ Philosophie
   A(
@@ -2771,10 +2958,10 @@ export const VAULT: VaultCard[] = [
       "«يظن الناس أنفسهم أحراراً…» — سبينوزا",
       "«اعرف نفسك.» — سقراط",
       "«للقلب أسباب لا يعرفها العقل.» — باسكال",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "philo-notions",
     "philo",
@@ -2785,10 +2972,10 @@ export const VAULT: VaultCard[] = [
       "الحتمية: لكل أثر سبب",
       "الإرادة الحرة: القدرة على الاختيار بين الممكنات",
       "المسؤولية: تحمل نتائج الأفعال",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "philo-personne",
     "philo",
@@ -2799,10 +2986,10 @@ export const VAULT: VaultCard[] = [
       "الذاكرة تربط الحاضر بالماضي",
       "الغير: شرط لوجود الوعي بالذات",
       "الكرامة: ما يميز الشخص عن الشيء",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "philo-liberte",
     "philo",
@@ -2813,10 +3000,10 @@ export const VAULT: VaultCard[] = [
       "الحتمية الطبيعية تنفي الحرية المطلقة",
       "الحرية شرط المسؤولية الأخلاقية",
       "الاختيار الحر يقتضي الوعي بالبدائل",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "philo-verite",
     "philo",
@@ -2827,10 +3014,10 @@ export const VAULT: VaultCard[] = [
       "التجربة: معيار التحقق",
       "الحقيقة نسبية في العلوم الإنسانية",
       "الخطأ والوهم يخالفان الحقيقة",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "philo-science",
     "philo",
@@ -2841,10 +3028,10 @@ export const VAULT: VaultCard[] = [
       "الاستنتاج: من الكل إلى الجزئي",
       "الفرضية والتجربة أساس المنهج التجريبي",
       "العلوم الإنسانية تختلف عن العلوم الطبيعية",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "philo-morale",
     "philo",
@@ -2855,10 +3042,10 @@ export const VAULT: VaultCard[] = [
       "اللذة عند مذهب اللذة: غاية الخير",
       "الفضيلة عند أرسطو: سلوك معتدل",
       "القيم: خير، حق، جمال",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "philo-art",
     "philo",
@@ -2869,10 +3056,10 @@ export const VAULT: VaultCard[] = [
       "الخيال والإبداع في العمل الفني",
       "الذوق الفني: ذاتي وجماعي",
       "الفن يحرر الإنسان من المألوف",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "philo-societe",
     "philo",
@@ -2883,10 +3070,10 @@ export const VAULT: VaultCard[] = [
       "العقد الاجتماعي عند روسو",
       "العدالة توزع الحقوق والواجبات",
       "الدولة: مؤسسة في خدمة المصلحة العامة",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "philo-wad3-bashari",
     "philo",
@@ -2949,10 +3136,10 @@ export const VAULT: VaultCard[] = [
       "التركيب: تجاوز التعارض",
       "الخاتمة: حصيلة وموقف",
       "تحليل النص: الفكرة، الحجة، القيمة",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "philo-1bac",
     "philo",
@@ -2979,10 +3166,10 @@ export const VAULT: VaultCard[] = [
       "الاستعارة المكنية: حذف المشبَّه به",
       "الكناية: لفظ يُراد به لازم معناه",
       "الطباق: الجمع بين المعنى وضده",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "ar-3aroud",
     "ar",
@@ -2992,10 +3179,10 @@ export const VAULT: VaultCard[] = [
       "البحر الكامل: متفاعلن متفاعلن متفاعلن",
       "البحر الرمل: فاعلاتن فاعلاتن فاعلاتن",
       "القافية: آخر ساكنين مع ما قبلهما",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "ar-nahw",
     "ar",
@@ -3005,10 +3192,10 @@ export const VAULT: VaultCard[] = [
       "الفاعل مرفوع والمفعول به منصوب",
       "الجار والمجرور: حرف جر + اسم مجرور",
       "الجملة الاسمية والجملة الفعلية",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "ar-sarf",
     "ar",
@@ -3018,10 +3205,10 @@ export const VAULT: VaultCard[] = [
       "الاسم المشتق: اسم الفاعل والمفعول",
       "المؤنث والمذكر، المفرد والجمع",
       "الهمزة: قطع ووصل",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "ar-adab",
     "ar",
@@ -3031,10 +3218,10 @@ export const VAULT: VaultCard[] = [
       "الرومانسية: العاطفة والخيال",
       "مدرسة تكسير البنية: التجديد",
       "مدرسة الشعر الحديث: التفعيلة",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "ar-nass",
     "ar",
@@ -3044,10 +3231,10 @@ export const VAULT: VaultCard[] = [
       "الفرضية: تصور أولي عن النص",
       "المراقبة: التحقق من الفرضية",
       "الحجة والشاهد: أساس التحليل",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "ar-ta3bir",
     "ar",
@@ -3057,10 +3244,10 @@ export const VAULT: VaultCard[] = [
       "العرض: حجج وأمثلة مناسبة",
       "الخاتمة: تلخيص وموقف",
       "الروابط: بالإضافة، لكن، لذلك",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "ar-2bac",
     "ar",
@@ -3190,10 +3377,10 @@ export const VAULT: VaultCard[] = [
       "عام 1949: تأسيس حلف شمال الأطلسي.",
       "عام 1962: أزمة كوبا.",
       "عام 1989: سقوط جدار برلين.",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "histgeo-mondialisation",
     "histgeo",
@@ -3203,10 +3390,10 @@ export const VAULT: VaultCard[] = [
       "الشركات المتعددة الجنسيات: فاعل أساسي.",
       "المناطق الصناعية: الصين وجنوب شرق آسيا.",
       "التحديات: التفاوت والفقر والبيئة.",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "histgeo-decolonisation",
     "histgeo",
@@ -3216,10 +3403,10 @@ export const VAULT: VaultCard[] = [
       "الحركات الوطنية طالبت بالاستقلال.",
       "الجزائر: ثورة 1954 واستقلال 1962.",
       "المغرب وتونس: استقلال 1956.",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "histgeo-maghreb",
     "histgeo",
@@ -3229,10 +3416,10 @@ export const VAULT: VaultCard[] = [
       "بناء الدولة الحديثة: إصلاحات وتعليم.",
       "دستور 2011: إصلاحات مؤسساتية.",
       "الجهوية الموسعة: تنمية محلية.",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "histgeo-geo-maroc",
     "histgeo",
@@ -3242,10 +3429,10 @@ export const VAULT: VaultCard[] = [
       "التضاريس: سهول، هضاب، جبال.",
       "المناخ: متوسطي في الشمال وصحراوي في الجنوب.",
       "السكان: نمو حضري وتفاوت جهوي.",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "histgeo-1bac",
     "histgeo",
@@ -3687,10 +3874,10 @@ export const VAULT: VaultCard[] = [
       "تثبت العقيدة: البعث والحشر والحساب.",
       "تدعو إلى التفكر في الكون وآيات الله.",
       "تُستنبط منها قيم الصبر واليقين والمسؤولية.",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "islamique-youcef",
     "islamique",
@@ -3700,10 +3887,10 @@ export const VAULT: VaultCard[] = [
       "تؤكد أن الله ينصر الصابرين.",
       "العفة والصبر عناصر أساسية.",
       "العفو عند المقدرة خلق رفيع.",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "islamique-maqasid",
     "islamique",
@@ -3714,10 +3901,10 @@ export const VAULT: VaultCard[] = [
       "حفظ العقل: منع كل ما يفسده.",
       "حفظ النسل: حماية الأسرة والنسب.",
       "حفظ المال: حماية الملكية والكسب الحلال.",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "islamique-ijtihad",
     "islamique",
@@ -3727,10 +3914,10 @@ export const VAULT: VaultCard[] = [
       "شروطه: العلم والعدالة والإخلاص.",
       "التجديد: تجديد الفهم مع الحفاظ على الثوابت.",
       "الاجتهاد الجماعي في القضايا المعاصرة.",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "islamique-aqida",
     "islamique",
@@ -3740,10 +3927,10 @@ export const VAULT: VaultCard[] = [
       "الإيمان باليوم الآخر والقدر.",
       "العقيدة أساس الطمأنينة والسلوك.",
       "تثمر المحبة والخشية والتوكل.",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "islamique-akhlaq",
     "islamique",
@@ -3753,10 +3940,10 @@ export const VAULT: VaultCard[] = [
       "الرحمة: رفق بالمخلوقات.",
       "الأمانة: حفظ الحقوق والمسؤوليات.",
       "الصدق: مطابقة القول للواقع.",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "islamique-iqtida",
     "islamique",
@@ -3766,10 +3953,10 @@ export const VAULT: VaultCard[] = [
       "من نماذجه: الصدق والأمانة والرحمة.",
       "الاقتداء بالصحابة في العلم والعمل.",
       "غايته: تزكية النفس وإصلاح المجتمع.",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "islamique-istijaba",
     "islamique",
@@ -3779,10 +3966,10 @@ export const VAULT: VaultCard[] = [
       "من مجالاتها: الدعاء والعمل الصالح.",
       "الاستجابة للنبي في القول والعمل.",
       "ثمراتها: الطمأنينة والبركة.",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "islamique-hikma",
     "islamique",
@@ -3792,10 +3979,10 @@ export const VAULT: VaultCard[] = [
       "من مظاهرها: الاعتدال والعدل.",
       "الحكمة في الدعوة والخطاب.",
       "ثمراتها: حسن التدبير والصلاح.",
-    ]
-  ,
+    ],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   A(
     "islamique-1bac",
     "islamique",
@@ -3835,10 +4022,10 @@ export const VAULT: VaultCard[] = [
       "Past: was / were + V3.",
       "Use: focus on the action, not the doer.",
     ],
-    []
-  ,
+    [],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   B(
     "en-writing",
     "en",
@@ -3850,10 +4037,10 @@ export const VAULT: VaultCard[] = [
       "Cause: because, due to.",
       "Conclusion: to sum up, in conclusion.",
     ],
-    []
-  ,
+    [],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   B(
     "en-tenses",
     "en",
@@ -3865,10 +4052,10 @@ export const VAULT: VaultCard[] = [
       "Present perfect: experience or result.",
       "Future: will / be going to.",
     ],
-    []
-  ,
+    [],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
   B(
     "en-conditionals",
     "en",
@@ -3880,10 +4067,10 @@ export const VAULT: VaultCard[] = [
       "Second: past + would.",
       "Third: had + V3 + would have + V3.",
     ],
-    []
-  ,
+    [],
     undefined,
-    ALL_TRACKS),
+    ALL_TRACKS
+  ),
 
   B(
     "en-unit1-education",
@@ -4232,10 +4419,10 @@ export const VAULT: VaultCard[] = [
       "مخطط الأخطبوط = الوظائف + الروابط",
       "الوظيفة الرئيسية = الخدمة المقدمة",
       "القيد = حد مفروض على النظام",
-    ]
-  ,
+    ],
     ["1bac"],
-    SI_TRACKS),
+    SI_TRACKS
+  ),
   B(
     "si-automatique",
     "si",
@@ -4252,10 +4439,10 @@ export const VAULT: VaultCard[] = [
       "حلقة مغلقة: حساس + مقارنة",
       "منظم PID: تناسبي + تكاملي + اشتقاقي",
       "الإشارة المرجعية، الخطأ، المصحح",
-    ]
-  ,
+    ],
     ["1bac"],
-    SI_TRACKS),
+    SI_TRACKS
+  ),
   B(
     "si-mecanique",
     "si",
@@ -4272,10 +4459,10 @@ export const VAULT: VaultCard[] = [
       "$\\omega = 2\\pi N / 60$",
       "الاستطاعة: $P = C\\omega$",
       "المردودية: $\\eta = \\dfrac{P_s}{P_e}$",
-    ]
-  ,
+    ],
     ["1bac"],
-    SI_TRACKS),
+    SI_TRACKS
+  ),
   B(
     "si-electronique",
     "si",
@@ -4292,10 +4479,10 @@ export const VAULT: VaultCard[] = [
       "مقسم التوتر: $U_2 = U\\dfrac{R_2}{R_1+R_2}$",
       "الثنائي: يسمح بمرور التيار أو يحجبه",
       "المضخم العملياتي: نظام خطي أو إشباع",
-    ]
-  ,
+    ],
     ["1bac"],
-    SI_TRACKS),
+    SI_TRACKS
+  ),
   B(
     "si-info",
     "si",
@@ -4312,10 +4499,10 @@ export const VAULT: VaultCard[] = [
       "الحلقة: طالما / لكل",
       "الشرط: إذا… فإن… وإلا",
       "المنطق: و، أو، ليس",
-    ]
-  ,
+    ],
     ["1bac"],
-    SI_TRACKS),
+    SI_TRACKS
+  ),
 
   B(
     "si-1bac-chaine",
