@@ -1045,6 +1045,66 @@ export const VAULT: VaultCard[] = [
     ["sm"]
   ),
   B(
+    "pc-1bac-sm-premier-principe",
+    "pc",
+    "Premier principe de la thermodynamique",
+    "المبدأ الأول للترموديناميك",
+    [
+      "$\\Delta U = W + Q$",
+      "Convention : énergie reçue > 0",
+      "Travail des forces de pression : $W = -P\\Delta V$",
+      "Transformations : isotherme, isobare, isochore",
+    ],
+    [
+      "$\\Delta U = W + Q$",
+      "اصطلاح: الطاقة الممتصة موجبة",
+      "شغل القوى الضاغطة: $W = -P\\Delta V$",
+      "تحولات: متساوي الحرارة، متساوي الضغط، متساوي الحجم",
+    ],
+    ["1bac"],
+    ["sm"]
+  ),
+  B(
+    "pc-1bac-sm-calorimetrie",
+    "pc",
+    "Calorimétrie & chaleur latente",
+    "المسعرات والحرارة الكامنة",
+    [
+      "$Q = mc\\Delta T$",
+      "Capacité thermique : $C = mc$",
+      "Chaleur latente : $Q = mL$",
+      "Calorimètre : équilibre thermique final",
+    ],
+    [
+      "$Q = mc\\Delta T$",
+      "السعة الحرارية: $C = mc$",
+      "الحرارة الكامنة: $Q = mL$",
+      "المسعر: توازن حراري نهائي",
+    ],
+    ["1bac"],
+    ["sm"]
+  ),
+  B(
+    "pc-1bac-sm-transferts",
+    "pc",
+    "Modes de transfert thermique",
+    "أنماط الانتقال الحراري",
+    [
+      "Conduction : contact, sans déplacement de matière",
+      "Convection : déplacement d'un fluide",
+      "Rayonnement : sans support matériel",
+      "Flux thermique : $\\Phi = \\dfrac{Q}{\\Delta t}$",
+    ],
+    [
+      "التوصيل: تماس دون انتقال للمادة",
+      "الحمل: انتقال سائل أو غاز",
+      "الإشعاع: دون وسط مادي",
+      "التدفق الحراري: $\\Phi = \\dfrac{Q}{\\Delta t}$",
+    ],
+    ["1bac"],
+    ["sm"]
+  ),
+  B(
     "pc-1bac-images",
     "pc",
     "Images & miroir plan",
@@ -1181,6 +1241,63 @@ export const VAULT: VaultCard[] = [
     ],
     ["2bac"],
     ["svt"]
+  ),
+  B(
+    "svt-2bac-immunite-adaptative",
+    "svt",
+    "Réponse immunitaire adaptative",
+    "الاستجابة المناعية التكيفية",
+    [
+      "Antigène : molécule étrangère reconnue",
+      "Réponse humorale : LB → plasmocytes → anticorps",
+      "Réponse cellulaire : LT cytotoxiques détruisent les cellules infectées",
+      "Mémoire immunitaire : deuxième réponse plus rapide",
+    ],
+    [
+      "المستضد: جزيء غريب يتم التعرف عليه",
+      "الاستجابة الخلطية: لمفاويات ب ← خلايا بلازمية ← أجسام مضادة",
+      "الاستجابة الخلوية: لمفاويات ت قاتلة تدمر الخلايا المصابة",
+      "الذاكرة المناعية: استجابة ثانية أسرع",
+    ],
+    ["2bac"]
+  ),
+  B(
+    "svt-2bac-vaccination",
+    "svt",
+    "Vaccination & sérothérapie",
+    "التلقيح والعلاج بالمصل",
+    [
+      "Vaccin : antigène atténué, crée une mémoire",
+      "Rappel : renforce la mémoire immunitaire",
+      "Sérum : anticorps prêts, action immédiate",
+      "Vaccination : protection individuelle et collective",
+    ],
+    [
+      "اللقاح: مستضد موهن يخلق ذاكرة مناعية",
+      "الجرعة التذكيرية: تقوي الذاكرة المناعية",
+      "المصل: أجسام مضادة جاهزة، مفعول فوري",
+      "التلقيح: حماية فردية وجماعية",
+    ],
+    ["2bac"]
+  ),
+  B(
+    "svt-2bac-immunopathologie",
+    "svt",
+    "Troubles du système immunitaire",
+    "اضطرابات الجهاز المناعي",
+    [
+      "Allergie : réaction excessive à un antigène",
+      "SIDA : le VIH détruit les LT4",
+      "Maladie auto-immune : attaque du soi",
+      "Greffe : rejet si incompatibilité HLA",
+    ],
+    [
+      "الحساسية: رد فعل مفرط تجاه مستضد",
+      "السيدا: فيروس نقص المناعة يدمر لمفاويات ت4",
+      "المرض الذاتي المناعة: مهاجمة الذات",
+      "زرع الأعضاء: رفض عند عدم التوافق HLA",
+    ],
+    ["2bac"]
   ),
   B(
     "svt-2bac-genetique-humaine",
@@ -2765,6 +2882,78 @@ export const VAULT: VaultCard[] = [
       "التهيئة الريفية: تنمية القرى والخدمات.",
       "التقسيم الجهوي: جهات وولايات.",
       "التوازن المجالي بين المدينة والريف.",
+    ],
+    ["1bac"]
+  ),
+  A(
+    "histgeo-1bac-europe-1929",
+    "histgeo",
+    "أوروبا من نهاية الحرب إلى أزمة 1929",
+    [
+      "خسائر الحرب العالمية الأولى: اقتصاد مدمر وأزمات اجتماعية.",
+      "معاهدات السلام وإعادة رسم خريطة أوروبا.",
+      "الانتعاش الاقتصادي ثم أزمة 1929.",
+      "انعكاسات الأزمة: بطالة وفقر وصعود الأنظمة الشمولية.",
+    ],
+    ["1bac"]
+  ),
+  A(
+    "histgeo-1bac-guerre-mondiale-2",
+    "histgeo",
+    "الحرب العالمية الثانية: الأسباب والنتائج",
+    [
+      "الأسباب: أزمة 1929، التوسع النازي والفاشي، فشل عصبة الأمم.",
+      "مراحل الحرب: 1939 اندلاعها و1945 نهايتها.",
+      "المحرقة والجرائم ضد الإنسانية.",
+      "النتائج: خسائر بشرية، الأمم المتحدة، القطبية الثنائية.",
+    ],
+    ["1bac"]
+  ),
+  A(
+    "histgeo-1bac-himaya",
+    "histgeo",
+    "نظام الحماية والاستغلال الاستعماري",
+    [
+      "معاهدة الحماية سنة 1912 وفرض نظام الحماية.",
+      "الاستغلال الفلاحي والمعدني والتجاري.",
+      "سياسة التعليم والمدارس الأجنبية.",
+      "المقاومة الشعبية والحركة الوطنية.",
+    ],
+    ["1bac"]
+  ),
+  A(
+    "histgeo-1bac-istiqlal",
+    "histgeo",
+    "نضال المغرب للاستقلال والوحدة الترابية",
+    [
+      "وثيقة الاستقلال سنة 1944.",
+      "حركة الملك والشعب ونفي الملك محمد الخامس.",
+      "استقلال المغرب سنة 1956.",
+      "استكمال الوحدة الترابية: الصحراء والمسيرة الخضراء.",
+    ],
+    ["1bac"]
+  ),
+  A(
+    "histgeo-1bac-developpement",
+    "histgeo",
+    "مفهوم التنمية والتقسيمات الكبرى للعالم",
+    [
+      "التنمية: تحسن اقتصادي واجتماعي مستدام.",
+      "مقاربات: اقتصادية، اجتماعية، بيئية.",
+      "خريطة التنمية: دول غنية وأخرى في طريق النمو.",
+      "مؤشرات: الناتج الداخلي الخام، أمل الحياة، التمدرس.",
+    ],
+    ["1bac"]
+  ),
+  A(
+    "histgeo-1bac-echanges",
+    "histgeo",
+    "التبادل والشراكة في العالم العربي",
+    [
+      "التبادل التجاري: صادرات أولية وواردات صناعية.",
+      "الشراكة بين المغرب والاتحاد الأوروبي.",
+      "التكتلات الإقليمية: اتحاد المغرب العربي.",
+      "رهانات: تنويع الإنتاج وتقليص التبعية.",
     ],
     ["1bac"]
   ),
