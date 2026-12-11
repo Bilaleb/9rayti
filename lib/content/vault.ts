@@ -492,6 +492,86 @@ export const VAULT: VaultCard[] = [
     ["1bac"]
   ),
 
+  B(
+    "math-2bac-reciproques",
+    "math",
+    "Fonctions réciproques",
+    "الدوال العكسية",
+    [
+      "Bijection : chaque $y$ a un seul antécédent",
+      "$f^{-1}$ : symétrie par rapport à $y = x$",
+      "$(f^{-1})'(b) = \\dfrac{1}{f'(a)}$",
+      "Continuité et monotonie : conditions d'existence",
+    ],
+    [
+      "التقابل: لكل $y$ سابقة واحدة",
+      "$f^{-1}$: تناظر بالنسبة للمستقيم $y = x$",
+      "$(f^{-1})'(b) = \\dfrac{1}{f'(a)}$",
+      "الاتصال والرتابة: شروط الوجود",
+    ],
+    ["2bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "math-2bac-produit-vectoriel",
+    "math",
+    "Produit vectoriel & plans",
+    "الجداء المتجهي والمستويات",
+    [
+      "$\\vec{u} \\wedge \\vec{v}$ est orthogonal à $\\vec{u}$ et $\\vec{v}$",
+      "$\\|\\vec{u} \\wedge \\vec{v}\\| = \\|\\vec{u}\\|\\|\\vec{v}\\|\\sin\\theta$",
+      "Aire du parallélogramme = norme du produit",
+      "Plan : $ax + by + cz + d = 0$",
+    ],
+    [
+      "$\\vec{u} \\wedge \\vec{v}$ عمودي على $\\vec{u}$ و$\\vec{v}$",
+      "$\\|\\vec{u} \\wedge \\vec{v}\\| = \\|\\vec{u}\\|\\|\\vec{v}\\|\\sin\\theta$",
+      "مساحة متوازي الأضلاع = طول الجداء",
+      "المستوى: $ax + by + cz + d = 0$",
+    ],
+    ["2bac"],
+    ["sm"]
+  ),
+  B(
+    "math-2bac-etude-fonctions",
+    "math",
+    "Étude de fonctions",
+    "دراسة الدوال",
+    [
+      "Signe de $f'$ : sens de variation",
+      "Asymptotes : horizontale, verticale, oblique",
+      "Tableau de variation et extremums",
+      "Concavité : signe de $f''$",
+    ],
+    [
+      "إشارة $f'$: اتجاه التغير",
+      "المقاربات: أفقية، عمودية، مائلة",
+      "جدول التغيرات والقيم الحدية",
+      "التقعر: إشارة $f''$",
+    ],
+    ["2bac"]
+  ),
+  B(
+    "math-2bac-integration",
+    "math",
+    "Calcul intégral : méthodes",
+    "الحساب التكاملي: طرق",
+    [
+      "Intégration par parties",
+      "Linéarité de l'intégrale",
+      "Aire entre deux courbes",
+      "Valeur moyenne : $\\dfrac{1}{b-a}\\int_a^b f$",
+    ],
+    [
+      "التكامل بالأجزاء",
+      "خطية التكامل",
+      "مساحة بين منحيين",
+      "القيمة المتوسطة: $\\dfrac{1}{b-a}\\int_a^b f$",
+    ],
+    ["2bac"],
+    ["sm", "pc", "svt", "eco"]
+  ),
+
   // -------------------------------------------------------- Physique-Chimie
   B(
     "pc-ondes",
@@ -1125,6 +1205,67 @@ export const VAULT: VaultCard[] = [
     ["sm", "pc", "svt"]
   ),
 
+  B(
+    "pc-2bac-induction",
+    "pc",
+    "Induction électromagnétique",
+    "التحريض الكهرومغناطيسي",
+    [
+      "Flux magnétique : $\\Phi = BS\\cos\\theta$",
+      "Loi de Faraday : $e = -\\dfrac{d\\Phi}{dt}$",
+      "Loi de Lenz : le courant s'oppose à la cause",
+      "Auto-induction : $e = -L\\dfrac{di}{dt}$",
+    ],
+    [
+      "التدفق المغناطيسي: $\\Phi = BS\\cos\\theta$",
+      "قانون فاراداي: $e = -\\dfrac{d\\Phi}{dt}$",
+      "قانون لينز: التيار يعارض السبب",
+      "التحريض الذاتي: $e = -L\\dfrac{di}{dt}$",
+    ],
+    ["2bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-2bac-dualite",
+    "pc",
+    "Dualité onde-corpuscule",
+    "الازدواجية موجة-جسيم",
+    [
+      "Photon : $E = h\\nu = \\dfrac{hc}{\\lambda}$",
+      "Énergie d'extraction : $W_0$",
+      "$E_c = h\\nu - W_0$",
+      "Longueur d'onde : $\\lambda = \\dfrac{h}{p}$",
+    ],
+    [
+      "الفوتون: $E = h\\nu = \\dfrac{hc}{\\lambda}$",
+      "طاقة الاستخراج: $W_0$",
+      "$E_c = h\\nu - W_0$",
+      "طول الموجة: $\\lambda = \\dfrac{h}{p}$",
+    ],
+    ["2bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-2bac-laplace",
+    "pc",
+    "Champ magnétique & force de Laplace",
+    "المجال المغناطيسي وقوة لابلاس",
+    [
+      "$F = BIL\\sin\\alpha$",
+      "Fil rectiligne : $B = \\dfrac{\\mu_0 I}{2\\pi r}$",
+      "Solénoïde : $B = \\mu_0 n I$",
+      "Sens : règle de la main droite",
+    ],
+    [
+      "$F = BIL\\sin\\alpha$",
+      "سلك مستقيمي: $B = \\dfrac{\\mu_0 I}{2\\pi r}$",
+      "وشيعة: $B = \\mu_0 n I$",
+      "الاتجاه: قاعدة اليد اليمنى",
+    ],
+    ["2bac"],
+    ["sm", "pc"]
+  ),
+
   // ------------------------------------------------------------------- SVT
   B(
     "svt-genetique",
@@ -1413,6 +1554,45 @@ export const VAULT: VaultCard[] = [
       "التضاعف: نصف محافظ",
       "الانقسام غير الاختزالي: خليتان متطابقتان $2n$",
       "الانقسام الاختزالي: أربع خلايا أحادية الصيغة $n$",
+    ],
+    ["1bac"]
+  ),
+
+  B(
+    "svt-1bac-meiose",
+    "svt",
+    "Reproduction sexuée & méiose",
+    "التوالد الجنسي والانقسام الاختزالي",
+    [
+      "Méiose : deux divisions, 4 cellules haploïdes",
+      "Brassage interchromosomique : anaphase I",
+      "Brassage intrachromosomique : crossing-over",
+      "Fécondation : rétablit la diploïdie",
+    ],
+    [
+      "الانقسام الاختزالي: انقسامان، أربع خلايا أحادية الصيغة",
+      "الخلط بين الصبغيات: الطور الانفصالي الأول",
+      "الخلط داخل الصبغي: العبور الوراثي",
+      "الإلقاح: يعيد الصيغة الثنائية",
+    ],
+    ["1bac"]
+  ),
+  B(
+    "svt-1bac-cycle-developpement",
+    "svt",
+    "Cycle de développement & fécondation",
+    "دورة النمو والإلقاح",
+    [
+      "Cycle diplophasique : l'adulte est diploïde",
+      "Fécondation externe ou interne",
+      "Gestation et développement embryonnaire",
+      "Alternance de phases chez les végétaux",
+    ],
+    [
+      "دورة ثنائية الصيغة: البالغ ثنائي الصيغة",
+      "إلقاح خارجي أو داخلي",
+      "الحمل والنمو الجنيني",
+      "تعاقب الأطوار عند النباتات",
     ],
     ["1bac"]
   ),
@@ -3885,6 +4065,35 @@ export const VAULT: VaultCard[] = [
     ],
     ["1bac"],
     ["sm", "pc", "svt"]
+  ),
+
+  B(
+    "en-1bac-reading",
+    "en",
+    "Reading skills (1ère Bac)",
+    "Reading skills (1ère Bac)",
+    [
+      "Skim for the main idea; scan for details.",
+      "Guess the meaning from context.",
+      "Find the topic sentence of each paragraph.",
+      "True or false: find the exact words first.",
+    ],
+    [],
+    ["1bac"]
+  ),
+  B(
+    "en-1bac-listening",
+    "en",
+    "Listening skills (1ère Bac)",
+    "Listening skills (1ère Bac)",
+    [
+      "Read the questions before you listen.",
+      "Listen for key words and numbers.",
+      "Note the speaker's opinion.",
+      "Check your answers on the second listening.",
+    ],
+    [],
+    ["1bac"]
   ),
 
   // --------------------------------------------------------------- Bac Libre
