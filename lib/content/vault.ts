@@ -2171,6 +2171,54 @@ export const VAULT: VaultCard[] = [
     ]
   ),
   A(
+    "philo-wad3-bashari",
+    "philo",
+    "الوضع البشري",
+    [
+      "الوضع البشري: موقع الإنسان في العالم.",
+      "الشخص: كائن واع وحر ومسؤول.",
+      "الغير: حضور الآخر شرط للوعي بالذات.",
+      "التاريخ: مسار تحولات الإنسان والمجتمع.",
+    ],
+    ["2bac"]
+  ),
+  A(
+    "philo-sa3ada",
+    "philo",
+    "السعادة",
+    [
+      "السعادة: غاية أخلاقية عند أرسطو.",
+      "اللذة عند مذهب اللذة: أساس السعادة.",
+      "السعادة ليست مجرد لذة عابرة.",
+      "الفضيلة والعقل طريقان إلى السعادة.",
+    ],
+    ["2bac"]
+  ),
+  A(
+    "philo-tarikh",
+    "philo",
+    "التاريخ",
+    [
+      "التاريخ: علم دراسة الماضي الإنساني.",
+      "الحدث التاريخي يحتاج إلى تفسير.",
+      "التاريخ يخضع لرؤية المؤرخ.",
+      "هل التاريخ تقدم أم دورات؟",
+    ],
+    ["2bac"]
+  ),
+  A(
+    "philo-dawla-adl",
+    "philo",
+    "الدولة والحق والعدالة",
+    [
+      "الدولة: مؤسسة تمتلك سلطة شرعية.",
+      "الحق: ما يستحقه الفرد في المجتمع.",
+      "العدالة: توزيع الحقوق والواجبات.",
+      "العقد الاجتماعي: أساس شرعية السلطة.",
+    ],
+    ["2bac"]
+  ),
+  A(
     "philo-methode",
     "philo",
     "منهجية الفلسفة",
@@ -2932,6 +2980,66 @@ export const VAULT: VaultCard[] = [
   ),
 
   // --------------------------------------------------------------- Bac Libre
+  B(
+    "si-chaine-energie",
+    "si",
+    "Chaîne d'énergie",
+    "سلسلة الطاقة",
+    [
+      "Alimenter, distribuer, convertir, transmettre",
+      "Rendement global = produit des rendements",
+      "Actionneur : moteur ou vérin",
+      "$P = C\\omega$",
+    ],
+    [
+      "التغذية، التوزيع، التحويل، النقل",
+      "المردودية الإجمالية = جداء المردوديات",
+      "المشغل: محرك أو أسطوانة",
+      "$P = C\\omega$",
+    ],
+    ["2bac"],
+    ["sm"]
+  ),
+  B(
+    "si-chaine-information",
+    "si",
+    "Chaîne d'information",
+    "سلسلة الإعلام",
+    [
+      "Acquérir, traiter, communiquer",
+      "Capteur : convertit une grandeur en signal",
+      "Calculateur : traite l'information",
+      "Interface : transmet les données",
+    ],
+    [
+      "الاقتناء، المعالجة، التواصل",
+      "الحساس: يحول مقداراً فيزيائياً إلى إشارة",
+      "الحاسب: يعالج المعلومة",
+      "الواجهة: تنقل المعطيات",
+    ],
+    ["2bac"],
+    ["sm"]
+  ),
+  B(
+    "si-dessin-technique",
+    "si",
+    "Dessin technique",
+    "الرسم التقني",
+    [
+      "Projection orthogonale : vues de face, dessus, côté",
+      "Coupe et section montrent l'intérieur",
+      "Correspondance des vues : dimensions alignées",
+      "Filetage et taraudage : représentation normalisée",
+    ],
+    [
+      "الإسقاط المتعامد: المنظر الأمامي، العلوي، الجانبي",
+      "القطع والمقطع يبينان الجزء الداخلي",
+      "تناظر المناظر: الأبعاد محاذية",
+      "اللولبة والتسنين: تمثيل وفق المعايير",
+    ],
+    ["2bac"],
+    ["sm"]
+  ),
   B(
     "baclibre-methode",
     "fr",
