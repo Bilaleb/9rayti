@@ -277,6 +277,86 @@ export const VAULT: VaultCard[] = [
     ["sm", "pc", "svt"]
   ),
   B(
+    "math-2bac-taf",
+    "math",
+    "Théorème des accroissements finis",
+    "مبرهنة التزايدات المنتهية",
+    [
+      "Si $f$ continue sur $[a,b]$ et dérivable sur $]a,b[$, il existe $c \\in ]a,b[$ tel que $f(b)-f(a) = f'(c)(b-a)$",
+      "Inégalité des accroissements finis : $|f(b)-f(a)| \\le M|b-a|$ si $|f'| \\le M$",
+      "Si $f' = 0$ sur un intervalle, alors $f$ est constante",
+      "Si $f' \\ge 0$, alors $f$ est croissante",
+    ],
+    [
+      "إذا كانت $f$ مستمرة على $[a,b]$ وقابلة للاشتقاق على $]a,b[$، فإنه يوجد $c \\in ]a,b[$ بحيث $f(b)-f(a) = f'(c)(b-a)$",
+      "متباينة التزايدات المنتهية: $|f(b)-f(a)| \\le M|b-a|$ إذا كان $|f'| \\le M$",
+      "إذا كان $f' = 0$ على مجال، فالدالة $f$ ثابتة",
+      "إذا كان $f' \\ge 0$ فالدالة $f$ تزايدية",
+    ],
+    ["2bac"],
+    ["sm"]
+  ),
+  B(
+    "math-2bac-arithmetique",
+    "math",
+    "Arithmétique dans Z",
+    "الحساب في مجموعة الأعداد الصحيحة",
+    [
+      "Division euclidienne : $a = bq + r$ avec $0 \\le r < b$",
+      "$a \\equiv b \\pmod n \\Leftrightarrow n \\mid (a-b)$",
+      "Bézout : $\\gcd(a,b)=1 \\Leftrightarrow \\exists u,v$ tels que $au+bv=1$",
+      "Gauss : si $a \\mid bc$ et $\\gcd(a,b)=1$, alors $a \\mid c$",
+    ],
+    [
+      "القسمة الإقليدية: $a = bq + r$ مع $0 \\le r < b$",
+      "$a \\equiv b \\pmod n$ يكافئ $n \\mid (a-b)$",
+      "مبرهنة بيزو: $\\gcd(a,b)=1$ يكافئ وجود $u$ و $v$ بحيث $au+bv=1$",
+      "مبرهنة غاوس: إذا كان $a \\mid bc$ و $\\gcd(a,b)=1$ فإن $a \\mid c$",
+    ],
+    ["2bac"],
+    ["sm"]
+  ),
+  B(
+    "math-2bac-structures",
+    "math",
+    "Structures algébriques",
+    "البنيات الجبرية",
+    [
+      "Loi de composition interne sur $E$ : $E \\times E \\to E$",
+      "Groupe : loi associative, élément neutre, symétrique",
+      "Anneau : groupe additif et multiplication distributive",
+      "Corps : anneau commutatif où tout élément non nul est inversible",
+    ],
+    [
+      "القانون الداخلي على $E$: $E \\times E \\to E$",
+      "الزمرة: قانون تجميعي، عنصر محايد، ومماثل لكل عنصر",
+      "الحلقة: زمرة جمعية مع ضرب توزيعي",
+      "الجسم: حلقة تبادلية كل عنصر غير منعدم فيها قابل للمقلوب",
+    ],
+    ["2bac"],
+    ["sm"]
+  ),
+  B(
+    "math-2bac-espaces-vectoriels",
+    "math",
+    "Espaces vectoriels",
+    "الفضاءات المتجهية",
+    [
+      "Espace vectoriel sur $\\mathbb{R}$ : addition et multiplication par un réel",
+      "Famille libre : $\\sum \\alpha_i v_i = 0 \\Rightarrow \\alpha_i = 0$",
+      "Base : famille libre et génératrice",
+      "Dimension : nombre de vecteurs d'une base",
+    ],
+    [
+      "الفضاء المتجهي على $\\mathbb{R}$: جمع وضرب في عدد حقيقي",
+      "الأسرة الحرة: $\\sum \\alpha_i v_i = 0$ يستلزم $\\alpha_i = 0$",
+      "الأساس: أسرة حرة ومولدة",
+      "البعد: عدد متجهات الأساس",
+    ],
+    ["2bac"],
+    ["sm"]
+  ),
+  B(
     "math-1bac-limites",
     "math",
     "Limites & continuité (1ère Bac)",
@@ -547,6 +627,206 @@ export const VAULT: VaultCard[] = [
     ["2bac"]
   ),
   B(
+    "pc-ondes-lumineuses",
+    "pc",
+    "Ondes lumineuses",
+    "الموجات الضوئية",
+    [
+      "$v = \\dfrac{c}{n}$",
+      "Loi de Snell-Descartes : $n_1\\sin i_1 = n_2\\sin i_2$",
+      "Réfraction si $n_2 > n_1$, réflexion totale sinon",
+      "Spectre visible : de $400\\,\\mathrm{nm}$ à $800\\,\\mathrm{nm}$",
+    ],
+    [
+      "$v = \\dfrac{c}{n}$",
+      "قانون سنل ديكارت: $n_1\\sin i_1 = n_2\\sin i_2$",
+      "الانكسار عندما $n_2 > n_1$، والانعكاس الكلي في الحالة المعاكسة",
+      "الطيف المرئي: من $400\\,\\mathrm{nm}$ إلى $800\\,\\mathrm{nm}$",
+    ],
+    ["2bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-equilibre-chimique",
+    "pc",
+    "Équilibre chimique",
+    "التوازن الكيميائي",
+    [
+      "Réaction dans les deux sens : $\\rightleftharpoons$",
+      "Taux d'avancement final : $\\tau = \\dfrac{x_f}{x_{max}}$",
+      "Constante d'équilibre : $K = \\dfrac{[C]^c[D]^d}{[A]^a[B]^b}$",
+      "Le Chatelier : le système évolue pour réduire la perturbation",
+    ],
+    [
+      "التفاعل في الاتجاهين: $\\rightleftharpoons$",
+      "معدل التقدم النهائي: $\\tau = \\dfrac{x_f}{x_{max}}$",
+      "ثابت التوازن: $K = \\dfrac{[C]^c[D]^d}{[A]^a[B]^b}$",
+      "مبدأ لوشاتلييه: يتطور النظام في اتجاه تقليل الإخلال",
+    ],
+    ["2bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-mouvements-plans",
+    "pc",
+    "Mouvements plans",
+    "الحركات المستوية",
+    [
+      "Projectile : $x = v_0\\cos\\alpha\\,t$, $y = -\\frac{1}{2}gt^2 + v_0\\sin\\alpha\\,t$",
+      "Trajectoire parabolique",
+      "Particule chargée : $\\vec{F} = q\\vec{E}$",
+      "Mouvement rectiligne uniformément accéléré dans un champ uniforme",
+    ],
+    [
+      "القذيفة: $x = v_0\\cos\\alpha\\,t$ و $y = -\\frac{1}{2}gt^2 + v_0\\sin\\alpha\\,t$",
+      "المسار قطع مكافئ",
+      "الجسيم المشحون: $\\vec{F} = q\\vec{E}$",
+      "حركة مستقيمة متسارعة بانتظام في مجال منتظم",
+    ],
+    ["2bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-evolution-spontanee",
+    "pc",
+    "Évolution spontanée",
+    "التطور التلقائي للنظام",
+    [
+      "Quotient de réaction : $Q_r = \\dfrac{[C]^c[D]^d}{[A]^a[B]^b}$",
+      "$Q_r < K$ : sens direct",
+      "$Q_r > K$ : sens inverse",
+      "$Q_r = K$ : équilibre",
+    ],
+    [
+      "حاصل التفاعل: $Q_r = \\dfrac{[C]^c[D]^d}{[A]^a[B]^b}$",
+      "إذا كان $Q_r < K$ فالتفاعل في الاتجاه المباشر",
+      "إذا كان $Q_r > K$ فالتفاعل في الاتجاه العكسي",
+      "إذا كان $Q_r = K$ فالنظام في حالة توازن",
+    ],
+    ["2bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-piles",
+    "pc",
+    "Piles & énergie chimique",
+    "الأعمدة والطاقة الكيميائية",
+    [
+      "Pile : oxydation à l'anode, réduction à la cathode",
+      "Force électromotrice : $E = E_{cathode} - E_{anode}$",
+      "Énergie : $W = QE = I\\Delta t\\,E$",
+      "Courant extérieur : de la cathode vers l'anode",
+    ],
+    [
+      "العمود: أكسدة عند المصعد واختزال عند المهبط",
+      "القوة المحركة الكهربائية: $E = E_{cathode} - E_{anode}$",
+      "الطاقة: $W = QE = I\\Delta t\\,E$",
+      "اتجاه التيار خارج العمود: من المهبط إلى المصعد",
+    ],
+    ["2bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-satellites",
+    "pc",
+    "Satellites & planètes",
+    "الأقمار الاصطناعية والكواكب",
+    [
+      "Gravitation : $F = G\\dfrac{mM}{r^2}$",
+      "Vitesse orbitale : $v = \\sqrt{\\dfrac{GM}{r}}$",
+      "Troisième loi de Kepler : $\\dfrac{T^2}{r^3} = \\dfrac{4\\pi^2}{GM}$",
+      "Satellite géostationnaire : $T = 24\\,\\mathrm{h}$",
+    ],
+    [
+      "التجاذب الكوني: $F = G\\dfrac{mM}{r^2}$",
+      "السرعة المدارية: $v = \\sqrt{\\dfrac{GM}{r}}$",
+      "القانون الثالث لكبلر: $\\dfrac{T^2}{r^3} = \\dfrac{4\\pi^2}{GM}$",
+      "القمر الاصطناعي الجغرافي الثابت: $T = 24\\,\\mathrm{h}$",
+    ],
+    ["2bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-2bac-rotation",
+    "pc",
+    "Rotation d'un solide (2ème Bac)",
+    "دوران جسم صلب (الثانية باك)",
+    [
+      "Moment d'inertie : $J_\\Delta$",
+      "Couple : $M = J_\\Delta\\alpha$",
+      "Énergie cinétique : $E_c = \\frac{1}{2}J_\\Delta\\omega^2$",
+      "Conservation du moment cinétique si $M = 0$",
+    ],
+    [
+      "عزم العطالة: $J_\\Delta$",
+      "العزم: $M = J_\\Delta\\alpha$",
+      "الطاقة الحركية: $E_c = \\frac{1}{2}J_\\Delta\\omega^2$",
+      "انحفاظ العزم الحركي إذا كان $M = 0$",
+    ],
+    ["2bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-oscillateurs",
+    "pc",
+    "Oscillateurs mécaniques",
+    "المتذبذبات الميكانيكية",
+    [
+      "Pendule élastique : $T = 2\\pi\\sqrt{\\dfrac{m}{k}}$",
+      "Pendule simple : $T = 2\\pi\\sqrt{\\dfrac{l}{g}}$",
+      "Période propre et amortissement",
+      "Résonance : fréquence excitatrice = fréquence propre",
+    ],
+    [
+      "النواس المرن: $T = 2\\pi\\sqrt{\\dfrac{m}{k}}$",
+      "النواس البسيط: $T = 2\\pi\\sqrt{\\dfrac{l}{g}}$",
+      "الدور الخاص والتخميد",
+      "الرنين: تردد الإثارة يساوي التردد الخاص",
+    ],
+    ["2bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-energie-oscillations",
+    "pc",
+    "Énergie des oscillations",
+    "طاقة التذبذبات",
+    [
+      "$E_c = \\frac{1}{2}mv^2$",
+      "$E_p = \\frac{1}{2}kx^2$",
+      "$E_m = E_c + E_p$",
+      "Sans frottement, $E_m$ reste constante",
+    ],
+    [
+      "$E_c = \\frac{1}{2}mv^2$",
+      "$E_p = \\frac{1}{2}kx^2$",
+      "$E_m = E_c + E_p$",
+      "بدون احتكاك تبقى $E_m$ ثابتة",
+    ],
+    ["2bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-esterification",
+    "pc",
+    "Estérification & hydrolyse",
+    "الأسترة والتحلل المائي",
+    [
+      "Acide + alcool $\\rightleftharpoons$ ester + eau",
+      "Hydrolyse = réaction inverse",
+      "Rendement limité par l'équilibre",
+      "Catalyse par un acide",
+    ],
+    [
+      "حمض + كحول $\\rightleftharpoons$ إستر + ماء",
+      "التحلل المائي هو التفاعل العكسي",
+      "المردود محدود بسبب التوازن",
+      "الحفز بواسطة حمض",
+    ],
+    ["2bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
     "pc-1bac-mecanique",
     "pc",
     "Mécanique (1ère Bac)",
@@ -622,6 +902,167 @@ export const VAULT: VaultCard[] = [
       "عزم العطالة $J_\\Delta$ يتعلق بالكتلة وتوزيعها حول المحور",
     ],
     ["1bac"]
+  ),
+
+  B(
+    "pc-1bac-mesure-chimie",
+    "pc",
+    "Mesure en chimie",
+    "القياس في الكيمياء",
+    [
+      "$n = \\dfrac{m}{M}$",
+      "Nombre de particules : $N = n \\cdot N_A$",
+      "Concentration molaire : $C = \\dfrac{n}{V}$",
+      "Masse volumique : $m = \\rho V$",
+    ],
+    [
+      "$n = \\dfrac{m}{M}$",
+      "عدد الجزيئات: $N = n \\cdot N_A$",
+      "التركيز المولي: $C = \\dfrac{n}{V}$",
+      "الكتلة الحجمية: $m = \\rho V$",
+    ],
+    ["1bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-1bac-suivi-conductimetrie",
+    "pc",
+    "Suivi de transformation & conductimétrie",
+    "تتبع التحول والقياس الموصلية",
+    [
+      "Tableau d'avancement : $n_i = n_{i0} - \\nu_i x$",
+      "Avancement maximal : réactif limitant",
+      "Conductance : $G = \\dfrac{1}{R}$",
+      "Conductivité : $\\sigma = \\dfrac{G \\cdot L}{S}$",
+    ],
+    [
+      "جدول التقدم: $n_i = n_{i0} - \\nu_i x$",
+      "التقدم الأقصى: المتفاعل المحدد",
+      "المواصلة: $G = \\dfrac{1}{R}$",
+      "الموصلية: $\\sigma = \\dfrac{G \\cdot L}{S}$",
+    ],
+    ["1bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-1bac-acide-base",
+    "pc",
+    "Réactions acido-basiques",
+    "التفاعلات الحمضية القاعدية",
+    [
+      "Acide : donneur de $H^+$, base : accepteur",
+      "Couple $AH/A^-$",
+      "$pH = -\\log[H_3O^+]$",
+      "$[H_3O^+] = 10^{-pH}$",
+    ],
+    [
+      "الحمض: مانح للبروتون، والقاعدة: مستقبلة له",
+      "الثنائية $AH/A^-$",
+      "$pH = -\\log[H_3O^+]$",
+      "$[H_3O^+] = 10^{-pH}$",
+    ],
+    ["1bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-1bac-redox-dosage",
+    "pc",
+    "Oxydo-réduction & dosages",
+    "الأكسدة والاختزال والمعايرة",
+    [
+      "Oxydation : perte d'électrons, réduction : gain",
+      "Dosage : $C_A V_A = C_B V_B$ (1:1)",
+      "À l'équivalence : $n_A = n_B$",
+      "Indicateur coloré : changement de couleur",
+    ],
+    [
+      "الأكسدة: فقدان الإلكترونات، والاختزال: اكتسابها",
+      "المعايرة: $C_A V_A = C_B V_B$ (1:1)",
+      "عند التكافؤ: $n_A = n_B$",
+      "الكاشف الملون: تغير اللون",
+    ],
+    ["1bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-1bac-chimie-organique",
+    "pc",
+    "Chimie organique",
+    "الكيمياء العضوية",
+    [
+      "Chaîne carbonée : alcanes, alcènes, alcynes",
+      "Groupes caractéristiques : -OH, -CHO, -COOH, -CO-",
+      "Formule brute et formule semi-développée",
+      "Isomérie de chaîne, de position, de fonction",
+    ],
+    [
+      "السلسلة الكربونية: الألكانات، الألكينات، الألكاينات",
+      "المجموعات المميزة: هيدروكسيل، ألدهيد، حمض كربوكسيلي، كيتون",
+      "الصيغة الإجمالية والصيغة نصف المفصلة",
+      "التماكب: في السلسلة، في الموضع، في الوظيفة",
+    ],
+    ["1bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-1bac-circuits",
+    "pc",
+    "Circuits électriques",
+    "الدارات الكهربائية",
+    [
+      "Loi d'Ohm : $U = RI$",
+      "Loi des nœuds : $\\sum I = 0$",
+      "Loi des mailles : $\\sum U = 0$",
+      "Puissance : $P = UI = RI^2$",
+    ],
+    [
+      "قانون أوم: $U = RI$",
+      "قانون العقد: $\\sum I = 0$",
+      "قانون الأعين: $\\sum U = 0$",
+      "الاستطاعة: $P = UI = RI^2$",
+    ],
+    ["1bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "pc-1bac-chaleur",
+    "pc",
+    "Énergie interne & transfert thermique",
+    "الطاقة الداخلية والانتقال الحراري",
+    [
+      "$Q = mc\\Delta T$",
+      "Énergie interne : $U$",
+      "Transfert thermique du chaud vers le froid",
+      "Travail : $W = Fd\\cos\\alpha$",
+    ],
+    [
+      "$Q = mc\\Delta T$",
+      "الطاقة الداخلية: $U$",
+      "الانتقال الحراري من الجسم الساخن إلى البارد",
+      "الشغل: $W = Fd\\cos\\alpha$",
+    ],
+    ["1bac"],
+    ["sm"]
+  ),
+  B(
+    "pc-1bac-images",
+    "pc",
+    "Images & miroir plan",
+    "الصور والمرآة المستوية",
+    [
+      "Miroir plan : image virtuelle symétrique",
+      "Objet réel : image virtuelle",
+      "Lentille convergente : image réelle ou virtuelle",
+      "Grandissement : $\\gamma = \\dfrac{\\overline{OA'}}{\\overline{OA}}$",
+    ],
+    [
+      "المرآة المستوية: صورة تقديرية متماثلة",
+      "الجسم الحقيقي: صورة تقديرية",
+      "العدسة المجمعة: صورة حقيقية أو تقديرية",
+      "التكبير: $\\gamma = \\dfrac{\\overline{OA'}}{\\overline{OA}}$",
+    ],
+    ["1bac"],
+    ["sm", "pc", "svt"]
   ),
 
   // ------------------------------------------------------------------- SVT
@@ -700,6 +1141,66 @@ export const VAULT: VaultCard[] = [
       "التحول: تغير البنية المعدنية في الحالة الصلبة",
     ],
     ["2bac"]
+  ),
+  B(
+    "svt-2bac-metabolisme",
+    "svt",
+    "Consommation de la matière organique",
+    "استهلاك المادة العضوية وتدفق الطاقة",
+    [
+      "Respiration : glucose + O₂ → CO₂ + H₂O + énergie",
+      "L'ATP rend l'énergie utilisable par la cellule",
+      "Le muscle strié convertit l'énergie chimique en énergie mécanique",
+      "Fermentation : dégradation sans oxygène",
+    ],
+    [
+      "التنفس الخلوي يحول الغلوكوز والأكسجين إلى ثاني أكسيد الكربون وماء وطاقة",
+      "جزيء ATP يجعل الطاقة قابلة للاستعمال داخل الخلية",
+      "العضلة المخططة تحول الطاقة الكيميائية إلى طاقة ميكانيكية",
+      "التخمر: تفكيك المادة العضوية بدون أكسجين",
+    ],
+    ["2bac"],
+    ["svt"]
+  ),
+  B(
+    "svt-2bac-populations",
+    "svt",
+    "Génétique des populations",
+    "وراثة الجماعات",
+    [
+      "Biométrie : étude des caractères mesurables",
+      "Hardy-Weinberg : $p^2 + 2pq + q^2 = 1$",
+      "Fréquences stables sans mutation, migration ni sélection",
+      "La dérive génétique modifie les fréquences",
+    ],
+    [
+      "القياسات الحيوية: دراسة الصفات القابلة للقياس",
+      "قانون هاردي-واينبرغ: $p^2 + 2pq + q^2 = 1$",
+      "تبقى الترددات ثابتة بدون طفرة أو هجرة أو انتخاب",
+      "الانحراف الوراثي يغيّر ترددات الأليلات",
+    ],
+    ["2bac"],
+    ["svt"]
+  ),
+  B(
+    "svt-2bac-genie",
+    "svt",
+    "Génie génétique",
+    "الهندسة الوراثية",
+    [
+      "Enzymes de restriction : coupent l'ADN",
+      "PCR : amplification de l'ADN",
+      "Vecteur : transporte le gène d'intérêt",
+      "OGM : organisme génétiquement modifié",
+    ],
+    [
+      "أنزيمات القطع: تقطع الحمض النووي في مواقع محددة",
+      "تقنية التضخيم تنتج نسخاً كثيرة من الحمض النووي",
+      "الناقل: ينقل المورثة المرغوبة إلى الخلية",
+      "الكائن المعدل وراثياً: كائن أُدخلت عليه مورثة جديدة",
+    ],
+    ["2bac"],
+    ["svt"]
   ),
   B(
     "svt-1bac-ecologie",
@@ -797,6 +1298,126 @@ export const VAULT: VaultCard[] = [
       "المرونة: حساسية الطلب للسعر",
     ],
     ["1bac", "2bac"]
+  ),
+  B(
+    "eco-1bac-fondements",
+    "eco",
+    "Fondements de la science économique",
+    "أسس علم الاقتصاد",
+    [
+      "Besoin, bien et rareté : base de la science économique",
+      "Choix économique : allocation de ressources rares",
+      "Coût d'opportunité : ce à quoi on renonce",
+      "Trois questions : quoi, comment, pour qui produire",
+    ],
+    [
+      "الحاجة والسلعة والندرة: أساس علم الاقتصاد",
+      "الاختيار الاقتصادي: توزيع الموارد النادرة",
+      "كلفة الفرصة: ما نتخلى عنه",
+      "الأسئلة الثلاثة: ماذا ننتج، كيف، ولمن",
+    ],
+    ["1bac"],
+    ["eco"]
+  ),
+  B(
+    "eco-1bac-activite",
+    "eco",
+    "Activité économique",
+    "النشاط الاقتصادي",
+    [
+      "Agents : ménages, entreprises, État, institutions financières",
+      "Opérations : production, répartition, consommation",
+      "Circuit économique : flux réels et monétaires",
+      "Marché : rencontre entre offre et demande",
+    ],
+    [
+      "الفاعلون: الأسر، المقاولات، الدولة، المؤسسات المالية",
+      "العمليات: الإنتاج، التوزيع، الاستهلاك",
+      "الدورة الاقتصادية: تدفقات حقيقية ونقدية",
+      "السوق: لقاء العرض والطلب",
+    ],
+    ["1bac"],
+    ["eco"]
+  ),
+  B(
+    "eco-1bac-repartition",
+    "eco",
+    "Répartition des revenus",
+    "توزيع الدخول",
+    [
+      "Répartition primaire : salaires, profits, intérêts",
+      "Redistribution : impôts et transferts",
+      "Revenu disponible = revenu - impôts + transferts",
+      "Objectif : réduire les inégalités",
+    ],
+    [
+      "التوزيع الأولي: الأجور، الأرباح، الفوائد",
+      "إعادة التوزيع: الضرائب والتحويلات",
+      "الدخل المتاح = الدخل - الضرائب + التحويلات",
+      "الهدف: تقليص التفاوتات",
+    ],
+    ["1bac"],
+    ["eco"]
+  ),
+  B(
+    "eco-1bac-consommation",
+    "eco",
+    "Consommation",
+    "الاستهلاك",
+    [
+      "Consommation finale des ménages",
+      "Propension moyenne = consommation / revenu",
+      "Propension marginale = variation consommation / variation revenu",
+      "Facteurs : revenu, prix, goûts, mode de vie",
+    ],
+    [
+      "الاستهلاك النهائي للأسر",
+      "الميل المتوسط للاستهلاك = الاستهلاك ÷ الدخل",
+      "الميل الحدي للاستهلاك = تغير الاستهلاك ÷ تغير الدخل",
+      "العوامل: الدخل، الأسعار، الأذواق، نمط الحياة",
+    ],
+    ["1bac"],
+    ["eco"]
+  ),
+  B(
+    "eco-1bac-epargne-investissement",
+    "eco",
+    "Épargne & investissement",
+    "الادخار والاستثمار",
+    [
+      "Épargne = revenu - consommation",
+      "Investissement : formation brute de capital fixe",
+      "Financement : autofinancement, crédit, marché",
+      "Investissement favorise la croissance",
+    ],
+    [
+      "الادخار = الدخل - الاستهلاك",
+      "الاستثمار: تكوين رأس مال ثابت",
+      "التمويل: التمويل الذاتي، القرض، السوق",
+      "الاستثمار يساهم في النمو",
+    ],
+    ["1bac"],
+    ["eco"]
+  ),
+  B(
+    "eco-1bac-statistiques",
+    "eco",
+    "Statistiques descriptives",
+    "الإحصاء الوصفي",
+    [
+      "Moyenne : $\\bar{x} = \\dfrac{\\sum n_i x_i}{N}$",
+      "Médiane : valeur centrale de la série",
+      "Mode : valeur la plus fréquente",
+      "Écart-type : dispersion des valeurs",
+    ],
+    [
+      "المتوسط: $\\bar{x} = \\dfrac{\\sum n_i x_i}{N}$",
+      "الوسيط: القيمة المركزية للسلسلة",
+      "المنوال: القيمة الأكثر تكراراً",
+      "الانحراف المعياري: تشتت القيم",
+    ],
+    ["1bac"],
+    ["eco"]
   ),
   B(
     "eco-pib",
@@ -911,6 +1532,107 @@ export const VAULT: VaultCard[] = [
       "السياسة الهيكلية: المدى الطويل",
     ],
     ["2bac"]
+  ),
+
+  B(
+    "eco-2bac-circuit",
+    "eco",
+    "Circuit économique",
+    "الدورة الاقتصادية",
+    [
+      "Agents : ménages, entreprises, État, extérieur",
+      "Flux réels et flux monétaires opposés",
+      "Épargne vers investissement via le marché financier",
+      "Importations et exportations avec l'extérieur",
+    ],
+    [
+      "الفاعلون: الأسر، المقاولات، الدولة، الخارج",
+      "التدفقات الحقيقية والتدفقات النقدية في اتجاهين متعاكسين",
+      "الادخار يتحول إلى استثمار عبر السوق المالية",
+      "الواردات والصادرات مع العالم الخارجي",
+    ],
+    ["2bac"],
+    ["eco"]
+  ),
+  B(
+    "eco-2bac-echanges",
+    "eco",
+    "Échanges extérieurs",
+    "المبادلات الخارجية",
+    [
+      "Balance commerciale = exportations - importations",
+      "Solde positif = excédent, solde négatif = déficit",
+      "Taux de couverture = exportations / importations × 100",
+      "Compétitivité et taux de change influencent les échanges",
+    ],
+    [
+      "الميزان التجاري = الصادرات - الواردات",
+      "الرصيد الموجب = فائض، والرصيد السالب = عجز",
+      "معدل التغطية = الصادرات ÷ الواردات × 100",
+      "تتأثر المبادلات بالتنافسية وسعر الصرف",
+    ],
+    ["2bac"],
+    ["eco"]
+  ),
+  B(
+    "eco-2bac-developpement",
+    "eco",
+    "Développement",
+    "التنمية",
+    [
+      "Développement = croissance + amélioration du niveau de vie",
+      "IDH : santé, éducation, revenu",
+      "Développement durable : économique, social, environnemental",
+      "Inégalités Nord-Sud persistantes",
+    ],
+    [
+      "التنمية = النمو + تحسين مستوى العيش",
+      "مؤشر التنمية البشرية: الصحة، التعليم، الدخل",
+      "التنمية المستدامة: اقتصادية، اجتماعية، بيئية",
+      "التفاوتات بين الشمال والجنوب مستمرة",
+    ],
+    ["2bac"],
+    ["eco"]
+  ),
+  B(
+    "eco-2bac-mondialisation",
+    "eco",
+    "Mondialisation",
+    "العولمة",
+    [
+      "Libéralisation des échanges et des capitaux",
+      "Firmes multinationales : acteurs majeurs",
+      "Délocalisation et division internationale du travail",
+      "Risques : dépendance et inégalités",
+    ],
+    [
+      "تحرير المبادلات ورؤوس الأموال",
+      "الشركات المتعددة الجنسيات: فاعل أساسي",
+      "نقل الأنشطة والتقسيم الدولي للعمل",
+      "المخاطر: التبعية والتفاوتات",
+    ],
+    ["2bac"],
+    ["eco"]
+  ),
+  B(
+    "eco-2bac-ouverture",
+    "eco",
+    "Ouverture de l'économie",
+    "انفتاح الاقتصاد",
+    [
+      "Ouverture = (exportations + importations) / PIB",
+      "Avantages : marchés, technologies, financement",
+      "Risques : concurrence et vulnérabilité externe",
+      "Accords : OMC et libre-échange",
+    ],
+    [
+      "الانفتاح = (الصادرات + الواردات) ÷ الناتج الداخلي الخام",
+      "المزايا: أسواق، تكنولوجيا، تمويل",
+      "المخاطر: المنافسة والهشاشة الخارجية",
+      "الاتفاقيات: المنظمة العالمية للتجارة والتبادل الحر",
+    ],
+    ["2bac"],
+    ["eco"]
   ),
 
   // --------------------------------------------------------------- Gestion
