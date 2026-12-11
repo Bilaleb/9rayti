@@ -1873,6 +1873,167 @@ export const VAULT: VaultCard[] = [
     ["eco"]
   ),
 
+  B(
+    "gestion-1bac-intro",
+    "gestion",
+    "Introduction à la comptabilité",
+    "مدخل إلى المحاسبة",
+    [
+      "Comptabilité = système d'information financier",
+      "Elle enregistre, classe et résume les opérations",
+      "Normalisation : plan comptable marocain",
+      "Objectifs : information, contrôle, décision",
+    ],
+    [
+      "المحاسبة نظام معلومات مالي",
+      "تسجل العمليات وتصنفها وتلخصها",
+      "التنظيم: الخطة المحاسبية المغربية",
+      "الأهداف: الإعلام والمراقبة والقرار",
+    ],
+    ["1bac"],
+    ["eco"]
+  ),
+  B(
+    "gestion-1bac-flux",
+    "gestion",
+    "Flux et comptes",
+    "التدفقات والحسابات",
+    [
+      "Flux réels : biens et services",
+      "Flux financiers : paiements",
+      "Compte : débit à gauche, crédit à droite",
+      "Classes 1 à 8 du plan comptable",
+    ],
+    [
+      "التدفقات العينية: السلع والخدمات",
+      "التدفقات المالية: الأداءات",
+      "الحساب: المدين يساراً والدائن يميناً",
+      "أصناف الخطة المحاسبية من 1 إلى 8",
+    ],
+    ["1bac"],
+    ["eco"]
+  ),
+  B(
+    "gestion-1bac-facture",
+    "gestion",
+    "Facturation",
+    "الفاتورة",
+    [
+      "Net commercial = brut - remise",
+      "TVA = net commercial × taux",
+      "Net à payer = net commercial + TVA",
+      "Escompte : réduction pour paiement rapide",
+    ],
+    [
+      "الخالص التجاري = الإجمالي - التخفيض",
+      "الضريبة على القيمة المضافة = الخالص التجاري × النسبة",
+      "المبلغ الواجب أداؤه = الخالص التجاري + الضريبة",
+      "الخصم: تخفيض مقابل الأداء السريع",
+    ],
+    ["1bac"],
+    ["eco"]
+  ),
+  B(
+    "gestion-1bac-livres",
+    "gestion",
+    "Livres comptables",
+    "الدفاتر المحاسبية",
+    [
+      "Journal : ordre chronologique",
+      "Grand livre : classement par compte",
+      "Balance : vérifie l'équilibre",
+      "Total débit = total crédit",
+    ],
+    [
+      "دفتر اليومية: الترتيب الزمني",
+      "دفتر الأستاذ: التصنيف حسب الحساب",
+      "ميزان المراجعة: التحقق من التوازن",
+      "مجموع المدين يساوي مجموع الدائن",
+    ],
+    ["1bac"],
+    ["eco"]
+  ),
+  B(
+    "gestion-1bac-achats",
+    "gestion",
+    "Achats et ventes",
+    "الشراء والبيع",
+    [
+      "Achat de marchandises : compte 6111",
+      "Vente de marchandises : compte 7111",
+      "TVA collectée à la vente, déductible à l'achat",
+      "Facture : pièce justificative",
+    ],
+    [
+      "شراء البضائع: الحساب 6111",
+      "بيع البضائع: الحساب 7111",
+      "الضريبة محصلة عند البيع وقابلة للخصم عند الشراء",
+      "الفاتورة: وثيقة تثبت العملية",
+    ],
+    ["1bac"],
+    ["eco"]
+  ),
+  B(
+    "gestion-1bac-tresorerie",
+    "gestion",
+    "Trésorerie et banque",
+    "الخزينة والبنك",
+    [
+      "Caisse : espèces",
+      "Banque : chèque, virement, effet",
+      "Compte 5141 : banque",
+      "Rapprochement bancaire : justifier l'écart",
+    ],
+    [
+      "الصندوق: النقود",
+      "البنك: الشيك والتحويل والكمبيالة",
+      "الحساب 5141: البنك",
+      "المطابقة البنكية: تفسير الفارق",
+    ],
+    ["1bac"],
+    ["eco"]
+  ),
+  B(
+    "gestion-1bac-inventaire",
+    "gestion",
+    "Travaux de fin d'exercice",
+    "أعمال نهاية السنة",
+    [
+      "Inventaire : vérifier l'actif et le passif",
+      "Amortissement : perte de valeur",
+      "Provision : risque probable",
+      "Bilan de clôture et bilan d'ouverture",
+    ],
+    [
+      "الجرد: التحقق من الأصول والخصوم",
+      "الاهتلاك: فقدان القيمة",
+      "الاحتياطي: خطر محتمل",
+      "الميزانية الختامية والميزانية الافتتاحية",
+    ],
+    ["1bac"],
+    ["eco"]
+  ),
+  B(
+    "gestion-1bac-analyse",
+    "gestion",
+    "Lecture du bilan",
+    "قراءة الميزانية",
+    [
+      "Actif immobilisé : biens durables",
+      "Actif circulant : stocks et créances",
+      "Capitaux propres et dettes",
+      "Ratio = rapport entre deux grandeurs",
+    ],
+    [
+      "الأصول الثابتة: الممتلكات الدائمة",
+      "الأصول المتداولة: المخزون والديون",
+      "الأموال الذاتية والديون",
+      "النسبة: علاقة بين مقدارين",
+    ],
+    ["1bac"],
+    ["eco"]
+  ),
+
   // --------------------------------------------------------------- Français
   B(
     "fr-figures",
@@ -2884,6 +3045,39 @@ export const VAULT: VaultCard[] = [
     ]
   ),
   A(
+    "islamique-iqtida",
+    "islamique",
+    "مدخل الاقتداء",
+    [
+      "الاقتداء: اتباع هدي النبي صلى الله عليه وسلم.",
+      "من نماذجه: الصدق والأمانة والرحمة.",
+      "الاقتداء بالصحابة في العلم والعمل.",
+      "غايته: تزكية النفس وإصلاح المجتمع.",
+    ]
+  ),
+  A(
+    "islamique-istijaba",
+    "islamique",
+    "مدخل الاستجابة",
+    [
+      "الاستجابة: تفاعل المؤمن مع أوامر الله.",
+      "من مجالاتها: الدعاء والعمل الصالح.",
+      "الاستجابة للنبي في القول والعمل.",
+      "ثمراتها: الطمأنينة والبركة.",
+    ]
+  ),
+  A(
+    "islamique-hikma",
+    "islamique",
+    "مدخل الحكمة",
+    [
+      "الحكمة: وضع الشيء في موضعه.",
+      "من مظاهرها: الاعتدال والعدل.",
+      "الحكمة في الدعوة والخطاب.",
+      "ثمراتها: حسن التدبير والصلاح.",
+    ]
+  ),
+  A(
     "islamique-1bac",
     "islamique",
     "مراجعة الأولى باك",
@@ -3193,6 +3387,127 @@ export const VAULT: VaultCard[] = [
       "الشرط: إذا… فإن… وإلا",
       "المنطق: و، أو، ليس",
     ]
+  ),
+
+  B(
+    "si-1bac-chaine",
+    "si",
+    "Chaîne fonctionnelle",
+    "السلسلة الوظيفية",
+    [
+      "Fonction globale : service rendu par le système",
+      "Matière d'œuvre : ce qui est transformé",
+      "Énergie : ce qui permet la transformation",
+      "Chaîne d'énergie et chaîne d'information",
+    ],
+    [
+      "الوظيفة الشاملة: الخدمة التي يقدمها النظام",
+      "المادة الأولية: ما يتم تحويله",
+      "الطاقة: ما يسمح بالتحويل",
+      "سلسلة الطاقة وسلسلة الإعلام",
+    ],
+    ["1bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "si-1bac-capteurs",
+    "si",
+    "Capteurs",
+    "الحساسات",
+    [
+      "Capteur : grandeur physique → signal",
+      "Capteur actif ou passif",
+      "Conditionnement : adapter le signal",
+      "Exemples : température, position, lumière",
+    ],
+    [
+      "الحساس: مقدار فيزيائي ← إشارة",
+      "حساس نشيط أو سلبي",
+      "التكييف: ملاءمة الإشارة",
+      "أمثلة: الحرارة والموضع والضوء",
+    ],
+    ["1bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "si-1bac-actionneurs",
+    "si",
+    "Actionneurs",
+    "المشغلات",
+    [
+      "Actionneur : convertit l'énergie en mouvement",
+      "Moteur électrique, vérin, relais",
+      "Préactionneur : distribue l'énergie",
+      "Ordre de commande : tout ou rien",
+    ],
+    [
+      "المشغل: يحول الطاقة إلى حركة",
+      "محرك كهربائي، أسطوانة، مرحل",
+      "الموزع: يوزع الطاقة",
+      "أمر التحكم: تشغيل أو إيقاف",
+    ],
+    ["1bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "si-1bac-liaisons",
+    "si",
+    "Liaisons mécaniques",
+    "الروابط الميكانيكية",
+    [
+      "Liaison : contact entre deux pièces",
+      "Degrés de liberté : translations et rotations",
+      "Liaison pivot, glissière, rotule",
+      "Guidage et maintien de la position",
+    ],
+    [
+      "الرابط: اتصال بين قطعتين",
+      "درجات الحرية: الانسحاب والدوران",
+      "الرابط المفصلي، الانسدادي، الكروي",
+      "التوجيه والحفاظ على الموضع",
+    ],
+    ["1bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "si-1bac-schemas",
+    "si",
+    "Schémas électriques",
+    "المخططات الكهربائية",
+    [
+      "Symbole normalisé pour chaque composant",
+      "Circuit : générateur, récepteurs, conducteurs",
+      "Série : même courant",
+      "Parallèle : même tension",
+    ],
+    [
+      "رمز موحد لكل مكون",
+      "الدارة: مولد ومستقبلات ونواقل",
+      "التسلسل: نفس التيار",
+      "التوازي: نفس التوتر",
+    ],
+    ["1bac"],
+    ["sm", "pc", "svt"]
+  ),
+  B(
+    "si-1bac-logique",
+    "si",
+    "Logique numérique",
+    "المنطق الرقمي",
+    [
+      "Binaire : 0 et 1",
+      "Portes : ET, OU, NON, OU exclusif",
+      "Table de vérité",
+      "Équation logique → schéma",
+    ],
+    [
+      "الثنائي: 0 و 1",
+      "البوابات: و، أو، ليس، أو الحصرية",
+      "جدول الحقيقة",
+      "المعادلة المنطقية ← المخطط",
+    ],
+    ["1bac"],
+    ["sm", "pc", "svt"]
   ),
 
   // --------------------------------------------------------------- Bac Libre

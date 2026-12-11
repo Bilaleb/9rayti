@@ -70,12 +70,15 @@ export default function VaultPage() {
             <article key={card.id} className="card overflow-hidden">
               <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 dark:bg-slate-900/70 px-4 py-2.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-orange" />
-                <h2 className="text-sm font-extrabold text-navy dark:text-slate-100">
+                <h2
+                  dir={englishOnly ? "ltr" : undefined}
+                  className="text-sm font-extrabold text-navy dark:text-slate-100"
+                >
                   {pickFor(card.topic, card.title, state.lang)}
                 </h2>
               </div>
               <ul
-                dir={arabicOnly || state.lang === "ar" ? "rtl" : undefined}
+                dir={arabicOnly || (state.lang === "ar" && !englishOnly) ? "rtl" : undefined}
                 className="divide-y divide-slate-100"
               >
                 {rules.map((rule, i) => (
