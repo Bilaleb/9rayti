@@ -1010,6 +1010,147 @@ export const VAULT: VaultCard[] = [
     ["2bac"]
   ),
 
+  B(
+    "gestion-regul-stocks",
+    "gestion",
+    "Régularisation des stocks",
+    "تسوية المخزون",
+    [
+      "Stock final réel = stock initial + achats - ventes",
+      "Écart d'inventaire = stock théorique - stock réel",
+      "Régularisation : ajuster le stock au bilan",
+      "Écriture : variation de stocks / marchandises",
+    ],
+    [
+      "المخزون النهائي الحقيقي = المخزون الأولي + المشتريات - المبيعات",
+      "فارق الجرد = المخزون النظري - المخزون الحقيقي",
+      "التسوية: تعديل قيمة المخزون في الميزانية",
+      "القيد: حساب تغير المخزون / حساب البضائع",
+    ],
+    ["2bac"],
+    ["eco"]
+  ),
+  B(
+    "gestion-provisions",
+    "gestion",
+    "Provisions",
+    "الاحتياطات",
+    [
+      "Provision = perte probable et estimable",
+      "Provision pour dépréciation des créances",
+      "Dotation = charge de l'exercice",
+      "Reprise si la perte disparaît",
+    ],
+    [
+      "الاحتياطي: خسارة محتملة قابلة للتقدير",
+      "احتياطي انخفاض قيمة الديون",
+      "التكوين: مصروف السنة المالية",
+      "الإلغاء عند زوال سبب الخسارة",
+    ],
+    ["2bac"],
+    ["eco"]
+  ),
+  B(
+    "gestion-analyse-bilan",
+    "gestion",
+    "Analyse financière",
+    "التحليل المالي",
+    [
+      "Fonds de roulement = capitaux permanents - actif immobilisé",
+      "BFR = actif circulant - passif circulant",
+      "Trésorerie = fonds de roulement - BFR",
+      "Ratios : liquidité, endettement, rentabilité",
+    ],
+    [
+      "رأس المال العامل = الأموال الدائمة - الأصول الثابتة",
+      "الحاجة في رأس المال العامل = الأصول المتداولة - الخصوم المتداولة",
+      "الخزينة = رأس المال العامل - الحاجة في رأس المال العامل",
+      "النسب: السيولة، المديونية، المردودية",
+    ],
+    ["2bac"],
+    ["eco"]
+  ),
+  B(
+    "gestion-comptabilite-analytique",
+    "gestion",
+    "Comptabilité analytique",
+    "المحاسبة التحليلية",
+    [
+      "Coût d'achat = prix d'achat + charges d'approvisionnement",
+      "Coût de production = coût d'achat + charges de production",
+      "Coût de revient = coût de production + charges de distribution",
+      "Résultat analytique = chiffre d'affaires - coût de revient",
+    ],
+    [
+      "تكلفة الشراء = ثمن الشراء + تكاليف التموين",
+      "تكلفة الإنتاج = تكلفة الشراء + تكاليف الإنتاج",
+      "تكلفة الاسترجاع = تكلفة الإنتاج + تكاليف التوزيع",
+      "النتيجة التحليلية = رقم المعاملات - تكلفة الاسترجاع",
+    ],
+    ["2bac"],
+    ["eco"]
+  ),
+  B(
+    "gestion-choix-investissement",
+    "gestion",
+    "Choix d'investissement",
+    "اختيار الاستثمار",
+    [
+      "$VAN = \\sum \\dfrac{CF_n}{(1+i)^n} - I_0$",
+      "VAN > 0 : l'investissement est rentable",
+      "Délai de récupération : temps pour récupérer $I_0$",
+      "TRI : taux qui annule la VAN",
+    ],
+    [
+      "$VAN = \\sum \\dfrac{CF_n}{(1+i)^n} - I_0$",
+      "إذا كانت القيمة الحالية الصافية موجبة فالاستثمار مربح",
+      "مدة الاسترجاع: المدة اللازمة لاسترجاع رأس المال المستثمر",
+      "معدل المردودية الداخلي: المعدل الذي يجعل القيمة الحالية الصافية منعدمة",
+    ],
+    ["2bac"],
+    ["eco"]
+  ),
+  B(
+    "gestion-marketing",
+    "gestion",
+    "Marketing",
+    "التسويق",
+    [
+      "Marketing = étude des besoins et du marché",
+      "Mix marketing : produit, prix, distribution, communication",
+      "Segmentation, ciblage, positionnement",
+      "Étude de marché : offre, demande, concurrence",
+    ],
+    [
+      "التسويق: دراسة الحاجات والسوق",
+      "المزيج التسويقي: المنتج، السعر، التوزيع، التواصل",
+      "التقسيم، الاستهداف، التموقع",
+      "دراسة السوق: العرض، الطلب، المنافسة",
+    ],
+    ["2bac"],
+    ["eco"]
+  ),
+  B(
+    "gestion-strategie",
+    "gestion",
+    "Stratégie d'entreprise",
+    "استراتيجية المقاولة",
+    [
+      "Diagnostic interne et externe : forces, faiblesses, menaces, opportunités",
+      "Stratégie de croissance interne ou externe",
+      "Diversification, spécialisation, intégration",
+      "Planification : objectifs, moyens, contrôle",
+    ],
+    [
+      "التشخيص الداخلي والخارجي: القوة والضعف والفرص والتهديدات",
+      "استراتيجية النمو: داخلي أو خارجي",
+      "التنويع، التخصص، الاندماج",
+      "التخطيط: الأهداف، الوسائل، المراقبة",
+    ],
+    ["2bac"],
+    ["eco"]
+  ),
+
   // --------------------------------------------------------------- Français
   B(
     "fr-figures",
