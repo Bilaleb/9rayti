@@ -94,6 +94,14 @@ export default function Header() {
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
 
+            <Link
+              href="/search"
+              aria-label="Recherche"
+              className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
+            >
+              <Search className="h-4 w-4" />
+            </Link>
+
             <div className="relative" ref={menuRef}>
               <button
                 onClick={() => setMenuOpen((v) => !v)}
@@ -105,15 +113,14 @@ export default function Header() {
               {menuOpen && (
                 <div className="absolute end-0 top-10 z-40 w-56 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 shadow-lg">
                   {[
-                    { href: "/vault", icon: BookMarked, label: t("home.vault") },
-                    { href: "/search", icon: Search, label: "Recherche" },
-                    { href: "/flashcards", icon: Layers, label: "Flashcards" },
-                    { href: "/checkpoint", icon: Check, label: "Checkpoint" },
-                    { href: "/bac-libre", icon: GraduationCap, label: "Bac Libre" },
-                    { href: "/bookmarks", icon: Bookmark, label: "Favoris & notes" },
-                    { href: "/mistakes", icon: Trash2, label: "Carnet d'erreurs" },
-                    { href: "/essay", icon: Sparkles, label: "Correction dissertation" },
-                    { href: "/stats", icon: BarChart3, label: "Statistiques" },
+                    { href: "/vault", icon: BookMarked, label: t("menu.vault") },
+                    { href: "/flashcards", icon: Layers, label: t("menu.flashcards") },
+                    { href: "/checkpoint", icon: Check, label: t("menu.checkpoint") },
+                    { href: "/bac-libre", icon: GraduationCap, label: t("menu.baclibre") },
+                    { href: "/bookmarks", icon: Bookmark, label: t("menu.bookmarks") },
+                    { href: "/mistakes", icon: Trash2, label: t("menu.mistakes") },
+                    { href: "/essay", icon: Sparkles, label: t("menu.essay") },
+                    { href: "/stats", icon: BarChart3, label: t("menu.stats") },
                   ].map((it) => {
                     const Icon = it.icon;
                     return (

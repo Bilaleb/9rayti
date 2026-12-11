@@ -2,14 +2,17 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Check,
   Globe2,
   GraduationCap,
   Info,
+  LogOut,
   Trash2,
   UserRound,
 } from "lucide-react";
+import { getSupabase } from "@/lib/supabase";
 import { useApp } from "@/lib/store";
 import { LANGS, LEVELS, TRACKS } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -19,6 +22,7 @@ import type { Lang, Level, Track } from "@/lib/types";
 export default function MorePage() {
   const { state, t, ready, setLang, setLevel, setTrack, saveProfile, reset } =
     useApp();
+  const router = useRouter();
   const [name, setName] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -194,6 +198,30 @@ export default function MorePage() {
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         {t("more.about")}
       </p>
+
+      {/* Logout */}
+      <section className="card p-4">
+        <button
+          onClick={async () => {
+            try {
+              const client = getSupabase();
+              await client?.auth.signOut();
+            } catch {
+              /* ignore */
+            }
+            reset();
+            try {
+              localStorage.removeItem("9rayti:guest");
+            } catch {
+              /* ignore */
+            }
+            router.replace("/login");
+          }}
+          className="flex w-full items-center justify-center gap-1.5 text-xs font-bold text-rose-500 dark:text-rose-400"
+        >
+          <LogOut className="h-3.5 w-3.5" /> {t("more.signout")}
+        </button>
+      </section>
     </div>
   );
 }
