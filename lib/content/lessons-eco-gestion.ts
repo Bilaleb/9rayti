@@ -157,6 +157,11 @@ Une croissance **extensive** ajoute des facteurs. Une croissance **intensive** a
         explain: "La pollution est un coût supporté par la société.",
       },
     ],
+    extraAr: [
+      { q: "الناتج الاسمي يرتفع 5% والأسعار 5%. الناتج الحقيقي:", options: ["يرتفع 10%", "يرتفع 5%", "يبقى ثابتاً", "ينخفض"], answer: 2, explain: "النمو الحقيقي ≈ النمو الاسمي - التضخم = 0." },
+      { q: "«بقايا سولو» تقيس:", options: ["البطالة", "الإنتاجية الإجمالية للعوامل", "التضخم", "الدين"], answer: 1, explain: "هي الجزء غير المفسر بالرأسمال والعمل." },
+      { q: "أثر سلبي خارجي للنمو:", options: ["التكوين", "التلوث", "الادخار", "الابتكار"], answer: 1, explain: "التلوث تكلفة يتحملها المجتمع." },
+    ],
   },
   {
     slug: "eco-2bac-politiques",
@@ -312,6 +317,11 @@ Les **politiques conjoncturelles** agissent sur le court terme : budget et monna
         explain: "Bank Al-Maghrib est la banque centrale.",
       },
     ],
+    extraAr: [
+      { q: "الرصيد المالي يساوي:", options: ["النفقات - الإيرادات", "الإيرادات - النفقات", "الدين - الناتج", "الناتج - الضرائب"], answer: 1, explain: "الرصيد = الإيرادات ناقص النفقات." },
+      { q: "المزاحمة تعني:", options: ["انخفاض البطالة", "ارتفاع الائتمان الخاص", "تراجع استثمار الخاص", "انخفاض الأسعار"], answer: 2, explain: "اقتراض الدولة يرفع كلفة ائتمان الخاص." },
+      { q: "السياسة النقدية في المغرب يقودها:", options: ["البرلمان", "بنك المغرب", "وزارة المالية", "البنوك الخاصة"], answer: 1, explain: "بنك المغرب هو البنك المركزي." },
+    ],
   },
   {
     slug: "eco-2bac-statistiques",
@@ -458,6 +468,11 @@ $$t = \frac{V_1 - V_0}{V_0} \times 100$$
         answer: 1,
         explain: "L'indice des prix à la consommation suit l'inflation.",
       },
+    ],
+    extraAr: [
+      { q: "رقم استدلالي بأساس 100 يصبح 120. الارتفاع:", options: ["12%", "20%", "120%", "1,2%"], answer: 1, explain: "(120 - 100) / 100 = +20%." },
+      { q: "سعر ينخفض 20%. للعودة إلى السعر الأول، يجب:", options: ["+20%", "+25%", "+10%", "+30%"], answer: 1, explain: "0,8 × 1,25 = 1." },
+      { q: "IPC يقيس:", options: ["البطالة", "التضخم", "الناتج", "الدين"], answer: 1, explain: "رقم أسعار الاستهلاك يتتبع التضخم." },
     ],
   },
   {
@@ -616,6 +631,11 @@ Les **outils** : réunions, procédures, tableau de bord, système d'information
         explain: "Recrutement, formation, gestion du personnel.",
       },
     ],
+    extraAr: [
+      { q: "هيكل حسب المنتج:", options: ["وظيفي", "تقسيمي", "مصفوفي", "غير رسمي"], answer: 1, explain: "تقسيم حسب المنتج أو الجهة أو الزبون." },
+      { q: "وحدة القيادة تعني:", options: ["عدة رؤساء", "رئيس واحد", "لا رئيس", "رئيس لكل مشروع"], answer: 1, explain: "العامل لا يأخذ أوامر إلا من رئيس واحد." },
+      { q: "وظيفة الموارد البشرية تهتم بـ:", options: ["الإنتاج", "التوظيف", "المبيعات", "الميزانية"], answer: 1, explain: "التوظيف والتكوين وإدارة الموظفين." },
+    ],
   },
   {
     slug: "gestion-2bac-droit",
@@ -768,6 +788,11 @@ La société a un **siège**, un **patrimoine** et une **responsabilité** propr
         answer: 1,
         explain: "Il régit les commerçants et les actes de commerce.",
       },
+    ],
+    extraAr: [
+      { q: "القاصر غير البالغ:", options: ["أهلاً", "ناقص الأهلية", "مسؤول جنائياً دائماً", "تاجر"], answer: 1, explain: "القاصر يُضرب بعجز الأهلية." },
+      { q: "الشركة ذات مسؤولية محدودة شخص:", options: ["ذاتي", "معنوي", "بدون شخصية", "عمومي فقط"], answer: 1, explain: "الشركة شخص معنوي." },
+      { q: "مدونة التجارة تنطبق على:", options: ["الموظفين فقط", "التجار وأعمال التجارة", "الجمعيات", "القصر"], answer: 1, explain: "تنظم التجار وأعمال التجارة." },
     ],
   },
 ];
