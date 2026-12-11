@@ -1,6 +1,21 @@
 import type { Level, SubjectId, Track, VaultCard } from "../types";
 
 /**
+ * Official track groups used by the vault.
+ * A student only sees the cards of the tracks that study them.
+ */
+/** Every filière: the regional exam subjects (arabe, français, philo, histoire-géo, islamique, anglais). */
+const ALL_TRACKS: Track[] = ["sm", "pc", "svt", "eco", "lettres"];
+/** 1ère Bac and 2ème Bac science streams (SM, PC, SVT). */
+const SCIENCE_TRACKS: Track[] = ["sm", "pc", "svt"];
+/** 2ème Bac maths: SM, PC, SVT and Économie (Lettres has no maths in 2ème Bac). */
+const MATH_TRACKS: Track[] = ["sm", "pc", "svt", "eco"];
+/** Économie & Gestion filière. */
+const ECO_TRACKS: Track[] = ["eco"];
+/** Sciences de l'Ingénieur: 1ère Bac SM and PC only. */
+const SI_TRACKS: Track[] = ["sm", "pc"];
+
+/**
  * Bilingual card: French rules in `rules`, Arabic rules in `rulesAr`.
  * The vault shows `rulesAr` when the interface is Arabic.
  */
@@ -23,7 +38,10 @@ const B = (
   tracks,
 });
 
-/** Arabic-only card: title and rules are Arabic in every interface language. */
+/**
+ * Arabic-only card: title and rules are Arabic in every interface language.
+ * `levels` and `tracks` restrict the card to the programmes that study it.
+ */
 const A = (
   id: string,
   topic: SubjectId,
@@ -65,7 +83,8 @@ export const VAULT: VaultCard[] = [
       "مشتقة الخارج: $\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}$",
       "مشتقة الدالة المركبة: $(u\\circ v)' = v' \\times (u'\\circ v)$",
     ],
-    ["1bac", "2bac"]
+    ["1bac", "2bac"],
+    MATH_TRACKS
   ),
   B(
     "math-limites",
@@ -86,7 +105,8 @@ export const VAULT: VaultCard[] = [
       "$\\lim_{x\\to +\\infty} \\dfrac{e^x}{x^n} = +\\infty$",
       "حالات عدم التعيين: $\\frac{0}{0},\\ \\frac{\\infty}{\\infty},\\ \\infty-\\infty,\\ 0\\times\\infty$",
     ],
-    ["1bac", "2bac"]
+    ["1bac", "2bac"],
+    MATH_TRACKS
   ),
   B(
     "math-continuite",
@@ -105,7 +125,8 @@ export const VAULT: VaultCard[] = [
       "كل دالة قابلة للاشتقاق هي دالة مستمرة",
       "العكس غير صحيح: الدالة $|x|$ مستمرة لكنها غير قابلة للاشتقاق في $0$",
     ],
-    ["1bac", "2bac"]
+    ["1bac", "2bac"],
+    MATH_TRACKS
   ),
   B(
     "math-log-exp",
@@ -126,7 +147,8 @@ export const VAULT: VaultCard[] = [
       "$e^{a+b} = e^a e^b$",
       "$e^{\\ln x} = x$ و $\\ln(e^x) = x$",
     ],
-    ["1bac", "2bac"]
+    ["1bac", "2bac"],
+    MATH_TRACKS
   ),
   B(
     "math-suites",
@@ -147,7 +169,8 @@ export const VAULT: VaultCard[] = [
       "$\\sum_{k=0}^{n} k = \\dfrac{n(n+1)}{2}$",
       "إذا كان $|q| < 1$ فإن $q^n \\to 0$",
     ],
-    ["1bac", "2bac"]
+    ["1bac", "2bac"],
+    MATH_TRACKS
   ),
   B(
     "math-complexes",
@@ -190,7 +213,8 @@ export const VAULT: VaultCard[] = [
       "$\\sin(2x) = 2\\sin x\\cos x$",
       "$\\cos(2x) = \\cos^2 x - \\sin^2 x$",
     ],
-    ["1bac", "2bac"]
+    ["1bac", "2bac"],
+    MATH_TRACKS
   ),
   B(
     "math-proba",
@@ -373,7 +397,8 @@ export const VAULT: VaultCard[] = [
       "مقارب أفقي إذا كان $\\lim_{x\\to\\infty} f(x) = L$",
       "مقارب مائل إذا كان $\\lim (f(x)-(ax+b)) = 0$",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "math-1bac-derivation",
@@ -392,7 +417,8 @@ export const VAULT: VaultCard[] = [
       "إذا كان $f' < 0$ فالدالة $f$ تناقصية",
       "القيمة الحدية المحلية: $f'(a)=0$ وتتغير إشارة $f'$ عند $a$",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "math-1bac-produit-scalaire",
@@ -431,7 +457,8 @@ export const VAULT: VaultCard[] = [
       "الانحراف المعياري: $\\sigma = \\sqrt{V}$",
       "الوسيط: القيمة التي تقسم السلسلة إلى قسمين",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
 
   B(
@@ -451,7 +478,8 @@ export const VAULT: VaultCard[] = [
       "التكافؤ: $P \\Leftrightarrow Q$",
       "المجموعة: الاتحاد، التقاطع، المتممة",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "math-1bac-barycentre",
@@ -470,7 +498,8 @@ export const VAULT: VaultCard[] = [
       "التجميع: يمكن جمع النقاط في مرجح واحد",
       "تكون ثلاث نقط في استقامية إذا كان أحدها مرجحاً للآخرين",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "math-1bac-fonctions",
@@ -489,7 +518,8 @@ export const VAULT: VaultCard[] = [
       "اتجاه التغير: تزايد أو تناقص",
       "منحنى الدالة قد يتمتع بمحور تناظر أو مركز تناظر",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
 
   B(
@@ -549,7 +579,8 @@ export const VAULT: VaultCard[] = [
       "جدول التغيرات والقيم الحدية",
       "التقعر: إشارة $f''$",
     ],
-    ["2bac"]
+    ["2bac"],
+    MATH_TRACKS
   ),
   B(
     "math-2bac-integration",
@@ -590,7 +621,8 @@ export const VAULT: VaultCard[] = [
       "$\\lambda = vT = \\dfrac{v}{f}$",
       "الانعراج إذا كان $a \\lesssim \\lambda$",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "pc-radio",
@@ -609,7 +641,8 @@ export const VAULT: VaultCard[] = [
       "$E = \\Delta m\\,c^2$",
       "$1\\,\\mathrm{u} = 931{,}5\\,\\mathrm{MeV}/c^2$",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "pc-rc",
@@ -628,7 +661,8 @@ export const VAULT: VaultCard[] = [
       "التفريغ: $u_C(t) = E e^{-t/\\tau}$",
       "الطاقة: $E_C = \\frac{1}{2}Cu_C^2$",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "pc-rl-rlc",
@@ -647,7 +681,8 @@ export const VAULT: VaultCard[] = [
       "الرنين: $f_0 = \\dfrac{1}{2\\pi\\sqrt{LC}}$",
       "$Z = \\sqrt{R^2 + (L\\omega - \\frac{1}{C\\omega})^2}$",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "pc-mecanique",
@@ -666,7 +701,8 @@ export const VAULT: VaultCard[] = [
       "الطاقة الميكانيكية: $E_m = E_c + E_p$",
       "الشغل: $W = \\vec{F}\\cdot\\vec{d} = Fd\\cos\\alpha$",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "pc-chimie",
@@ -685,7 +721,8 @@ export const VAULT: VaultCard[] = [
       "$pH = -\\log[H_3O^+]$",
       "عند التكافؤ: $n_{acide} = n_{base}$",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "pc-cinetique",
@@ -704,7 +741,8 @@ export const VAULT: VaultCard[] = [
       "الحفاز: يسرّع التفاعل دون أن يُستهلك",
       "رفع درجة الحرارة يزيد سرعة التفاعل",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "pc-ondes-lumineuses",
@@ -923,7 +961,8 @@ export const VAULT: VaultCard[] = [
       "الحركة المستقيمة المنتظمة: $\\vec{v}$ ثابتة و $\\vec{a}=0$",
       "شغل الوزن: $W = mgh$",
     ],
-    ["1bac"]
+    ["1bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "pc-1bac-champs",
@@ -942,7 +981,8 @@ export const VAULT: VaultCard[] = [
       "مجال سلك: $B = \\dfrac{\\mu_0 I}{2\\pi r}$",
       "قوة لابلاس: $F = BIL\\sin\\alpha$",
     ],
-    ["1bac"]
+    ["1bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "pc-1bac-optique",
@@ -961,7 +1001,8 @@ export const VAULT: VaultCard[] = [
       "التكبير: $\\gamma = \\dfrac{\\overline{OA'}}{\\overline{OA}}$",
       "العدسة المجمعة: $f' > 0$",
     ],
-    ["1bac"]
+    ["1bac"],
+    SCIENCE_TRACKS
   ),
 
   B(
@@ -981,7 +1022,8 @@ export const VAULT: VaultCard[] = [
       "$M = J_\\Delta\\alpha$",
       "عزم العطالة $J_\\Delta$ يتعلق بالكتلة وتوزيعها حول المحور",
     ],
-    ["1bac"]
+    ["1bac"],
+    SCIENCE_TRACKS
   ),
 
   B(
@@ -1284,7 +1326,8 @@ export const VAULT: VaultCard[] = [
       "العبور: الطور التمهيدي الأول",
       "الجيل الثاني في الهجين الأحادي: $3:1$",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "svt-immuno",
@@ -1303,7 +1346,8 @@ export const VAULT: VaultCard[] = [
       "الاستجابة الأولى بطيئة، والثانية سريعة وقوية",
       "التلقيح = ذاكرة مناعية",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "svt-neuro",
@@ -1322,7 +1366,8 @@ export const VAULT: VaultCard[] = [
       "المشبك: نقل السيالة بواسطة ناقل عصبي",
       "المنعكس العضلي: قوس منعكس نخاعي",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "svt-geologie",
@@ -1341,7 +1386,8 @@ export const VAULT: VaultCard[] = [
       "الصخور الماغماتية: حبيبية (تبريد بطيء) وميكروليتية (تبريد سريع)",
       "التحول: تغير البنية المعدنية في الحالة الصلبة",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "svt-2bac-metabolisme",
@@ -1400,7 +1446,8 @@ export const VAULT: VaultCard[] = [
       "الاستجابة الخلوية: لمفاويات ت قاتلة تدمر الخلايا المصابة",
       "الذاكرة المناعية: استجابة ثانية أسرع",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "svt-2bac-vaccination",
@@ -1419,7 +1466,8 @@ export const VAULT: VaultCard[] = [
       "المصل: أجسام مضادة جاهزة، مفعول فوري",
       "التلقيح: حماية فردية وجماعية",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "svt-2bac-immunopathologie",
@@ -1438,7 +1486,8 @@ export const VAULT: VaultCard[] = [
       "المرض الذاتي المناعة: مهاجمة الذات",
       "زرع الأعضاء: رفض عند عدم التوافق HLA",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "svt-2bac-genetique-humaine",
@@ -1459,7 +1508,8 @@ export const VAULT: VaultCard[] = [
       "الانتقال المرتبط بالصبغي X: أكثر شيوعاً عند الذكور",
       "زواج الأقارب: خطر مرتفع للأمراض المتنحية",
     ],
-    ["2bac"]
+    ["2bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "svt-2bac-genie",
@@ -1498,7 +1548,8 @@ export const VAULT: VaultCard[] = [
       "تدفق المادة والطاقة",
       "التوازن البيئي هش",
     ],
-    ["1bac"]
+    ["1bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "svt-1bac-hormones",
@@ -1517,7 +1568,8 @@ export const VAULT: VaultCard[] = [
       "السيالة العصبية: تنقلها العصبونات",
       "التكامل العصبي الهرموني: حفظ التوازن الداخلي",
     ],
-    ["1bac"]
+    ["1bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "svt-1bac-production",
@@ -1536,7 +1588,8 @@ export const VAULT: VaultCard[] = [
       "الحصيلة: ماء وثاني أكسيد الكربون يتحولان إلى مادة عضوية وأكسجين",
       "التنفس الخلوي: يحرر الطاقة",
     ],
-    ["1bac"]
+    ["1bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "svt-1bac-genetique",
@@ -1555,7 +1608,8 @@ export const VAULT: VaultCard[] = [
       "الانقسام غير الاختزالي: خليتان متطابقتان $2n$",
       "الانقسام الاختزالي: أربع خلايا أحادية الصيغة $n$",
     ],
-    ["1bac"]
+    ["1bac"],
+    SCIENCE_TRACKS
   ),
 
   B(
@@ -1575,7 +1629,8 @@ export const VAULT: VaultCard[] = [
       "الخلط داخل الصبغي: العبور الوراثي",
       "الإلقاح: يعيد الصيغة الثنائية",
     ],
-    ["1bac"]
+    ["1bac"],
+    SCIENCE_TRACKS
   ),
   B(
     "svt-1bac-cycle-developpement",
@@ -1594,7 +1649,8 @@ export const VAULT: VaultCard[] = [
       "الحمل والنمو الجنيني",
       "تعاقب الأطوار عند النباتات",
     ],
-    ["1bac"]
+    ["1bac"],
+    SCIENCE_TRACKS
   ),
 
   // --------------------------------------------------------------- Économie
@@ -1615,7 +1671,8 @@ export const VAULT: VaultCard[] = [
       "التوازن: العرض يساوي الطلب",
       "المرونة: حساسية الطلب للسعر",
     ],
-    ["1bac", "2bac"]
+    ["1bac", "2bac"],
+    ECO_TRACKS
   ),
   B(
     "eco-1bac-fondements",
@@ -1754,7 +1811,8 @@ export const VAULT: VaultCard[] = [
       "الناتج الفردي = الناتج الداخلي الخام ÷ السكان",
       "النمو الموسع (بالكم) يختلف عن النمو المكثف (بالجودة)",
     ],
-    ["2bac"]
+    ["2bac"],
+    ECO_TRACKS
   ),
   B(
     "eco-marche",
@@ -1773,7 +1831,8 @@ export const VAULT: VaultCard[] = [
       "الاحتكار، القلة، المنافسة الاحتكارية",
       "سعر التوازن: العرض يساوي الطلب",
     ],
-    ["1bac"]
+    ["1bac"],
+    ECO_TRACKS
   ),
   B(
     "eco-production",
@@ -1792,7 +1851,8 @@ export const VAULT: VaultCard[] = [
       "القيمة المضافة = الإنتاج - الاستهلاكات الوسيطة",
       "الاستثمار يؤدي إلى زيادة رأس المال",
     ],
-    ["1bac"]
+    ["1bac"],
+    ECO_TRACKS
   ),
   B(
     "eco-monnaie",
@@ -1811,7 +1871,8 @@ export const VAULT: VaultCard[] = [
       "التضخم = تراجع القدرة الشرائية",
       "التمويل: داخلي، خارجي، سوق مالية",
     ],
-    ["2bac"]
+    ["2bac"],
+    ECO_TRACKS
   ),
   B(
     "eco-chomage-inflation",
@@ -1830,7 +1891,8 @@ export const VAULT: VaultCard[] = [
       "منحنى فيليبس: انخفاض البطالة يقابله ارتفاع التضخم",
       "البطالة البنيوية، الظرفية، التقنية",
     ],
-    ["2bac"]
+    ["2bac"],
+    ECO_TRACKS
   ),
   B(
     "eco-politiques",
@@ -1849,7 +1911,8 @@ export const VAULT: VaultCard[] = [
       "الإنعاش مقابل التقشف",
       "السياسة الهيكلية: المدى الطويل",
     ],
-    ["2bac"]
+    ["2bac"],
+    ECO_TRACKS
   ),
 
   B(
@@ -1971,7 +2034,8 @@ export const VAULT: VaultCard[] = [
       "الأصول تساوي الخصوم",
       "الميزانية = صورة في تاريخ محدد",
     ],
-    ["1bac", "2bac"]
+    ["1bac", "2bac"],
+    ECO_TRACKS
   ),
   B(
     "gestion-resultat",
@@ -1990,7 +2054,8 @@ export const VAULT: VaultCard[] = [
       "نتيجة سالبة = خسارة",
       "رقم المعاملات = المبيعات",
     ],
-    ["1bac", "2bac"]
+    ["1bac", "2bac"],
+    ECO_TRACKS
   ),
   B(
     "gestion-amortissement",
@@ -2009,7 +2074,8 @@ export const VAULT: VaultCard[] = [
       "القيمة الصافية المحاسبية = القيمة الأصلية - الاهتلاكات المتراكمة",
       "الاهتلاك = مصروف محسوب",
     ],
-    ["2bac"]
+    ["2bac"],
+    ECO_TRACKS
   ),
   B(
     "gestion-tresorerie",
@@ -2028,7 +2094,8 @@ export const VAULT: VaultCard[] = [
       "رصيد سالب = حاجة إلى التمويل",
       "خطة الخزينة: شهراً بشهر",
     ],
-    ["2bac"]
+    ["2bac"],
+    ECO_TRACKS
   ),
   B(
     "gestion-seuil",
@@ -2047,7 +2114,8 @@ export const VAULT: VaultCard[] = [
       "نقطة التعادل = العتبة ÷ رقم المعاملات × 12 شهراً",
       "عند العتبة: النتيجة تساوي صفراً",
     ],
-    ["2bac"]
+    ["2bac"],
+    ECO_TRACKS
   ),
 
   B(
@@ -2372,7 +2440,9 @@ export const VAULT: VaultCard[] = [
       "الطباق: الجمع بين المعنى وضده، والمفارقة اللفظية: تضاد داخل عبارة",
       "التكرار: إعادة لفظ في بداية الجمل",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   B(
     "fr-connecteurs",
     "fr",
@@ -2392,7 +2462,9 @@ export const VAULT: VaultCard[] = [
       "التعارض: لكن، غير أن، في المقابل",
       "التوضيح: مثلاً، على وجه الخصوص",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   B(
     "fr-argumentation",
     "fr",
@@ -2410,7 +2482,9 @@ export const VAULT: VaultCard[] = [
       "الأنماط: الجدالي، التعليمي، الساخر",
       "التسليم: صحيح أن… لكن",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   B(
     "fr-commentaire",
     "fr",
@@ -2428,7 +2502,9 @@ export const VAULT: VaultCard[] = [
       "الخاتمة: حصيلة + انفتاح",
       "حلّل الأسلوب ولا تكتف بذكره",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   B(
     "fr-dissertation",
     "fr",
@@ -2446,7 +2522,9 @@ export const VAULT: VaultCard[] = [
       "كل فقرة = فكرة + حجة + مثال",
       "انتقال بين الأجزاء",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   B(
     "fr-resume",
     "fr",
@@ -2464,7 +2542,9 @@ export const VAULT: VaultCard[] = [
       "احترم ترتيب النص",
       "أشر إلى عدد الكلمات",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   B(
     "fr-1bac-oeuvres",
     "fr",
@@ -2482,7 +2562,8 @@ export const VAULT: VaultCard[] = [
       "آخر يوم لمحكوم عليه بالإعدام (هوغو): دفاع ضد عقوبة الإعدام",
       "احفظ الشخصيات والموضوعات والأنماط",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "fr-2bac-oeuvres",
@@ -2501,7 +2582,8 @@ export const VAULT: VaultCard[] = [
       "كان يا ما كان (خير الدين): رواية مغربية",
       "الأطروحة والأساليب والسياق التاريخي",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   B(
     "fr-baclibre-oeuvres",
@@ -2520,7 +2602,9 @@ export const VAULT: VaultCard[] = [
       "كان يا ما كان = رواية مغربية (خير الدين)",
       "الحجاج = أطروحة + حجج + أمثلة",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   B(
     "fr-traduction",
     "fr",
@@ -2538,7 +2622,9 @@ export const VAULT: VaultCard[] = [
       "Cellule تعني الخلية",
       "Mole تعني المول",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
 
   // ------------------------------------------------------------ Philosophie
   A(
@@ -2552,7 +2638,9 @@ export const VAULT: VaultCard[] = [
       "«اعرف نفسك.» — سقراط",
       "«للقلب أسباب لا يعرفها العقل.» — باسكال",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "philo-notions",
     "philo",
@@ -2564,7 +2652,9 @@ export const VAULT: VaultCard[] = [
       "الإرادة الحرة: القدرة على الاختيار بين الممكنات",
       "المسؤولية: تحمل نتائج الأفعال",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "philo-personne",
     "philo",
@@ -2576,7 +2666,9 @@ export const VAULT: VaultCard[] = [
       "الغير: شرط لوجود الوعي بالذات",
       "الكرامة: ما يميز الشخص عن الشيء",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "philo-liberte",
     "philo",
@@ -2588,7 +2680,9 @@ export const VAULT: VaultCard[] = [
       "الحرية شرط المسؤولية الأخلاقية",
       "الاختيار الحر يقتضي الوعي بالبدائل",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "philo-verite",
     "philo",
@@ -2600,7 +2694,9 @@ export const VAULT: VaultCard[] = [
       "الحقيقة نسبية في العلوم الإنسانية",
       "الخطأ والوهم يخالفان الحقيقة",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "philo-science",
     "philo",
@@ -2612,7 +2708,9 @@ export const VAULT: VaultCard[] = [
       "الفرضية والتجربة أساس المنهج التجريبي",
       "العلوم الإنسانية تختلف عن العلوم الطبيعية",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "philo-morale",
     "philo",
@@ -2624,7 +2722,9 @@ export const VAULT: VaultCard[] = [
       "الفضيلة عند أرسطو: سلوك معتدل",
       "القيم: خير، حق، جمال",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "philo-art",
     "philo",
@@ -2636,7 +2736,9 @@ export const VAULT: VaultCard[] = [
       "الذوق الفني: ذاتي وجماعي",
       "الفن يحرر الإنسان من المألوف",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "philo-societe",
     "philo",
@@ -2648,7 +2750,9 @@ export const VAULT: VaultCard[] = [
       "العدالة توزع الحقوق والواجبات",
       "الدولة: مؤسسة في خدمة المصلحة العامة",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "philo-wad3-bashari",
     "philo",
@@ -2659,7 +2763,8 @@ export const VAULT: VaultCard[] = [
       "الغير: حضور الآخر شرط للوعي بالذات.",
       "التاريخ: مسار تحولات الإنسان والمجتمع.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "philo-sa3ada",
@@ -2671,7 +2776,8 @@ export const VAULT: VaultCard[] = [
       "السعادة ليست مجرد لذة عابرة.",
       "الفضيلة والعقل طريقان إلى السعادة.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "philo-tarikh",
@@ -2683,7 +2789,8 @@ export const VAULT: VaultCard[] = [
       "التاريخ يخضع لرؤية المؤرخ.",
       "هل التاريخ تقدم أم دورات؟",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "philo-dawla-adl",
@@ -2695,7 +2802,8 @@ export const VAULT: VaultCard[] = [
       "العدالة: توزيع الحقوق والواجبات.",
       "العقد الاجتماعي: أساس شرعية السلطة.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "philo-methode",
@@ -2708,7 +2816,9 @@ export const VAULT: VaultCard[] = [
       "الخاتمة: حصيلة وموقف",
       "تحليل النص: الفكرة، الحجة، القيمة",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "philo-1bac",
     "philo",
@@ -2720,7 +2830,8 @@ export const VAULT: VaultCard[] = [
       "مجزوءة القيم: الأخلاق والفن",
       "احفظ الشواهد واربطها بالمفاهيم",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
 
   // ------------------------------------------------------------------ Arabe
@@ -2735,7 +2846,9 @@ export const VAULT: VaultCard[] = [
       "الكناية: لفظ يُراد به لازم معناه",
       "الطباق: الجمع بين المعنى وضده",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "ar-3aroud",
     "ar",
@@ -2746,7 +2859,9 @@ export const VAULT: VaultCard[] = [
       "البحر الرمل: فاعلاتن فاعلاتن فاعلاتن",
       "القافية: آخر ساكنين مع ما قبلهما",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "ar-nahw",
     "ar",
@@ -2757,7 +2872,9 @@ export const VAULT: VaultCard[] = [
       "الجار والمجرور: حرف جر + اسم مجرور",
       "الجملة الاسمية والجملة الفعلية",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "ar-sarf",
     "ar",
@@ -2768,7 +2885,9 @@ export const VAULT: VaultCard[] = [
       "المؤنث والمذكر، المفرد والجمع",
       "الهمزة: قطع ووصل",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "ar-adab",
     "ar",
@@ -2779,7 +2898,9 @@ export const VAULT: VaultCard[] = [
       "مدرسة تكسير البنية: التجديد",
       "مدرسة الشعر الحديث: التفعيلة",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "ar-nass",
     "ar",
@@ -2790,7 +2911,9 @@ export const VAULT: VaultCard[] = [
       "المراقبة: التحقق من الفرضية",
       "الحجة والشاهد: أساس التحليل",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "ar-ta3bir",
     "ar",
@@ -2801,7 +2924,9 @@ export const VAULT: VaultCard[] = [
       "الخاتمة: تلخيص وموقف",
       "الروابط: بالإضافة، لكن، لذلك",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "ar-2bac",
     "ar",
@@ -2812,7 +2937,8 @@ export const VAULT: VaultCard[] = [
       "التعبير والإنشاء: المقالة والتقرير",
       "احفظ الشواهد والخصائص الفنية",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
 
   A(
@@ -2825,7 +2951,8 @@ export const VAULT: VaultCard[] = [
       "التكرار يخدم الإيقاع والتأثير النفسي.",
       "التوازي يمنح النص انسجاماً وجرساً.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "ar-2bac-soura-shi3riya",
@@ -2837,7 +2964,8 @@ export const VAULT: VaultCard[] = [
       "المقطع الشعري: مجموعة أسطر تشكل وحدة دلالية.",
       "الصورة توظف التشبيه والاستعارة والرمز.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "ar-2bac-waqfa",
@@ -2849,7 +2977,8 @@ export const VAULT: VaultCard[] = [
       "اللغة الشعرية: تكثيف وإيحاء وتجديد.",
       "الوقفة تتحكم في الإيقاع والدلالة معاً.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "ar-2bac-ramz",
@@ -2861,7 +2990,8 @@ export const VAULT: VaultCard[] = [
       "الرمز يمنح النص كثافة دلالية.",
       "توظيف الأسطورة يجدد الصورة الشعرية.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "ar-2bac-khatata",
@@ -2873,7 +3003,8 @@ export const VAULT: VaultCard[] = [
       "السرد يقوم على الوظائف والعوامل.",
       "تحليل النص السردي يكشف البنية والدلالة.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "ar-2bac-af3al",
@@ -2885,7 +3016,8 @@ export const VAULT: VaultCard[] = [
       "السياق يحدد قوة الفعل الكلامي.",
       "الأفعال الكلامية تفسر مقاصد المتكلم.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "ar-2bac-ittisaq",
@@ -2897,7 +3029,8 @@ export const VAULT: VaultCard[] = [
       "أدوات الاتساق: الإحالة، الوصل، التكرار، الحذف.",
       "النص المتماسك يحقق مقصدية التواصل.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "ar-2bac-hijaj",
@@ -2909,7 +3042,8 @@ export const VAULT: VaultCard[] = [
       "الإقناع يخاطب العقل، والإمتاع يخاطب الوجدان.",
       "الروابط الحجاجية تنظم الأفكار.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
 
   // -------------------------------------------------------- Histoire-Géo
@@ -2923,7 +3057,9 @@ export const VAULT: VaultCard[] = [
       "عام 1962: أزمة كوبا.",
       "عام 1989: سقوط جدار برلين.",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "histgeo-mondialisation",
     "histgeo",
@@ -2934,7 +3070,9 @@ export const VAULT: VaultCard[] = [
       "المناطق الصناعية: الصين وجنوب شرق آسيا.",
       "التحديات: التفاوت والفقر والبيئة.",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "histgeo-decolonisation",
     "histgeo",
@@ -2945,7 +3083,9 @@ export const VAULT: VaultCard[] = [
       "الجزائر: ثورة 1954 واستقلال 1962.",
       "المغرب وتونس: استقلال 1956.",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "histgeo-maghreb",
     "histgeo",
@@ -2956,7 +3096,9 @@ export const VAULT: VaultCard[] = [
       "دستور 2011: إصلاحات مؤسساتية.",
       "الجهوية الموسعة: تنمية محلية.",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "histgeo-geo-maroc",
     "histgeo",
@@ -2967,7 +3109,9 @@ export const VAULT: VaultCard[] = [
       "المناخ: متوسطي في الشمال وصحراوي في الجنوب.",
       "السكان: نمو حضري وتفاوت جهوي.",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "histgeo-1bac",
     "histgeo",
@@ -2979,7 +3123,8 @@ export const VAULT: VaultCard[] = [
       "المغرب في القرن التاسع عشر: التغلغل الاستعماري.",
       "الجغرافيا: المغرب والعالم العربي، الموارد الطبيعية والبشرية، وإعداد التراب.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-1bac-europe19",
@@ -2991,7 +3136,8 @@ export const VAULT: VaultCard[] = [
       "التحولات الاجتماعية: بروز الطبقة العاملة والحركات النقابية.",
       "الفكر الاشتراكي: رد على التفاوت الاجتماعي.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-1bac-imperialisme",
@@ -3003,7 +3149,8 @@ export const VAULT: VaultCard[] = [
       "اندلاع الحرب العالمية الأولى سنة 1914.",
       "نتائج الحرب: خرائط جديدة وخسائر بشرية كبيرة.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-1bac-ottoman",
@@ -3015,7 +3162,8 @@ export const VAULT: VaultCard[] = [
       "اليقظة الفكرية في المشرق العربي.",
       "مصر بين محاولة التحديث والاحتلال.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-1bac-maghreb",
@@ -3027,7 +3175,8 @@ export const VAULT: VaultCard[] = [
       "مقاومة المغاربة للضغوط الاستعمارية.",
       "معاهدة الحماية سنة 1912.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-1bac-geo-ressources",
@@ -3039,7 +3188,8 @@ export const VAULT: VaultCard[] = [
       "التقسيمات المجالية الكبرى.",
       "سياسة إعداد التراب الوطني.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-1bac-geo-defis",
@@ -3051,7 +3201,8 @@ export const VAULT: VaultCard[] = [
       "الصناعة النفطية والعمالة الأجنبية.",
       "التبادل البيني والتكتلات الإقليمية.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-1bac-amenagement",
@@ -3063,7 +3214,8 @@ export const VAULT: VaultCard[] = [
       "التقسيم الجهوي: جهات وولايات.",
       "التوازن المجالي بين المدينة والريف.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-1bac-europe-1929",
@@ -3075,7 +3227,8 @@ export const VAULT: VaultCard[] = [
       "الانتعاش الاقتصادي ثم أزمة 1929.",
       "انعكاسات الأزمة: بطالة وفقر وصعود الأنظمة الشمولية.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-1bac-guerre-mondiale-2",
@@ -3087,7 +3240,8 @@ export const VAULT: VaultCard[] = [
       "المحرقة والجرائم ضد الإنسانية.",
       "النتائج: خسائر بشرية، الأمم المتحدة، القطبية الثنائية.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-1bac-himaya",
@@ -3099,7 +3253,8 @@ export const VAULT: VaultCard[] = [
       "سياسة التعليم والمدارس الأجنبية.",
       "المقاومة الشعبية والحركة الوطنية.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-1bac-istiqlal",
@@ -3111,7 +3266,8 @@ export const VAULT: VaultCard[] = [
       "استقلال المغرب سنة 1956.",
       "استكمال الوحدة الترابية: الصحراء والمسيرة الخضراء.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-1bac-developpement",
@@ -3123,7 +3279,8 @@ export const VAULT: VaultCard[] = [
       "خريطة التنمية: دول غنية وأخرى في طريق النمو.",
       "مؤشرات: الناتج الداخلي الخام، أمل الحياة، التمدرس.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-1bac-echanges",
@@ -3135,7 +3292,8 @@ export const VAULT: VaultCard[] = [
       "التكتلات الإقليمية: اتحاد المغرب العربي.",
       "رهانات: تنويع الإنتاج وتقليص التبعية.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-entre-deux-guerres",
@@ -3147,7 +3305,8 @@ export const VAULT: VaultCard[] = [
       "أزمة 1929 الاقتصادية وانعكاساتها العالمية.",
       "أزمات الديمقراطيات الليبرالية وصعود الأنظمة الشمولية.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-guerre-mondiale",
@@ -3159,7 +3318,8 @@ export const VAULT: VaultCard[] = [
       "نتائج الحرب: خسائر بشرية وتقسيم أوروبا.",
       "تأسيس الأمم المتحدة سنة 1945.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-protectorat",
@@ -3171,7 +3331,8 @@ export const VAULT: VaultCard[] = [
       "مقاومة المغاربة: حركات وثورات.",
       "ظهور الحركة الوطنية والمطالبة بالإصلاح.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-mashriq",
@@ -3183,7 +3344,8 @@ export const VAULT: VaultCard[] = [
       "اتفاقيات سايكس بيكو ووعد بلفور.",
       "حركات التحرر في المشرق العربي.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-palestine",
@@ -3195,7 +3357,8 @@ export const VAULT: VaultCard[] = [
       "قرار التقسيم سنة 1947.",
       "الصراع العربي الإسرائيلي والمقاومة الفلسطينية.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-tanger",
@@ -3207,7 +3370,8 @@ export const VAULT: VaultCard[] = [
       "تنازع النفوذ بين القوى الأوروبية.",
       "عودة طنجة إلى السيادة المغربية سنة 1956.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-nouvel-ordre",
@@ -3219,7 +3383,8 @@ export const VAULT: VaultCard[] = [
       "تعدد الأقطاب الاقتصادي: أوروبا والصين واليابان.",
       "تحديات النظام العالمي: الحروب والأزمات.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-revolution-scientifique",
@@ -3231,7 +3396,8 @@ export const VAULT: VaultCard[] = [
       "التفاوت الرقمي بين الدول.",
       "رهانات الأخلاق والبيئة.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-independance-maroc",
@@ -3243,7 +3409,8 @@ export const VAULT: VaultCard[] = [
       "الاستقلال سنة 1956.",
       "استكمال الوحدة الترابية.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-independances",
@@ -3255,7 +3422,8 @@ export const VAULT: VaultCard[] = [
       "استقلال تونس والمغرب سنة 1956.",
       "الحركات الاستقلالية في المشرق العربي.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-geo-monde",
@@ -3267,7 +3435,8 @@ export const VAULT: VaultCard[] = [
       "العولمة والهوية الثقافية.",
       "المدن العالمية والمبادلات.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-geo-defis",
@@ -3279,7 +3448,8 @@ export const VAULT: VaultCard[] = [
       "التنمية المستدامة.",
       "الهجرة والتحضر.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-geo-europe",
@@ -3291,7 +3461,8 @@ export const VAULT: VaultCard[] = [
       "المؤسسات: المفوضية والبرلمان والمجلس.",
       "التحديات: التوسع والتفاوت الجهوي.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-geo-amerique-nord",
@@ -3303,7 +3474,8 @@ export const VAULT: VaultCard[] = [
       "هيمنة الولايات المتحدة.",
       "التفاوت بين الدول الأعضاء.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-geo-asie",
@@ -3315,7 +3487,8 @@ export const VAULT: VaultCard[] = [
       "الصناعات الموجهة للتصدير.",
       "تحديات الأزمة المالية والتفاوت.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-geo-omc",
@@ -3327,7 +3500,8 @@ export const VAULT: VaultCard[] = [
       "تسوية النزاعات التجارية.",
       "انتقادات: مصالح الدول الغنية.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-geo-puissances",
@@ -3339,7 +3513,8 @@ export const VAULT: VaultCard[] = [
       "اليابان: قوة صناعية وتكنولوجية.",
       "خصائص مشتركة: التقدم والهيمنة الاقتصادية.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac-geo-emergents",
@@ -3351,7 +3526,8 @@ export const VAULT: VaultCard[] = [
       "كوريا الجنوبية: نمو بالتكنولوجيا.",
       "الهند: قوة بشرية وتكنولوجية.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   A(
     "histgeo-2bac",
@@ -3363,7 +3539,8 @@ export const VAULT: VaultCard[] = [
       "المغرب والعالم: المبادلات والهجرة.",
       "الجغرافيا: المدن والصناعة والبيئة.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
 
   // ------------------------------------------------------ Éducation islamique
@@ -3377,7 +3554,9 @@ export const VAULT: VaultCard[] = [
       "تدعو إلى التفكر في الكون وآيات الله.",
       "تُستنبط منها قيم الصبر واليقين والمسؤولية.",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "islamique-youcef",
     "islamique",
@@ -3388,7 +3567,9 @@ export const VAULT: VaultCard[] = [
       "العفة والصبر عناصر أساسية.",
       "العفو عند المقدرة خلق رفيع.",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "islamique-maqasid",
     "islamique",
@@ -3400,7 +3581,9 @@ export const VAULT: VaultCard[] = [
       "حفظ النسل: حماية الأسرة والنسب.",
       "حفظ المال: حماية الملكية والكسب الحلال.",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "islamique-ijtihad",
     "islamique",
@@ -3411,7 +3594,9 @@ export const VAULT: VaultCard[] = [
       "التجديد: تجديد الفهم مع الحفاظ على الثوابت.",
       "الاجتهاد الجماعي في القضايا المعاصرة.",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "islamique-aqida",
     "islamique",
@@ -3422,7 +3607,9 @@ export const VAULT: VaultCard[] = [
       "العقيدة أساس الطمأنينة والسلوك.",
       "تثمر المحبة والخشية والتوكل.",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "islamique-akhlaq",
     "islamique",
@@ -3433,7 +3620,9 @@ export const VAULT: VaultCard[] = [
       "الأمانة: حفظ الحقوق والمسؤوليات.",
       "الصدق: مطابقة القول للواقع.",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "islamique-iqtida",
     "islamique",
@@ -3444,7 +3633,9 @@ export const VAULT: VaultCard[] = [
       "الاقتداء بالصحابة في العلم والعمل.",
       "غايته: تزكية النفس وإصلاح المجتمع.",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "islamique-istijaba",
     "islamique",
@@ -3455,7 +3646,9 @@ export const VAULT: VaultCard[] = [
       "الاستجابة للنبي في القول والعمل.",
       "ثمراتها: الطمأنينة والبركة.",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "islamique-hikma",
     "islamique",
@@ -3466,7 +3659,9 @@ export const VAULT: VaultCard[] = [
       "الحكمة في الدعوة والخطاب.",
       "ثمراتها: حسن التدبير والصلاح.",
     ]
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   A(
     "islamique-1bac",
     "islamique",
@@ -3477,7 +3672,8 @@ export const VAULT: VaultCard[] = [
       "قيم الإيمان والعلم والأسرة.",
       "الاستدلال: آية أو حديث + شرح.",
     ],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   A(
     "islamique-2bac",
@@ -3489,7 +3685,8 @@ export const VAULT: VaultCard[] = [
       "تحليل النص الشرعي: المعنى والحكم.",
       "ربط القيم بالواقع المعاصر.",
     ],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
 
   // ---------------------------------------------------------------- Anglais
@@ -3505,7 +3702,9 @@ export const VAULT: VaultCard[] = [
       "Use: focus on the action, not the doer.",
     ],
     []
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   B(
     "en-writing",
     "en",
@@ -3518,7 +3717,9 @@ export const VAULT: VaultCard[] = [
       "Conclusion: to sum up, in conclusion.",
     ],
     []
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   B(
     "en-tenses",
     "en",
@@ -3531,7 +3732,9 @@ export const VAULT: VaultCard[] = [
       "Future: will / be going to.",
     ],
     []
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
   B(
     "en-conditionals",
     "en",
@@ -3544,7 +3747,9 @@ export const VAULT: VaultCard[] = [
       "Third: had + V3 + would have + V3.",
     ],
     []
-  ),
+  ,
+    undefined,
+    ALL_TRACKS),
 
   B(
     "en-unit1-education",
@@ -3558,7 +3763,8 @@ export const VAULT: VaultCard[] = [
       "Key words: curriculum, literacy, training.",
     ],
     [],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   B(
     "en-unit2-youth",
@@ -3572,7 +3778,8 @@ export const VAULT: VaultCard[] = [
       "Key words: potential, initiative, responsibility.",
     ],
     [],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   B(
     "en-unit3-culture",
@@ -3586,7 +3793,8 @@ export const VAULT: VaultCard[] = [
       "Key words: identity, heritage, coexistence.",
     ],
     [],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   B(
     "en-unit4-humour",
@@ -3600,7 +3808,8 @@ export const VAULT: VaultCard[] = [
       "Key words: wit, sarcasm, entertainment.",
     ],
     [],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   B(
     "en-unit5-science",
@@ -3614,7 +3823,8 @@ export const VAULT: VaultCard[] = [
       "Key words: innovation, research, ethics.",
     ],
     [],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   B(
     "en-unit6-sustainability",
@@ -3628,7 +3838,8 @@ export const VAULT: VaultCard[] = [
       "Key words: environment, pollution, climate.",
     ],
     [],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   B(
     "en-unit7-women",
@@ -3642,7 +3853,8 @@ export const VAULT: VaultCard[] = [
       "Key words: discrimination, leadership, participation.",
     ],
     [],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   B(
     "en-unit8-brain-drain",
@@ -3656,7 +3868,8 @@ export const VAULT: VaultCard[] = [
       "Key words: migration, opportunity, development.",
     ],
     [],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   B(
     "en-unit9-organizations",
@@ -3670,7 +3883,8 @@ export const VAULT: VaultCard[] = [
       "Key words: aid, agreement, humanitarian.",
     ],
     [],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   B(
     "en-unit10-citizenship",
@@ -3684,7 +3898,8 @@ export const VAULT: VaultCard[] = [
       "Key words: democracy, community, responsibility.",
     ],
     [],
-    ["2bac"]
+    ["2bac"],
+    ALL_TRACKS
   ),
   B(
     "en-1bac-unit1-education",
@@ -3698,7 +3913,8 @@ export const VAULT: VaultCard[] = [
       "Writing: personal profile.",
     ],
     [],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "en-1bac-unit2-society",
@@ -3712,7 +3928,8 @@ export const VAULT: VaultCard[] = [
       "Writing: a paragraph with topic sentence.",
     ],
     [],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "en-1bac-unit3-health",
@@ -3726,7 +3943,8 @@ export const VAULT: VaultCard[] = [
       "Vocabulary: illness, treatment, prevention.",
     ],
     [],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "en-1bac-unit4-environment",
@@ -3740,7 +3958,8 @@ export const VAULT: VaultCard[] = [
       "Solutions: recycling, renewable energy.",
     ],
     [],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "en-1bac-unit5-entertainment",
@@ -3754,7 +3973,8 @@ export const VAULT: VaultCard[] = [
       "Writing: film or book review.",
     ],
     [],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "en-1bac-unit6-media",
@@ -3768,7 +3988,8 @@ export const VAULT: VaultCard[] = [
       "Influence of media on people.",
     ],
     [],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "en-1bac-unit7-celebrations",
@@ -3782,7 +4003,8 @@ export const VAULT: VaultCard[] = [
       "Writing: invitation card.",
     ],
     [],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "en-1bac-unit8-heritage",
@@ -3796,7 +4018,8 @@ export const VAULT: VaultCard[] = [
       "Preserving heritage for the future.",
     ],
     [],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "en-1bac-unit9-human-rights",
@@ -3810,7 +4033,8 @@ export const VAULT: VaultCard[] = [
       "Writing: argumentative paragraph.",
     ],
     [],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "en-1bac-unit10-travel",
@@ -3824,7 +4048,8 @@ export const VAULT: VaultCard[] = [
       "Writing: postcard or email.",
     ],
     [],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "en-1bac-past-habits",
@@ -3838,7 +4063,8 @@ export const VAULT: VaultCard[] = [
       "Link: when, while, then.",
     ],
     [],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "en-1bac-reported-speech",
@@ -3852,7 +4078,8 @@ export const VAULT: VaultCard[] = [
       "Say + no object; tell + object.",
     ],
     [],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
 
   B(
@@ -3872,7 +4099,9 @@ export const VAULT: VaultCard[] = [
       "الوظيفة الرئيسية = الخدمة المقدمة",
       "القيد = حد مفروض على النظام",
     ]
-  ),
+  ,
+    ["1bac"],
+    SI_TRACKS),
   B(
     "si-automatique",
     "si",
@@ -3890,7 +4119,9 @@ export const VAULT: VaultCard[] = [
       "منظم PID: تناسبي + تكاملي + اشتقاقي",
       "الإشارة المرجعية، الخطأ، المصحح",
     ]
-  ),
+  ,
+    ["1bac"],
+    SI_TRACKS),
   B(
     "si-mecanique",
     "si",
@@ -3908,7 +4139,9 @@ export const VAULT: VaultCard[] = [
       "الاستطاعة: $P = C\\omega$",
       "المردودية: $\\eta = \\dfrac{P_s}{P_e}$",
     ]
-  ),
+  ,
+    ["1bac"],
+    SI_TRACKS),
   B(
     "si-electronique",
     "si",
@@ -3926,7 +4159,9 @@ export const VAULT: VaultCard[] = [
       "الثنائي: يسمح بمرور التيار أو يحجبه",
       "المضخم العملياتي: نظام خطي أو إشباع",
     ]
-  ),
+  ,
+    ["1bac"],
+    SI_TRACKS),
   B(
     "si-info",
     "si",
@@ -3944,7 +4179,9 @@ export const VAULT: VaultCard[] = [
       "الشرط: إذا… فإن… وإلا",
       "المنطق: و، أو، ليس",
     ]
-  ),
+  ,
+    ["1bac"],
+    SI_TRACKS),
 
   B(
     "si-1bac-chaine",
@@ -4079,7 +4316,8 @@ export const VAULT: VaultCard[] = [
       "True or false: find the exact words first.",
     ],
     [],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
   B(
     "en-1bac-listening",
@@ -4093,7 +4331,8 @@ export const VAULT: VaultCard[] = [
       "Check your answers on the second listening.",
     ],
     [],
-    ["1bac"]
+    ["1bac"],
+    ALL_TRACKS
   ),
 
   // --------------------------------------------------------------- Bac Libre
@@ -4114,8 +4353,8 @@ export const VAULT: VaultCard[] = [
       "المشغل: محرك أو أسطوانة",
       "$P = C\\omega$",
     ],
-    ["2bac"],
-    ["sm"]
+    ["1bac"],
+    ["sm", "pc"]
   ),
   B(
     "si-chaine-information",
@@ -4134,8 +4373,8 @@ export const VAULT: VaultCard[] = [
       "الحاسب: يعالج المعلومة",
       "الواجهة: تنقل المعطيات",
     ],
-    ["2bac"],
-    ["sm"]
+    ["1bac"],
+    ["sm", "pc"]
   ),
   B(
     "si-dessin-technique",
@@ -4154,8 +4393,8 @@ export const VAULT: VaultCard[] = [
       "تناظر المناظر: الأبعاد محاذية",
       "اللولبة والتسنين: تمثيل وفق المعايير",
     ],
-    ["2bac"],
-    ["sm"]
+    ["1bac"],
+    ["sm", "pc"]
   ),
   B(
     "baclibre-methode",
@@ -4173,7 +4412,9 @@ export const VAULT: VaultCard[] = [
       "راجع المؤلفات المقررة",
       "تدرّب على الامتحانات الجهوية والوطنية",
       "نظّم وقتك: أربع مواد في اليوم نفسه",
-    ]
+    ],
+    undefined,
+    ALL_TRACKS
   ),
 ];
 
