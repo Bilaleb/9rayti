@@ -124,7 +124,7 @@ Une croissance **extensive** ajoute des facteurs. Une croissance **intensive** a
 **النمو المستدام** يجب أن يبقى متوافقاً مع الموارد والمناخ، ونتحدث أيضاً عن **الفصل** بين الناتج والانبعاثات.`,
           checkpoint: {
             q: "النمو لا يساوي التنمية لأنه:",
-            options: ["لا يقيس التوزيع والرفاه", "لا يقيس الإنتاج", "لا يستعمل الناتج", "لا يهم الدولة"],
+            options: ["لا يقيس التوزيع والرفاه", "لا يقيس الإنتاج", "لا يقيس الأسعار", "لا يهم الدولة"],
             answer: 0,
             explain: "التنمية تشمل التوزيع والرفاه.",
           },
@@ -321,7 +321,7 @@ Les **politiques conjoncturelles** agissent sur le court terme : budget et monna
     title: { fr: "Statistiques appliquées", ar: "الإحصاء التطبيقي", dar: "Statistiques" },
     summary: {
       fr: "Séries statistiques, moyennes, indices et taux de variation.",
-      ar: "السلاسل الإحصائية والمتوسطات والراقم والأسعار.",
+      ar: "السلاسل الإحصائية والمتوسطات والرقم الاستدلالي.",
     },
     minutes: 6,
     module: "Statistiques",
