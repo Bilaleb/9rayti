@@ -4656,6 +4656,73 @@ export const VAULT: VaultCard[] = [
     ALL_TRACKS
   ),
 
+  B(
+    "baclibre-programme",
+    "fr",
+    "Bac Libre : programme et coefficients",
+    "باك حر: البرنامج والمعاملات",
+    [
+      "2ème Bac national : math, pc, économie, gestion, philosophie, anglais",
+      "1ère Bac régional : arabe, français, islamique, histoire-géo",
+      "Bac Libre = candidat libre, sans établissement scolaire",
+      "Coefficients officiels : portail candidaturesbac.men.gov.ma",
+      "Inscription : dossier administratif et justificatifs",
+    ],
+    [
+      "الوطني (الثانية باك): الرياضيات، الفيزياء، الاقتصاد، التسيير، الفلسفة، الإنجليزية",
+      "الجهوي (الأولى باك): العربية، الفرنسية، التربية الإسلامية، التاريخ والجغرافيا",
+      "باك حر = مرشح حر، دون مؤسسة",
+      "المعاملات الرسمية: بوابة candidaturesbac.men.gov.ma",
+      "التسجيل: ملف إداري ووثائق",
+    ],
+    undefined,
+    ALL_TRACKS
+  ),
+  B(
+    "baclibre-planning",
+    "fr",
+    "Bac Libre : planning de révision",
+    "باك حر: تخطيط المراجعة",
+    [
+      "12 semaines : 4 matières par jour, 2 heures chacune",
+      "Alterner leçons, fiches et examens blancs",
+      "Réviser d'abord les matières à fort coefficient",
+      "Garder une journée de repos par semaine",
+      "Simuler le jour de l'examen (horaires, durée)",
+    ],
+    [
+      "12 أسبوعاً: أربع مواد يومياً، ساعتان لكل مادة",
+      "التنويع بين الدروس والملخصات والامتحانات البيضاء",
+      "ابدأ بالمواد ذات المعامل الأعلى",
+      "احتفظ بيوم راحة كل أسبوع",
+      "حاكِ يوم الامتحان (ال timings والمدة)",
+    ],
+    undefined,
+    ALL_TRACKS
+  ),
+  B(
+    "baclibre-regionale-histgeo",
+    "fr",
+    "Bac Libre : régional Histoire-Géo",
+    "باك حر: جهوي التاريخ والجغرافيا",
+    [
+      "1ère Bac : Europe à 1929, impérialisme, protectorat",
+      "Géographie : ressources, défis, aménagement du territoire",
+      "Maroc : protectorat, indépendance, développement",
+      "Méthode : plan détaillé, dates et cartes",
+      "Lire les documents proposés dans l'épreuve",
+    ],
+    [
+      "الأولى باك: أوروبا حتى 1929، الإمبريالية، الحماية",
+      "الجغرافيا: الموارد، التحديات، تهيئة التراب",
+      "المغرب: الحماية، الاستقلال، التنمية",
+      "المنهجية: خطة مفصلة، تواريخ وخرائط",
+      "اقرأ الوثائق المقترحة في الامتحان",
+    ],
+    undefined,
+    ALL_TRACKS
+  ),
+
   // --------------------------------------------------------------- Bac Libre
   B(
     "si-chaine-energie",
