@@ -2016,6 +2016,95 @@ export const VAULT: VaultCard[] = [
     ["eco"]
   ),
 
+  B(
+    "eco-2bac-croissance",
+    "eco",
+    "Croissance économique",
+    "النمو الاقتصادي",
+    [
+      "Croissance = hausse durable du PIB réel",
+      "Taux de croissance = $(PIB_t - PIB_{t-1}) / PIB_{t-1} \\times 100$",
+      "Sources : capital, travail, progrès technique",
+      "Croissance extensive = plus de facteurs ; intensive = plus de productivité",
+      "Limites : inégalités, pollution, épuisement des ressources",
+    ],
+    [
+      "النمو = ارتفاع مستمر للناتج الداخلي الإجمالي الحقيقي",
+      "معدل النمو = $(PIB_t - PIB_{t-1}) / PIB_{t-1} \\times 100$",
+      "المصادر: الرأسمال، العمل، التقدم التقني",
+      "النمو الممتد = عوامل أكثر؛ المكثف = إنتاجية أعلى",
+      "الحدود: التفاوتات، التلوث، استنزاف الموارد",
+    ],
+    ["2bac"],
+    ECO_TRACKS
+  ),
+  B(
+    "eco-2bac-politique-budgetaire",
+    "eco",
+    "Politique budgétaire",
+    "السياسة المالية",
+    [
+      "Instruments : dépenses publiques et impôts",
+      "Relance : hausse des dépenses ou baisse des impôts",
+      "Rigueur : baisse des dépenses ou hausse des impôts",
+      "Solde budgétaire = recettes - dépenses",
+      "Déficit financé par l'emprunt, donc par la dette",
+    ],
+    [
+      "الأدوات: النفقات العمومية والضرائب",
+      "الإنعاش: زيادة النفقات أو تخفيض الضرائب",
+      "التقشف: تخفيض النفقات أو زيادة الضرائب",
+      "الرصيد المالي = الإيرادات - النفقات",
+      "العجز يُموَّل بالاقتراض، أي بالدين",
+    ],
+    ["2bac"],
+    ECO_TRACKS
+  ),
+  B(
+    "eco-2bac-politique-monetaire",
+    "eco",
+    "Politique monétaire",
+    "السياسة النقدية",
+    [
+      "Menée par Bank Al-Maghrib",
+      "Taux directeur : coût du crédit",
+      "Baisse du taux : relance du crédit et de l'investissement",
+      "Hausse du taux : freine l'inflation",
+      "Autres outils : réserves obligatoires, open market",
+    ],
+    [
+      "يقودها بنك المغرب",
+      "سعر الفائدة المديري: كلفة الائتمان",
+      "تخفيض السعر: إنعاش الائتمان والاستثمار",
+      "رفع السعر: كبح التضخم",
+      "أدوات أخرى: الاحتياطي الإلزامي، السوق المفتوحة",
+    ],
+    ["2bac"],
+    ECO_TRACKS
+  ),
+  B(
+    "eco-2bac-statistiques",
+    "eco",
+    "Statistiques",
+    "الإحصاء",
+    [
+      "Moyenne : $\\bar x = \\sum n_i x_i / N$",
+      "Médiane : coupe la série en deux, résiste aux valeurs extrêmes",
+      "Taux de variation : $(V_1 - V_0) / V_0 \\times 100$",
+      "Indice base 100 : $I_1 = V_1 / V_0 \\times 100$",
+      "Deux hausses de 10 % donnent +21 %, pas +20 %",
+    ],
+    [
+      "المتوسط: $\\bar x = \\sum n_i x_i / N$",
+      "الوسيط: يقسم السلسلة إلى نصفين ويتأثر أقل بالقيم الشاذة",
+      "معدل التغير: $(V_1 - V_0) / V_0 \\times 100$",
+      "الرقم الاستدلالي بأساس 100: $I_1 = V_1 / V_0 \\times 100$",
+      "ارتفاعان بـ 10% يساويان +21% وليس +20%",
+    ],
+    ["2bac"],
+    ECO_TRACKS
+  ),
+
   // --------------------------------------------------------------- Gestion
   B(
     "gestion-bilan",
@@ -2418,6 +2507,51 @@ export const VAULT: VaultCard[] = [
     ],
     ["1bac"],
     ["eco"]
+  ),
+
+  B(
+    "gestion-2bac-organisation",
+    "gestion",
+    "Organisation des entreprises",
+    "تنظيم المقاولات",
+    [
+      "Structure fonctionnelle : par métier",
+      "Structure divisionnaire : par produit, région ou client",
+      "Structure matricielle : double rattachement projet + fonction",
+      "Organigramme = services, niveaux et liens",
+      "Unité de commandement : un seul chef par salarié",
+    ],
+    [
+      "الهيكل الوظيفي: حسب المهنة",
+      "الهيكل التقسيمي: حسب المنتج أو الجهة أو الزبون",
+      "الهيكل المصفوفي: تبعية مزدوجة مشروع + وظيفة",
+      "المخطط التنظيمي = المصالح والمستويات والعلاقات",
+      "وحدة القيادة: رئيس واحد لكل عامل",
+    ],
+    ["2bac"],
+    ECO_TRACKS
+  ),
+  B(
+    "gestion-2bac-droit",
+    "gestion",
+    "Droit et entreprise",
+    "القانون والمقاولة",
+    [
+      "Hiérarchie : Constitution > loi > règlement > coutume",
+      "Personne morale : société, association",
+      "Contrat valide : consentement, capacité, objet, cause",
+      "Responsabilité civile : réparer le dommage",
+      "Responsabilité pénale : sanctionner l'infraction",
+    ],
+    [
+      "التراتبية: الدستور > القانون > التنظيم > العرف",
+      "الشخص المعنوي: شركة، جمعية",
+      "العقد الصحيح: الرضا، الأهلية، المحل، السبب",
+      "المسؤولية المدنية: تعويض الضرر",
+      "المسؤولية الجنائية: معاقبة الجريمة",
+    ],
+    ["2bac"],
+    ECO_TRACKS
   ),
 
   // --------------------------------------------------------------- Français

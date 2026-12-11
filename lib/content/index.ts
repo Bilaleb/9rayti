@@ -21,6 +21,7 @@ import { LESSONS_COVERAGE } from "./lessons-coverage";
 import { LESSONS_ISLAMIQUE } from "./lessons-islamique";
 import { LESSONS_BACLIBRE } from "./lessons-baclibre";
 import { LESSONS_SI } from "./lessons-si";
+import { LESSONS_ECO_GESTION } from "./lessons-eco-gestion";
 import { LESSONS_COMPLETE } from "./lessons-complete";
 import { LESSONS_ALLOSCHOOL } from "./lessons-alloschool";
 import { LESSONS_ALLOSCHOOL_HUMANITIES } from "./lessons-alloschool-humanities";
@@ -68,6 +69,7 @@ const LESSON_POOL: Lesson[] = [
   ...LESSONS_ARABIC_CHAPTERS,
   ...LESSONS_BACLIBRE,
   ...LESSONS_SI,
+  ...LESSONS_ECO_GESTION,
 ];
 
 const bySlug = new Map<string, Lesson>();
