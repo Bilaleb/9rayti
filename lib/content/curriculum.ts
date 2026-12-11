@@ -33,7 +33,7 @@ export const TRACK_COEFFICIENTS: TrackCoefficients[] = [
       { subject: "pc", label: { fr: "Physique-Chimie", ar: "الفيزياء والكيمياء" }, coeff: 7 },
       { subject: "svt", label: { fr: "SVT", ar: "علوم الحياة والأرض" }, coeff: 5 },
       { subject: "philo", label: { fr: "Philosophie", ar: "الفلسفة" }, coeff: 2 },
-      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة étrangère الثانية" }, coeff: 2 },
+      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة الأجنبية الثانية" }, coeff: 2 },
     ],
   },
   {
@@ -52,7 +52,7 @@ export const TRACK_COEFFICIENTS: TrackCoefficients[] = [
       { subject: "pc", label: { fr: "Physique-Chimie", ar: "الفيزياء والكيمياء" }, coeff: 7 },
       { subject: "svt", label: { fr: "SVT", ar: "علوم الحياة والأرض" }, coeff: 3 },
       { subject: "philo", label: { fr: "Philosophie", ar: "الفلسفة" }, coeff: 2 },
-      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة étrangère الثانية" }, coeff: 2 },
+      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة الأجنبية الثانية" }, coeff: 2 },
     ],
   },
   {
@@ -71,7 +71,7 @@ export const TRACK_COEFFICIENTS: TrackCoefficients[] = [
       { subject: "svt", label: { fr: "SVT", ar: "علوم الحياة والأرض" }, coeff: 7 },
       { subject: "pc", label: { fr: "Physique-Chimie", ar: "الفيزياء والكيمياء" }, coeff: 5 },
       { subject: "philo", label: { fr: "Philosophie", ar: "الفلسفة" }, coeff: 2 },
-      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة étrangère الثانية" }, coeff: 2 },
+      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة الأجنبية الثانية" }, coeff: 2 },
     ],
   },
   {
@@ -92,7 +92,7 @@ export const TRACK_COEFFICIENTS: TrackCoefficients[] = [
       { subject: "gestion", label: { fr: "Comptabilité", ar: "المحاسبة" }, coeff: 4 },
       { subject: "gestion", label: { fr: "Organisation des entreprises", ar: "تنظيم المقاولات" }, coeff: 3 },
       { subject: "philo", label: { fr: "Philosophie", ar: "الفلسفة" }, coeff: 2 },
-      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة étrangère الثانية" }, coeff: 2 },
+      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة الأجنبية الثانية" }, coeff: 2 },
     ],
   },
   {
@@ -106,7 +106,7 @@ export const TRACK_COEFFICIENTS: TrackCoefficients[] = [
     ],
     national: [
       { subject: "ar", label: { fr: "Arabe et littérature", ar: "العربية والأدب" }, coeff: 4 },
-      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة étrangère الثانية" }, coeff: 4 },
+      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة الأجنبية الثانية" }, coeff: 4 },
       { subject: "histgeo", label: { fr: "Histoire-Géographie", ar: "التاريخ والجغرافيا" }, coeff: 3 },
       { subject: "philo", label: { fr: "Philosophie", ar: "الفلسفة" }, coeff: 3 },
     ],

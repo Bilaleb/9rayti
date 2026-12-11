@@ -85,6 +85,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setReady(true);
   }, []);
 
+  // The interface direction follows the selected language so Arabic pages
+  // render right-to-left.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+  }, [state.lang]);
+
   useEffect(() => {
     if (!ready) return;
     try {

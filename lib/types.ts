@@ -65,7 +65,14 @@ export type VaultCard = {
   id: string;
   topic: SubjectId;
   title: Localized;
+  /** French rules (Arabic rules for Arabic-only subjects). */
   rules: string[];
+  /** Arabic rules for bilingual subjects. */
+  rulesAr?: string[];
+  /** School levels that use this card. Missing means all levels. */
+  levels?: Level[];
+  /** Tracks that use this card. Missing means all tracks. */
+  tracks?: Track[];
 };
 
 export type ExamQuestion = {

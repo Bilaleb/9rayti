@@ -58,8 +58,13 @@ html[dir="rtl"] body {
 /* KaTeX sizing on small screens */
 .katex {
   font-size: 1.02em;
+  /* Formulas stay left-to-right even on an RTL page. */
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 .katex-display {
+  direction: ltr;
+  unicode-bidi: isolate;
   margin: 0.75rem 0;
   overflow-x: auto;
   overflow-y: hidden;

@@ -55,12 +55,19 @@ for (const exam of EXAMS) {
   }
 }
 
-// 3. Vault: Arabic-only no Latin.
+// 3. Vault: Arabic-only no Latin; bilingual cards carry Arabic rules.
 for (const card of VAULT) {
   if (ARABIC_SUBJECTS.has(card.topic as any)) {
     const fields = [card.title.fr, card.title.ar, card.title.dar || '', ...card.rules];
     for (const f of fields) {
       if (LATIN.test(f)) { fail(`Vault ${card.id}: Latin char in Arabic content: ${f.slice(0, 60)}`); break; }
+    }
+  } else if (card.topic !== 'en') {
+    if (!card.rulesAr || card.rulesAr.length !== card.rules.length) {
+      fail(`Vault ${card.id}: Arabic rules missing or count mismatch`);
+    }
+    if (card.rulesAr?.some((r) => !r.trim())) {
+      fail(`Vault ${card.id}: empty Arabic rule`);
     }
   }
 }
