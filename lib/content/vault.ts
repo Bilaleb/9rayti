@@ -2288,6 +2288,103 @@ export const VAULT: VaultCard[] = [
     ["2bac"]
   ),
 
+  A(
+    "ar-2bac-takrar",
+    "ar",
+    "التكرار والتوازي",
+    [
+      "التكرار: إعادة لفظ أو تركيب لتوكيد المعنى.",
+      "التوازي: تشابه الجمل في البنية والإيقاع.",
+      "التكرار يخدم الإيقاع والتأثير النفسي.",
+      "التوازي يمنح النص انسجاماً وجرساً.",
+    ],
+    ["2bac"]
+  ),
+  A(
+    "ar-2bac-soura-shi3riya",
+    "ar",
+    "الصورة الشعرية والسطر الشعري",
+    [
+      "الصورة الشعرية: بناء لغوي ينقل الإحساس بالعالم.",
+      "السطر الشعري: وحدة إيقاعية ودلالية.",
+      "المقطع الشعري: مجموعة أسطر تشكل وحدة دلالية.",
+      "الصورة توظف التشبيه والاستعارة والرمز.",
+    ],
+    ["2bac"]
+  ),
+  A(
+    "ar-2bac-waqfa",
+    "ar",
+    "الوقفة العروضية والدلالية",
+    [
+      "الوقفة العروضية: نهاية الشطر الشعري.",
+      "الوقفة الدلالية: اكتمال المعنى في نهاية السطر.",
+      "اللغة الشعرية: تكثيف وإيحاء وتجديد.",
+      "الوقفة تتحكم في الإيقاع والدلالة معاً.",
+    ],
+    ["2bac"]
+  ),
+  A(
+    "ar-2bac-ramz",
+    "ar",
+    "الرمز والأسطورة",
+    [
+      "الرمز: لفظ يحمل معنى مباشراً ومعنى خفياً.",
+      "الأسطورة: حكاية قديمة توظف للتعبير عن قضايا إنسانية.",
+      "الرمز يمنح النص كثافة دلالية.",
+      "توظيف الأسطورة يجدد الصورة الشعرية.",
+    ],
+    ["2bac"]
+  ),
+  A(
+    "ar-2bac-khatata",
+    "ar",
+    "الخطاطة السردية والنموذج العاملي",
+    [
+      "الخطاطة السردية: وضع أولي، تحول، وضع نهائي.",
+      "النموذج العاملي: مرسل، موضوع، مرسل إليه، فاعل، مساعد، معارض.",
+      "السرد يقوم على الوظائف والعوامل.",
+      "تحليل النص السردي يكشف البنية والدلالة.",
+    ],
+    ["2bac"]
+  ),
+  A(
+    "ar-2bac-af3al",
+    "ar",
+    "الأفعال الكلامية",
+    [
+      "الفعل الكلامي: قول ينجز فعلاً.",
+      "أنواعه: إخبار، طلب، التزام، تعبير، إعلان.",
+      "السياق يحدد قوة الفعل الكلامي.",
+      "الأفعال الكلامية تفسر مقاصد المتكلم.",
+    ],
+    ["2bac"]
+  ),
+  A(
+    "ar-2bac-ittisaq",
+    "ar",
+    "الاتساق والانسجام",
+    [
+      "الاتساق: ترابط النص بأدوات لغوية.",
+      "الانسجام: انسجام المعنى والموضوع.",
+      "أدوات الاتساق: الإحالة، الوصل، التكرار، الحذف.",
+      "النص المتماسك يحقق مقصدية التواصل.",
+    ],
+    ["2bac"]
+  ),
+  A(
+    "ar-2bac-hijaj",
+    "ar",
+    "أساليب الحجاج",
+    [
+      "الحجاج: تقديم أدلة لاقتناع المتلقي.",
+      "من أساليبه: الاستدلال، المقارنة، الاستشهاد.",
+      "الإقناع يخاطب العقل، والإمتاع يخاطب الوجدان.",
+      "الروابط الحجاجية تنظم الأفكار.",
+    ],
+    ["2bac"]
+  ),
+
   // -------------------------------------------------------- Histoire-Géo
   A(
     "histgeo-guerre-froide",
@@ -2354,6 +2451,90 @@ export const VAULT: VaultCard[] = [
       "الضغوط الأوروبية على الدولة العثمانية واليقظة الفكرية بالمشرق.",
       "المغرب في القرن التاسع عشر: التغلغل الاستعماري.",
       "الجغرافيا: المغرب والعالم العربي، الموارد الطبيعية والبشرية، وإعداد التراب.",
+    ],
+    ["1bac"]
+  ),
+  A(
+    "histgeo-1bac-europe19",
+    "histgeo",
+    "أوروبا في القرن التاسع عشر",
+    [
+      "الثورة الصناعية: انتقال من الصناعة التقليدية إلى الصناعة الحديثة.",
+      "التحولات السياسية: صعود الدول القومية والليبرالية.",
+      "التحولات الاجتماعية: بروز الطبقة العاملة والحركات النقابية.",
+      "الفكر الاشتراكي: رد على التفاوت الاجتماعي.",
+    ],
+    ["1bac"]
+  ),
+  A(
+    "histgeo-1bac-imperialisme",
+    "histgeo",
+    "الظاهرة الإمبريالية والحرب العالمية الأولى",
+    [
+      "التنافس الاستعماري بين القوى الأوروبية.",
+      "الاستغلال الاقتصادي للمستعمرات ونهب الثروات.",
+      "اندلاع الحرب العالمية الأولى سنة 1914.",
+      "نتائج الحرب: خرائط جديدة وخسائر بشرية كبيرة.",
+    ],
+    ["1bac"]
+  ),
+  A(
+    "histgeo-1bac-ottoman",
+    "histgeo",
+    "الدولة العثمانية والمشرق العربي",
+    [
+      "الضغوط الأوروبية على الدولة العثمانية.",
+      "محاولات الإصلاح: التنظيمات.",
+      "اليقظة الفكرية في المشرق العربي.",
+      "مصر بين محاولة التحديث والاحتلال.",
+    ],
+    ["1bac"]
+  ),
+  A(
+    "histgeo-1bac-maghreb",
+    "histgeo",
+    "المغرب والمغرب العربي في مواجهة الاستعمار",
+    [
+      "التغلغل الاستعماري في المغرب منذ 1830.",
+      "الاحتلال الفرنسي للجزائر وتونس.",
+      "مقاومة المغاربة للضغوط الاستعمارية.",
+      "معاهدة الحماية سنة 1912.",
+    ],
+    ["1bac"]
+  ),
+  A(
+    "histgeo-1bac-geo-ressources",
+    "histgeo",
+    "المغرب والعالم العربي: الموارد والتنمية",
+    [
+      "الموارد الطبيعية: الماء، الفوسفاط، الطاقة.",
+      "الموارد البشرية: النمو السكاني والهجرة.",
+      "التقسيمات المجالية الكبرى.",
+      "سياسة إعداد التراب الوطني.",
+    ],
+    ["1bac"]
+  ),
+  A(
+    "histgeo-1bac-geo-defis",
+    "histgeo",
+    "قضايا العالم العربي",
+    [
+      "مشكل الماء والتصحر.",
+      "العلاقة بين المدن والأرياف والنقل الحضري.",
+      "الصناعة النفطية والعمالة الأجنبية.",
+      "التبادل البيني والتكتلات الإقليمية.",
+    ],
+    ["1bac"]
+  ),
+  A(
+    "histgeo-1bac-amenagement",
+    "histgeo",
+    "التهيئة الحضرية والريفية",
+    [
+      "التهيئة الحضرية: تنظيم المدن ومرافقها.",
+      "التهيئة الريفية: تنمية القرى والخدمات.",
+      "التقسيم الجهوي: جهات وولايات.",
+      "التوازن المجالي بين المدينة والريف.",
     ],
     ["1bac"]
   ),
@@ -2515,6 +2696,147 @@ export const VAULT: VaultCard[] = [
       "Third: had + V3 + would have + V3.",
     ],
     []
+  ),
+
+  B(
+    "en-unit1-education",
+    "en",
+    "Unit 1 - Education",
+    "Unit 1 - Education",
+    [
+      "Formal education: schools and official certificates.",
+      "Informal education: everyday life and experience.",
+      "Non-formal education: organized courses outside school.",
+      "Key words: curriculum, literacy, training.",
+    ],
+    [],
+    ["2bac"]
+  ),
+  B(
+    "en-unit2-youth",
+    "en",
+    "Unit 2 - Gifts of youth",
+    "Unit 2 - Gifts of youth",
+    [
+      "Youth: energy, creativity and ambition.",
+      "Giving opinion: I think, in my view.",
+      "Describing qualities: talented, committed, open-minded.",
+      "Key words: potential, initiative, responsibility.",
+    ],
+    [],
+    ["2bac"]
+  ),
+  B(
+    "en-unit3-culture",
+    "en",
+    "Unit 3 - Cultural issues and values",
+    "Unit 3 - Cultural issues and values",
+    [
+      "Culture: beliefs, customs and traditions.",
+      "Values: respect, tolerance and solidarity.",
+      "Cultural diversity enriches society.",
+      "Key words: identity, heritage, coexistence.",
+    ],
+    [],
+    ["2bac"]
+  ),
+  B(
+    "en-unit4-humour",
+    "en",
+    "Unit 4 - Humour",
+    "Unit 4 - Humour",
+    [
+      "Humour: jokes, irony and satire.",
+      "Laughing at oneself reduces stress.",
+      "Humour can criticize society.",
+      "Key words: wit, sarcasm, entertainment.",
+    ],
+    [],
+    ["2bac"]
+  ),
+  B(
+    "en-unit5-science",
+    "en",
+    "Unit 5 - Science and technology",
+    "Unit 5 - Science and technology",
+    [
+      "Science brings progress in health and transport.",
+      "Technology has benefits and risks.",
+      "Passive voice: is used, was invented.",
+      "Key words: innovation, research, ethics.",
+    ],
+    [],
+    ["2bac"]
+  ),
+  B(
+    "en-unit6-sustainability",
+    "en",
+    "Unit 6 - Sustainable development",
+    "Unit 6 - Sustainable development",
+    [
+      "Sustainable development meets present needs without harming the future.",
+      "Renewable energy: sun, wind, water.",
+      "Reduce, reuse and recycle.",
+      "Key words: environment, pollution, climate.",
+    ],
+    [],
+    ["2bac"]
+  ),
+  B(
+    "en-unit7-women",
+    "en",
+    "Unit 7 - Women and power",
+    "Unit 7 - Women and power",
+    [
+      "Gender equality: equal rights and opportunities.",
+      "Women in politics, science and business.",
+      "Empowerment through education.",
+      "Key words: discrimination, leadership, participation.",
+    ],
+    [],
+    ["2bac"]
+  ),
+  B(
+    "en-unit8-brain-drain",
+    "en",
+    "Unit 8 - Brain drain",
+    "Unit 8 - Brain drain",
+    [
+      "Brain drain: skilled people leave their country.",
+      "Causes: low wages and lack of jobs.",
+      "Effects: loss of skills and investment.",
+      "Key words: migration, opportunity, development.",
+    ],
+    [],
+    ["2bac"]
+  ),
+  B(
+    "en-unit9-organizations",
+    "en",
+    "Unit 9 - International organizations",
+    "Unit 9 - International organizations",
+    [
+      "UN: peace and cooperation.",
+      "WHO: public health.",
+      "UNICEF: children's rights.",
+      "Key words: aid, agreement, humanitarian.",
+    ],
+    [],
+    ["2bac"]
+  ),
+  B(
+    "en-unit10-citizenship",
+    "en",
+    "Unit 10 - Citizenship",
+    "Unit 10 - Citizenship",
+    [
+      "Citizenship: rights and duties.",
+      "Participation in public life.",
+      "Respect for law and others.",
+      "Key words: democracy, community, responsibility.",
+    ],
+    [],
+    ["2bac"]
   ),
 
   // ------------------------------------------------------ Sciences de l'ingénieur
