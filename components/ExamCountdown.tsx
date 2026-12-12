@@ -80,6 +80,8 @@ export default function ExamCountdown() {
   const regional = regionalBacDate();
   const national = nationalBacDate();
   const isFirstYear = state.profile?.level === "1bac";
+  // Bac Libre students sit both exams, so both cards stay highlighted.
+  const isLibre = !!state.profile?.bacLibre;
 
   const fmt = (date: Date) =>
     date.toLocaleDateString(state.lang === "ar" ? "ar-MA" : "fr-FR", {
@@ -99,7 +101,7 @@ export default function ExamCountdown() {
           title={t("countdown.regionalShort")}
           date={fmt(regional)}
           parts={partsUntil(regional, now)}
-          active={isFirstYear}
+          active={isFirstYear || isLibre}
           unitDay={t("countdown.days")}
         />
         <CountdownCard
@@ -107,7 +109,7 @@ export default function ExamCountdown() {
           title={t("countdown.nationalShort")}
           date={fmt(national)}
           parts={partsUntil(national, now)}
-          active={!isFirstYear}
+          active={!isFirstYear || isLibre}
           unitDay={t("countdown.days")}
         />
       </div>
