@@ -116,6 +116,33 @@ html[dir="rtl"] body {
 /* Dark mode uses Tailwind dark: variants (class strategy). */
 html.dark { color-scheme: dark; }
 
+/* Mafs uses CSS variables for its canvas. */
+.graph-canvas,
+.graph-canvas .MafsView {
+  --mafs-bg: #ffffff;
+  --mafs-fg: #0f172a;
+  --mafs-line-color: #cbd5e1;
+  --mafs-grid-line-subdivision-color: #e2e8f0;
+}
+html.dark .graph-canvas,
+html.dark .graph-canvas .MafsView {
+  --mafs-bg: #0f172a;
+  --mafs-fg: #e2e8f0;
+  --mafs-line-color: #334155;
+  --mafs-grid-line-subdivision-color: #1e293b;
+}
+
+/* Mermaid SVG stays responsive and readable in both themes. */
+.mermaid-box svg {
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.mermaid-box .nodeLabel,
+.mermaid-box .edgeLabel {
+  line-height: 1.45;
+}
+
 
 @keyframes fadeUp {
   from {

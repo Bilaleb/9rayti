@@ -36,6 +36,7 @@ import { ARABIC_QUIZZES } from "./arabic-quizzes";
 import { VAULT } from "./vault";
 import { EXAMS } from "./exams";
 import { SUBJECTS } from "./subjects";
+import { LESSON_MEDIA, normalizeVideos } from "./media";
 
 export { SUBJECTS, VAULT, EXAMS, FLASHCARDS };
 export {
@@ -76,6 +77,16 @@ const bySlug = new Map<string, Lesson>();
 for (const lesson of LESSON_POOL) bySlug.set(lesson.slug, lesson);
 
 export const ALL_LESSONS: Lesson[] = Array.from(bySlug.values());
+
+// Attach curated videos, interactive graphs, Mermaid diagrams and PhET labs.
+for (const lesson of ALL_LESSONS) {
+  const media = LESSON_MEDIA[lesson.slug];
+  if (media?.videos) lesson.videos = media.videos;
+  if (media?.graphs) lesson.graphs = media.graphs;
+  if (media?.diagram) lesson.diagram = media.diagram;
+  if (media?.simulationUrl) lesson.simulationUrl = media.simulationUrl;
+  lesson.videos = normalizeVideos(lesson.videos);
+}
 
 // Arabic-only subjects must stay Arabic in every UI language. Replace the
 // lessons that still had French/English text with their Arabic version.

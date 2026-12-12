@@ -41,6 +41,38 @@ export type Chunk = {
   ar?: { title: string; body: string; checkpoint?: Question };
 };
 
+export type LessonVideo = {
+  title: string;
+  titleAr: string;
+  channel: string;
+  youtubeId: string;
+  lang: "fr" | "ar" | "en";
+};
+
+/** Old content used a search URL. New media is normalized in content/index.ts. */
+export type LessonVideoInput = LessonVideo | { title: Localized; url: string };
+
+export type GraphExpression = {
+  fn: string;
+  label: Localized;
+  color?: "red" | "orange" | "green" | "blue" | "indigo" | "violet" | "pink";
+  dashed?: boolean;
+};
+
+export type LessonGraph = {
+  title: Localized;
+  x: [number, number];
+  y: [number, number];
+  expressions: GraphExpression[];
+  note?: Localized;
+};
+
+export type LessonDiagram = {
+  title: Localized;
+  code: string;
+  codeAr?: string;
+};
+
 export type Lesson = {
   slug: string;
   subject: SubjectId;
@@ -58,7 +90,13 @@ export type Lesson = {
   /** Structured summary sheet (Fiche de synthèse) content. */
   fiche?: Localized;
   /** Vidéos explicatives, une par chapitre de la leçon. */
-  videos?: { title: Localized; url: string }[];
+  videos?: LessonVideoInput[];
+  /** Interactive graphs rendered with Mafs. */
+  graphs?: LessonGraph[];
+  /** Mermaid schematic diagram (schéma bilan). */
+  diagram?: LessonDiagram;
+  /** Free PhET HTML5 simulation, with a localized URL. */
+  simulationUrl?: Localized;
 };
 
 export type VaultCard = {

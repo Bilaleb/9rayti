@@ -47,6 +47,10 @@ import {
 } from "@/lib/linking";
 import ReviewRecommendation from "./ReviewRecommendation";
 import ReferenceDrawer from "./ReferenceDrawer";
+import LessonVideos from "./LessonVideos";
+import LessonGraphs from "./FunctionGraph";
+import LessonDiagram from "./LessonDiagram";
+import SimulationLab from "./SimulationLab";
 import { cn } from "@/lib/utils";
 
 // A lesson counts as validated from 60 % of its quiz (3/5 for the usual quiz).
@@ -433,27 +437,16 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
       )}
 
       {lesson.videos && lesson.videos.length > 0 && (
-        <section className="card p-4">
-          <h2 className="mb-2 text-sm font-extrabold text-navy dark:text-slate-100">🎬 {t("lessons.videos")}</h2>
-          <ul className="space-y-1.5">
-            {lesson.videos.map((v, i) => (
-              <li key={i}>
-                <a
-                  href={v.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-navy dark:text-slate-100 hover:border-orange"
-                >
-                  <span className="text-orange">▶</span>
-                  <span className="min-w-0 flex-1 truncate">
-                    {pickFor(lesson.subject, v.title, state.lang)}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <LessonVideos videos={lesson.videos} />
       )}
+
+      {lesson.graphs && lesson.graphs.length > 0 && (
+        <LessonGraphs graphs={lesson.graphs} />
+      )}
+
+      {lesson.diagram && <LessonDiagram diagram={lesson.diagram} />}
+
+      <SimulationLab simulationUrl={lesson.simulationUrl} />
 
       <section className="card p-3">
         <button

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "katex/dist/katex.min.css";
+import "mafs/core.css";
 import { AppProvider } from "@/lib/store";
 import AppShell from "@/components/AppShell";
 
