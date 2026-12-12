@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BarChart3, BookMarked, Bookmark, Check, Flame, GraduationCap, Hourglass, Layers, Menu, Moon, Search, Sparkles, Sun, Trash2, UserRound, X } from "lucide-react";
+import { BarChart3, BookMarked, Bookmark, BookOpen, Check, Flame, GraduationCap, Home, Hourglass, Layers, LayoutGrid, Menu, MessageCircle, Moon, Search, Sparkles, Sun, Timer, Trash2, UserRound, X } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { LANGS } from "@/lib/i18n";
 import { bacDate, daysUntil } from "@/lib/utils";
@@ -47,10 +47,17 @@ export default function Header() {
   const label = state.profile?.name?.trim()
     ? state.profile.name.trim().split(" ")[0]
     : null;
+  const navItems = [
+    { href: "/", label: t("nav.home"), icon: Home },
+    { href: "/chat", label: t("nav.chat"), icon: MessageCircle },
+    { href: "/lessons", label: t("nav.lessons"), icon: BookOpen },
+    { href: "/exam", label: t("nav.exam"), icon: Timer },
+    { href: "/more", label: t("nav.more"), icon: LayoutGrid },
+  ];
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/70 dark:border-slate-700/70 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md">
-      <div className="mx-auto w-full max-w-2xl px-4 pb-2.5 pt-3">
+      <div className="mx-auto w-full max-w-2xl px-4 pb-2.5 pt-3 lg:max-w-5xl lg:px-6">
         <div className="flex items-center justify-between gap-2">
           <Link href="/" className="flex items-center gap-2">
             <span className="grid h-9 w-9 place-items-center overflow-hidden rounded-xl shadow-[0_4px_12px_rgba(249,115,22,0.35)]">
@@ -154,6 +161,26 @@ export default function Header() {
         </div>
 
         {!isLogin && (
+        <>
+        <nav className="mt-2 hidden items-center gap-1 lg:flex">
+          {navItems.map(({ href, label: itemLabel, icon: Icon }) => {
+            const active =
+              href === "/" ? pathname === "/" : pathname.startsWith(href);
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                  active
+                    ? "bg-orange-soft text-orange-dark dark:bg-orange-950/40"
+                    : "text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                }`}
+              >
+                <Icon className="h-4 w-4" /> {itemLabel}
+              </Link>
+            );
+          })}
+        </nav>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <p className="text-[13px] font-semibold italic text-orange-dark">
             {t("app.tagline")}
@@ -170,6 +197,7 @@ export default function Header() {
             </div>
           )}
         </div>
+        </>
         )}
       </div>
     </header>

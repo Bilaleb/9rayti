@@ -132,7 +132,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="space-y-2">
+        <div className="grid gap-2 md:grid-cols-2">
           {subjects.map((s) => {
             const list = map[s.id];
             const done = list.filter((l) => state.completed.includes(l.slug)).length;

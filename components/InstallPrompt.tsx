@@ -21,7 +21,7 @@ export default function InstallPrompt() {
   if (!visible || !deferred) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-20 z-40 mx-auto w-full max-w-2xl px-4">
+    <div className="fixed inset-x-0 bottom-20 z-40 mx-auto w-full max-w-2xl px-4 lg:bottom-6 lg:max-w-md">
       <div className="flex items-center gap-3 rounded-2xl bg-navy px-4 py-3 text-white shadow-card">
         <Download className="h-5 w-5 text-orange" />
         <div className="flex-1">
