@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, BookMarked, BookOpen, Sparkles, Trash2 } from "lucide-react";
+import { ArrowLeft, BookMarked, BookOpen, CopyPlus, Sparkles, Trash2 } from "lucide-react";
 import { getMistakes, clearMistakes, type Mistake } from "@/lib/mistakes";
+import { addCustomFlashcards } from "@/lib/customFlashcards";
 import { useApp } from "@/lib/store";
 import {
   chatHref,
@@ -18,6 +19,7 @@ import MathText from "@/components/MathText";
 export default function MistakesPage() {
   const { state, t } = useApp();
   const [items, setItems] = useState<Mistake[]>([]);
+  const [converted, setConverted] = useState(0);
   useEffect(() => { setItems(getMistakes()); }, []);
 
   return (
@@ -27,10 +29,10 @@ export default function MistakesPage() {
           <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> Retour
         </Link>
         {items.length > 0 && (
-          <button
-            onClick={() => { clearMistakes(); setItems([]); }}
-            className="text-xs font-bold text-rose-500 dark:text-rose-400"
-          >
+                          <button
+                  onClick={() => { clearMistakes(); setItems([]); setConverted(0); }}
+                  className="text-xs font-bold text-rose-500 dark:text-rose-400"
+                >
             <Trash2 className="inline h-3.5 w-3.5" /> Tout effacer
           </button>
         )}
@@ -39,6 +41,38 @@ export default function MistakesPage() {
         <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">Carnet d'erreurs</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">{items.length} question(s) à revoir</p>
       </header>
+
+      {items.length > 0 && (
+        <div className="card flex flex-wrap items-center gap-2 p-3">
+          <button
+            onClick={() => {
+              const added = addCustomFlashcards(
+                items.map((m) => ({
+                  id: `mistake-${m.examId}-${m.questionIndex}`,
+                  subject: m.subject as SubjectId,
+                  q: m.prompt,
+                  answer: m.solution,
+                  explain: `${m.subject} · ${m.date}`,
+                  source: "mistake",
+                  createdAt: new Date().toISOString(),
+                }))
+              );
+              setConverted(added);
+            }}
+            className="btn-navy flex-1 text-xs"
+          >
+            <CopyPlus className="h-4 w-4" /> {t("mistakes.convert")}
+          </button>
+          {converted > 0 && (
+            <Link
+              href="/flashcards?custom=1"
+              className="btn-ghost text-xs"
+            >
+              {t("mistakes.viewCards")} ({converted})
+            </Link>
+          )}
+        </div>
+      )}
 
       {items.length === 0 && (
         <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">

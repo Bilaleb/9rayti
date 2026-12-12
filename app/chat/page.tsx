@@ -2,15 +2,30 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Mic, RotateCcw, Send, Sparkles, Square } from "lucide-react";
+import {
+  BookmarkPlus,
+  Camera,
+  CirclePlus,
+  ImagePlus,
+  Loader2,
+  Mic,
+  RotateCcw,
+  Send,
+  Sparkles,
+  Square,
+  X,
+} from "lucide-react";
 import { useApp } from "@/lib/store";
 import { SUBJECTS, pickFor, findLesson } from "@/lib/content";
 import { weakSubjects } from "@/lib/weakTopics";
 import type { SubjectId } from "@/lib/types";
 import MathText from "@/components/MathText";
-import { cn } from "@/lib/utils";
+import { compressImage, cn } from "@/lib/utils";
+import { getNote, setNote } from "@/lib/bookmarks";
+import { addMistakes } from "@/lib/mistakes";
+import { addAiNote } from "@/lib/aiNotes";
 
-type Msg = { role: "user" | "assistant"; content: string };
+type Msg = { role: "user" | "assistant"; content: string; image?: string };
 
 function ChatContent() {
   const { state, t, isOnline } = useApp();
@@ -20,11 +35,18 @@ function ChatContent() {
   const [contextText, setContextText] = useState<string | null>(null);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
+  const [lessonSlug, setLessonSlug] = useState<string | null>(null);
+  const [image, setImage] = useState<string | null>(null);
+  const [compressing, setCompressing] = useState(false);
+  const [saved, setSaved] = useState<Record<number, "notes" | "mistakes">>({});
+  const cameraRef = useRef<HTMLInputElement>(null);
+  const galleryRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const s = searchParams.get("subject");
     if (s && SUBJECTS.some((x) => x.id === s)) setSubject(s as SubjectId);
     const lslug = searchParams.get("lesson");
+    setLessonSlug(lslug);
     const titleParam = searchParams.get("title");
     if (titleParam) {
       setLessonTitle(titleParam);
@@ -55,15 +77,30 @@ function ChatContent() {
     return () => recognitionRef.current?.stop();
   }, []);
 
+  async function handleFile(file: File | undefined) {
+    if (!file) return;
+    setError(null);
+    setCompressing(true);
+    try {
+      const { dataUrl } = await compressImage(file);
+      setImage(dataUrl);
+    } catch {
+      setError(t("chat.photoError"));
+    } finally {
+      setCompressing(false);
+    }
+  }
+
   async function send(text: string) {
     const clean = text.trim();
-    if (!clean || busy) return;
+    if ((!clean && !image) || busy) return;
     if (!isOnline) {
       setError(t("chat.offline"));
       return;
     }
 
-    const userMsg: Msg = { role: "user", content: clean };
+    const content = clean || t("chat.photoPrompt");
+    const userMsg: Msg = { role: "user", content, image: image ?? undefined };
     const next = [...messages, userMsg];
     setMessages(next);
     setInput("");
@@ -75,13 +112,14 @@ function ChatContent() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: next,
+          messages: next.map(({ role, content: c }) => ({ role, content: c })),
           lang: state.lang,
           subject,
           profile: state.profile,
           lessonTitle,
           context: contextText,
           weakTopics: weakSubjects(state, state.profile),
+          image: image ?? undefined,
         }),
       });
       const data = await res.json();
@@ -90,11 +128,40 @@ function ChatContent() {
         return;
       }
       setMessages([...next, { role: "assistant", content: data.text as string }]);
+      setImage(null);
     } catch {
       setError(t("chat.error"));
     } finally {
       setBusy(false);
     }
+  }
+
+  function saveToNotes(index: number, text: string) {
+    if (lessonSlug) {
+      const previous = getNote(lessonSlug);
+      setNote(lessonSlug, `${previous}\n\n${text}`.trim());
+    } else {
+      addAiNote({
+        text,
+        subject: subject ?? undefined,
+        question: messages[index - 1]?.content,
+      });
+    }
+    setSaved((current) => ({ ...current, [index]: "notes" }));
+  }
+
+  function saveToMistakes(index: number, text: string) {
+    addMistakes([
+      {
+        examId: `ai-${Date.now()}`,
+        subject: subject ?? "general",
+        questionIndex: 0,
+        prompt: messages[index - 1]?.content ?? t("chat.photoPrompt"),
+        solution: text,
+        date: new Date().toISOString().slice(0, 10),
+      },
+    ]);
+    setSaved((current) => ({ ...current, [index]: "mistakes" }));
   }
 
   function startVoice() {
@@ -149,6 +216,22 @@ function ChatContent() {
           </button>
         )}
       </div>
+
+      <input
+        ref={cameraRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        className="hidden"
+        onChange={(e) => handleFile(e.target.files?.[0])}
+      />
+      <input
+        ref={galleryRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={(e) => handleFile(e.target.files?.[0])}
+      />
 
       {contextText && (
         <div className="mb-2 flex items-start gap-1.5 rounded-xl border border-orange/25 bg-orange-soft px-3 py-2 text-[11px] leading-snug text-orange-dark dark:bg-orange-950/40">
@@ -223,6 +306,14 @@ function ChatContent() {
           m.role === "user" ? (
             <div key={i} className="flex justify-end">
               <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-navy px-3.5 py-2.5 text-[13px] leading-relaxed text-white">
+                {m.image && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={m.image}
+                    alt={t("chat.photoAlt")}
+                    className="mb-2 max-h-44 w-full rounded-xl object-contain"
+                  />
+                )}
                 {m.content}
               </div>
             </div>
@@ -233,6 +324,22 @@ function ChatContent() {
               </span>
               <div className="min-w-0 max-w-[88%] rounded-2xl rounded-tl-sm bg-slate-50 dark:bg-slate-900 px-3.5 py-2.5">
                 <MathText className="text-[13.5px]">{m.content}</MathText>
+                <div className="mt-2 flex flex-wrap gap-1.5 border-t border-slate-200 pt-2 dark:border-slate-700">
+                  <button
+                    onClick={() => saveToNotes(i, m.content)}
+                    className="flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-navy shadow-sm dark:bg-slate-800 dark:text-slate-200"
+                  >
+                    <BookmarkPlus className="h-3 w-3 text-orange" />
+                    {saved[i] === "notes" ? t("chat.saved") : t("chat.saveNotes")}
+                  </button>
+                  <button
+                    onClick={() => saveToMistakes(i, m.content)}
+                    className="flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-navy shadow-sm dark:bg-slate-800 dark:text-slate-200"
+                  >
+                    <CirclePlus className="h-3 w-3 text-orange" />
+                    {saved[i] === "mistakes" ? t("chat.saved") : t("chat.saveMistakes")}
+                  </button>
+                </div>
               </div>
             </div>
           )
@@ -257,6 +364,53 @@ function ChatContent() {
       )}
 
       <div className="mt-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 shadow-card">
+        {image && (
+          <div className="mb-2 flex items-center gap-2 rounded-xl border border-orange/25 bg-orange-soft p-2 dark:bg-orange-950/30">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={image}
+              alt={t("chat.photoAlt")}
+              className="h-14 w-14 rounded-lg object-cover"
+            />
+            <p className="min-w-0 flex-1 text-[10.5px] font-semibold text-orange-dark">
+              {t("chat.photoReady")}
+            </p>
+            <button
+              onClick={() => setImage(null)}
+              aria-label={t("chat.removePhoto")}
+              className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-slate-500 dark:bg-slate-800 dark:text-slate-300"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
+        <div className="flex items-center gap-1 px-1 pb-1.5">
+          <button
+            type="button"
+            onClick={() => cameraRef.current?.click()}
+            disabled={compressing}
+            aria-label={t("chat.camera")}
+            className="grid h-8 w-8 place-items-center rounded-lg bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+          >
+            {compressing ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Camera className="h-4 w-4" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => galleryRef.current?.click()}
+            disabled={compressing}
+            aria-label={t("chat.upload")}
+            className="grid h-8 w-8 place-items-center rounded-lg bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+          >
+            <ImagePlus className="h-4 w-4" />
+          </button>
+          <span className="text-[10px] text-slate-400 dark:text-slate-500">
+            {t("chat.photoHint")}
+          </span>
+        </div>
         <div className="flex items-end gap-1.5">
           <textarea
             value={input}
@@ -291,7 +445,7 @@ function ChatContent() {
           <button
             type="button"
             onClick={() => send(input)}
-            disabled={busy || !input.trim()}
+            disabled={busy || (!input.trim() && !image)}
             aria-label={t("chat.send")}
             className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange text-white disabled:opacity-40"
           >

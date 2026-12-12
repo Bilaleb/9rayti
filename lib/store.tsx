@@ -51,6 +51,7 @@ type Store = {
   setLevel: (level: Level) => void;
   setTrack: (track: Track) => void;
   completeLesson: (slug: string) => void;
+  markStudyDone: () => void;
   saveQuiz: (slug: string, score: number, total: number) => void;
   saveExam: (id: string, score: number) => void;
   reset: () => void;
@@ -260,6 +261,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
+  const markStudyDone = useCallback(() => {
+    const today = todayKey();
+    setState((s) =>
+      s.lastLessonDate === today ? s : { ...s, lastLessonDate: today }
+    );
+  }, []);
+
   const saveQuiz = useCallback((slug: string, score: number, total: number) => {
     setState((s) => {
       const prev = s.quiz[slug];
@@ -297,6 +305,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setLevel,
       setTrack,
       completeLesson,
+      markStudyDone,
       saveQuiz,
       saveExam,
       reset,
@@ -311,6 +320,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setLevel,
       setTrack,
       completeLesson,
+      markStudyDone,
       saveQuiz,
       saveExam,
       reset,

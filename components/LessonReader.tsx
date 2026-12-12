@@ -46,6 +46,7 @@ import {
   vaultHref,
 } from "@/lib/linking";
 import ReviewRecommendation from "./ReviewRecommendation";
+import ReferenceDrawer from "./ReferenceDrawer";
 import { cn } from "@/lib/utils";
 
 // A lesson counts as validated from 60 % of its quiz (3/5 for the usual quiz).
@@ -479,6 +480,8 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
       <p className="pb-1 text-center text-[10.5px] text-slate-400 dark:text-slate-500">
         {SUBJECTS.length} {t("lessons.subjects")} · {t("lessons.offline")}
       </p>
+
+      <ReferenceDrawer />
     </div>
   );
 }

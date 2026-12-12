@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { generate, isConfigured, type ChatMessage } from "@/lib/ai";
 import { tutorSystemPrompt } from "@/lib/prompts";
 import { isArabicSubject, isEnglishSubject } from "@/lib/content/subjects";
+import { dataUrlParts } from "@/lib/utils";
 import type { SubjectId } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -27,6 +28,7 @@ export async function POST(request: Request) {
     lessonTitle?: string;
     context?: string;
     weakTopics?: string[];
+    image?: string;
   };
 
   try {
@@ -99,9 +101,21 @@ export async function POST(request: Request) {
           .slice(0, 2000)}\nRéponds en te basant sur ce contenu précis.`
       : "";
 
+  const image =
+    typeof body.image === "string" &&
+    body.image.startsWith("data:image/") &&
+    body.image.length < 8_000_000
+      ? dataUrlParts(body.image)
+      : undefined;
+
+  const photoLine = image
+    ? "L'élève a joint la photo d'un exercice manuscrit ou imprimé. Lis d'abord l'énoncé visible sur la photo, reformule-le, puis résous-le étape par étape dans le style du Bac marocain. Termine par la réponse finale encadrée."
+    : "";
+
   const result = await generate({
-    system: `${tutorSystemPrompt(body.profile)}\n${subjectLine}\n${lessonLine}\n${contextLine}\n${weakLine}\n\n${languageHint}`,
+    system: `${tutorSystemPrompt(body.profile)}\n${subjectLine}\n${lessonLine}\n${contextLine}\n${weakLine}\n${photoLine}\n\n${languageHint}`,
     messages,
+    image,
   });
 
   if (!result.ok) {

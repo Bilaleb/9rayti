@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpenCheck,
+  Calculator,
   Camera,
   ChevronRight,
   MessageCircle,
@@ -18,6 +19,8 @@ import {
   pickFor,
 } from "@/lib/content";
 import ProgressBar from "@/components/ProgressBar";
+import ExamCountdown from "@/components/ExamCountdown";
+import RevisionPlanner from "@/components/RevisionPlanner";
 import { localDayKey } from "@/lib/utils";
 import { recommendedReview } from "@/lib/weakTopics";
 import ReviewRecommendation from "@/components/ReviewRecommendation";
@@ -70,6 +73,8 @@ export default function HomePage() {
         </Link>
       </section>
 
+      <ExamCountdown />
+
       {/* Quick actions */}
       <section className="grid grid-cols-2 gap-3">
         <Link
@@ -97,6 +102,20 @@ export default function HomePage() {
             {t("home.correctDesc")}
           </p>
         </Link>
+
+        <Link
+          href="/simulator"
+          className="col-span-2 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card dark:border-slate-700 dark:bg-slate-800"
+        >
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange text-white">
+            <Calculator className="h-5 w-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-extrabold text-navy dark:text-slate-100">{t("home.simulator")}</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">{t("home.simulatorDesc")}</p>
+          </div>
+          <ArrowRight className="h-4 w-4 shrink-0 text-orange rtl:rotate-180" />
+        </Link>
       </section>
 
       {/* Daily goal */}
@@ -119,6 +138,8 @@ export default function HomePage() {
           ✓
         </span>
       </section>
+
+      <RevisionPlanner />
 
       {/* Subjects */}
       <section>

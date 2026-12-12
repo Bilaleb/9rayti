@@ -7,11 +7,13 @@ import { useApp } from "@/lib/store";
 import { ALL_LESSONS } from "@/lib/content";
 import { pickFor } from "@/lib/content/subjects";
 import { getBookmarks, toggleBookmark, getNote, setNote } from "@/lib/bookmarks";
+import { getAiNotes, clearAiNotes, type AiNote } from "@/lib/aiNotes";
 
 export default function BookmarksPage() {
   const { state } = useApp();
   const [slugs, setSlugs] = useState<string[]>([]);
   const [notes, setNotes] = useState<Record<string, string>>({});
+  const [aiNotes, setAiNotes] = useState<AiNote[]>([]);
 
   useEffect(() => {
     const refresh = () => {
@@ -20,6 +22,7 @@ export default function BookmarksPage() {
       const n: Record<string, string> = {};
       s.forEach((slug) => { n[slug] = getNote(slug); });
       setNotes(n);
+      setAiNotes(getAiNotes());
     };
     refresh();
     const onStorage = () => refresh();
@@ -68,6 +71,33 @@ export default function BookmarksPage() {
           </div>
         ))}
       </div>
+
+      {aiNotes.length > 0 && (
+        <section className="space-y-2">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-extrabold text-navy dark:text-slate-100">
+              Notes 9ray AI
+            </h2>
+            <button
+              onClick={() => { clearAiNotes(); setAiNotes([]); }}
+              className="text-[11px] font-bold text-rose-500 dark:text-rose-400"
+            >
+              Tout effacer
+            </button>
+          </div>
+          {aiNotes.map((note) => (
+            <article key={note.id} className="card p-3">
+              <p className="mb-1 text-[10px] font-semibold text-slate-400 dark:text-slate-500">
+                {new Date(note.createdAt).toLocaleDateString("fr-FR")}
+                {note.subject ? ` · ${note.subject}` : ""}
+              </p>
+              <p className="whitespace-pre-wrap text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                {note.text}
+              </p>
+            </article>
+          ))}
+        </section>
+      )}
     </div>
   );
 }

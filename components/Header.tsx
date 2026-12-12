@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BarChart3, BookMarked, Bookmark, BookOpen, Check, Flame, GraduationCap, Home, Hourglass, Layers, LayoutGrid, Menu, MessageCircle, Moon, Search, Sparkles, Sun, Timer, Trash2, UserRound, X } from "lucide-react";
+import { BarChart3, BookMarked, Bookmark, BookOpen, Calculator, Check, Flame, GraduationCap, Home, Hourglass, Layers, LayoutGrid, Menu, MessageCircle, Moon, Search, Sparkles, Sun, Timer, Trash2, UserRound, X } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { LANGS } from "@/lib/i18n";
-import { bacDate, daysUntil } from "@/lib/utils";
+import { daysUntil, nationalBacDate, regionalBacDate } from "@/lib/utils";
 import type { Lang } from "@/lib/types";
 
 export default function Header() {
@@ -39,8 +39,10 @@ export default function Header() {
   };
 
   useEffect(() => {
-    setDays(daysUntil(bacDate()));
-  }, []);
+    setDays(
+      daysUntil(state.profile?.level === "1bac" ? regionalBacDate() : nationalBacDate())
+    );
+  }, [state.profile?.level]);
 
   const countdownKey =
     state.profile?.level === "1bac" ? "countdown.regional" : "countdown.label";
@@ -132,6 +134,7 @@ export default function Header() {
                     { href: "/mistakes", icon: Trash2, label: t("menu.mistakes") },
                     { href: "/essay", icon: Sparkles, label: t("menu.essay") },
                     { href: "/stats", icon: BarChart3, label: t("menu.stats") },
+                    { href: "/simulator", icon: Calculator, label: t("menu.simulator") },
                   ].map((it) => {
                     const Icon = it.icon;
                     return (

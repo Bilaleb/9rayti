@@ -2,12 +2,26 @@ export function cn(...classes: (string | false | null | undefined)[]): string {
   return classes.filter(Boolean).join(" ");
 }
 
-/** Next national exam session: early June. */
-export function bacDate(): Date {
+function nextAnnualDate(month: number, day: number): Date {
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const exam = new Date(now.getFullYear(), 5, 10);
-  return exam < today ? new Date(now.getFullYear() + 1, 5, 10) : exam;
+  const exam = new Date(now.getFullYear(), month, day);
+  return exam < today ? new Date(now.getFullYear() + 1, month, day) : exam;
+}
+
+/** Next regional exam session: late May. */
+export function regionalBacDate(): Date {
+  return nextAnnualDate(4, 28);
+}
+
+/** Next national exam session: early June. */
+export function nationalBacDate(): Date {
+  return nextAnnualDate(5, 10);
+}
+
+/** Backward-compatible alias for the national exam date. */
+export function bacDate(): Date {
+  return nationalBacDate();
 }
 
 export function daysUntil(date: Date): number {

@@ -33,6 +33,7 @@ import {
 import type { MockExam } from "@/lib/types";
 import MathText from "./MathText";
 import ShareButton from "./ShareButton";
+import ReferenceDrawer from "./ReferenceDrawer";
 import { addMistakes } from "@/lib/mistakes";
 import { enqueueSrs } from "@/lib/srs";
 import { cn } from "@/lib/utils";
@@ -473,6 +474,8 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
       <button onClick={finish} className="btn-primary w-full">
         {t("exam.finish")}
       </button>
+
+      <ReferenceDrawer />
     </div>
   );
 }
