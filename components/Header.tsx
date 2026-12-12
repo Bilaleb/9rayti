@@ -13,7 +13,10 @@ export default function Header() {
   const { state, t, setLang, ready } = useApp();
   const pathname = usePathname();
   const isLogin = pathname === "/login";
-  const [days, setDays] = useState<number | null>(null);
+  const [days, setDays] = useState<{
+    regional: number;
+    national: number;
+  } | null>(null);
   const [dark, setDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -38,14 +41,24 @@ export default function Header() {
     }
   };
 
+  const isLibre = !!state.profile?.bacLibre;
   useEffect(() => {
-    setDays(
-      daysUntil(state.profile?.level === "1bac" ? regionalBacDate() : nationalBacDate())
-    );
-  }, [state.profile?.level]);
+    setDays({
+      regional: daysUntil(regionalBacDate()),
+      national: daysUntil(nationalBacDate()),
+    });
+  }, [state.profile?.level, isLibre]);
 
   const countdownKey =
     state.profile?.level === "1bac" ? "countdown.regional" : "countdown.label";
+  const count =
+    days === null
+      ? null
+      : state.profile?.level === "1bac"
+        ? days.regional
+        : days.national;
+  const unit = (n: number | null) =>
+    n === 1 ? t("countdown.day") : t("countdown.days");
   const label = state.profile?.name?.trim()
     ? state.profile.name.trim().split(" ")[0]
     : null;
@@ -189,14 +202,27 @@ export default function Header() {
             {t("app.tagline")}
           </p>
           {ready && (
-            <div className="flex items-center gap-1 rounded-full bg-navy px-2.5 py-1 text-[11px] font-semibold text-white">
+            <div className="flex flex-wrap items-center gap-1 rounded-full bg-navy px-2.5 py-1 text-[11px] font-semibold text-white">
               <Hourglass className="h-3 w-3 text-orange" />
               <span>{label ? `${label} · ` : ""}</span>
-              <span>
-                {t(countdownKey)}{" "}
-                {days === null ? "—" : days}{" "}
-                {days === 1 ? t("countdown.day") : t("countdown.days")}
-              </span>
+              {isLibre ? (
+                <span className="flex flex-wrap items-center gap-1">
+                  <span>
+                    {t("countdown.regional")}{" "}
+                    {days === null ? "—" : days.regional} {unit(days?.regional ?? null)}
+                  </span>
+                  <span aria-hidden>·</span>
+                  <span>
+                    {t("countdown.label")}{" "}
+                    {days === null ? "—" : days.national} {unit(days?.national ?? null)}
+                  </span>
+                </span>
+              ) : (
+                <span>
+                  {t(countdownKey)}{" "}
+                  {count === null ? "—" : count} {unit(count)}
+                </span>
+              )}
             </div>
           )}
         </div>

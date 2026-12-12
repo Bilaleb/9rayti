@@ -49,7 +49,7 @@ export default function MorePage() {
           </span>
           <div className="min-w-0">
             <p className="text-sm font-extrabold text-navy dark:text-slate-100">
-              {profile?.name?.trim() || "Élève 9rayti"}
+              {profile?.name?.trim() || t("profile.defaultName")}
             </p>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
               {LEVEL_CHOICES.find((l) => l.id === levelChoice)?.label[state.lang]} ·{" "}
