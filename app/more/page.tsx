@@ -14,14 +14,13 @@ import {
 } from "lucide-react";
 import { getSupabase } from "@/lib/supabase";
 import { useApp } from "@/lib/store";
-import { LANGS, LEVELS, TRACKS } from "@/lib/i18n";
+import { LANGS, LEVEL_CHOICES, TRACKS } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import ShareButton from "@/components/ShareButton";
-import type { Lang, Level, Track } from "@/lib/types";
+import type { Lang, LevelChoice, Track } from "@/lib/types";
 
 export default function MorePage() {
-  const { state, t, ready, setLang, setLevel, setTrack, saveProfile, reset } =
-    useApp();
+  const { state, t, ready, setLang, setTrack, saveProfile, reset } = useApp();
   const router = useRouter();
   const [name, setName] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
@@ -34,6 +33,9 @@ export default function MorePage() {
   if (!ready) return null;
 
   const profile = state.profile;
+  const levelChoice: LevelChoice = profile?.bacLibre
+    ? "baclibre"
+    : profile?.level ?? "2bac";
 
   return (
     <div className="fade-up space-y-4">
@@ -50,7 +52,7 @@ export default function MorePage() {
               {profile?.name?.trim() || "Élève 9rayti"}
             </p>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              {LEVELS.find((l) => l.id === profile?.level)?.label[state.lang]} ·{" "}
+              {LEVEL_CHOICES.find((l) => l.id === levelChoice)?.label[state.lang]} ·{" "}
               {TRACKS.find((tr) => tr.id === profile?.track)?.label[state.lang]}
             </p>
           </div>
@@ -90,14 +92,21 @@ export default function MorePage() {
           <GraduationCap className="h-3.5 w-3.5" /> {t("more.level")} /{" "}
           {t("more.track")}
         </p>
-        <div className="mb-2 grid grid-cols-2 gap-2">
-          {LEVELS.map((l) => (
+        <div className="mb-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {LEVEL_CHOICES.map((l) => (
             <button
               key={l.id}
-              onClick={() => setLevel(l.id as Level)}
+              onClick={() => {
+                if (!profile) return;
+                saveProfile({
+                  ...profile,
+                  level: l.id === "1bac" ? "1bac" : "2bac",
+                  bacLibre: l.id === "baclibre",
+                });
+              }}
               className={cn(
                 "rounded-xl border px-2.5 py-2 text-[11px] font-bold transition",
-                profile?.level === l.id
+                levelChoice === l.id
                   ? "border-orange bg-orange-soft dark:bg-orange-950/40 text-navy dark:text-slate-100"
                   : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
               )}

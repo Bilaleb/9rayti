@@ -1,5 +1,6 @@
 export type PromptProfile = {
   level?: "1bac" | "2bac";
+  bacLibre?: boolean;
   track?: string;
   subjects?: string[];
 };
@@ -13,8 +14,9 @@ const TRACK_NAMES: Record<string, string> = {
 };
 
 export function tutorSystemPrompt(profile?: PromptProfile): string {
-  const level =
-    profile?.level === "1bac"
+  const level = profile?.bacLibre
+    ? "Bac Libre (candidat libre) : examen régional + examen national, programme de 2ème année Bac et Histoire-Géographie de 1ère année"
+    : profile?.level === "1bac"
       ? "1ère année Baccalauréat (examens régionaux)"
       : "2ème année Baccalauréat (examen national)";
   const track = profile?.track ? TRACK_NAMES[profile.track] : "scientifique";
@@ -48,8 +50,11 @@ STYLE
 }
 
 export function correctorSystemPrompt(profile?: PromptProfile): string {
-  const level =
-    profile?.level === "1bac" ? "1ère Bac (régional)" : "2ème Bac (national)";
+  const level = profile?.bacLibre
+    ? "Bac Libre (candidat libre : régional + national)"
+    : profile?.level === "1bac"
+      ? "1ère Bac (régional)"
+      : "2ème Bac (national)";
   const track = profile?.track ? TRACK_NAMES[profile.track] : "scientifique";
 
   return `Tu es « 9ray AI », professeur marocain qui corrige la copie manuscrite d'un élève de ${level}, filière ${track}.

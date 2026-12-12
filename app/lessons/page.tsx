@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { CheckCircle2, ChevronRight, Clock } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { SUBJECTS, lessonsFor, pickFor } from "@/lib/content";
-import { TRACKS } from "@/lib/i18n";
+import { LEVEL_CHOICES, TRACKS } from "@/lib/i18n";
 import { coefficientForSubject, coefficientsForTrack, EXAM_SPLIT, moduleLabel } from "@/lib/content/curriculum";
 import { cn } from "@/lib/utils";
 
@@ -29,6 +29,8 @@ function LessonsContent() {
   const level = profile?.level ?? "2bac";
   const track = profile?.track ?? "pc";
   const examType = level === "1bac" ? "regional" : "national";
+  const isLibre = !!profile?.bacLibre;
+  const langKey = state.lang === "ar" ? "ar" : "fr";
   const selectedSubject = filter !== "all" ? (filter as any) : null;
   const coeff = selectedSubject
     ? coefficientForSubject(track, selectedSubject, level)
@@ -43,7 +45,11 @@ function LessonsContent() {
 
       <div className="card flex flex-wrap items-center gap-2 p-3 text-xs font-bold text-navy dark:text-slate-100">
         <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1">
-          {level === "1bac" ? t("lessons.regional") : t("lessons.national")}
+          {isLibre
+            ? LEVEL_CHOICES.find((l) => l.id === "baclibre")?.label[state.lang]
+            : level === "1bac"
+              ? t("lessons.regional")
+              : t("lessons.national")}
         </span>
         <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1">
           {TRACKS.find((tr) => tr.id === track)?.label[state.lang] ?? track}
@@ -54,9 +60,11 @@ function LessonsContent() {
           </span>
         )}
         <span className="text-[10.5px] font-normal text-slate-500 dark:text-slate-400">
-          {examType === "regional"
-            ? EXAM_SPLIT.regional[state.lang === "ar" ? "ar" : "fr"]
-            : EXAM_SPLIT.national[state.lang === "ar" ? "ar" : "fr"]}
+          {isLibre
+            ? `${EXAM_SPLIT.regional[langKey]} · ${EXAM_SPLIT.national[langKey]}`
+            : examType === "regional"
+              ? EXAM_SPLIT.regional[langKey]
+              : EXAM_SPLIT.national[langKey]}
         </span>
       </div>
 

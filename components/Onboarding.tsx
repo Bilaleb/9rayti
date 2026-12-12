@@ -3,13 +3,15 @@
 import { useState } from "react";
 import { Check } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { LANGS, LEVELS, TRACKS } from "@/lib/i18n";
-import type { Lang, Level, Track } from "@/lib/types";
+import { LANGS, LEVEL_CHOICES, TRACKS } from "@/lib/i18n";
+import type { Lang, LevelChoice, Track } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export default function Onboarding() {
   const { state, saveProfile, setLang, t } = useApp();
-  const [level, setLevel] = useState<Level>(state.profile?.level ?? "2bac");
+  const [level, setLevel] = useState<LevelChoice>(
+    state.profile?.bacLibre ? "baclibre" : state.profile?.level ?? "2bac"
+  );
   const [track, setTrack] = useState<Track>(state.profile?.track ?? "pc");
   const [name, setName] = useState(state.profile?.name ?? "");
 
@@ -61,7 +63,7 @@ export default function Onboarding() {
               {t("onboarding.level")}
             </p>
             <div className="space-y-2">
-              {LEVELS.map((l) => (
+              {LEVEL_CHOICES.map((l) => (
                 <button
                   key={l.id}
                   type="button"
@@ -115,7 +117,13 @@ export default function Onboarding() {
           <button
             type="button"
             onClick={() =>
-              saveProfile({ level, track, name: name.trim(), onboarded: true })
+              saveProfile({
+                level: level === "1bac" ? "1bac" : "2bac",
+                bacLibre: level === "baclibre",
+                track,
+                name: name.trim(),
+                onboarded: true,
+              })
             }
             className="btn-primary w-full"
           >

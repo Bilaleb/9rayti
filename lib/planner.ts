@@ -61,7 +61,12 @@ function coefficientBySubject(
 ): Record<string, number> {
   const tc = coefficientsForTrack(profile?.track ?? "pc");
   if (!tc) return {};
-  const rows = profile?.level === "1bac" ? tc.regional : tc.national;
+  // Bac Libre candidates sit both the regional and the national exam.
+  const rows = profile?.bacLibre
+    ? [...tc.regional, ...tc.national]
+    : profile?.level === "1bac"
+      ? tc.regional
+      : tc.national;
   const out: Record<string, number> = {};
   for (const row of rows) {
     out[row.subject] = (out[row.subject] ?? 0) + row.coeff;

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { ALL_LESSONS, SUBJECTS } from "@/lib/content";
+import { SUBJECTS, lessonsFor } from "@/lib/content";
 import type { Question, SubjectId } from "@/lib/types";
 import { recommendedReview } from "@/lib/weakTopics";
 import Quiz from "@/components/Quiz";
@@ -18,10 +18,8 @@ export default function CheckpointPage() {
 
   const questions: Question[] = useMemo(() => {
     const out: Question[] = [];
-    for (const l of ALL_LESSONS) {
+    for (const l of lessonsFor(state.profile)) {
       if (subject !== "all" && l.subject !== subject) continue;
-      if (!l.levels.includes(state.profile?.level ?? "2bac")) continue;
-      if (!l.tracks.includes(state.profile?.track ?? "pc")) continue;
       for (const c of l.chunks) out.push(c.checkpoint);
       out.push(...l.extra);
     }

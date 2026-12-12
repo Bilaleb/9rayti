@@ -1,4 +1,4 @@
-import type { Lang, Level, Localized, Track } from "./types";
+import type { Lang, Level, LevelChoice, Localized, Track } from "./types";
 
 export const LANGS: { id: Lang; label: string; short: string }[] = [
   { id: "fr", label: "Français", short: "FR" },
@@ -8,6 +8,18 @@ export const LANGS: { id: Lang; label: string; short: string }[] = [
 export const LEVELS: { id: Level; label: Localized }[] = [
   { id: "1bac", label: { fr: "1ère Bac · Régional", ar: "الأولى باك · جهوي", dar: "1ère Bac · Régional" } },
   { id: "2bac", label: { fr: "2ème Bac · National", ar: "الثانية باك · وطني", dar: "2ème Bac · National" } },
+];
+
+export const LEVEL_CHOICES: { id: LevelChoice; label: Localized }[] = [
+  ...LEVELS,
+  {
+    id: "baclibre",
+    label: {
+      fr: "Bac Libre · National + Régional",
+      ar: "باك حر · وطني + جهوي",
+      dar: "Bac Libre · National + Régional",
+    },
+  },
 ];
 
 export const TRACKS: { id: Track; label: Localized; emoji: string }[] = [

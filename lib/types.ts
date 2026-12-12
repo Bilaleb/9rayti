@@ -1,5 +1,6 @@
 export type Lang = "fr" | "ar";
 export type Level = "1bac" | "2bac";
+export type LevelChoice = Level | "baclibre";
 export type Track = "sm" | "pc" | "svt" | "eco" | "lettres";
 export type SubjectId =
   | "math"
