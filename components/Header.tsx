@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BarChart3, BookMarked, Bookmark, Check, Flame, GraduationCap, Hourglass, Layers, Menu, Moon, Search, Sparkles, Sun, Trash2, UserRound, X } from "lucide-react";
 import { useApp } from "@/lib/store";
@@ -11,7 +11,6 @@ import type { Lang } from "@/lib/types";
 
 export default function Header() {
   const { state, t, setLang, ready } = useApp();
-  const router = useRouter();
   const pathname = usePathname();
   const isLogin = pathname === "/login";
   const [days, setDays] = useState<number | null>(null);
@@ -53,21 +52,6 @@ export default function Header() {
     <header className="sticky top-0 z-30 border-b border-slate-200/70 dark:border-slate-700/70 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md">
       <div className="mx-auto w-full max-w-2xl px-4 pb-2.5 pt-3">
         <div className="flex items-center justify-between gap-2">
-          {isLogin && (
-            <button
-              onClick={() => {
-                if (typeof window !== "undefined" && window.history.length > 1) {
-                  router.back();
-                } else {
-                  router.push("/bac-libre");
-                }
-              }}
-              aria-label="Exit"
-              className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold text-navy dark:text-slate-100"
-            >
-              {"<--"}
-            </button>
-          )}
           <Link href="/" className="flex items-center gap-2">
             <span className="grid h-9 w-9 place-items-center overflow-hidden rounded-xl shadow-[0_4px_12px_rgba(249,115,22,0.35)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
