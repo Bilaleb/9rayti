@@ -35,13 +35,7 @@ export default function LoginPage() {
   return (
     <div className="fade-up mx-auto w-full max-w-md space-y-4 pt-8">
       <button
-        onClick={() => {
-          if (typeof window !== "undefined" && window.history.length > 1) {
-            router.back();
-          } else {
-            router.push("/bac-libre");
-          }
-        }}
+        onClick={() => router.push("/bac-libre")}
         aria-label={t("common.back")}
         className="inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-navy dark:text-slate-100"
       >

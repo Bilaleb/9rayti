@@ -7,11 +7,14 @@ import {
   ArrowRight,
   Bookmark,
   BookmarkCheck,
+  BookMarked,
   CheckCircle2,
   Clock,
   FileText,
+  Layers,
   Printer,
   RotateCcw,
+  Sparkles,
   XCircle,
 } from "lucide-react";
 import { isBookmarked, toggleBookmark, getNote, setNote } from "@/lib/bookmarks";
@@ -35,6 +38,14 @@ import MathText from "./MathText";
 import Quiz from "./Quiz";
 import ProgressBar from "./ProgressBar";
 import { moduleLabel } from "@/lib/content/curriculum";
+import {
+  chatHref,
+  flashcardsHref,
+  lessonQuizHref,
+  vaultCardsForLesson,
+  vaultHref,
+} from "@/lib/linking";
+import ReviewRecommendation from "./ReviewRecommendation";
 import { cn } from "@/lib/utils";
 
 // A lesson counts as validated from 60 % of its quiz (3/5 for the usual quiz).
@@ -81,6 +92,32 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
   const ficheText = lesson.fiche
     ? pickFor(lesson.subject, lesson.fiche, state.lang)
     : "";
+  const vaultCard = vaultCardsForLesson(lesson)[0] ?? null;
+  const lessonTitleText = pickFor(lesson.subject, lesson.title, state.lang);
+  const aiContext = `${lessonTitleText}. ${pickFor(
+    lesson.subject,
+    lesson.summary,
+    state.lang
+  )} ${ficheText}`.slice(0, 1200);
+  const reviewItems =
+    quizResult && !passed
+      ? [
+          {
+            subject: lesson.subject,
+            lessonSlug: lesson.slug,
+            lessonTitle: lessonTitleText,
+            vaultId: vaultCard?.id ?? null,
+            reason: "quiz" as const,
+            score: quizResult.score,
+            total: quizResult.total,
+          },
+        ]
+      : [];
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("quiz") === "1") setStep(lesson.chunks.length);
+  }, [lesson.slug, lesson.chunks.length]);
   const isArabicScience =
     useArabicChunk && (["math", "pc", "svt"] as string[]).includes(lesson.subject);
   const showFicheBody =
@@ -154,6 +191,33 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
           <Printer className="h-3.5 w-3.5" /> {t("lessons.printPdf")}
         </button>
       </div>
+
+      <div className="flex flex-wrap gap-2">
+        <Link
+          href={vaultCard ? vaultHref(vaultCard.id) : "/vault"}
+          className="btn-ghost flex-1 text-xs"
+        >
+          <BookMarked className="h-3.5 w-3.5 text-orange" /> {t("lessons.viewVault")}
+        </Link>
+        <Link
+          href={flashcardsHref(lesson.slug)}
+          className="btn-ghost flex-1 text-xs"
+        >
+          <Layers className="h-3.5 w-3.5 text-orange" /> {t("lessons.flashcards")}
+        </Link>
+        <Link
+          href={chatHref({
+            subject: lesson.subject,
+            lessonSlug: lesson.slug,
+            lessonTitle: lessonTitleText,
+            context: aiContext,
+          })}
+          className="btn-ghost flex-1 text-xs"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-orange" /> {t("lessons.askAi")}
+        </Link>
+      </div>
+
       <p className="text-[10.5px] text-slate-400 dark:text-slate-500">
         {t("lessons.sourceNote")}
       </p>
@@ -286,6 +350,9 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
           {!quizResult ? (
             <Quiz
               questions={lessonQuiz(lesson, contentLang)}
+              subject={lesson.subject}
+              lessonSlug={lesson.slug}
+              lessonTitle={lessonTitleText}
               onComplete={(score, total) => {
                 saveQuiz(lesson.slug, score, total);
                 if (score >= passMark(total)) completeLesson(lesson.slug);
@@ -293,6 +360,7 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
               }}
             />
           ) : (
+            <>
             <div className="card p-5 text-center">
               <p className="text-3xl">{passed ? "🎉" : "💪"}</p>
               <p className="mt-2 text-base font-extrabold text-navy dark:text-slate-100">
@@ -307,9 +375,29 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
                   {t("lessons.passMark")}
                 </p>
               )}
-              <div className="mt-3 flex gap-2">
-                <Link href="/vault" className="btn-ghost flex-1 text-xs">
-                  {t("home.vault")}
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Link
+                  href={vaultCard ? vaultHref(vaultCard.id) : "/vault"}
+                  className="btn-ghost flex-1 text-xs"
+                >
+                  <BookMarked className="h-3.5 w-3.5 text-orange" /> {t("lessons.viewVault")}
+                </Link>
+                <Link
+                  href={flashcardsHref(lesson.slug)}
+                  className="btn-ghost flex-1 text-xs"
+                >
+                  <Layers className="h-3.5 w-3.5 text-orange" /> {t("lessons.flashcards")}
+                </Link>
+                <Link
+                  href={chatHref({
+                    subject: lesson.subject,
+                    lessonSlug: lesson.slug,
+                    lessonTitle: lessonTitleText,
+                    context: aiContext,
+                  })}
+                  className="btn-ghost flex-1 text-xs"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-orange" /> {t("lessons.askAi")}
                 </Link>
               </div>
               <div className="mt-4 flex gap-2">
@@ -337,6 +425,8 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
                 )}
               </div>
             </div>
+            <ReviewRecommendation items={reviewItems} />
+            </>
           )}
         </>
       )}

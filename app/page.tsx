@@ -19,7 +19,8 @@ import {
 } from "@/lib/content";
 import ProgressBar from "@/components/ProgressBar";
 import { localDayKey } from "@/lib/utils";
-import { weakSubjects, recommendedReview } from "@/lib/weakTopics";
+import { recommendedReview } from "@/lib/weakTopics";
+import ReviewRecommendation from "@/components/ReviewRecommendation";
 
 export default function HomePage() {
   const { state, t, ready } = useApp();
@@ -28,7 +29,6 @@ export default function HomePage() {
   const map = lessonsBySubject(state.profile);
   const subjects = SUBJECTS.filter((s) => map[s.id].length > 0);
   const progress = progressFor(state.profile, state.completed);
-  const weak = weakSubjects(state, state.profile);
   const review = recommendedReview(state, state.profile);
   const name = state.profile?.name?.trim();
   const goalDone = state.lastLessonDate === localDayKey();
@@ -167,41 +167,7 @@ export default function HomePage() {
       </section>
 
       {/* Recommended to review */}
-      {review.length > 0 && (
-        <section className="rounded-2xl border border-rose-200 dark:border-rose-800 dark:border-rose-900/40 bg-rose-50 dark:bg-rose-950/40 dark:bg-rose-950/30 p-4">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-rose-700 dark:text-rose-300">
-            À renforcer
-          </p>
-          <div className="space-y-2">
-            {review.map((item) => {
-              const subj = SUBJECTS.find((s) => s.id === item.subject);
-              return (
-                <div key={item.subject} className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-bold text-navy dark:text-slate-100">
-                    {subj?.emoji} {subj ? pickFor(subj.id, subj.name, state.lang) : item.subject}
-                  </span>
-                  {item.lessonSlug && (
-                    <Link
-                      href={`/lessons/${item.lessonSlug}`}
-                      className="rounded-full bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-navy dark:text-slate-100 shadow-card"
-                    >
-                      Leçon
-                    </Link>
-                  )}
-                  {item.vaultId && (
-                    <Link
-                      href={`/vault`}
-                      className="rounded-full bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-navy dark:text-slate-100 shadow-card"
-                    >
-                      Fiche
-                    </Link>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
+      <ReviewRecommendation items={review} />
 
       {/* Vault */}
       <Link

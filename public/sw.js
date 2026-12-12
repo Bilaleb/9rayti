@@ -1,5 +1,5 @@
 /* 9rayti service worker — offline lessons, vault, flashcards and quizzes */
-const CACHE = "9rayti-v9";
+const CACHE = "9rayti-v10";
 const MANIFEST = "/sw-manifest";
 const NAV_TIMEOUT_MS = 4000;
 

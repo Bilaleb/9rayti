@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, RotateCcw, XCircle } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle2, RotateCcw, Sparkles, XCircle } from "lucide-react";
 import { useApp } from "@/lib/store";
-import type { Question } from "@/lib/types";
+import { chatHref } from "@/lib/linking";
+import type { Question, SubjectId } from "@/lib/types";
 import MathText from "./MathText";
 import { cn } from "@/lib/utils";
 
@@ -11,10 +13,16 @@ export default function Quiz({
   questions,
   onComplete,
   title,
+  subject,
+  lessonSlug,
+  lessonTitle,
 }: {
   questions: Question[];
   onComplete?: (score: number, total: number) => void;
   title?: string;
+  subject?: SubjectId;
+  lessonSlug?: string;
+  lessonTitle?: string;
 }) {
   const { t } = useApp();
   const [index, setIndex] = useState(0);
@@ -159,6 +167,20 @@ export default function Quiz({
           <div className="mt-1 opacity-90">
             <MathText className="text-inherit">{q.explain}</MathText>
           </div>
+          {!isCorrect && (
+            <Link
+              href={chatHref({
+                subject,
+                lessonSlug,
+                lessonTitle,
+                context: `${lessonTitle ? `${lessonTitle}. ` : ""}${q.q} ${q.explain}`.slice(0, 1200),
+                question: q.q,
+              })}
+              className="mt-2 inline-flex items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-2.5 py-1 text-[10.5px] font-bold text-orange-dark dark:bg-orange-950/40"
+            >
+              <Sparkles className="h-3 w-3" /> {t("ai.ask")}
+            </Link>
+          )}
         </div>
       )}
 

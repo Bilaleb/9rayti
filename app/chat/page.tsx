@@ -17,20 +17,27 @@ function ChatContent() {
   const searchParams = useSearchParams();
   const [subject, setSubject] = useState<SubjectId | null>(null);
   const [lessonTitle, setLessonTitle] = useState<string | null>(null);
+  const [contextText, setContextText] = useState<string | null>(null);
+  const [messages, setMessages] = useState<Msg[]>([]);
+  const [input, setInput] = useState("");
 
   useEffect(() => {
     const s = searchParams.get("subject");
     if (s && SUBJECTS.some((x) => x.id === s)) setSubject(s as SubjectId);
     const lslug = searchParams.get("lesson");
-    if (lslug) {
+    const titleParam = searchParams.get("title");
+    if (titleParam) {
+      setLessonTitle(titleParam);
+    } else if (lslug) {
       const l = findLesson(lslug);
       if (l) setLessonTitle(pickFor(l.subject, l.title, state.lang));
     } else {
       setLessonTitle(null);
     }
+    setContextText(searchParams.get("context"));
+    const question = searchParams.get("q");
+    if (question) setInput(question);
   }, [searchParams, state.lang]);
-  const [messages, setMessages] = useState<Msg[]>([]);
-  const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [listening, setListening] = useState(false);
@@ -73,6 +80,7 @@ function ChatContent() {
           subject,
           profile: state.profile,
           lessonTitle,
+          context: contextText,
           weakTopics: weakSubjects(state, state.profile),
         }),
       });
@@ -141,6 +149,15 @@ function ChatContent() {
           </button>
         )}
       </div>
+
+      {contextText && (
+        <div className="mb-2 flex items-start gap-1.5 rounded-xl border border-orange/25 bg-orange-soft px-3 py-2 text-[11px] leading-snug text-orange-dark dark:bg-orange-950/40">
+          <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <span className="min-w-0 flex-1">
+            <strong>{t("ai.context")} :</strong> {contextText}
+          </span>
+        </div>
+      )}
 
       <div className="no-scrollbar -mx-1 mb-2 flex gap-1.5 overflow-x-auto px-1 pb-1">
         <button

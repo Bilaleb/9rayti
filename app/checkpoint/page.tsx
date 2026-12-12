@@ -5,12 +5,16 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { ALL_LESSONS, SUBJECTS } from "@/lib/content";
-import type { Question } from "@/lib/types";
+import type { Question, SubjectId } from "@/lib/types";
+import { recommendedReview } from "@/lib/weakTopics";
 import Quiz from "@/components/Quiz";
+import ReviewRecommendation from "@/components/ReviewRecommendation";
 
 export default function CheckpointPage() {
   const { state, t } = useApp();
   const [subject, setSubject] = useState<string>("all");
+  const [done, setDone] = useState(false);
+  const review = recommendedReview(state, state.profile);
 
   const questions: Question[] = useMemo(() => {
     const out: Question[] = [];
@@ -60,7 +64,15 @@ export default function CheckpointPage() {
       {questions.length === 0 ? (
         <div className="card p-6 text-center text-sm text-slate-500">Aucune question.</div>
       ) : (
-        <Quiz questions={questions} title="Checkpoint" />
+        <>
+          <Quiz
+            questions={questions}
+            title="Checkpoint"
+            subject={subject === "all" ? undefined : (subject as SubjectId)}
+            onComplete={() => setDone(true)}
+          />
+          <ReviewRecommendation items={done ? review : []} />
+        </>
       )}
     </div>
   );

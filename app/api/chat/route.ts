@@ -25,6 +25,7 @@ export async function POST(request: Request) {
     subject?: string;
     profile?: { level?: "1bac" | "2bac"; track?: string };
     lessonTitle?: string;
+    context?: string;
     weakTopics?: string[];
   };
 
@@ -51,9 +52,20 @@ export async function POST(request: Request) {
 
   const subjectId =
     typeof body.subject === "string" &&
-    ["math", "pc", "svt", "philo", "fr", "ar", "en", "histgeo"].includes(
-      body.subject
-    )
+    [
+      "math",
+      "pc",
+      "svt",
+      "philo",
+      "fr",
+      "ar",
+      "en",
+      "histgeo",
+      "eco",
+      "gestion",
+      "islamique",
+      "si",
+    ].includes(body.subject)
       ? (body.subject as SubjectId)
       : undefined;
 
@@ -80,9 +92,15 @@ export async function POST(request: Request) {
     Array.isArray(body.weakTopics) && body.weakTopics.length
       ? `Points faibles de l'élève : ${body.weakTopics.join(", ")}. Insiste sur ces points si pertinent.`
       : "";
+  const contextLine =
+    typeof body.context === "string" && body.context.trim()
+      ? `Contenu exact que l'élève est en train d'étudier : ${body.context
+          .trim()
+          .slice(0, 2000)}\nRéponds en te basant sur ce contenu précis.`
+      : "";
 
   const result = await generate({
-    system: `${tutorSystemPrompt(body.profile)}\n${subjectLine}\n${lessonLine}\n${weakLine}\n\n${languageHint}`,
+    system: `${tutorSystemPrompt(body.profile)}\n${subjectLine}\n${lessonLine}\n${contextLine}\n${weakLine}\n\n${languageHint}`,
     messages,
   });
 

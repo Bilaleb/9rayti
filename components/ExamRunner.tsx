@@ -4,19 +4,32 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
+  BookMarked,
+  BookOpen,
   CheckCircle2,
   Clock,
   Eye,
   EyeOff,
   Flag,
+  Layers,
   Pause,
   Play,
   RotateCcw,
+  Sparkles,
   Timer,
   XCircle,
 } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { getSubject, pickFor } from "@/lib/content";
+import {
+  chatHref,
+  findLessonByText,
+  flashcardsHref,
+  lessonForSubject,
+  lessonQuizHref,
+  vaultCardsForLesson,
+  vaultHref,
+} from "@/lib/linking";
 import type { MockExam } from "@/lib/types";
 import MathText from "./MathText";
 import ShareButton from "./ShareButton";
@@ -35,6 +48,18 @@ const EXAM_STORAGE_KEY = (id: string) => `9rayti:exam:${id}:v1`;
 export default function ExamRunner({ exam }: { exam: MockExam }) {
   const { state, t, saveExam } = useApp();
   const subject = getSubject(exam.subject);
+  const examTitle = pickFor(exam.subject, exam.title, state.lang);
+  const examText = `${examTitle} ${exam.questions.map((q) => q.prompt).join(" ")}`;
+  const linkedLesson =
+    findLessonByText(exam.subject, examText, state.profile) ??
+    lessonForSubject(exam.subject, state.profile);
+  const linkedVault = linkedLesson
+    ? vaultCardsForLesson(linkedLesson)[0] ?? null
+    : null;
+  const examContext = `${examTitle}. ${exam.questions
+    .map((q) => q.prompt)
+    .join(" ")
+    .slice(0, 900)}`;
 
   const initial = (() => {
     try {
@@ -215,6 +240,49 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
           </div>
         </div>
 
+        <section className="card p-4">
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            {t("exam.continue")}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {linkedLesson && (
+              <Link
+                href={lessonQuizHref(linkedLesson.slug)}
+                className="rounded-full bg-navy px-2.5 py-1 text-[10.5px] font-bold text-white"
+              >
+                <BookOpen className="inline h-3 w-3" /> {t("exam.lesson")}
+              </Link>
+            )}
+            {linkedVault && (
+              <Link
+                href={vaultHref(linkedVault.id)}
+                className="rounded-full border border-slate-200 px-2.5 py-1 text-[10.5px] font-bold text-navy dark:border-slate-700 dark:text-slate-100"
+              >
+                <BookMarked className="inline h-3 w-3" /> {t("exam.vault")}
+              </Link>
+            )}
+            {linkedLesson && (
+              <Link
+                href={flashcardsHref(linkedLesson.slug)}
+                className="rounded-full border border-slate-200 px-2.5 py-1 text-[10.5px] font-bold text-navy dark:border-slate-700 dark:text-slate-100"
+              >
+                <Layers className="inline h-3 w-3" /> {t("exam.cards")}
+              </Link>
+            )}
+            <Link
+              href={chatHref({
+                subject: exam.subject,
+                lessonSlug: linkedLesson?.slug,
+                lessonTitle: examTitle,
+                context: examContext,
+              })}
+              className="rounded-full border border-orange/30 bg-orange-soft px-2.5 py-1 text-[10.5px] font-bold text-orange-dark dark:bg-orange-950/40"
+            >
+              <Sparkles className="inline h-3 w-3" /> {t("ai.ask")}
+            </Link>
+          </div>
+        </section>
+
         <div className="space-y-3">
           {exam.questions.map((q, i) => {
             const mark = marks[i];
@@ -242,6 +310,20 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
                   {mark === "correct" ? "✓" : mark === "wrong" ? "✗" : "—"}
                 </p>
                 <MathText>{q.solution}</MathText>
+                {mark !== "correct" && (
+                  <Link
+                    href={chatHref({
+                      subject: exam.subject,
+                      lessonSlug: linkedLesson?.slug,
+                      lessonTitle: examTitle,
+                      context: `${q.prompt} ${q.solution}`.slice(0, 1200),
+                      question: q.prompt,
+                    })}
+                    className="mt-2 inline-flex items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-2.5 py-1 text-[10.5px] font-bold text-orange-dark dark:bg-orange-950/40"
+                  >
+                    <Sparkles className="h-3 w-3" /> {t("ai.ask")}
+                  </Link>
+                )}
               </article>
             );
           })}
@@ -347,6 +429,18 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
               <div className="rounded-xl bg-slate-50 dark:bg-slate-900 p-3">
                 <MathText>{q.solution}</MathText>
               </div>
+              <Link
+                href={chatHref({
+                  subject: exam.subject,
+                  lessonSlug: linkedLesson?.slug,
+                  lessonTitle: examTitle,
+                  context: `${q.prompt} ${q.solution}`.slice(0, 1200),
+                  question: q.prompt,
+                })}
+                className="inline-flex items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-2.5 py-1 text-[10.5px] font-bold text-orange-dark dark:bg-orange-950/40"
+              >
+                <Sparkles className="h-3 w-3" /> {t("ai.ask")}
+              </Link>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   onClick={() => setMarks((m) => ({ ...m, [i]: "correct" }))}

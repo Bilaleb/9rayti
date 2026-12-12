@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { BookMarked } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { BookMarked, BookOpen, Download, Layers, Sparkles } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { VAULT, VAULT_TOPICS } from "@/lib/content/vault";
 import {
@@ -10,24 +11,95 @@ import {
   isEnglishSubject,
   pickFor,
 } from "@/lib/content/subjects";
+import {
+  chatHref,
+  flashcardsHref,
+  lessonForVault,
+  lessonQuizHref,
+} from "@/lib/linking";
+import {
+  isVaultOffline,
+  removeVaultOffline,
+  saveVaultOffline,
+} from "@/lib/offlineDb";
 import MathText from "@/components/MathText";
 import { cn } from "@/lib/utils";
 
 export default function VaultPage() {
   const { state, t } = useApp();
   const [topic, setTopic] = useState<string>("math");
-  const cards = VAULT.filter((c) => c.topic === topic).filter((c) => {
-    const profile = state.profile;
-    if (!profile) return true;
-    // Bac Libre: 2ème Bac subjects plus the 1ère Bac History-Geography.
-    if (profile.bacLibre) {
-      if (c.topic === "histgeo" && c.levels) return c.levels.includes("1bac");
-      return !c.levels || c.levels.includes("2bac");
+  const [highlight, setHighlight] = useState<string | null>(null);
+  const [saved, setSaved] = useState<Record<string, boolean>>({});
+
+  const cards = useMemo(
+    () =>
+      VAULT.filter((c) => c.topic === topic).filter((c) => {
+        const profile = state.profile;
+        if (!profile) return true;
+        // Bac Libre: 2ème Bac subjects plus the 1ère Bac History-Geography.
+        if (profile.bacLibre) {
+          if (c.topic === "histgeo" && c.levels) return c.levels.includes("1bac");
+          return !c.levels || c.levels.includes("2bac");
+        }
+        if (c.levels && !c.levels.includes(profile.level)) return false;
+        if (c.tracks && !c.tracks.includes(profile.track)) return false;
+        return true;
+      }),
+    [topic, state.profile]
+  );
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const cardId = params.get("card");
+    if (!cardId) return;
+    const card = VAULT.find((c) => c.id === cardId);
+    if (!card) return;
+    setTopic(card.topic);
+    setHighlight(card.id);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all(
+      cards.map((card) =>
+        isVaultOffline(card.id)
+          .then((value) => [card.id, value] as const)
+          .catch(() => [card.id, false] as const)
+      )
+    ).then((entries) => {
+      if (active) setSaved(Object.fromEntries(entries));
+    });
+    return () => {
+      active = false;
+    };
+  }, [cards]);
+
+  useEffect(() => {
+    if (!highlight) return;
+    const timer = setTimeout(() => {
+      document.getElementById(`vault-${highlight}`)?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [highlight, topic]);
+
+  async function toggleOffline(id: string) {
+    try {
+      if (saved[id]) {
+        await removeVaultOffline(id);
+        setSaved((current) => ({ ...current, [id]: false }));
+      } else {
+        const card = VAULT.find((c) => c.id === id);
+        if (!card) return;
+        await saveVaultOffline(card);
+        setSaved((current) => ({ ...current, [id]: true }));
+      }
+    } catch {
+      /* IndexedDB can be blocked; the on-screen card still works. */
     }
-    if (c.levels && !c.levels.includes(profile.level)) return false;
-    if (c.tracks && !c.tracks.includes(profile.track)) return false;
-    return true;
-  });
+  }
 
   return (
     <div className="fade-up space-y-4">
@@ -44,7 +116,10 @@ export default function VaultPage() {
           return (
             <button
               key={tr.id}
-              onClick={() => setTopic(tr.id)}
+              onClick={() => {
+                setTopic(tr.id);
+                setHighlight(null);
+              }}
               className={cn(
                 "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition",
                 topic === tr.id
@@ -58,7 +133,7 @@ export default function VaultPage() {
         })}
       </div>
 
-      <div className="space-y-3">
+      <div className="grid gap-3 md:grid-cols-2">
         {cards.map((card) => {
           const arabicOnly = isArabicSubject(card.topic);
           const englishOnly = isEnglishSubject(card.topic);
@@ -66,20 +141,45 @@ export default function VaultPage() {
             arabicOnly || englishOnly || state.lang === "fr"
               ? card.rules
               : card.rulesAr ?? card.rules;
+          const lesson = lessonForVault(card, state.profile);
+          const title = pickFor(card.topic, card.title, state.lang);
+          const context = `${title}. ${rules.slice(0, 4).join(" ")}`;
           return (
-            <article key={card.id} className="card overflow-hidden">
-              <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 dark:bg-slate-900/70 px-4 py-2.5">
+            <article
+              key={card.id}
+              id={`vault-${card.id}`}
+              className={cn(
+                "card overflow-hidden scroll-mt-28",
+                highlight === card.id && "ring-2 ring-orange ring-offset-2 dark:ring-offset-slate-900"
+              )}
+            >
+              <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-4 py-2.5 dark:bg-slate-900/70">
                 <span className="h-1.5 w-1.5 rounded-full bg-orange" />
                 <h2
                   dir={englishOnly ? "ltr" : undefined}
-                  className="text-sm font-extrabold text-navy dark:text-slate-100"
+                  className="min-w-0 flex-1 text-sm font-extrabold text-navy dark:text-slate-100"
                 >
-                  {pickFor(card.topic, card.title, state.lang)}
+                  {title}
                 </h2>
+                <button
+                  onClick={() => void toggleOffline(card.id)}
+                  aria-label={
+                    saved[card.id] ? t("vault.removeOffline") : t("vault.saveOffline")
+                  }
+                  title={saved[card.id] ? t("vault.savedOffline") : t("vault.saveOffline")}
+                  className={cn(
+                    "grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs",
+                    saved[card.id]
+                      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+                      : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                  )}
+                >
+                  {saved[card.id] ? "✓" : <Download className="h-3.5 w-3.5" />}
+                </button>
               </div>
               <ul
-                dir={arabicOnly || (state.lang === "ar" && !englishOnly) ? "rtl" : undefined}
-                className="divide-y divide-slate-100"
+                dir={englishOnly ? "ltr" : arabicOnly || state.lang === "ar" ? "rtl" : undefined}
+                className="divide-y divide-slate-100 dark:divide-slate-700"
               >
                 {rules.map((rule, i) => (
                   <li key={i} className="px-4 py-2.5 text-start">
@@ -87,6 +187,36 @@ export default function VaultPage() {
                   </li>
                 ))}
               </ul>
+
+              <div className="flex flex-wrap gap-1.5 border-t border-slate-100 px-3.5 py-2.5 dark:border-slate-700">
+                {lesson && (
+                  <>
+                    <Link
+                      href={lessonQuizHref(lesson.slug)}
+                      className="rounded-full bg-navy px-2.5 py-1 text-[10.5px] font-bold text-white"
+                    >
+                      <BookOpen className="inline h-3 w-3" /> {t("vault.train")}
+                    </Link>
+                    <Link
+                      href={flashcardsHref(lesson.slug)}
+                      className="rounded-full border border-slate-200 px-2.5 py-1 text-[10.5px] font-bold text-navy dark:border-slate-700 dark:text-slate-100"
+                    >
+                      <Layers className="inline h-3 w-3" /> {t("vault.cards")}
+                    </Link>
+                  </>
+                )}
+                <Link
+                  href={chatHref({
+                    subject: card.topic,
+                    lessonSlug: lesson?.slug,
+                    lessonTitle: title,
+                    context,
+                  })}
+                  className="rounded-full border border-orange/30 bg-orange-soft px-2.5 py-1 text-[10.5px] font-bold text-orange-dark dark:bg-orange-950/40"
+                >
+                  <Sparkles className="inline h-3 w-3" /> {t("vault.askAi")}
+                </Link>
+              </div>
             </article>
           );
         })}

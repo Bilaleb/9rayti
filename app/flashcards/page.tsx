@@ -4,8 +4,15 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, RotateCcw } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { lessonsFor, pickFor } from "@/lib/content";
+import {
+  findLesson,
+  isArabicSubject,
+  isEnglishSubject,
+  lessonsFor,
+  pickFor,
+} from "@/lib/content";
 import { FLASHCARDS } from "@/lib/content/flashcards";
+import type { SubjectId } from "@/lib/types";
 import MathText from "@/components/MathText";
 
 type Card = { id: string; slug: string; subject: string; q: string; answer: string; explain: string };
@@ -23,35 +30,51 @@ function saveSrs(s: Record<string, Srs>) {
 function today() { return Math.floor(Date.now() / 86400000); }
 
 export default function FlashcardsPage() {
-  const { state } = useApp();
+  const { state, t } = useApp();
   const [srs, setSrs] = useState<Record<string, Srs>>({});
   const [session, setSession] = useState<Card[]>([]);
   const [idx, setIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [lessonFilter, setLessonFilter] = useState<string | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("lesson");
+    if (slug && findLesson(slug)) setLessonFilter(slug);
+  }, []);
+
+  const lessonTitle = useMemo(() => {
+    if (!lessonFilter) return null;
+    const lesson = findLesson(lessonFilter);
+    return lesson ? pickFor(lesson.subject, lesson.title, state.lang) : null;
+  }, [lessonFilter, state.lang]);
 
   const cards = useMemo<Card[]>(() => {
     const lessons = lessonsFor(state.profile);
     const out: Card[] = [];
     for (const l of lessons) {
+      if (lessonFilter && l.slug !== lessonFilter) continue;
       const qs = [...l.chunks.map((c) => c.checkpoint), ...l.extra];
       qs.forEach((q, i) => {
         out.push({ id: `${l.slug}:${i}`, slug: l.slug, subject: l.subject, q: q.q, answer: q.options[q.answer], explain: q.explain });
       });
     }
-    const subjects = new Set(lessons.map((l) => l.subject));
-    for (const f of FLASHCARDS) {
-      if (state.profile && !subjects.has(f.subject)) continue;
-      out.push({
-        id: `deck:${f.id}`,
-        slug: "",
-        subject: f.subject,
-        q: pickFor(f.subject, f.q, state.lang),
-        answer: pickFor(f.subject, f.answer, state.lang),
-        explain: pickFor(f.subject, f.explain, state.lang),
-      });
+    if (!lessonFilter) {
+      const subjects = new Set(lessons.map((l) => l.subject));
+      for (const f of FLASHCARDS) {
+        if (state.profile && !subjects.has(f.subject)) continue;
+        out.push({
+          id: `deck:${f.id}`,
+          slug: "",
+          subject: f.subject,
+          q: pickFor(f.subject, f.q, state.lang),
+          answer: pickFor(f.subject, f.answer, state.lang),
+          explain: pickFor(f.subject, f.explain, state.lang),
+        });
+      }
     }
     return out;
-  }, [state.profile, state.lang]);
+  }, [state.profile, state.lang, lessonFilter]);
 
   useEffect(() => { setSrs(loadSrs()); }, []);
 
@@ -66,6 +89,12 @@ export default function FlashcardsPage() {
     setIdx(0);
     setRevealed(false);
   }, [dueCards]);
+
+  useEffect(() => {
+    setSession([]);
+    setIdx(0);
+    setRevealed(false);
+  }, [lessonFilter]);
 
   useEffect(() => {
     if (session.length === 0 && dueCards.length > 0) startSession();
@@ -95,34 +124,50 @@ export default function FlashcardsPage() {
   };
 
   const card = session[idx];
+  const cardDir = card
+    ? isEnglishSubject(card.subject as SubjectId)
+      ? "ltr"
+      : isArabicSubject(card.subject as SubjectId)
+        ? "rtl"
+        : undefined
+    : undefined;
 
   return (
     <div className="fade-up space-y-4">
       <div className="flex items-center justify-between">
-        <Link href="/lessons" className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400">
-          <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> Retour
+        <Link
+          href={lessonFilter ? `/lessons/${lessonFilter}` : "/lessons"}
+          className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400"
+        >
+          <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> {t("common.back")}
         </Link>
-        <span className="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">{dueCards.length} à réviser</span>
+        <span className="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          {dueCards.length} {t("flashcards.due")}
+        </span>
       </div>
 
       <header>
-        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">Flashcards</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">Répétition espacée à partir des checkpoints de leçons.</p>
+        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">
+          {t("flashcards.title")}
+        </h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          {lessonTitle ? `${t("flashcards.filtered")} · ${lessonTitle}` : t("flashcards.sub")}
+        </p>
       </header>
 
       {dueCards.length === 0 ? (
         <div className="card p-6 text-center">
           <p className="text-3xl">🎉</p>
-          <p className="mt-2 text-sm font-bold text-navy dark:text-slate-100">Tout est à jour !</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Reviens demain pour de nouvelles cartes.</p>
+          <p className="mt-2 text-sm font-bold text-navy dark:text-slate-100">{t("flashcards.allDone")}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{t("flashcards.comeBack")}</p>
           <button onClick={() => { setSrs({}); saveSrs({}); }} className="btn-ghost mt-3">
-            <RotateCcw className="h-4 w-4" /> Réinitialiser
+            <RotateCcw className="h-4 w-4" /> {t("flashcards.reset")}
           </button>
         </div>
       ) : session.length === 0 ? (
         <div className="card p-6 text-center">
           <button onClick={startSession} className="btn-primary">
-            Commencer ({Math.min(20, dueCards.length)} cartes)
+            {t("flashcards.start")} ({Math.min(20, dueCards.length)})
           </button>
         </div>
       ) : (
@@ -130,25 +175,32 @@ export default function FlashcardsPage() {
           <p className="mb-1 text-[10.5px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
             {idx + 1} / {session.length}
           </p>
-          <div className="text-base font-semibold text-navy dark:text-slate-100">
+          <div dir={cardDir} className="text-base font-semibold text-navy dark:text-slate-100">
             <MathText>{card.q}</MathText>
           </div>
 
           {!revealed ? (
-            <button onClick={() => setRevealed(true)} className="btn-primary mt-4 w-full">Voir la réponse</button>
+            <button onClick={() => setRevealed(true)} className="btn-primary mt-4 w-full">
+              {t("flashcards.showAnswer")}
+            </button>
           ) : (
             <>
-              <div className="mt-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-3">
+              <div
+                dir={cardDir}
+                className="mt-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-3"
+              >
                 <p className="text-sm font-bold text-emerald-900 dark:text-emerald-200">
                   <MathText>{card.answer}</MathText>
                 </p>
-                <p className="mt-1 text-xs text-emerald-800">{card.explain}</p>
+                <p className="mt-1 text-xs text-emerald-800 dark:text-emerald-200">
+                  <MathText>{card.explain}</MathText>
+                </p>
               </div>
               <div className="mt-4 grid grid-cols-4 gap-2">
-                <button onClick={() => rate(0)} className="rounded-xl bg-rose-500 px-2 py-2 text-xs font-bold text-white">Again</button>
-                <button onClick={() => rate(1)} className="rounded-xl bg-orange px-2 py-2 text-xs font-bold text-white">Hard</button>
-                <button onClick={() => rate(2)} className="rounded-xl bg-emerald-500 px-2 py-2 text-xs font-bold text-white">Good</button>
-                <button onClick={() => rate(3)} className="rounded-xl bg-navy px-2 py-2 text-xs font-bold text-white">Easy</button>
+                <button onClick={() => rate(0)} className="rounded-xl bg-rose-500 px-2 py-2 text-xs font-bold text-white">{t("flashcards.again")}</button>
+                <button onClick={() => rate(1)} className="rounded-xl bg-orange px-2 py-2 text-xs font-bold text-white">{t("flashcards.hard")}</button>
+                <button onClick={() => rate(2)} className="rounded-xl bg-emerald-500 px-2 py-2 text-xs font-bold text-white">{t("flashcards.good")}</button>
+                <button onClick={() => rate(3)} className="rounded-xl bg-navy px-2 py-2 text-xs font-bold text-white">{t("flashcards.easy")}</button>
               </div>
             </>
           )}
