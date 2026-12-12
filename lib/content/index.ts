@@ -222,9 +222,22 @@ export function lessonQuiz(lesson: Lesson, lang: Lang = "fr"): Question[] {
   return q.slice(0, 5);
 }
 
-export function vaultFor(topic?: string): VaultCard[] {
-  if (!topic || topic === "all") return VAULT;
-  return VAULT.filter((c) => c.topic === topic);
+export function vaultCardsFor(profile: Profile | null, topic?: string): VaultCard[] {
+  const cards =
+    !topic || topic === "all" ? VAULT : VAULT.filter((c) => c.topic === topic);
+  if (!profile) return cards;
+  return cards.filter((c) => {
+    // Bac Libre: 2ème Bac subjects plus the 1ère Bac History-Geography.
+    if (profile.bacLibre) {
+      if (c.topic === "histgeo" && c.levels) return c.levels.includes("1bac");
+      if (c.levels && !c.levels.includes("2bac")) return false;
+      if (c.tracks && !c.tracks.includes(profile.track)) return false;
+      return true;
+    }
+    if (c.levels && !c.levels.includes(profile.level)) return false;
+    if (c.tracks && !c.tracks.includes(profile.track)) return false;
+    return true;
+  });
 }
 
 export function examsFor(profile: Profile | null): MockExam[] {

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search as SearchIcon } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { ALL_LESSONS, EXAMS, VAULT } from "@/lib/content";
+import { examsFor, lessonsFor, vaultCardsFor } from "@/lib/content";
 import { pickFor } from "@/lib/content/subjects";
 
 type Result = { kind: string; id: string; title: string; href: string; snippet: string };
@@ -13,30 +13,31 @@ export default function SearchPage() {
   const { state } = useApp();
   const [q, setQ] = useState("");
 
+  const profile = state.profile;
   const results = useMemo<Result[]>(() => {
     const term = q.trim().toLowerCase();
     if (term.length < 2) return [];
     const out: Result[] = [];
-    for (const l of ALL_LESSONS) {
+    for (const l of lessonsFor(profile)) {
       const haystack = [l.title.fr, l.title.ar, l.summary.fr, l.summary.ar, ...l.chunks.map((c) => c.title + " " + c.body)].join(" ").toLowerCase();
       if (haystack.includes(term)) {
         out.push({ kind: "Leçon", id: l.slug, title: pickFor(l.subject, l.title, state.lang), href: `/lessons/${l.slug}`, snippet: pickFor(l.subject, l.summary, state.lang).slice(0, 90) });
       }
     }
-    for (const e of EXAMS) {
+    for (const e of examsFor(profile)) {
       const haystack = [e.title.fr, e.title.ar, ...e.questions.map((x) => x.prompt + " " + x.solution)].join(" ").toLowerCase();
       if (haystack.includes(term)) {
         out.push({ kind: "Examen", id: e.id, title: pickFor(e.subject, e.title, state.lang), href: `/exam/${e.id}`, snippet: (e.questions[0]?.prompt || "").slice(0, 90) });
       }
     }
-    for (const v of VAULT) {
+    for (const v of vaultCardsFor(profile)) {
       const haystack = [v.title.fr, v.title.ar, ...v.rules].join(" ").toLowerCase();
       if (haystack.includes(term)) {
         out.push({ kind: "Fiche", id: v.id, title: pickFor(v.topic, v.title, state.lang), href: `/vault`, snippet: (v.rules[0] || "").slice(0, 90) });
       }
     }
     return out.slice(0, 40);
-  }, [q, state.lang]);
+  }, [q, state.lang, profile]);
 
   return (
     <div className="fade-up space-y-4">

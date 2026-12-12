@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BookMarked, BookOpen, Download, Layers, Sparkles } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { VAULT, VAULT_TOPICS } from "@/lib/content/vault";
+import { vaultCardsFor } from "@/lib/content";
 import {
   getSubject,
   isArabicSubject,
@@ -32,21 +33,7 @@ export default function VaultPage() {
   const [saved, setSaved] = useState<Record<string, boolean>>({});
 
   const cards = useMemo(
-    () =>
-      VAULT.filter((c) => c.topic === topic).filter((c) => {
-        const profile = state.profile;
-        if (!profile) return true;
-        // Bac Libre: 2ème Bac subjects plus the 1ère Bac History-Geography.
-        if (profile.bacLibre) {
-          if (c.topic === "histgeo" && c.levels) return c.levels.includes("1bac");
-          if (c.levels && !c.levels.includes("2bac")) return false;
-          if (c.tracks && !c.tracks.includes(profile.track)) return false;
-          return true;
-        }
-        if (c.levels && !c.levels.includes(profile.level)) return false;
-        if (c.tracks && !c.tracks.includes(profile.track)) return false;
-        return true;
-      }),
+    () => vaultCardsFor(state.profile, topic),
     [topic, state.profile]
   );
 
