@@ -14,9 +14,9 @@ export function regionalBacDate(): Date {
   return nextAnnualDate(4, 28);
 }
 
-/** Next national exam session: early June. */
+/** Next national exam session: early June (3 June 2027). */
 export function nationalBacDate(): Date {
-  return nextAnnualDate(5, 10);
+  return nextAnnualDate(5, 3);
 }
 
 /** Backward-compatible alias for the national exam date. */
