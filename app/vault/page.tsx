@@ -39,7 +39,9 @@ export default function VaultPage() {
         // Bac Libre: 2ème Bac subjects plus the 1ère Bac History-Geography.
         if (profile.bacLibre) {
           if (c.topic === "histgeo" && c.levels) return c.levels.includes("1bac");
-          return !c.levels || c.levels.includes("2bac");
+          if (c.levels && !c.levels.includes("2bac")) return false;
+          if (c.tracks && !c.tracks.includes(profile.track)) return false;
+          return true;
         }
         if (c.levels && !c.levels.includes(profile.level)) return false;
         if (c.tracks && !c.tracks.includes(profile.track)) return false;

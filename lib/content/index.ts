@@ -229,6 +229,14 @@ export function vaultFor(topic?: string): VaultCard[] {
 
 export function examsFor(profile: Profile | null): MockExam[] {
   if (!profile) return EXAMS;
+  // Bac Libre: 2ème Bac mocks plus the 1ère Bac History-Geography regional.
+  if (profile.bacLibre) {
+    return EXAMS.filter(
+      (e) =>
+        e.tracks.includes(profile.track) &&
+        (e.levels.includes("2bac") || e.subject === "histgeo")
+    );
+  }
   return EXAMS.filter(
     (e) => e.levels.includes(profile.level) && e.tracks.includes(profile.track)
   );
