@@ -6,6 +6,7 @@ import { WifiOff } from "lucide-react";
 import Header from "./Header";
 import BottomNav from "./BottomNav";
 import InstallPrompt from "./InstallPrompt";
+import IOSInstallPrompt from "./IOSInstallPrompt";
 import Onboarding from "./Onboarding";
 import AuthGuard from "./AuthGuard";
 import { useApp } from "@/lib/store";
@@ -57,6 +58,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       {!isPublicPage && <BottomNav />}
       <InstallPrompt />
+      <IOSInstallPrompt />
       {ready && !isPublicPage && <Onboarding />}
     </div>
   );

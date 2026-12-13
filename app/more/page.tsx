@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Check,
+  Download,
   Globe2,
   GraduationCap,
   Info,
@@ -17,6 +18,7 @@ import { useApp } from "@/lib/store";
 import { LANGS, LEVEL_CHOICES, TRACKS } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import ShareButton from "@/components/ShareButton";
+import { openIOSInstallPrompt } from "@/components/IOSInstallPrompt";
 import type { Lang, LevelChoice, Track } from "@/lib/types";
 
 export default function MorePage() {
@@ -159,6 +161,16 @@ export default function MorePage() {
       {/* Share */}
       <section className="grid grid-cols-1 gap-2">
         <ShareButton className="btn-navy w-full" />
+      </section>
+
+      {/* Install the app */}
+      <section className="card p-4">
+        <button
+          onClick={openIOSInstallPrompt}
+          className="flex w-full items-center justify-center gap-1.5 text-xs font-bold text-orange-dark dark:text-orange"
+        >
+          <Download className="h-3.5 w-3.5" /> {t("more.installApp")}
+        </button>
       </section>
 
       {/* Account */}
