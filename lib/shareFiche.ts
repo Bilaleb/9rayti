@@ -64,7 +64,8 @@ export async function shareFicheCard(opts: {
   ctx.fillText(opts.brand ?? "9rayti", brandX, 110);
 
   ctx.font = `500 34px ${font}`;
-  ctx.fillText(opts.subtitle ?? "Ma fiche Bac", brandX, 160);
+  const defaultSubtitle = rtl ? "ملخص الباك" : "Ma fiche Bac";
+  ctx.fillText(opts.subtitle ?? defaultSubtitle, brandX, 160);
 
   // Title
   ctx.fillStyle = "#1E293B";

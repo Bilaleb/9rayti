@@ -180,7 +180,7 @@ export default function DownloadsPage() {
             <div className="space-y-2 p-4">
               <button
                 onClick={() => void run()}
-                disabled={busy || !isOnline}
+                disabled={busy}
                 className="btn-primary w-full disabled:opacity-60"
               >
                 {busy ? (

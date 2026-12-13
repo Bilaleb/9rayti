@@ -26,7 +26,14 @@ export default function ShareFicheButton({
     setBusy(true);
     setDone(false);
     setError(false);
-    const result: ShareResult = await shareFicheCard({ title, rules, rtl });
+    const result: ShareResult = await shareFicheCard({
+      title,
+      rules,
+      rtl,
+      brand: "9rayti",
+      subtitle: t("shareFiche.brand"),
+      footer: t("shareFiche.footer"),
+    });
     if (result === "error") setError(true);
     else setDone(true);
     setBusy(false);
