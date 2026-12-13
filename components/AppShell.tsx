@@ -5,8 +5,7 @@ import { usePathname } from "next/navigation";
 import { WifiOff } from "lucide-react";
 import Header from "./Header";
 import BottomNav from "./BottomNav";
-import InstallPrompt from "./InstallPrompt";
-import IOSInstallPrompt from "./IOSInstallPrompt";
+import InstallModal from "./InstallModal";
 import Onboarding from "./Onboarding";
 import AuthGuard from "./AuthGuard";
 import { useApp } from "@/lib/store";
@@ -57,8 +56,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <main className="mx-auto w-full max-w-2xl px-4 pb-28 pt-4 lg:max-w-5xl lg:px-6 lg:pb-10">{children}</main>
 
       {!isPublicPage && <BottomNav />}
-      <InstallPrompt />
-      <IOSInstallPrompt />
+      <InstallModal />
       {ready && !isPublicPage && <Onboarding />}
     </div>
   );

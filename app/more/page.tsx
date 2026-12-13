@@ -18,7 +18,7 @@ import { useApp } from "@/lib/store";
 import { LANGS, LEVEL_CHOICES, TRACKS } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import ShareButton from "@/components/ShareButton";
-import { openIOSInstallPrompt } from "@/components/IOSInstallPrompt";
+import { openInstallModal } from "@/components/InstallModal";
 import type { Lang, LevelChoice, Track } from "@/lib/types";
 
 export default function MorePage() {
@@ -166,7 +166,7 @@ export default function MorePage() {
       {/* Install the app */}
       <section className="card p-4">
         <button
-          onClick={openIOSInstallPrompt}
+          onClick={openInstallModal}
           className="flex w-full items-center justify-center gap-1.5 text-xs font-bold text-orange-dark dark:text-orange"
         >
           <Download className="h-3.5 w-3.5" /> {t("more.installApp")}
