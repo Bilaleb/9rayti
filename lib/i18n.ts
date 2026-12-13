@@ -1,4 +1,5 @@
 import type { Lang, Level, LevelChoice, Localized, Track } from "./types";
+import { EXTRA } from "./i18n-extra";
 
 export const LANGS: { id: Lang; label: string; short: string }[] = [
   { id: "fr", label: "Français", short: "FR" },
@@ -719,7 +720,7 @@ const ar: Record<string, string> = {
 const dicts: Record<Lang, Record<string, string>> = { fr, ar };
 
 export function translate(lang: Lang, key: string): string {
-  return dicts[lang][key] ?? dicts.fr[key] ?? key;
+  return EXTRA[lang]?.[key] ?? dicts[lang][key] ?? dicts.fr[key] ?? EXTRA.fr[key] ?? key;
 }
 
 export function pick(localized: Localized, lang: Lang): string {

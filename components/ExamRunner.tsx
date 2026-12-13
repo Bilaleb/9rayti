@@ -8,6 +8,7 @@ import {
   BookOpen,
   CheckCircle2,
   Clock,
+  CloudUpload,
   Eye,
   EyeOff,
   Flag,
@@ -47,7 +48,13 @@ function mmss(total: number) {
 const EXAM_STORAGE_KEY = (id: string) => `9rayti:exam:${id}:v1`;
 
 export default function ExamRunner({ exam }: { exam: MockExam }) {
-  const { state, t, saveExam } = useApp();
+  const { state, t, saveExam, isOnline, syncPending } = useApp();
+  const syncLabel = isOnline ? t("sync.pending") : t("sync.offlinePending");
+  const syncBadge = (!isOnline || syncPending) && (
+    <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
+      <CloudUpload className="h-3 w-3" /> {syncLabel}
+    </span>
+  );
   const subject = getSubject(exam.subject);
   const examTitle = pickFor(exam.subject, exam.title, state.lang);
   const examText = `${examTitle} ${exam.questions.map((q) => q.prompt).join(" ")}`;
@@ -180,6 +187,7 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
                 <Flag className="h-3.5 w-3.5 text-orange" /> {exam.totalPoints} pts
               </span>
             </div>
+            {syncBadge && <div className="mt-3">{syncBadge}</div>}
           </div>
           <div className="space-y-3 p-4">
             <p className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
@@ -230,6 +238,7 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
           <p className="mt-1 text-sm font-semibold text-orange-dark">
             {t("exam.saved")}
           </p>
+          {syncBadge && <div className="mt-2 flex justify-center">{syncBadge}</div>}
           <div className="mt-4 flex gap-2">
             <button onClick={restart} className="btn-ghost flex-1">
               <RotateCcw className="h-4 w-4" /> {t("exam.retry")}
@@ -379,10 +388,13 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
             </button>
           </div>
         </div>
-        <p className="mt-1 text-center text-[10px] font-semibold text-slate-400 dark:text-slate-500">
-          {t("exam.timeLeft")} · {paused ? t("exam.pause") : t("exam.total")} ·{" "}
-          {score}/{exam.totalPoints}
-        </p>
+        <div className="mt-1 flex items-center justify-center gap-1.5">
+          <p className="text-center text-[10px] font-semibold text-slate-400 dark:text-slate-500">
+            {t("exam.timeLeft")} · {paused ? t("exam.pause") : t("exam.total")} ·{" "}
+            {score}/{exam.totalPoints}
+          </p>
+          {syncBadge}
+        </div>
       </div>
 
       {timeUp && (

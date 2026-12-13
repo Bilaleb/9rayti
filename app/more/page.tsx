@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Check,
+  ChevronRight,
   Download,
   Globe2,
   GraduationCap,
+  HardDriveDownload,
   Info,
   LogOut,
   Trash2,
@@ -161,6 +163,18 @@ export default function MorePage() {
       {/* Share */}
       <section className="grid grid-cols-1 gap-2">
         <ShareButton className="btn-navy w-full" />
+      </section>
+
+      {/* Offline programme */}
+      <section className="card p-4">
+        <Link
+          href="/downloads"
+          className="flex items-center gap-2 text-xs font-bold text-navy dark:text-slate-100"
+        >
+          <HardDriveDownload className="h-4 w-4 text-orange" />
+          <span className="min-w-0 flex-1">{t("offline.cardTitle")}</span>
+          <ChevronRight className="h-4 w-4 text-slate-300 rtl:rotate-180" />
+        </Link>
       </section>
 
       {/* Install the app */}

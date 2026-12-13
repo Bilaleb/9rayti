@@ -7,6 +7,7 @@ import {
   Calculator,
   Camera,
   ChevronRight,
+  HardDriveDownload,
   MessageCircle,
   Sparkles,
   Zap,
@@ -24,6 +25,7 @@ import RevisionPlanner from "@/components/RevisionPlanner";
 import { localDayKey } from "@/lib/utils";
 import { recommendedReview } from "@/lib/weakTopics";
 import ReviewRecommendation from "@/components/ReviewRecommendation";
+import ExpressRevision from "@/components/ExpressRevision";
 
 export default function HomePage() {
   const { state, t, ready } = useApp();
@@ -139,6 +141,24 @@ export default function HomePage() {
         </span>
       </section>
 
+      <Link
+        href="/downloads"
+        className="flex items-center gap-3 rounded-2xl border border-orange/20 bg-orange-soft p-4 shadow-card dark:border-orange/30 dark:bg-orange-950/30"
+      >
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange text-white">
+          <HardDriveDownload className="h-5 w-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-extrabold text-navy dark:text-slate-100">
+            {t("offline.cardTitle")}
+          </p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            {t("offline.cardSub")}
+          </p>
+        </div>
+        <ArrowRight className="h-4 w-4 shrink-0 text-orange rtl:rotate-180" />
+      </Link>
+
       <RevisionPlanner />
 
       {/* Subjects */}
@@ -189,6 +209,9 @@ export default function HomePage() {
 
       {/* Recommended to review */}
       <ReviewRecommendation items={review} />
+
+      {/* Express revision mode */}
+      <ExpressRevision />
 
       {/* Vault */}
       <Link

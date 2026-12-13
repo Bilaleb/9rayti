@@ -14,6 +14,7 @@ import { localDayKey as todayKey } from "./utils";
 import { getSupabase } from "./supabase";
 import { loadCloudState, saveCloudState } from "./cloudSync";
 import { mergeStates } from "./stateMerge";
+import { notifyInstallValue } from "./installTrigger";
 
 const STORAGE_KEY = "9rayti:state:v1";
 const PENDING_KEY = "9rayti:sync-pending";
@@ -45,6 +46,8 @@ type Store = {
   ready: boolean;
   t: (key: string) => string;
   isOnline: boolean;
+  /** True when progress made offline is still waiting for the account sync. */
+  syncPending: boolean;
   setLang: (lang: Lang) => void;
   saveProfile: (profile: Profile) => void;
   setProfileName: (name: string) => void;
@@ -70,6 +73,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [cloudReady, setCloudReady] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
+  const [syncPending, setSyncPending] = useState(false);
+
+  useEffect(() => {
+    try {
+      setSyncPending(localStorage.getItem(PENDING_KEY) === "1");
+    } catch {
+      /* ignore */
+    }
+  }, []);
 
   useEffect(() => {
     let loaded: AppState = loadStoredState() ?? DEFAULT_STATE;
@@ -93,6 +105,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = state.lang;
     document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
   }, [state.lang]);
+
+  // After the first completed quiz, let the install modal offer itself.
+  useEffect(() => {
+    if (!ready) return;
+    if (Object.keys(state.quiz).length > 0) notifyInstallValue();
+  }, [ready, state.quiz]);
 
   useEffect(() => {
     if (!ready) return;
@@ -149,7 +167,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!ready || !cloudReady) return;
     const timer = setTimeout(() => {
-      void saveCloudState(state);
+      void saveCloudState(state).then((ok) => {
+        if (ok) setSyncPending(false);
+      });
     }, 2000);
     return () => clearTimeout(timer);
   }, [state, ready, cloudReady]);
@@ -170,6 +190,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           // Keep the pending marker until the account really accepts the save.
           void saveCloudState(merged).then((ok) => {
             if (ok) {
+              setSyncPending(false);
               try {
                 localStorage.removeItem(PENDING_KEY);
               } catch {
@@ -185,6 +206,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     };
     const off = () => {
       setIsOnline(false);
+      setSyncPending(true);
       try {
         localStorage.setItem(PENDING_KEY, "1");
       } catch {
@@ -299,6 +321,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       ready,
       t: (key: string) => translate(state.lang, key),
       isOnline,
+      syncPending,
       setLang,
       saveProfile,
       setProfileName,
@@ -314,6 +337,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       state,
       ready,
       isOnline,
+      syncPending,
       setLang,
       saveProfile,
       setProfileName,

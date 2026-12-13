@@ -24,6 +24,7 @@ import {
   saveVaultOffline,
 } from "@/lib/offlineDb";
 import MathText from "@/components/MathText";
+import ShareFicheButton from "@/components/ShareFicheButton";
 import { cn } from "@/lib/utils";
 
 export default function VaultPage() {
@@ -205,6 +206,11 @@ export default function VaultPage() {
                 >
                   <Sparkles className="inline h-3 w-3" /> {t("vault.askAi")}
                 </Link>
+                <ShareFicheButton
+                  title={title}
+                  rules={rules}
+                  rtl={arabicOnly || state.lang === "ar"}
+                />
               </div>
             </article>
           );

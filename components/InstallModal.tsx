@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useApp } from "@/lib/store";
+import { INSTALL_VALUE_EVENT } from "@/lib/installTrigger";
 import type { Lang } from "@/lib/types";
 
 const DISMISS_KEY = "9rayti:installDismissed";
@@ -290,15 +291,23 @@ export default function InstallModal() {
   const [platform, setPlatform] = useState<Platform>("ios");
   const [canInstall, setCanInstall] = useState(false);
 
-  // Auto-open once on iOS Safari or Android Chrome, unless already installed
-  // or the user dismissed the modal before.
+  // Pick the right platform tab from the device.
   useEffect(() => {
-    const ios = isIOSSafari();
-    const android = isAndroidChrome();
-    if (android) setPlatform("android");
-    if ((!ios && !android) || isStandalone() || wasDismissed()) return;
-    const timer = setTimeout(() => setOpen(true), 1200);
-    return () => clearTimeout(timer);
+    if (isAndroidChrome()) setPlatform("android");
+  }, []);
+
+  // Open after the student has felt the app's value, not on first page load.
+  useEffect(() => {
+    const tryOpen = () => {
+      if (isStandalone() || wasDismissed()) return;
+      const ios = isIOSSafari();
+      const android = isAndroidChrome();
+      if (!ios && !android) return;
+      if (android) setPlatform("android");
+      setOpen(true);
+    };
+    window.addEventListener(INSTALL_VALUE_EVENT, tryOpen);
+    return () => window.removeEventListener(INSTALL_VALUE_EVENT, tryOpen);
   }, []);
 
   // The More page button reopens the modal at any time.

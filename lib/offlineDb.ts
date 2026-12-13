@@ -1,5 +1,5 @@
 const DB_NAME = "9rayti-offline";
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -15,6 +15,9 @@ function openDb(): Promise<IDBDatabase> {
       }
       if (!db.objectStoreNames.contains("vault")) {
         db.createObjectStore("vault", { keyPath: "id" });
+      }
+      if (!db.objectStoreNames.contains("exams")) {
+        db.createObjectStore("exams", { keyPath: "id" });
       }
     };
     req.onsuccess = () => resolve(req.result);
@@ -109,6 +112,56 @@ export async function removeVaultOffline(id: string): Promise<void> {
     tx.objectStore("vault").delete(id);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
+  });
+}
+export async function saveExamOffline(exam: unknown): Promise<void> {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("exams", "readwrite");
+    tx.objectStore("exams").put(exam);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+export async function getExamOffline(id: string): Promise<any | null> {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("exams", "readonly");
+    const req = tx.objectStore("exams").get(id);
+    req.onsuccess = () => resolve(req.result ?? null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+export async function isExamOffline(id: string): Promise<boolean> {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("exams", "readonly");
+    const req = tx.objectStore("exams").get(id);
+    req.onsuccess = () => resolve(!!req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+export async function listOfflineExams(): Promise<string[]> {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("exams", "readonly");
+    const req = tx.objectStore("exams").getAllKeys();
+    req.onsuccess = () => resolve(req.result as string[]);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+/** Remove every lesson, vault card and mock exam saved on this device. */
+export async function clearOfflineData(): Promise<void> {
+  if (typeof indexedDB === "undefined") return;
+  await new Promise<void>((resolve) => {
+    const req = indexedDB.deleteDatabase(DB_NAME);
+    req.onsuccess = () => resolve();
+    req.onerror = () => resolve();
+    req.onblocked = () => resolve();
   });
 }
 
