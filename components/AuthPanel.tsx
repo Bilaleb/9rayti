@@ -201,6 +201,32 @@ export default function AuthPanel() {
         {t("more.google")}
       </button>
 
+      {mode === "in" && (
+        <button
+          type="button"
+          onClick={async () => {
+            if (!supabase) return;
+            if (!form.email) {
+              setMessage(t("more.forgotPasswordEmail"));
+              return;
+            }
+            setBusy(true);
+            setMessage(null);
+            const { error } = await supabase.auth.resetPasswordForEmail(
+              form.email,
+              { redirectTo: `${window.location.origin}/reset-password` }
+            );
+            setBusy(false);
+            if (error) setMessage(formatAuthError(error, t) ?? t("more.authError"));
+            else setMessage(t("more.resetSent"));
+          }}
+          disabled={busy}
+          className="w-full text-center text-[11px] font-bold text-slate-500 hover:text-orange dark:text-slate-400"
+        >
+          {t("more.forgotPassword")}
+        </button>
+      )}
+
       <button
         onClick={() => {
           setMode((m) => (m === "in" ? "up" : "in"));
