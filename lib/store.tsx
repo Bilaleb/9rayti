@@ -104,6 +104,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (typeof document === "undefined") return;
     document.documentElement.lang = state.lang;
     document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+    try {
+      document.cookie = `lang=${state.lang}; path=/; max-age=31536000; SameSite=Lax`;
+    } catch {
+      /* ignore */
+    }
   }, [state.lang]);
 
   // After the first completed quiz, let the install modal offer itself.

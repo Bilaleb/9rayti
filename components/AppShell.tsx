@@ -9,6 +9,7 @@ import InstallModal from "./InstallModal";
 import Onboarding from "./Onboarding";
 import AuthGuard from "./AuthGuard";
 import QuickJump from "./QuickJump";
+import SeoHead from "./SeoHead";
 import { useApp } from "@/lib/store";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -44,6 +45,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-dvh">
+      <SeoHead />
       <Header />
 
       {!isOnline && (
