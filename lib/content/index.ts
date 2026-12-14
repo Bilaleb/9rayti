@@ -34,6 +34,7 @@ import { cleanArabicText, cleanArabicExam, cleanArabicVault, cleanArabicFlashcar
 import { cleanScienceArabic } from "./arabic-science";
 import { FLASHCARDS } from "./flashcards";
 import { ARABIC_CHUNKS } from "./arabic-chunks";
+import "./arabic-chunks-extra";
 import { ARABIC_LESSON_OVERRIDES } from "./arabic-overrides";
 import { ARABIC_QUIZZES } from "./arabic-quizzes";
 import { VAULT } from "./vault";
