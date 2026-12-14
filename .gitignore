@@ -9,3 +9,12 @@ dist/
 .env.*.local
 .DS_Store
 npm-debug.log*
+
+# Temporary / audit artifacts
+.scratchpad/
+qa/
+shots/
+analysis/
+*.png
+*.jpg
+*.jpeg

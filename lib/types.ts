@@ -141,7 +141,11 @@ export type AppState = {
   lastVisit: string | null;
   lastLessonDate: string | null;
   completed: string[];
-  quiz: Record<string, { score: number; total: number }>;
+  /** ISO timestamps for completed lessons (last-write-wins sync). */
+  completedAt?: Record<string, string>;
+  quiz: Record<string, { score: number; total: number; updatedAt?: string }>;
   exams: Record<string, number>;
+  /** ISO timestamps for exam scores (last-write-wins sync). */
+  examUpdatedAt?: Record<string, string>;
   soundOn: boolean;
 };

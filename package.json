@@ -7,7 +7,7 @@
     "build": "tsx scripts/verify-content.ts && next build",
     "start": "next start -H 0.0.0.0 -p 3000",
     "lint": "next lint",
-    "test": "tsx scripts/verify-content.ts"
+    "test": "tsx --test tests/*.test.ts && tsx scripts/verify-content.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.4",

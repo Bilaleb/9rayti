@@ -274,11 +274,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const completeLesson = useCallback((slug: string) => {
+    const now = new Date().toISOString();
     setState((s) => ({
       ...s,
       completed: s.completed.includes(slug)
         ? s.completed
         : [...s.completed, slug],
+      completedAt: { ...(s.completedAt ?? {}), [slug]: now },
       lastLessonDate: todayKey(),
     }));
   }, []);
@@ -293,15 +295,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const saveQuiz = useCallback((slug: string, score: number, total: number) => {
     setState((s) => {
       const prev = s.quiz[slug];
-      if (prev && prev.score >= score) return s;
-      return { ...s, quiz: { ...s.quiz, [slug]: { score, total } } };
+      if (prev && prev.score >= score && prev.updatedAt) return s;
+      const now = new Date().toISOString();
+      return { ...s, quiz: { ...s.quiz, [slug]: { score, total, updatedAt: now } } };
     });
   }, []);
 
   const saveExam = useCallback((id: string, score: number) => {
+    const now = new Date().toISOString();
     setState((s) => ({
       ...s,
       exams: { ...s.exams, [id]: Math.max(s.exams[id] ?? 0, score) },
+      examUpdatedAt: { ...(s.examUpdatedAt ?? {}), [id]: now },
     }));
   }, []);
 
