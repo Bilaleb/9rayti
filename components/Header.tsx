@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BarChart3, BookMarked, Bookmark, BookOpen, Calculator, Check, Flame, GraduationCap, Home, Hourglass, Layers, LayoutGrid, Menu, MessageCircle, Moon, Search, Sparkles, Sun, Timer, Trash2, UserRound, X } from "lucide-react";
+import { BookOpen, Flame, Home, Hourglass, LayoutGrid, Menu, MessageCircle, Moon, Search, Sun, Timer, UserRound, X } from "lucide-react";
+import ToolsDirectory from "./ToolsDirectory";
 import { useApp } from "@/lib/store";
 import { LANGS } from "@/lib/i18n";
 import { daysUntil, nationalBacDate, regionalBacDate } from "@/lib/utils";
@@ -24,8 +25,15 @@ export default function Header() {
     const onClick = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
     };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
     document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));
@@ -87,7 +95,8 @@ export default function Header() {
           {!isLogin && (
           <div className="flex items-center gap-1.5">
             <div
-              className="flex items-center gap-1 rounded-full bg-orange-soft dark:bg-orange-950/40 px-2.5 py-1 text-xs font-bold text-orange-dark"
+              key={state.streakCount}
+              className="animate-pop flex items-center gap-1 rounded-full bg-orange-soft dark:bg-orange-950/40 px-2.5 py-1 text-xs font-bold text-orange-dark"
               title={t("home.streakHint")}
             >
               <Flame className="h-3.5 w-3.5" />
@@ -115,18 +124,22 @@ export default function Header() {
             <button
               onClick={toggleTheme}
               aria-label="Theme"
-              className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
+              className="hidden h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100 sm:grid"
             >
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
 
-            <Link
-              href="/search"
-              aria-label="Recherche"
-              className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(new Event("9rayti:open-search"))
+              }
+              aria-label={t("search.title")}
+              title={t("search.hint")}
+              className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100 active:scale-95"
             >
               <Search className="h-4 w-4" />
-            </Link>
+            </button>
 
             <div className="relative" ref={menuRef}>
               <button
@@ -137,31 +150,8 @@ export default function Header() {
                 {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </button>
               {menuOpen && (
-                <div className="absolute end-0 top-10 z-40 w-56 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 shadow-lg">
-                  {[
-                    { href: "/vault", icon: BookMarked, label: t("menu.vault") },
-                    { href: "/flashcards", icon: Layers, label: t("menu.flashcards") },
-                    { href: "/checkpoint", icon: Check, label: t("menu.checkpoint") },
-                    { href: "/bac-libre", icon: GraduationCap, label: t("menu.baclibre") },
-                    { href: "/bookmarks", icon: Bookmark, label: t("menu.bookmarks") },
-                    { href: "/mistakes", icon: Trash2, label: t("menu.mistakes") },
-                    { href: "/essay", icon: Sparkles, label: t("menu.essay") },
-                    { href: "/stats", icon: BarChart3, label: t("menu.stats") },
-                    { href: "/simulator", icon: Calculator, label: t("menu.simulator") },
-                    { href: "/tools", icon: Calculator, label: t("menu.tools") },
-                  ].map((it) => {
-                    const Icon = it.icon;
-                    return (
-                      <Link
-                        key={it.href}
-                        href={it.href}
-                        onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-navy dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700"
-                      >
-                        <Icon className="h-4 w-4 text-orange" /> {it.label}
-                      </Link>
-                    );
-                  })}
+                <div className="absolute end-0 top-10 z-40 max-h-[74vh] w-64 overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-1.5 shadow-xl">
+                  <ToolsDirectory compact onNavigate={() => setMenuOpen(false)} />
                 </div>
               )}
             </div>
@@ -169,7 +159,7 @@ export default function Header() {
             <Link
               href="/more"
               aria-label={t("more.profile")}
-              className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
+              className="hidden h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100 sm:grid"
             >
               <UserRound className="h-4 w-4" />
             </Link>

@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { useApp } from "@/lib/store";
+import { SkeletonLines } from "@/components/Skeleton";
 import { SUBJECTS, pickFor, findLesson } from "@/lib/content";
 import { weakSubjects } from "@/lib/weakTopics";
 import type { SubjectId } from "@/lib/types";
@@ -391,11 +392,9 @@ function ChatContent() {
                 {m.content ? (
                   <MathText className="text-[13.5px]">{m.content}</MathText>
                 ) : (
-                  <span className="flex gap-1 py-1">
-                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-orange [animation-delay:-0.2s]" />
-                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-orange [animation-delay:-0.1s]" />
-                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-orange" />
-                  </span>
+                  <div className="w-48 py-0.5">
+                    <SkeletonLines count={3} />
+                  </div>
                 )}
                 <div className={m.content ? "mt-2 flex flex-wrap gap-1.5 border-t border-slate-200 pt-2 dark:border-slate-700" : "hidden"}>
                   <button

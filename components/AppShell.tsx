@@ -8,6 +8,7 @@ import BottomNav from "./BottomNav";
 import InstallModal from "./InstallModal";
 import Onboarding from "./Onboarding";
 import AuthGuard from "./AuthGuard";
+import QuickJump from "./QuickJump";
 import { useApp } from "@/lib/store";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -46,16 +47,17 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <Header />
 
       {!isOnline && (
-        <div className="sticky top-[92px] z-20 mx-auto flex w-full max-w-2xl items-center gap-2 bg-navy px-4 py-2 text-xs font-medium text-white lg:max-w-5xl lg:px-6">
+        <div className="offline-banner sticky top-[92px] z-20 mx-auto flex w-full max-w-2xl items-center gap-2 bg-navy px-4 py-2 text-xs font-medium text-white lg:max-w-5xl lg:px-6">
           <WifiOff className="h-4 w-4 shrink-0 text-orange" />
           <span>{t("more.offline")}</span>
         </div>
       )}
 
       <AuthGuard />
-      <main className="mx-auto w-full max-w-2xl px-4 pb-28 pt-4 lg:max-w-5xl lg:px-6 lg:pb-10">{children}</main>
+      <main className="app-main mx-auto w-full max-w-2xl px-4 pb-28 pt-4 lg:max-w-5xl lg:px-6 lg:pb-10">{children}</main>
 
       {!isPublicPage && <BottomNav />}
+      <QuickJump />
       <InstallModal />
       {ready && !isPublicPage && <Onboarding />}
     </div>

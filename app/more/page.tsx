@@ -4,14 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  Calculator,
   Check,
-  ChevronRight,
-  Download,
-  Flag,
   Globe2,
   GraduationCap,
-  HardDriveDownload,
   Info,
   LogOut,
   Trash2,
@@ -22,7 +17,7 @@ import { useApp } from "@/lib/store";
 import { LANGS, LEVEL_CHOICES, TRACKS } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import ShareButton from "@/components/ShareButton";
-import { openInstallModal } from "@/components/InstallModal";
+import ToolsDirectory from "@/components/ToolsDirectory";
 import type { Lang, LevelChoice, Track } from "@/lib/types";
 
 export default function MorePage() {
@@ -167,55 +162,9 @@ export default function MorePage() {
         <ShareButton className="btn-navy w-full" />
       </section>
 
-      {/* Calculator & curves */}
-      <section className="card p-4">
-        <Link
-          href="/tools"
-          className="flex items-center gap-2 text-xs font-bold text-navy dark:text-slate-100"
-        >
-          <Calculator className="h-4 w-4 text-orange" />
-          <span className="min-w-0 flex-1">{t("tools.title")}</span>
-          <ChevronRight className="h-4 w-4 text-slate-300 rtl:rotate-180" />
-        </Link>
-      </section>
-
-      {/* Offline programme */}
-      <section className="card p-4">
-        <Link
-          href="/downloads"
-          className="flex items-center gap-2 text-xs font-bold text-navy dark:text-slate-100"
-        >
-          <HardDriveDownload className="h-4 w-4 text-orange" />
-          <span className="min-w-0 flex-1">{t("offline.cardTitle")}</span>
-          <ChevronRight className="h-4 w-4 text-slate-300 rtl:rotate-180" />
-        </Link>
-      </section>
-
-      {/* Install the app */}
-      <section className="card p-4">
-        <button
-          onClick={openInstallModal}
-          className="flex w-full items-center justify-center gap-1.5 text-xs font-bold text-orange-dark dark:text-orange"
-        >
-          <Download className="h-3.5 w-3.5" /> {t("more.installApp")}
-        </button>
-      </section>
-
-      {/* Report a problem */}
-      <section className="card p-4">
-        <Link
-          href="/report?from=more"
-          className="flex items-center gap-2 text-xs font-bold text-navy dark:text-slate-100"
-        >
-          <Flag className="h-4 w-4 text-orange" />
-          <span className="min-w-0 flex-1">
-            <span className="block">{t("report.moreTitle")}</span>
-            <span className="block text-[10px] font-semibold text-slate-400 dark:text-slate-500">
-              {t("report.moreSub")}
-            </span>
-          </span>
-          <ChevronRight className="h-4 w-4 text-slate-300 rtl:rotate-180" />
-        </Link>
+      {/* Grouped tools directory */}
+      <section className="space-y-1">
+        <ToolsDirectory showSettings={false} />
       </section>
 
       {/* Account */}

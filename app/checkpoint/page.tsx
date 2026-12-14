@@ -19,6 +19,7 @@ import { recommendedReview } from "@/lib/weakTopics";
 import { lessonQuizHref } from "@/lib/linking";
 import Quiz from "@/components/Quiz";
 import ReviewRecommendation from "@/components/ReviewRecommendation";
+import { ProgressRing, SkeletonCard } from "@/components/Skeleton";
 
 type Status = "mastered" | "progress" | "not";
 
@@ -34,7 +35,7 @@ type LessonMeta = {
 };
 
 export default function CheckpointPage() {
-  const { state, t, isOnline } = useApp();
+  const { state, t, isOnline, ready } = useApp();
   const [subject, setSubject] = useState<string>("all");
   const [started, setStarted] = useState(false);
   const [done, setDone] = useState(false);
@@ -79,6 +80,9 @@ export default function CheckpointPage() {
   }, [lessons, subject, state.quiz, state.completed, state.lang]);
 
   const mastered = metas.filter((m) => m.status === "mastered").length;
+  const overallPct = metas.length
+    ? Math.round((mastered / metas.length) * 100)
+    : 0;
   const nextLesson = metas.find((m) => m.status !== "mastered");
 
   const questions: Question[] = useMemo(() => {
@@ -90,6 +94,29 @@ export default function CheckpointPage() {
     }
     return out.sort(() => Math.random() - 0.5).slice(0, 20);
   }, [subject, state.profile]);
+
+  if (!ready) {
+    return (
+      <div className="fade-up space-y-4">
+        <div className="flex items-center justify-between">
+          <span className="skeleton h-3 w-20 rounded" />
+          <span className="skeleton h-6 w-24 rounded-full" />
+        </div>
+        <div className="space-y-2">
+          <span className="skeleton block h-6 w-1/2 rounded" />
+          <span className="skeleton block h-3 w-3/4 rounded" />
+        </div>
+        <div className="flex gap-1.5">
+          <span className="skeleton h-7 w-16 rounded-full" />
+          <span className="skeleton h-7 w-20 rounded-full" />
+          <span className="skeleton h-7 w-16 rounded-full" />
+        </div>
+        <SkeletonCard />
+        <SkeletonCard />
+        <SkeletonCard lines={2} />
+      </div>
+    );
+  }
 
   return (
     <div className="fade-up space-y-4">
@@ -105,17 +132,22 @@ export default function CheckpointPage() {
         </span>
       </div>
 
-      <header>
-        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">
-          {t("checkpoint.title")}
-        </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          {t("checkpoint.sub")}
-        </p>
-        {!isOnline && (
-          <p className="mt-1 text-[10.5px] font-bold text-emerald-600 dark:text-emerald-400">
-            ✓ {t("lessons.offline")}
+      <header className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">
+            {t("checkpoint.title")}
+          </h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            {t("checkpoint.sub")}
           </p>
+          {!isOnline && (
+            <p className="mt-1 text-[10.5px] font-bold text-emerald-600 dark:text-emerald-400">
+              ✓ {t("lessons.offline")}
+            </p>
+          )}
+        </div>
+        {metas.length > 0 && (
+          <ProgressRing value={overallPct} size={58} stroke={6} />
         )}
       </header>
 

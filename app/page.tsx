@@ -173,7 +173,9 @@ export default function HomePage() {
         <ArrowRight className="h-4 w-4 shrink-0 text-orange rtl:rotate-180" />
       </Link>
 
-      <RevisionPlanner />
+      <div id="planning" className="scroll-mt-28">
+        <RevisionPlanner />
+      </div>
 
       {/* Subjects */}
       <section>
@@ -225,7 +227,9 @@ export default function HomePage() {
       <ReviewRecommendation items={review} />
 
       {/* Express revision mode */}
-      <ExpressRevision />
+      <div id="express" className="scroll-mt-28">
+        <ExpressRevision />
+      </div>
 
       {/* Vault */}
       <Link

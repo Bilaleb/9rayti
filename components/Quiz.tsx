@@ -8,6 +8,7 @@ import { chatHref } from "@/lib/linking";
 import { reportHref } from "@/lib/report";
 import type { Question, SubjectId } from "@/lib/types";
 import MathText from "./MathText";
+import { ProgressRing } from "./Skeleton";
 import { cn } from "@/lib/utils";
 
 export default function Quiz({
@@ -67,6 +68,11 @@ export default function Quiz({
         <p className="text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
           {title ?? t("lessons.quiz")}
         </p>
+        {pct === 100 && (
+          <div className="mx-auto mt-2 w-fit animate-pop">
+            <ProgressRing value={100} size={88} label="100%" />
+          </div>
+        )}
         <p className="mt-2 text-4xl font-black text-navy dark:text-slate-100">
           {score}
           <span className="text-lg text-slate-400 dark:text-slate-500">/{questions.length}</span>
