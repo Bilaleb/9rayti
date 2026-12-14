@@ -26,7 +26,7 @@ import { cn } from "@/lib/utils";
 
 const LEVELS: { id: SimLevel; label: { fr: string; ar: string } }[] = [
   { id: "1bac", label: { fr: "1ère Bac", ar: "الأولى باك" } },
-  { id: "2bac", label: { fr: "2ème Bac", ar: "الثانية باك" } },
+  { id: "2bac", label: { fr: "2ème Bac (Scolarisé)", ar: "الثانية باك (متمدرس)" } },
   { id: "baclibre", label: { fr: "Bac Libre", ar: "الباك الحر" } },
 ];
 

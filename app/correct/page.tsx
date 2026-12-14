@@ -131,7 +131,7 @@ export default function CorrectPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={image}
-              alt="Exercice photographié"
+              alt={t("correct.photoAlt")}
               className="mx-auto max-h-72 w-full object-contain"
             />
             {compressing && (

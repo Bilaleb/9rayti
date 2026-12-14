@@ -9,7 +9,7 @@ import { weakSubjects } from "@/lib/weakTopics";
 import ProgressBar from "@/components/ProgressBar";
 
 export default function StatsPage() {
-  const { state } = useApp();
+  const { state, t } = useApp();
   const completed = state.completed.length;
   const quizEntries = Object.entries(state.quiz);
   const quizAvg =
@@ -43,13 +43,13 @@ export default function StatsPage() {
   return (
     <div className="fade-up space-y-4">
       <Link href="/more" className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400">
-        <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> Retour
+        <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> {t("common.back")}
       </Link>
       <header>
-        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">Statistiques</h1>
+        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">{t("stats.title")}</h1>
         {state.profile?.bacLibre && (
           <p className="mt-1 inline-flex rounded-full bg-orange-soft dark:bg-orange-950/40 px-2.5 py-1 text-[11px] font-bold text-orange-dark">
-            Mode Bac Libre actif
+            {t("stats.bacLibre")}
           </p>
         )}
       </header>
@@ -57,25 +57,25 @@ export default function StatsPage() {
       <div className="grid grid-cols-2 gap-3">
         <div className="card p-4 text-center">
           <p className="text-2xl font-black text-navy dark:text-slate-100">{completed}</p>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">Leçons validées</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">{t("stats.lessonsDone")}</p>
         </div>
         <div className="card p-4 text-center">
           <p className="text-2xl font-black text-navy dark:text-slate-100">{state.streakCount}</p>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">Jours de suite</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">{t("stats.streak")}</p>
         </div>
         <div className="card p-4 text-center">
           <p className="text-2xl font-black text-navy dark:text-slate-100">{quizAvg}%</p>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">Moyenne quiz</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">{t("stats.quizAvg")}</p>
         </div>
         <div className="card p-4 text-center">
           <p className="text-2xl font-black text-navy dark:text-slate-100">{examAvg || "—"}</p>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">Moyenne examens</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">{t("stats.examAvg")}</p>
         </div>
       </div>
 
       <section className="card p-4">
         <p className="mb-3 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          Progression par matière
+{t("stats.bySubject")}
         </p>
         <div className="space-y-3">
           {perSubject.map(({ s, total, done, avg }) => {
@@ -100,7 +100,7 @@ export default function StatsPage() {
 
       {weak.length > 0 && (
         <section className="card p-4">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">À renforcer</p>
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">{t("stats.toStrengthen")}</p>
           <ul className="space-y-1.5">
             {weak.map((id) => (
               <li key={id} className="text-sm text-navy dark:text-slate-100">
@@ -114,19 +114,19 @@ export default function StatsPage() {
       )}
 
       <section className="card p-4">
-        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Plan d'étude du jour</p>
+        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">{t("stats.plan")}</p>
         <ul className="space-y-1.5 text-sm text-navy dark:text-slate-100">
           {(weak.length ? weak : perSubject.filter((x) => x.done < x.total).map((x) => x.s.id as any))
             .slice(0, 2)
             .map((id: any) => (
-              <li key={id}>• Réviser {SUBJECTS.find((s) => s.id === id)?.emoji} {pickFor(id, getSubject(id).name, state.lang)}</li>
+              <li key={id}>• {t("stats.review")} {SUBJECTS.find((s) => s.id === id)?.emoji} {pickFor(id, getSubject(id).name, state.lang)}</li>
             ))}
-          <li>• Terminer une leçon non complétée</li>
-          <li>• Faire 5 flashcards</li>
+          <li>• {t("stats.finishLesson")}</li>
+          <li>• {t("stats.flashcards")}</li>
         </ul>
       </section>
 
-      <p className="text-[10.5px] text-slate-400 dark:text-slate-500">Continue à t'entraîner pour faire monter ces chiffres !</p>
+      <p className="text-[10.5px] text-slate-400 dark:text-slate-500">{t("stats.encourage")}</p>
     </div>
   );
 }
