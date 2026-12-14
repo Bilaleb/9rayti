@@ -1207,4 +1207,131 @@ $S = 1$ quand $a = b$ : c'est la fonction **XNOR** (équivalence).`,
       },
     ],
   },
+  {
+    id: "pc-past-exam-electricite-chimie",
+    subject: "pc",
+    levels: ["2bac"],
+    tracks: ["sm", "pc", "svt"],
+    title: { fr: "Physique-Chimie · Sujet type (électricité & chimie)", ar: "الفيزياء والكيمياء · موضوع نموذجي", dar: "PC · Sujet type" },
+    durationMin: 90,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Exercice 1 (7 pts).** Un condensateur de capacité C = 10 μF est chargé sous 6 V, puis déchargé dans un résistor R = 100 kΩ.
+1. Calculer la constante de temps τ.
+2. Calculer la tension u_C après 1 s.
+3. Calculer l'énergie dissipée pendant la décharge complète.`,
+        points: 7,
+        solution: String.raw`**Barème :** τ 2 pts · u_C 3 pts · énergie 2 pts.
+1. τ = R C = 100000 × 10e-6 = 1 s.
+2. u_C(1) = 6 e^{-1} ≈ 2,21 V.
+3. E = ½ C U² = ½ × 10e-6 × 36 = 1,8e-4 J.`,
+      },
+      {
+        prompt: String.raw`**Exercice 2 (7 pts).** Un circuit RLC série a L = 0,1 H, C = 10 μF, R = 20 Ω.
+1. Calculer ω_0 et T_0.
+2. Le régime est-il pseudo-périodique ? Justifier.
+3. Calculer l'énergie magnétique à I = 0,2 A.`,
+        points: 7,
+        solution: String.raw`**Barème :** ω_0 2 pts · régime 3 pts · énergie 2 pts.
+1. ω_0 = 1/√(LC) = 1/√(0,1×10e-6) ≈ 3162 rad/s ; T_0 ≈ 1,99 ms.
+2. 2√(L/C) = 2√(0,1/10e-6) ≈ 200 Ω > R = 20 Ω ⇒ pseudo-périodique.
+3. E_m = ½ L I² = ½ × 0,1 × 0,04 = 2e-3 J.`,
+      },
+      {
+        prompt: String.raw`**Exercice 3 (6 pts).** On suit la décomposition d'un réactif A : [A] passe de 0,8 à 0,5 mol/L en 20 s.
+1. Calculer la vitesse moyenne.
+2. Donner deux facteurs cinétiques.
+3. Quel est l'effet d'un catalyseur ?`,
+        points: 6,
+        solution: String.raw`**Barème :** vitesse 2 pts · facteurs 2 pts · catalyseur 2 pts.
+1. v = −Δ[A]/Δt = (0,8−0,5)/20 = 0,015 mol·L⁻¹·s⁻¹.
+2. Température et concentration (ou catalyseur).
+3. Augmente la vitesse sans être consommé (abaisse E_a).`,
+      },
+    ],
+  },
+  {
+    id: "math-past-exam-log-integral",
+    subject: "math",
+    levels: ["2bac"],
+    tracks: ["sm", "pc", "svt", "eco"],
+    title: { fr: "Maths · Sujet type (log & intégral)", ar: "الرياضيات · موضوع نموذجي", dar: "Maths · Sujet type" },
+    durationMin: 90,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Exercice 1 (7 pts).** Résoudre dans ℝ : ln(x+1) + ln(x-1) = ln(3).
+1. Déterminer le domaine.
+2. Résoudre l'équation.
+3. Vérifier la solution.`,
+        points: 7,
+        solution: String.raw`**Barème :** domaine 2 pts · résolution 3 pts · vérification 2 pts.
+1. D = ]1, +∞[.
+2. ln[(x+1)(x-1)] = ln 3 ⇒ x² − 1 = 3 ⇒ x = 2 (x>1).
+3. Vérification : ln3 + ln1 = ln3. OK.`,
+      },
+      {
+        prompt: String.raw`**Exercice 2 (7 pts).** Calculer I = ∫_1^e (ln x)/x dx.
+1. Trouver une primitive.
+2. Calculer I.
+3. Interpréter comme une aire.`,
+        points: 7,
+        solution: String.raw`**Barème :** primitive 3 pts · calcul 2 pts · aire 2 pts.
+1. Primitive : (ln x)²/2.
+2. I = [(ln x)²/2]_1^e = (1−0)/2 = 1/2.
+3. Aire sous la courbe y = (ln x)/x sur [1,e].`,
+      },
+      {
+        prompt: String.raw`**Exercice 3 (6 pts).** Soit f(x) = (2x-1)/(x+1).
+1. Domaine et asymptotes.
+2. Dérivée et variations.
+3. Tableau de variations.`,
+        points: 6,
+        solution: String.raw`**Barème :** domaine/asymptotes 2 pts · dérivée 2 pts · tableau 2 pts.
+1. D = ℝ\{-1}; asymptote verticale x=-1, horizontale y=2.
+2. f'(x) = 3/(x+1)² > 0 sur D.
+3. f croissante sur ]-∞,-1[ et ]-1,+∞[.`,
+      },
+    ],
+  },
+  {
+    id: "fr-past-exam-oeuvres-langue",
+    subject: "fr",
+    levels: ["2bac"],
+    tracks: ["sm", "pc", "svt", "eco", "lettres"],
+    title: { fr: "Français · Sujet type (œuvres & langue)", ar: "الفرنسية · موضوع نموذجي", dar: "Français · Sujet type" },
+    durationMin: 180,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Compréhension (8 pts).** Texte : « Candide, après avoir vu tant de malheurs, conclut qu'il faut cultiver son jardin. Voltaire montre que le travail donne sens à la vie. »
+1. Relevez le champ lexical du travail (2 pts).
+2. Quelle est la thèse du texte ? (3 pts)
+3. Quelle figure de style dans « cultiver son jardin » ? (3 pts)`,
+        points: 8,
+        solution: String.raw`**Barème :** 2 + 3 + 3.
+1. cultiver, jardin, travail.
+2. Le travail donne sens à la vie ; il faut agir plutôt que philosopher.
+3. Métaphore de la vie active / du travail manuel.`,
+      },
+      {
+        prompt: String.raw`**Langue (6 pts).**
+1. Nature et fonction de « qui » dans : « un homme qui travaille » (2 pts).
+2. Transformez au discours indirect : « Il dit : “Je pars demain.” » (2 pts).
+3. Employez « bien que » + subjonctif (2 pts).`,
+        points: 6,
+        solution: String.raw`**Barème :** 2 + 2 + 2.
+1. Pronom relatif, sujet.
+2. Il dit qu'il partirait le lendemain.
+3. Bien qu'il soit fatigué, il travaille.`,
+      },
+      {
+        prompt: String.raw`**Production écrite (6 pts).** « Le travail est-il la clé du bonheur ? » Rédigez un paragraphe argumenté (≈12 lignes).`,
+        points: 6,
+        solution: String.raw`**Barème :** thèse 1 pt · arguments 3 pts · exemple 1 pt · langue 1 pt.
+Attendu : introduction, deux arguments illustrés, conclusion nuancée.`,
+      },
+    ],
+  },
 ];
