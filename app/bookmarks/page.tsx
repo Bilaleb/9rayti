@@ -10,7 +10,7 @@ import { getBookmarks, toggleBookmark, getNote, setNote } from "@/lib/bookmarks"
 import { getAiNotes, clearAiNotes, type AiNote } from "@/lib/aiNotes";
 
 export default function BookmarksPage() {
-  const { state } = useApp();
+  const { state, t } = useApp();
   const [slugs, setSlugs] = useState<string[]>([]);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [aiNotes, setAiNotes] = useState<AiNote[]>([]);
@@ -35,13 +35,13 @@ export default function BookmarksPage() {
   return (
     <div className="fade-up space-y-4">
       <header>
-        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">Favoris & notes</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">{lessons.length} leçon{lessons.length > 1 ? "s" : ""} sauvegardée{lessons.length > 1 ? "s" : ""}</p>
+        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">{t("bookmarks.title")}</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">{lessons.length} {t("bookmarks.count")}</p>
       </header>
 
       {lessons.length === 0 && (
         <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">
-          Aucune leçon sauvegardée. Utilise l'icône 🔖 dans une leçon.
+          {t("bookmarks.empty")}
         </div>
       )}
 
@@ -55,7 +55,7 @@ export default function BookmarksPage() {
               </Link>
               <button
                 onClick={() => { toggleBookmark(lesson.slug); setSlugs(getBookmarks()); }}
-                aria-label="Retirer"
+                aria-label={t("bookmarks.remove")}
                 className="grid h-8 w-8 place-items-center rounded-full text-rose-500 dark:text-rose-400"
               >
                 <Trash2 className="h-4 w-4" />
@@ -64,7 +64,7 @@ export default function BookmarksPage() {
             <textarea
               value={notes[lesson.slug] || ""}
               onChange={(e) => { setNote(lesson.slug, e.target.value); setNotes((n) => ({ ...n, [lesson.slug]: e.target.value })); }}
-              placeholder="Note…"
+              placeholder={t("bookmarks.notePh")}
               rows={2}
               className="mt-2 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-xs text-navy dark:text-slate-100 outline-none focus:border-orange"
             />
@@ -76,19 +76,19 @@ export default function BookmarksPage() {
         <section className="space-y-2">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-extrabold text-navy dark:text-slate-100">
-              Notes 9ray AI
+              {t("bookmarks.aiNotes")}
             </h2>
             <button
               onClick={() => { clearAiNotes(); setAiNotes([]); }}
               className="text-[11px] font-bold text-rose-500 dark:text-rose-400"
             >
-              Tout effacer
+              {t("bookmarks.clearAll")}
             </button>
           </div>
           {aiNotes.map((note) => (
             <article key={note.id} className="card p-3">
               <p className="mb-1 text-[10px] font-semibold text-slate-400 dark:text-slate-500">
-                {new Date(note.createdAt).toLocaleDateString("fr-FR")}
+                {new Date(note.createdAt).toLocaleDateString(state.lang === "ar" ? "ar-MA" : "fr-FR")}
                 {note.subject ? ` · ${note.subject}` : ""}
               </p>
               <p className="whitespace-pre-wrap text-xs leading-relaxed text-slate-700 dark:text-slate-200">

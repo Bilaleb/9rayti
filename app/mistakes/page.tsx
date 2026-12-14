@@ -201,7 +201,7 @@ export default function MistakesPage() {
               value={form.chapter}
               onChange={(e) => setForm((f) => ({ ...f, chapter: e.target.value }))}
               className="input mt-1 w-full"
-              placeholder="Ex : Dérivation"
+              placeholder={t("mistakes.chapterPh")}
             />
           </label>
 
@@ -212,7 +212,7 @@ export default function MistakesPage() {
               onChange={(e) => setForm((f) => ({ ...f, prompt: e.target.value }))}
               rows={3}
               className="input mt-1 w-full resize-y"
-              placeholder="Ex : J'ai oublié de dériver le produit…"
+              placeholder={t("mistakes.questionPh")}
             />
           </label>
 

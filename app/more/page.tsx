@@ -77,14 +77,14 @@ export default function MorePage() {
               setTimeout(() => setSaved(false), 1800);
             }}
             className="btn-ghost px-3"
-            aria-label="Enregistrer"
+            aria-label={t("common.save")}
           >
             <Check className="h-4 w-4 text-emerald-600" />
           </button>
         </div>
         {saved && (
           <p className="mt-1 text-[10.5px] font-semibold text-emerald-600">
-            Enregistré ✓
+            {t("more.saved")} ✓
           </p>
         )}
       </section>

@@ -1,6 +1,6 @@
 import { ALL_LESSONS, EXAMS, VAULT, FLASHCARDS } from '../lib/content/index';
 
-const ARABIC_SUBJECTS = new Set(['philo', 'ar', 'histgeo', 'islamique']);
+const ARABIC_SUBJECTS = new Set(['philo', 'ar', 'histgeo', 'islamique', 'traduction']);
 const LATIN = /[A-Za-z]/;
 
 let errors: string[] = [];
