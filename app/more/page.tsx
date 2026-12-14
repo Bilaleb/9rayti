@@ -8,6 +8,7 @@ import {
   Check,
   ChevronRight,
   Download,
+  Flag,
   Globe2,
   GraduationCap,
   HardDriveDownload,
@@ -198,6 +199,23 @@ export default function MorePage() {
         >
           <Download className="h-3.5 w-3.5" /> {t("more.installApp")}
         </button>
+      </section>
+
+      {/* Report a problem */}
+      <section className="card p-4">
+        <Link
+          href="/report?from=more"
+          className="flex items-center gap-2 text-xs font-bold text-navy dark:text-slate-100"
+        >
+          <Flag className="h-4 w-4 text-orange" />
+          <span className="min-w-0 flex-1">
+            <span className="block">{t("report.moreTitle")}</span>
+            <span className="block text-[10px] font-semibold text-slate-400 dark:text-slate-500">
+              {t("report.moreSub")}
+            </span>
+          </span>
+          <ChevronRight className="h-4 w-4 text-slate-300 rtl:rotate-180" />
+        </Link>
       </section>
 
       {/* Account */}

@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   Clock,
   FileText,
+  Flag,
   Layers,
   Printer,
   RotateCcw,
@@ -52,6 +53,7 @@ import LessonGraphs from "./FunctionGraph";
 import LessonDiagram from "./LessonDiagram";
 import SimulationLab from "./SimulationLab";
 import { cn } from "@/lib/utils";
+import { reportHref } from "@/lib/report";
 
 // A lesson counts as validated from 60 % of its quiz (3/5 for the usual quiz).
 function passMark(total: number) {
@@ -223,8 +225,18 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
         </Link>
       </div>
 
-      <p className="text-[10.5px] text-slate-400 dark:text-slate-500">
-        {t("lessons.sourceNote")}
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-slate-400 dark:text-slate-500">
+        <span>{t("lessons.sourceNote")}</span>
+        <Link
+          href={reportHref({
+            from: "lesson",
+            title: lessonTitleText,
+            subject: lesson.subject,
+          })}
+          className="inline-flex items-center gap-1 font-semibold text-slate-400 underline decoration-slate-300 underline-offset-2 hover:text-orange dark:text-slate-500"
+        >
+          <Flag className="h-3 w-3" /> {t("report.lessonLink")}
+        </Link>
       </p>
 
       <div className="rounded-xl border border-orange/20 bg-orange-soft/60 p-3 text-[11px] text-slate-600 dark:text-slate-300">

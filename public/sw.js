@@ -1,5 +1,5 @@
 /* 9rayti service worker — offline lessons, vault, flashcards and quizzes */
-const CACHE = "9rayti-v12";
+const CACHE = "9rayti-v13";
 const MANIFEST = "/sw-manifest";
 const NAV_TIMEOUT_MS = 4000;
 
@@ -18,6 +18,7 @@ const PRECACHE = [
   "/offline",
   "/more",
   "/downloads",
+  "/report",
   "/manifest.webmanifest",
   "/icon.png",
   "/favicon-32.png",

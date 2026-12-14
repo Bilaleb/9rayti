@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { BookMarked, BookOpen, Download, Layers, Sparkles } from "lucide-react";
+import { BookMarked, BookOpen, Download, Flag, Layers, Sparkles } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { VAULT, VAULT_TOPICS } from "@/lib/content/vault";
 import { vaultCardsFor } from "@/lib/content";
@@ -25,6 +25,7 @@ import {
 } from "@/lib/offlineDb";
 import MathText from "@/components/MathText";
 import ShareFicheButton from "@/components/ShareFicheButton";
+import { reportHref } from "@/lib/report";
 import { cn } from "@/lib/utils";
 
 export default function VaultPage() {
@@ -211,6 +212,12 @@ export default function VaultPage() {
                   rules={rules}
                   rtl={arabicOnly || state.lang === "ar"}
                 />
+                <Link
+                  href={reportHref({ from: "vault", title, subject: card.topic })}
+                  className="inline-flex items-center gap-1 px-1 py-1 text-[10px] font-semibold text-slate-400 underline decoration-slate-300 underline-offset-2 hover:text-orange dark:text-slate-500"
+                >
+                  <Flag className="h-3 w-3" /> {t("report.vaultLink")}
+                </Link>
               </div>
             </article>
           );

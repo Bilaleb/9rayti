@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, RotateCcw, Sparkles, XCircle } from "lucide-react";
+import { CheckCircle2, Flag, RotateCcw, Sparkles, XCircle } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { chatHref } from "@/lib/linking";
+import { reportHref } from "@/lib/report";
 import type { Question, SubjectId } from "@/lib/types";
 import MathText from "./MathText";
 import { cn } from "@/lib/utils";
@@ -76,6 +77,16 @@ export default function Quiz({
         <button onClick={restart} className="btn-ghost mt-4 w-full">
           <RotateCcw className="h-4 w-4" /> {t("lessons.retry")}
         </button>
+        <Link
+          href={reportHref({
+            from: "quiz",
+            title: lessonTitle ?? title,
+            subject,
+          })}
+          className="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold text-slate-400 underline decoration-slate-300 underline-offset-2 dark:text-slate-500"
+        >
+          <Flag className="h-3 w-3" /> {t("report.quizLink")}
+        </Link>
       </div>
     );
   }
@@ -189,6 +200,19 @@ export default function Quiz({
           {index + 1 >= questions.length ? t("lessons.finish") : t("lessons.next")} →
         </button>
       )}
+
+      <div className="mt-2 text-center">
+        <Link
+          href={reportHref({
+            from: "quiz",
+            title: lessonTitle ?? title,
+            subject,
+          })}
+          className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-400 underline decoration-slate-300 underline-offset-2 hover:text-orange dark:text-slate-500"
+        >
+          <Flag className="h-3 w-3" /> {t("report.quizLink")}
+        </Link>
+      </div>
     </div>
   );
 }
