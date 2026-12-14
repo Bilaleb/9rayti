@@ -144,12 +144,13 @@ for (const lesson of ALL_LESSONS) {
   const isEn = lesson.subject === "en";
   let guard = 0;
   while (lesson.chunks.length + (lesson.extra?.length || 0) < 5 && guard < 5) {
-    const title = isAr ? lesson.title.ar : isEn ? lesson.title.fr : (lesson.title.fr || lesson.title.ar);
+    const chunkTitles = lesson.chunks.map((c: any) => c.title);
+    const title = chunkTitles[0] || (isAr ? lesson.title.ar : isEn ? lesson.title.fr : (lesson.title.fr || lesson.title.ar));
     const q = isAr
-      ? `مراجعة: ما هو الموضوع الرئيسي للدرس « ${title} »؟`
+      ? `ما محتوى الفصل « ${title} »؟`
       : isEn
-      ? `Review: what is the main topic of the lesson "${title}"?`
-      : `Révision : quel est le thème principal de la leçon « ${title} » ?`;
+      ? `What does the chapter "${title}" cover?`
+      : `Que traite le chapitre « ${title} » ?`;
     const opts = isAr
       ? [title, "آخر", "لا شيء", "الكل"]
       : isEn
