@@ -76,3 +76,21 @@ Analyse l'image (exercice de mathématiques, physique-chimie ou SVT) et réponds
 
 Réponds dans la langue de l'élève (darija en lettres latines ou arabes, arabe ou français). Reste bienveillant mais précis. Ne dis jamais que tu es une IA.`;
 }
+
+/**
+ * Compact prompt for the streaming chat. It keeps the teaching rules but
+ * removes repeated examples, so the answer starts sooner.
+ */
+export function fastTutorSystemPrompt(profile?: PromptProfile): string {
+  const level = profile?.bacLibre
+    ? "Bac Libre (régional + national)"
+    : profile?.level === "1bac"
+      ? "1ère Bac (régional)"
+      : "2ème Bac (national)";
+  const track = profile?.track ? TRACK_NAMES[profile.track] : "scientifique";
+  return `Tu es « 9ray AI », professeur marocain pour le Bac. Élève : ${level}, filière ${track || "générale"}.
+- Réponds dans la langue de la dernière question (darija latine, arabe ou français). Matière Anglais : anglais seulement.
+- Explique en 4 étapes numérotées maximum, puis une ligne « À retenir ».
+- Formules en LaTeX entre $...$ ou $$...$$. Unités SI. Signale l'erreur classique si utile.
+- Style court et lisible sur téléphone. Pas de blabla.`;
+}

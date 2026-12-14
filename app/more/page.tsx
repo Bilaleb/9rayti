@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  Calculator,
   Check,
   ChevronRight,
   Download,
@@ -163,6 +164,18 @@ export default function MorePage() {
       {/* Share */}
       <section className="grid grid-cols-1 gap-2">
         <ShareButton className="btn-navy w-full" />
+      </section>
+
+      {/* Calculator & curves */}
+      <section className="card p-4">
+        <Link
+          href="/tools"
+          className="flex items-center gap-2 text-xs font-bold text-navy dark:text-slate-100"
+        >
+          <Calculator className="h-4 w-4 text-orange" />
+          <span className="min-w-0 flex-1">{t("tools.title")}</span>
+          <ChevronRight className="h-4 w-4 text-slate-300 rtl:rotate-180" />
+        </Link>
       </section>
 
       {/* Offline programme */}

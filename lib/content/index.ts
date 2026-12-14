@@ -30,6 +30,7 @@ import { LESSONS_ALLOSCHOOL_ENGLISH } from "./lessons-alloschool-english";
 import { LESSONS_ISLAMIQUE_CHAPTERS } from "./lessons-islamique-chapters";
 import { LESSONS_ARABIC_CHAPTERS } from "./lessons-arabic-chapters";
 import { cleanArabicText, cleanArabicExam, cleanArabicVault, cleanArabicFlashcard } from "./arabic-cleanup";
+import { cleanScienceArabic } from "./arabic-science";
 import { FLASHCARDS } from "./flashcards";
 import { ARABIC_CHUNKS } from "./arabic-chunks";
 import { ARABIC_LESSON_OVERRIDES } from "./arabic-overrides";
@@ -184,6 +185,14 @@ for (const lesson of ALL_LESSONS) {
     };
   });
   if (quiz.extra.length > 0) lesson.extraAr = quiz.extra;
+}
+
+// Bilingual science lessons: translate the French words that slipped into the
+// Arabic prose, while keeping every formula and code span untouched.
+for (const lesson of ALL_LESSONS) {
+  if (["math", "pc", "svt"].includes(lesson.subject)) {
+    cleanScienceArabic(lesson);
+  }
 }
 
 export function lessonsFor(profile: Profile | null): Lesson[] {

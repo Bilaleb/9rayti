@@ -2,7 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, RotateCcw } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ListChecks,
+  Repeat,
+  RotateCcw,
+  XCircle,
+} from "lucide-react";
 import { useApp } from "@/lib/store";
 import {
   findLesson,
@@ -13,11 +20,13 @@ import {
 } from "@/lib/content";
 import { FLASHCARDS } from "@/lib/content/flashcards";
 import { loadCustomFlashcards, type CustomFlashcard } from "@/lib/customFlashcards";
+import { addMistakes } from "@/lib/mistakes";
 import type { SubjectId } from "@/lib/types";
 import MathText from "@/components/MathText";
 
 type Card = { id: string; slug: string; subject: string; q: string; answer: string; explain: string };
 type Srs = { interval: number; due: number; ease: number; reps: number };
+type Mode = "flip" | "choice";
 
 const KEY = "9rayti:flashcards:v1";
 
@@ -36,6 +45,11 @@ export default function FlashcardsPage() {
   const [session, setSession] = useState<Card[]>([]);
   const [idx, setIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [mode, setMode] = useState<Mode>("flip");
+  const [picked, setPicked] = useState<number | null>(null);
+  const [answered, setAnswered] = useState(0);
+  const [correct, setCorrect] = useState(0);
+  const [missed, setMissed] = useState(0);
   const [lessonFilter, setLessonFilter] = useState<string | null>(null);
   const [customOnly, setCustomOnly] = useState(false);
   const [custom, setCustom] = useState<CustomFlashcard[]>([]);
@@ -110,21 +124,24 @@ export default function FlashcardsPage() {
     setSession(shuffled);
     setIdx(0);
     setRevealed(false);
+    setPicked(null);
+    setAnswered(0);
+    setCorrect(0);
+    setMissed(0);
   }, [dueCards]);
 
   useEffect(() => {
     setSession([]);
     setIdx(0);
     setRevealed(false);
+    setPicked(null);
   }, [lessonFilter, customOnly]);
 
   useEffect(() => {
     if (session.length === 0 && dueCards.length > 0) startSession();
   }, [session.length, dueCards.length, startSession]);
 
-  const rate = (quality: number) => {
-    const card = session[idx];
-    if (!card) return;
+  const schedule = (card: Card, quality: number) => {
     const prev = srs[card.id] || { interval: 0, due: today(), ease: 2.5, reps: 0 };
     let interval = prev.interval;
     let ease = prev.ease;
@@ -147,11 +164,76 @@ export default function FlashcardsPage() {
     const updated = { ...srs, [card.id]: next };
     setSrs(updated);
     saveSrs(updated);
-    if (idx + 1 < session.length) { setIdx(idx + 1); setRevealed(false); }
-    else { setSession([]); setIdx(0); setRevealed(false); }
+  };
+
+  const advance = () => {
+    setPicked(null);
+    setRevealed(false);
+    if (idx + 1 < session.length) {
+      setIdx(idx + 1);
+    } else {
+      setSession([]);
+      setIdx(0);
+    }
+  };
+
+  const rate = (quality: number) => {
+    const card = session[idx];
+    if (!card) return;
+    schedule(card, quality);
+    advance();
   };
 
   const card = session[idx];
+
+  function choose(option: string) {
+    if (!card || picked !== null) return;
+    const index = options.indexOf(option);
+    setPicked(index);
+    const isCorrect = option === card.answer;
+    setAnswered((value) => value + 1);
+    if (isCorrect) {
+      setCorrect((value) => value + 1);
+      schedule(card, 5);
+    } else {
+      setMissed((value) => value + 1);
+      addMistakes([
+        {
+          id: `flash-${card.id}-${Date.now()}`,
+          examId: `flashcard-${card.id}`,
+          subject: card.subject || "general",
+          questionIndex: 0,
+          prompt: card.q,
+          solution: card.answer,
+          date: new Date().toISOString().slice(0, 10),
+          chapter: card.explain,
+          source: "manual",
+        },
+      ]);
+      schedule(card, 0);
+    }
+  }
+
+  const options = useMemo(() => {
+    if (!card) return [];
+    const all = [...cards, ...session].filter((item) => item.id !== card.id);
+    // Prefer answers from the same subject: they look plausible on the card.
+    const ordered = [
+      ...all.filter((item) => item.subject === card.subject),
+      ...all.filter((item) => item.subject !== card.subject),
+    ];
+    const unique = Array.from(
+      new Set(
+        ordered
+          .map((item) => item.answer)
+          .filter((answer) => answer && answer !== card.answer)
+      )
+    );
+    const distractors = unique.slice(0, 12).sort(() => Math.random() - 0.5).slice(0, 3);
+    while (distractors.length < 3) distractors.push("—");
+    return [card.answer, ...distractors].sort(() => Math.random() - 0.5);
+  }, [card?.id, cards, session]);
+
   const cardDir = card
     ? isEnglishSubject(card.subject as SubjectId)
       ? "ltr"
@@ -159,6 +241,8 @@ export default function FlashcardsPage() {
         ? "rtl"
         : undefined
     : undefined;
+
+  const accuracy = answered ? Math.round((correct / answered) * 100) : 0;
 
   return (
     <div className="fade-up space-y-4">
@@ -187,6 +271,35 @@ export default function FlashcardsPage() {
         </p>
       </header>
 
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex rounded-full bg-slate-100 p-1 dark:bg-slate-800">
+          <button
+            onClick={() => { setMode("flip"); setPicked(null); }}
+            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+              mode === "flip" ? "bg-white text-navy shadow-sm dark:bg-slate-700 dark:text-white" : "text-slate-500"
+            }`}
+          >
+            <Repeat className="h-3 w-3" /> {t("flashcards.modeFlip")}
+          </button>
+          <button
+            onClick={() => { setMode("choice"); setRevealed(false); }}
+            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+              mode === "choice" ? "bg-white text-navy shadow-sm dark:bg-slate-700 dark:text-white" : "text-slate-500"
+            }`}
+          >
+            <ListChecks className="h-3 w-3" /> {t("flashcards.modeChoice")}
+          </button>
+        </div>
+        {mode === "choice" && answered > 0 && (
+          <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+            {t("flashcards.accuracy")}: <strong className="text-navy dark:text-slate-100">{accuracy}%</strong>
+            {missed > 0 && (
+              <span className="ms-2 text-rose-500">· {missed} {t("mistakes.count")}</span>
+            )}
+          </span>
+        )}
+      </div>
+
       {dueCards.length === 0 ? (
         <div className="card p-6 text-center">
           <p className="text-3xl">🎉</p>
@@ -211,7 +324,63 @@ export default function FlashcardsPage() {
             <MathText>{card.q}</MathText>
           </div>
 
-          {!revealed ? (
+          {mode === "choice" ? (
+            <>
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                {options.map((option, index) => {
+                  const isPicked = picked === index;
+                  const isRight = option === card.answer;
+                  const tone =
+                    picked === null
+                      ? "border-slate-200 bg-white text-navy hover:border-orange dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      : isRight
+                        ? "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200"
+                        : isPicked
+                          ? "border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-700 dark:bg-rose-950/40 dark:text-rose-200"
+                          : "border-slate-200 bg-white text-slate-400 dark:border-slate-700 dark:bg-slate-800";
+                  return (
+                    <button
+                      key={`${option}-${index}`}
+                      onClick={() => choose(option)}
+                      disabled={picked !== null}
+                      dir={cardDir}
+                      className={`flex items-start gap-2 rounded-xl border px-3 py-2.5 text-start text-[12.5px] font-semibold transition ${tone}`}
+                    >
+                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-slate-100 text-[10px] font-black dark:bg-slate-700">
+                        {String.fromCharCode(65 + index)}
+                      </span>
+                      <span className="min-w-0">
+                        <MathText>{option}</MathText>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {picked !== null && (
+                <div className="mt-3 space-y-2">
+                  <p className={`flex items-center gap-1.5 text-xs font-bold ${picked === options.indexOf(card.answer) ? "text-emerald-600" : "text-rose-600"}`}>
+                    {picked === options.indexOf(card.answer) ? (
+                      <><CheckCircle2 className="h-4 w-4" /> {t("flashcards.correct")}</>
+                    ) : (
+                      <><XCircle className="h-4 w-4" /> {t("flashcards.wrong")} — {t("flashcards.rightAnswer")}: <MathText>{card.answer}</MathText></>
+                    )}
+                  </p>
+                  <p className="rounded-xl bg-slate-50 px-3 py-2 text-[11.5px] text-slate-600 dark:bg-slate-900 dark:text-slate-300">
+                    <MathText>{card.explain}</MathText>
+                  </p>
+                  {picked !== options.indexOf(card.answer) && (
+                    <Link href="/mistakes" className="inline-block text-[10.5px] font-bold text-orange">
+                      {t("flashcards.sentToMistakes")} →
+                    </Link>
+                  )}
+                  <button onClick={advance} className="btn-primary w-full text-sm">
+                    {t("flashcards.next")}
+                  </button>
+                </div>
+              )}
+            </>
+          ) : !revealed ? (
             <button onClick={() => setRevealed(true)} className="btn-primary mt-4 w-full">
               {t("flashcards.showAnswer")}
             </button>

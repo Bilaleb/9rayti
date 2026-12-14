@@ -29,7 +29,7 @@ async function gemini({
   const key = (process.env.GEMINI_API_KEY || "").trim();
   const models = process.env.GEMINI_MODEL
     ? [process.env.GEMINI_MODEL]
-    : ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+    : ["gemini-2.5-flash", "gemini-2.0-flash"];
 
   const contents = messages.map((m) => ({
     role: m.role === "assistant" ? "model" : "user",
@@ -60,7 +60,7 @@ async function gemini({
             contents,
             generationConfig: {
               temperature: 0.6,
-              maxOutputTokens: 2400,
+              maxOutputTokens: 1800,
               topP: 0.95,
             },
             safetySettings: [
@@ -257,4 +257,244 @@ export async function generate(args: GenerateArgs): Promise<AiResult> {
   return (
     lastError ?? { ok: false, code: "error", message: "Aucun fournisseur disponible" }
   );
+}
+
+/* ------------------------------------------------------------------ */
+/* Streaming                                                          */
+/* ------------------------------------------------------------------ */
+
+/** Read a server-sent-events body and yield each text delta. */
+async function* readTextStream(
+  response: Response,
+  extract: (json: unknown) => string
+): AsyncGenerator<string> {
+  if (!response.body) return;
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  const parseEvent = (event: string): string => {
+    let text = "";
+    for (const line of event.split(/\r?\n/)) {
+      if (!line.startsWith("data:")) continue;
+      const data = line.slice(5).trim();
+      if (!data || data === "[DONE]") continue;
+      try {
+        text += extract(JSON.parse(data));
+      } catch {
+        /* ignore malformed event */
+      }
+    }
+    return text;
+  };
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let index = buffer.search(/\r?\n\r?\n/);
+    while (index >= 0) {
+      const match = buffer.match(/\r?\n\r?\n/);
+      const length = match ? match[0].length : 2;
+      const event = buffer.slice(0, index);
+      buffer = buffer.slice(index + length);
+      const text = parseEvent(event);
+      if (text) yield text;
+      index = buffer.search(/\r?\n\r?\n/);
+    }
+  }
+  const tail = parseEvent(buffer);
+  if (tail) yield tail;
+}
+
+function geminiText(json: unknown): string {
+  const data = json as {
+    candidates?: { content?: { parts?: { text?: string }[] } }[];
+  };
+  return (
+    data.candidates?.[0]?.content?.parts
+      ?.map((part) => part.text ?? "")
+      .join("") ?? ""
+  );
+}
+
+function openAiText(json: unknown): string {
+  const data = json as {
+    choices?: { delta?: { content?: string }; message?: { content?: string } }[];
+  };
+  return data.choices?.[0]?.delta?.content ?? data.choices?.[0]?.message?.content ?? "";
+}
+
+async function* geminiStream({
+  system,
+  messages,
+  image,
+}: GenerateArgs): AsyncGenerator<string> {
+  const key = (process.env.GEMINI_API_KEY || "").trim();
+  const models = process.env.GEMINI_MODEL
+    ? [process.env.GEMINI_MODEL]
+    : ["gemini-2.5-flash", "gemini-2.0-flash"];
+
+  const contents = messages.map((m) => ({
+    role: m.role === "assistant" ? "model" : "user",
+    parts: [{ text: m.content }],
+  }));
+  if (image && contents.length) {
+    (contents[contents.length - 1].parts as unknown[]).push({
+      inlineData: { mimeType: image.mime, data: image.data },
+    });
+  }
+
+  let lastError = new Error("Aucun modèle Gemini disponible");
+  for (const model of models) {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 50000);
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${key}`,
+        {
+          method: "POST",
+          signal: controller.signal,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: system }] },
+            contents,
+            generationConfig: {
+              temperature: 0.55,
+              maxOutputTokens: 1800,
+              topP: 0.95,
+            },
+            safetySettings: [
+              { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_ONLY_HIGH" },
+              { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_ONLY_HIGH" },
+              { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_ONLY_HIGH" },
+              { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_ONLY_HIGH" },
+            ],
+          }),
+        }
+      );
+      clearTimeout(timeout);
+      if (!res.ok) {
+        lastError = new Error(`Gemini ${res.status}`);
+        if ([400, 401, 403].includes(res.status)) throw lastError;
+        continue;
+      }
+      yield* readTextStream(res, geminiText);
+      return;
+    } catch (error) {
+      lastError = error instanceof Error ? error : new Error(String(error));
+    }
+  }
+  throw lastError;
+}
+
+async function* openRouterStream({
+  system,
+  messages,
+}: GenerateArgs): AsyncGenerator<string> {
+  const key = process.env.OPENROUTER_API_KEY!;
+  const model =
+    process.env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free";
+  const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+      "X-Title": "9rayti",
+    },
+    body: JSON.stringify({
+      model,
+      messages: [{ role: "system", content: system }, ...messages],
+      temperature: 0.55,
+      max_tokens: 1800,
+      stream: true,
+    }),
+  });
+  if (!res.ok) throw new Error(`OpenRouter ${res.status}`);
+  yield* readTextStream(res, openAiText);
+}
+
+async function* openAiStream({
+  system,
+  messages,
+  image,
+}: GenerateArgs): AsyncGenerator<string> {
+  const key = process.env.OPENAI_API_KEY!;
+  const base = (process.env.OPENAI_BASE_URL || "https://freebuff.com/api/v1/paid").replace(
+    /\/$/,
+    ""
+  );
+  const model = process.env.OPENAI_MODEL || "gpt-4o-mini";
+
+  const payloadMessages: unknown[] = [
+    { role: "system", content: system },
+    ...messages.map((m) => ({ role: m.role, content: m.content })),
+  ];
+  if (image && messages.length) {
+    const last = payloadMessages[payloadMessages.length - 1] as {
+      role: string;
+      content: unknown;
+    };
+    last.content = [
+      { type: "text", text: messages[messages.length - 1].content },
+      {
+        type: "image_url",
+        image_url: { url: `data:${image.mime};base64,${image.data}` },
+      },
+    ];
+  }
+
+  const res = await fetch(`${base}/chat/completions`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model,
+      messages: payloadMessages,
+      temperature: 0.55,
+      max_tokens: 1800,
+      stream: true,
+    }),
+  });
+  if (!res.ok) throw new Error(`API ${res.status}`);
+  yield* readTextStream(res, openAiText);
+}
+
+/**
+ * Stream a reply token by token. Tries every configured provider and falls
+ * back to the whole-response `generate` when streaming is not available.
+ */
+export async function* streamGenerate(
+  args: GenerateArgs
+): AsyncGenerator<string> {
+  if (!isConfigured()) throw new Error("unconfigured");
+
+  const attempts: (() => AsyncGenerator<string>)[] = [];
+  if (process.env.GEMINI_API_KEY) attempts.push(() => geminiStream(args));
+  if (process.env.OPENROUTER_API_KEY) attempts.push(() => openRouterStream(args));
+  if (process.env.OPENAI_API_KEY) attempts.push(() => openAiStream(args));
+
+  let lastError: Error | null = null;
+  for (const attempt of attempts) {
+    let sent = false;
+    try {
+      for await (const chunk of attempt()) {
+        sent = true;
+        yield chunk;
+      }
+      if (sent) return;
+    } catch (error) {
+      lastError = error instanceof Error ? error : new Error(String(error));
+      if (sent) throw lastError;
+    }
+  }
+
+  const full = await generate(args);
+  if (full.ok) {
+    yield full.text;
+    return;
+  }
+  throw lastError ?? new Error(full.message);
 }

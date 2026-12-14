@@ -148,6 +148,7 @@ export default function Header() {
                     { href: "/essay", icon: Sparkles, label: t("menu.essay") },
                     { href: "/stats", icon: BarChart3, label: t("menu.stats") },
                     { href: "/simulator", icon: Calculator, label: t("menu.simulator") },
+                    { href: "/tools", icon: Calculator, label: t("menu.tools") },
                   ].map((it) => {
                     const Icon = it.icon;
                     return (

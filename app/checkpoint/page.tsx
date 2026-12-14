@@ -2,19 +2,84 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Circle,
+  Clock3,
+  Play,
+  RotateCcw,
+  Target,
+} from "lucide-react";
 import { useApp } from "@/lib/store";
-import { SUBJECTS, lessonsFor } from "@/lib/content";
+import { SUBJECTS, lessonsFor, pickFor } from "@/lib/content";
 import type { Question, SubjectId } from "@/lib/types";
 import { recommendedReview } from "@/lib/weakTopics";
+import { lessonQuizHref } from "@/lib/linking";
 import Quiz from "@/components/Quiz";
 import ReviewRecommendation from "@/components/ReviewRecommendation";
 
+type Status = "mastered" | "progress" | "not";
+
+type LessonMeta = {
+  slug: string;
+  title: string;
+  subject: SubjectId;
+  status: Status;
+  pct: number;
+  failed: boolean;
+  total: number;
+  href: string;
+};
+
 export default function CheckpointPage() {
-  const { state, t } = useApp();
+  const { state, t, isOnline } = useApp();
   const [subject, setSubject] = useState<string>("all");
+  const [started, setStarted] = useState(false);
   const [done, setDone] = useState(false);
   const review = recommendedReview(state, state.profile);
+
+  const lessons = useMemo(() => lessonsFor(state.profile), [state.profile]);
+
+  const availableSubjects = useMemo(
+    () => SUBJECTS.filter((s) => lessons.some((l) => l.subject === s.id)),
+    [lessons]
+  );
+
+  const metas = useMemo<LessonMeta[]>(() => {
+    return lessons
+      .filter((l) => subject === "all" || l.subject === subject)
+      .map((l) => {
+        const total = l.chunks.length + l.extra.length;
+        const result = state.quiz[l.slug];
+        const completed = state.completed.includes(l.slug);
+        const scorePct = result
+          ? Math.round((result.score / Math.max(1, result.total)) * 100)
+          : 0;
+        const pct = completed ? 100 : scorePct;
+        const status: Status =
+          completed || scorePct >= 80
+            ? "mastered"
+            : result
+              ? "progress"
+              : "not";
+        const failed = !!result && scorePct < 50;
+        return {
+          slug: l.slug,
+          title: pickFor(l.subject, l.title, state.lang),
+          subject: l.subject,
+          status,
+          pct,
+          failed,
+          total,
+          href: result ? lessonQuizHref(l.slug) : `/lessons/${l.slug}`,
+        };
+      });
+  }, [lessons, subject, state.quiz, state.completed, state.lang]);
+
+  const mastered = metas.filter((m) => m.status === "mastered").length;
+  const nextLesson = metas.find((m) => m.status !== "mastered");
 
   const questions: Question[] = useMemo(() => {
     const out: Question[] = [];
@@ -23,55 +88,191 @@ export default function CheckpointPage() {
       for (const c of l.chunks) out.push(c.checkpoint);
       out.push(...l.extra);
     }
-    // shuffle
     return out.sort(() => Math.random() - 0.5).slice(0, 20);
   }, [subject, state.profile]);
 
   return (
     <div className="fade-up space-y-4">
       <div className="flex items-center justify-between">
-        <Link href="/lessons" className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400">
-          <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> Retour
+        <Link
+          href="/lessons"
+          className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400"
+        >
+          <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> {t("common.back")}
         </Link>
-        <span className="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">{questions.length} questions</span>
+        <span className="chip bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+          {mastered}/{metas.length} {t("checkpoint.masteredCount")}
+        </span>
       </div>
 
       <header>
-        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">Checkpoint</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">Quiz rapide à partir des leçons.</p>
+        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">
+          {t("checkpoint.title")}
+        </h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          {t("checkpoint.sub")}
+        </p>
+        {!isOnline && (
+          <p className="mt-1 text-[10.5px] font-bold text-emerald-600 dark:text-emerald-400">
+            ✓ {t("lessons.offline")}
+          </p>
+        )}
       </header>
 
       <div className="flex flex-wrap gap-1.5">
         <button
           onClick={() => setSubject("all")}
-          className={`rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition ${subject === "all" ? "border-navy bg-navy text-white" : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"}`}
+          className={`rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition ${
+            subject === "all"
+              ? "border-navy bg-navy text-white"
+              : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
+          }`}
         >
-          Toutes
+          {t("checkpoint.allSubjects")}
         </button>
-        {SUBJECTS.map((s) => (
+        {availableSubjects.map((s) => (
           <button
             key={s.id}
             onClick={() => setSubject(s.id)}
-            className={`rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition ${subject === s.id ? "border-navy bg-navy text-white" : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"}`}
+            className={`rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition ${
+              subject === s.id
+                ? "border-navy bg-navy text-white"
+                : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
+            }`}
           >
-            {s.emoji} {s.id}
+            {s.emoji} {pickFor(s.id, s.name, state.lang)}
           </button>
         ))}
       </div>
 
-      {questions.length === 0 ? (
-        <div className="card p-6 text-center text-sm text-slate-500">Aucune question.</div>
-      ) : (
-        <>
-          <Quiz
-            questions={questions}
-            title="Checkpoint"
-            subject={subject === "all" ? undefined : (subject as SubjectId)}
-            onComplete={() => setDone(true)}
-          />
-          <ReviewRecommendation items={done ? review : []} />
-        </>
+      {nextLesson && (
+        <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
+          <div className="min-w-0">
+            <p className="text-[10.5px] font-bold uppercase tracking-wide text-orange">
+              {t("checkpoint.resume")}
+            </p>
+            <p className="truncate text-sm font-extrabold text-navy dark:text-slate-100">
+              {nextLesson.title}
+            </p>
+          </div>
+          <Link href={nextLesson.href} className="btn-primary text-xs">
+            <Play className="h-3.5 w-3.5" /> {t("checkpoint.start")}
+          </Link>
+        </div>
       )}
+
+      {metas.length === 0 ? (
+        <div className="card p-6 text-center text-sm text-slate-500">
+          {t("checkpoint.noLessons")}
+        </div>
+      ) : (
+        <div className="space-y-2">
+          {metas.map((meta) => (
+            <div key={meta.slug} className="card p-3.5">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex min-w-0 items-start gap-2">
+                  {meta.status === "mastered" ? (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                  ) : meta.status === "progress" ? (
+                    <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
+                  ) : (
+                    <Circle className="mt-0.5 h-4 w-4 shrink-0 text-slate-300 dark:text-slate-600" />
+                  )}
+                  <div className="min-w-0">
+                    <Link
+                      href={`/lessons/${meta.slug}`}
+                      className="block truncate text-[13px] font-bold text-navy dark:text-slate-100"
+                    >
+                      {meta.title}
+                    </Link>
+                    <p className="text-[10.5px] font-semibold text-slate-400 dark:text-slate-500">
+                      {meta.status === "mastered"
+                        ? t("checkpoint.mastered")
+                        : meta.status === "progress"
+                          ? meta.failed
+                            ? t("checkpoint.failed")
+                            : t("checkpoint.progress")
+                          : t("checkpoint.notStarted")}
+                      {" · "}
+                      {meta.total} {t("lessons.questions")}
+                    </p>
+                  </div>
+                </div>
+                <span className="shrink-0 text-xs font-extrabold text-navy dark:text-slate-100">
+                  {meta.pct}%
+                </span>
+              </div>
+
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
+                <div
+                  className={`h-full rounded-full transition-all ${
+                    meta.status === "mastered"
+                      ? "bg-emerald-500"
+                      : meta.status === "progress"
+                        ? "bg-orange"
+                        : "bg-slate-300 dark:bg-slate-600"
+                  }`}
+                  style={{ width: `${meta.pct}%` }}
+                />
+              </div>
+
+              <div className="mt-2 flex items-center justify-between gap-2">
+                <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-500">
+                  {t("checkpoint.progressLabel")} · {meta.pct}%
+                </span>
+                <Link
+                  href={meta.href}
+                  className="inline-flex items-center gap-1 text-[10.5px] font-bold text-orange-dark dark:text-orange"
+                >
+                  {meta.failed ? (
+                    <>
+                      <RotateCcw className="h-3 w-3" /> {t("checkpoint.review")}
+                    </>
+                  ) : (
+                    <>
+                      {t("checkpoint.resume")} <ArrowRight className="h-3 w-3 rtl:rotate-180" />
+                    </>
+                  )}
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <section className="card p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-navy dark:text-slate-100">
+              <Target className="h-4 w-4 text-orange" /> {t("checkpoint.quick")}
+            </h2>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              {t("checkpoint.quickSub")}
+            </p>
+          </div>
+          {!started && (
+            <button
+              onClick={() => setStarted(true)}
+              disabled={questions.length === 0}
+              className="btn-primary text-xs"
+            >
+              {t("checkpoint.launch")} ({questions.length})
+            </button>
+          )}
+        </div>
+
+        {started && questions.length > 0 && (
+          <div className="mt-3">
+            <Quiz
+              questions={questions}
+              title="Checkpoint"
+              subject={subject === "all" ? undefined : (subject as SubjectId)}
+              onComplete={() => setDone(true)}
+            />
+            <ReviewRecommendation items={done ? review : []} />
+          </div>
+        )}
+      </section>
     </div>
   );
 }

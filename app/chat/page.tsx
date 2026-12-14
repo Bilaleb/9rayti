@@ -61,9 +61,11 @@ function ChatContent() {
     if (question) setInput(question);
   }, [searchParams, state.lang]);
   const [busy, setBusy] = useState(false);
+  const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [listening, setListening] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
   const recognitionRef = useRef<{ stop: () => void } | null>(null);
 
   useEffect(() => {
@@ -102,37 +104,99 @@ function ChatContent() {
     const content = clean || t("chat.photoPrompt");
     const userMsg: Msg = { role: "user", content, image: image ?? undefined };
     const next = [...messages, userMsg];
+    const outgoing = image;
     setMessages(next);
     setInput("");
     setError(null);
     setBusy(true);
+    setStreaming(true);
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+    let received = "";
 
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
-          messages: next.map(({ role, content: c }) => ({ role, content: c })),
+          messages: next.slice(-10).map(({ role, content: c }) => ({
+            role,
+            content: c.slice(0, 2500),
+          })),
           lang: state.lang,
           subject,
           profile: state.profile,
           lessonTitle,
-          context: contextText,
-          weakTopics: weakSubjects(state, state.profile),
-          image: image ?? undefined,
+          context: contextText?.slice(0, 1200),
+          weakTopics: weakSubjects(state, state.profile).slice(0, 3),
+          image: outgoing ?? undefined,
         }),
       });
-      const data = await res.json();
+
       if (!res.ok) {
+        let data: { error?: string } = {};
+        try {
+          data = await res.json();
+        } catch {
+          /* ignore */
+        }
         setError(data.error === "unconfigured" ? t("chat.setup") : t("chat.error"));
         return;
       }
-      setMessages([...next, { role: "assistant", content: data.text as string }]);
-      setImage(null);
-    } catch {
-      setError(t("chat.error"));
+
+      const type = res.headers.get("content-type") ?? "";
+      if (type.includes("application/json")) {
+        const data = (await res.json()) as { text?: string };
+        setMessages([...next, { role: "assistant", content: data.text ?? "" }]);
+        if (!data.text) setError(t("chat.error"));
+        setImage(null);
+        return;
+      }
+
+      if (!res.body) {
+        setError(t("chat.error"));
+        return;
+      }
+
+      // Show the assistant bubble immediately so the text appears as it
+      // arrives, token by token.
+      setMessages([...next, { role: "assistant", content: "" }]);
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+
+      const paint = (value: string) => {
+        const clean = value.replace(/\u0000ERROR/g, "");
+        received = clean;
+        setMessages([...next, { role: "assistant", content: clean }]);
+      };
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        if (buffer.includes("\u0000ERROR")) {
+          setError(t("chat.error"));
+          buffer = buffer.replace(/\u0000ERROR/g, "");
+        }
+        paint(buffer);
+      }
+      buffer += decoder.decode();
+      paint(buffer);
+      if (!received.trim()) setError(t("chat.error"));
+      else setImage(null);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        if (!received.trim()) setError(t("chat.stopped"));
+      } else {
+        setError(t("chat.error"));
+      }
     } finally {
       setBusy(false);
+      setStreaming(false);
+      abortRef.current = null;
     }
   }
 
@@ -207,6 +271,7 @@ function ChatContent() {
         {messages.length > 0 && (
           <button
             onClick={() => {
+              abortRef.current?.abort();
               setMessages([]);
               setError(null);
             }}
@@ -323,8 +388,16 @@ function ChatContent() {
                 K
               </span>
               <div className="min-w-0 max-w-[88%] rounded-2xl rounded-tl-sm bg-slate-50 dark:bg-slate-900 px-3.5 py-2.5">
-                <MathText className="text-[13.5px]">{m.content}</MathText>
-                <div className="mt-2 flex flex-wrap gap-1.5 border-t border-slate-200 pt-2 dark:border-slate-700">
+                {m.content ? (
+                  <MathText className="text-[13.5px]">{m.content}</MathText>
+                ) : (
+                  <span className="flex gap-1 py-1">
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-orange [animation-delay:-0.2s]" />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-orange [animation-delay:-0.1s]" />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-orange" />
+                  </span>
+                )}
+                <div className={m.content ? "mt-2 flex flex-wrap gap-1.5 border-t border-slate-200 pt-2 dark:border-slate-700" : "hidden"}>
                   <button
                     onClick={() => saveToNotes(i, m.content)}
                     className="flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-navy shadow-sm dark:bg-slate-800 dark:text-slate-200"
@@ -345,17 +418,34 @@ function ChatContent() {
           )
         )}
 
-        {busy && (
-          <div className="flex items-center gap-2 ps-1 text-xs text-slate-400 dark:text-slate-500">
-            <span className="flex gap-1">
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-orange [animation-delay:-0.2s]" />
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-orange [animation-delay:-0.1s]" />
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-orange" />
-            </span>
-            {t("chat.thinking")}
-          </div>
-        )}
+        {busy &&
+          messages[messages.length - 1]?.role !== "assistant" && (
+            <div className="flex items-center gap-2 ps-1 text-xs text-slate-400 dark:text-slate-500">
+              <span className="flex gap-1">
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-orange [animation-delay:-0.2s]" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-orange [animation-delay:-0.1s]" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-orange" />
+              </span>
+              {t("chat.thinking")}
+            </div>
+          )}
       </div>
+
+      {streaming && (
+        <div className="mt-2 flex items-center justify-between gap-2 rounded-xl border border-orange/25 bg-orange-soft px-3 py-2 dark:bg-orange-950/40">
+          <span className="flex items-center gap-1.5 text-[11px] font-semibold text-orange-dark">
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            {t("chat.streaming")}
+          </span>
+          <button
+            type="button"
+            onClick={() => abortRef.current?.abort()}
+            className="flex items-center gap-1 rounded-full bg-rose-500 px-2.5 py-1 text-[10.5px] font-bold text-white"
+          >
+            <Square className="h-3 w-3" /> {t("chat.stopGenerating")}
+          </button>
+        </div>
+      )}
 
       {error && (
         <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-[11.5px] leading-snug text-amber-900 dark:text-amber-200">

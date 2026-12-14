@@ -1,12 +1,27 @@
 import { NextResponse } from "next/server";
-import { generate, isConfigured, type ChatMessage } from "@/lib/ai";
-import { tutorSystemPrompt } from "@/lib/prompts";
+import { streamGenerate, isConfigured, type ChatMessage } from "@/lib/ai";
+import { fastTutorSystemPrompt } from "@/lib/prompts";
 import { isArabicSubject, isEnglishSubject } from "@/lib/content/subjects";
 import { dataUrlParts } from "@/lib/utils";
 import type { SubjectId } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
+
+const SUBJECT_IDS: SubjectId[] = [
+  "math",
+  "pc",
+  "svt",
+  "philo",
+  "fr",
+  "ar",
+  "en",
+  "histgeo",
+  "eco",
+  "gestion",
+  "islamique",
+  "si",
+];
 
 export async function POST(request: Request) {
   if (!isConfigured()) {
@@ -37,6 +52,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "bad_request" }, { status: 400 });
   }
 
+  // Keep only the recent turns and trim long text. A smaller payload starts
+  // the answer faster and costs fewer tokens.
   const messages = (body.messages ?? [])
     .filter(
       (m): m is ChatMessage =>
@@ -45,8 +62,8 @@ export async function POST(request: Request) {
         typeof m.content === "string" &&
         m.content.trim().length > 0
     )
-    .slice(-16)
-    .map((m) => ({ ...m, content: m.content.slice(0, 4000) }));
+    .slice(-10)
+    .map((m) => ({ ...m, content: m.content.slice(0, 2500) }));
 
   if (!messages.length) {
     return NextResponse.json({ error: "empty" }, { status: 400 });
@@ -54,51 +71,32 @@ export async function POST(request: Request) {
 
   const subjectId =
     typeof body.subject === "string" &&
-    [
-      "math",
-      "pc",
-      "svt",
-      "philo",
-      "fr",
-      "ar",
-      "en",
-      "histgeo",
-      "eco",
-      "gestion",
-      "islamique",
-      "si",
-    ].includes(body.subject)
+    SUBJECT_IDS.includes(body.subject as SubjectId)
       ? (body.subject as SubjectId)
       : undefined;
 
-  // Matières enseignées en arabe ou en anglais : l'IA répond dans la langue
-  // de la matière, quelle que soit la langue de l'interface.
   const languageHint =
     subjectId && isArabicSubject(subjectId)
-      ? "L'élève travaille une matière enseignée en arabe (philosophie, arabe, histoire-géographie). Réponds en arabe standard simple, même si l'interface est en français."
+      ? "L'élève travaille une matière enseignée en arabe. Réponds en arabe standard simple."
       : subjectId && isEnglishSubject(subjectId)
-        ? "The student is studying the English subject (grammar, vocabulary, reading, writing). Answer in English only, even if the interface language is French or Arabic."
+        ? "Answer in English only."
         : body.lang === "ar"
           ? "L'élève a choisi l'arabe. Réponds en arabe standard simple."
           : body.lang === "dar"
-            ? "L'élève a choisi la darija. Réponds en darija marocaine (lettres latines), avec les termes scientifiques en français si nécessaire."
+            ? "Réponds en darija marocaine (lettres latines)."
             : "L'élève a choisi le français. Réponds en français.";
 
-  const subjectLine = subjectId
-    ? `Matière concernée : ${subjectId}.`
-    : "";
+  const subjectLine = subjectId ? `Matière : ${subjectId}.` : "";
   const lessonLine = body.lessonTitle
-    ? `Chapitre actif : ${body.lessonTitle}. Adapte tes explications à ce chapitre.`
+    ? `Chapitre actif : ${body.lessonTitle}.`
     : "";
   const weakLine =
     Array.isArray(body.weakTopics) && body.weakTopics.length
-      ? `Points faibles de l'élève : ${body.weakTopics.join(", ")}. Insiste sur ces points si pertinent.`
+      ? `Points faibles : ${body.weakTopics.slice(0, 3).join(", ")}.`
       : "";
   const contextLine =
     typeof body.context === "string" && body.context.trim()
-      ? `Contenu exact que l'élève est en train d'étudier : ${body.context
-          .trim()
-          .slice(0, 2000)}\nRéponds en te basant sur ce contenu précis.`
+      ? `Contenu étudié : ${body.context.trim().slice(0, 1200)}`
       : "";
 
   const image =
@@ -109,21 +107,48 @@ export async function POST(request: Request) {
       : undefined;
 
   const photoLine = image
-    ? "L'élève a joint la photo d'un exercice manuscrit ou imprimé. Lis d'abord l'énoncé visible sur la photo, reformule-le, puis résous-le étape par étape dans le style du Bac marocain. Termine par la réponse finale encadrée."
+    ? "Lis l'énoncé de la photo, reformule-le, puis résous-le étape par étape."
     : "";
 
-  const result = await generate({
-    system: `${tutorSystemPrompt(body.profile)}\n${subjectLine}\n${lessonLine}\n${contextLine}\n${weakLine}\n${photoLine}\n\n${languageHint}`,
-    messages,
-    image,
+  const system = [
+    fastTutorSystemPrompt(body.profile),
+    subjectLine,
+    lessonLine,
+    contextLine,
+    weakLine,
+    photoLine,
+    languageHint,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      let sent = false;
+      try {
+        for await (const chunk of streamGenerate({ system, messages, image })) {
+          sent = true;
+          controller.enqueue(encoder.encode(chunk));
+        }
+      } catch (error) {
+        console.error("9ray AI stream failed:", error);
+        if (!sent) {
+          controller.enqueue(
+            encoder.encode("\u0000ERROR")
+          );
+        }
+      } finally {
+        controller.close();
+      }
+    },
   });
 
-  if (!result.ok) {
-    return NextResponse.json(
-      { error: result.code, message: result.message },
-      { status: result.code === "unconfigured" ? 503 : 502 }
-    );
-  }
-
-  return NextResponse.json({ text: result.text });
+  return new Response(stream, {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "no-cache, no-transform",
+      "X-Accel-Buffering": "no",
+    },
+  });
 }

@@ -118,6 +118,20 @@ export default function HomePage() {
           </div>
           <ArrowRight className="h-4 w-4 shrink-0 text-orange rtl:rotate-180" />
         </Link>
+
+        <Link
+          href="/tools"
+          className="col-span-2 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card dark:border-slate-700 dark:bg-slate-800"
+        >
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy text-white">
+            <Calculator className="h-5 w-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-extrabold text-navy dark:text-slate-100">{t("tools.title")}</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">{t("tools.sub")}</p>
+          </div>
+          <ArrowRight className="h-4 w-4 shrink-0 text-orange rtl:rotate-180" />
+        </Link>
       </section>
 
       {/* Daily goal */}
