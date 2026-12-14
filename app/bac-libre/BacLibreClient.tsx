@@ -121,11 +121,11 @@ export default function BacLibreClient() {
             {t("bacLibre.regionalSub")}
           </p>
           <ul className="mt-2 space-y-1.5 text-[12px] text-navy dark:text-slate-100">
-            <li>• Français (2ème Bac)</li>
-            <li>• Éducation Islamique (2ème Bac)</li>
-            <li>• Arabe (2ème Bac)</li>
-            <li>• Histoire-Géographie (1ère Bac)</li>
-            <li>• Traduction scientifique</li>
+            <li>• {t("bacLibre.frItem")}</li>
+            <li>• {t("bacLibre.islamiqueItem")}</li>
+            <li>• {t("bacLibre.arItem")}</li>
+            <li>• {t("bacLibre.histgeoItem")}</li>
+            <li>• {t("bacLibre.tradItem")}</li>
           </ul>
         </div>
         <div className="card p-4">
@@ -136,11 +136,11 @@ export default function BacLibreClient() {
             {t("bacLibre.nationalSub")}
           </p>
           <ul className="mt-2 space-y-1.5 text-[12px] text-navy dark:text-slate-100">
-            <li>• Mathématiques</li>
-            <li>• Physique-Chimie</li>
-            <li>• SVT ou Sciences de l'Ingénieur (SM-B)</li>
-            <li>• Philosophie</li>
-            <li>• Anglais</li>
+            <li>• {t("bacLibre.mathItem")}</li>
+            <li>• {t("bacLibre.pcItem")}</li>
+            <li>• {t("bacLibre.svtItem")}</li>
+            <li>• {t("bacLibre.philoItem")}</li>
+            <li>• {t("bacLibre.enItem")}</li>
           </ul>
         </div>
       </section>
@@ -158,7 +158,7 @@ export default function BacLibreClient() {
         </p>
         <div className="mt-3 space-y-4">
           <div>
-            <p className="mb-1.5 text-[11px] font-bold text-orange-dark">Français · 2ème Bac</p>
+            <p className="mb-1.5 text-[11px] font-bold text-orange-dark">{t("bacLibre.frItem")}</p>
             <LessonList subject="fr" levels={["2bac"]} signedIn={signedIn} />
           </div>
           <div>
@@ -263,11 +263,12 @@ function ProvinceSection() {
         {state.lang === "ar" ? PROVINCE_NOTE.summary.ar : PROVINCE_NOTE.summary.fr}
       </p>
       <p className="mt-2 text-[10px] text-slate-400">
-        Données mises à jour le {PROVINCE_NOTE.updated}. Source officielle :{" "}
+        {t("bacLibre.provinceNote")
+          .replace("{date}", PROVINCE_NOTE.updated)
+          .replace("{source}", "")}
         <a href={PROVINCE_NOTE.source} target="_blank" rel="noopener noreferrer" className="text-orange underline">
-          portail de candidature MEN
+          {state.lang === "ar" ? "البوابة الرسمية" : "portail de candidature MEN"}
         </a>
-        . Les données sont indicatives ; vérifie sur le portail avant de confirmer ton inscription.
       </p>
     </section>
   );
