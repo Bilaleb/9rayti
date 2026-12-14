@@ -263,9 +263,8 @@ function ProvinceSection() {
         {state.lang === "ar" ? PROVINCE_NOTE.summary.ar : PROVINCE_NOTE.summary.fr}
       </p>
       <p className="mt-2 text-[10px] text-slate-400">
-        {t("bacLibre.provinceNote")
-          .replace("{date}", PROVINCE_NOTE.updated)
-          .replace("{source}", "")}
+        {t("bacLibre.provinceNote").replace("{date}", PROVINCE_NOTE.updated)}{" "}
+        {t("bacLibre.provinceSource")}{" "}
         <a href={PROVINCE_NOTE.source} target="_blank" rel="noopener noreferrer" className="text-orange underline">
           {state.lang === "ar" ? "البوابة الرسمية" : "portail de candidature MEN"}
         </a>
