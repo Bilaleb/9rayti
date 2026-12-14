@@ -38,6 +38,7 @@ import type { Lesson, Question } from "@/lib/types";
 import MathText from "./MathText";
 import Quiz from "./Quiz";
 import ProgressBar from "./ProgressBar";
+import { ProgressRing } from "./Skeleton";
 import { moduleLabel } from "@/lib/content/curriculum";
 import {
   chatHref,
@@ -97,6 +98,9 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
     }
   }, [lesson.slug, isOnline]);
   const passed = quizResult ? quizResult.score >= passMark(quizResult.total) : false;
+  const quizPct = quizResult
+    ? Math.round((quizResult.score / Math.max(1, quizResult.total)) * 100)
+    : 0;
 
   const subject = getSubject(lesson.subject);
   const ficheText = lesson.fiche
@@ -396,7 +400,13 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
           ) : (
             <>
             <div className="card p-5 text-center">
-              <p className="text-3xl">{passed ? "🎉" : "💪"}</p>
+              {quizPct === 100 ? (
+                <div className="mx-auto mb-1 w-fit animate-pop">
+                  <ProgressRing value={100} size={88} label="100%" />
+                </div>
+              ) : (
+                <p className="text-3xl">{passed ? "🎉" : "💪"}</p>
+              )}
               <p className="mt-2 text-base font-extrabold text-navy dark:text-slate-100">
                 {passed ? t("lessons.lessonDone") : t("lessons.quizFailed")}
               </p>
