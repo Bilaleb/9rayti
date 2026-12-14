@@ -138,6 +138,14 @@ export const SUBJECTS: Subject[] = [
     color: "#0369A1",
     bg: "#E0F2FE",
   },
+  {
+    id: "traduction",
+    name: { fr: "Traduction", ar: "الترجمة", dar: "Traduction" },
+    emoji: "🌐",
+    color: "#9333EA",
+    bg: "#F3E8FF",
+    arabicOnly: true,
+  },
 ];
 
 export function getSubject(id: SubjectId): Subject {

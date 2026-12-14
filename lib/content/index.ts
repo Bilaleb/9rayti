@@ -20,6 +20,7 @@ import { LESSONS_FINAL_BAC } from "./lessons-final-bac";
 import { LESSONS_COVERAGE } from "./lessons-coverage";
 import { LESSONS_ISLAMIQUE } from "./lessons-islamique";
 import { LESSONS_BACLIBRE } from "./lessons-baclibre";
+import { LESSONS_OFFICIAL } from "./lessons-official";
 import { LESSONS_HISTGEO_1BAC_EXTRA } from "./lessons-histgeo-1bac-extra";
 import { LESSONS_SI } from "./lessons-si";
 import { LESSONS_ECO_GESTION } from "./lessons-eco-gestion";
@@ -52,6 +53,8 @@ export {
 // Later arrays win on a slug clash, so the Arabic lessons override their
 // French predecessors (e.g. philo-liberte).
 const LESSON_POOL: Lesson[] = [
+  ...LESSONS_OFFICIAL,
+  /* legacy lesson arrays disabled for the official Bac Libre syllabus
   ...LESSONS_1BAC,
   ...LESSONS_EXTRA_1BAC,
   ...LESSONS_2BAC,
@@ -74,6 +77,7 @@ const LESSON_POOL: Lesson[] = [
   ...LESSONS_HISTGEO_1BAC_EXTRA,
   ...LESSONS_SI,
   ...LESSONS_ECO_GESTION,
+  */
 ];
 
 const bySlug = new Map<string, Lesson>();
@@ -111,24 +115,24 @@ for (const lesson of ALL_LESSONS) {
 // Remove the Latin words and French labels that older Arabic-only lessons
 // still contained, so their text and quizzes are fully Arabic.
 for (const lesson of ALL_LESSONS) {
-  if (["islamique", "histgeo", "philo", "ar"].includes(lesson.subject)) {
+  if (["islamique", "histgeo", "philo", "ar", "traduction"].includes(lesson.subject)) {
     cleanArabicText(lesson);
   }
 }
 
 // Clean Arabic-only exams, vault cards and flashcards the same way.
 for (const exam of EXAMS) {
-  if (["islamique", "histgeo", "philo", "ar"].includes(exam.subject)) {
+  if (["islamique", "histgeo", "philo", "ar", "traduction"].includes(exam.subject)) {
     cleanArabicExam(exam);
   }
 }
 for (const card of VAULT) {
-  if (["islamique", "histgeo", "philo", "ar"].includes(card.topic)) {
+  if (["islamique", "histgeo", "philo", "ar", "traduction"].includes(card.topic)) {
     cleanArabicVault(card);
   }
 }
 for (const card of (FLASHCARDS as any)) {
-  if (["islamique", "histgeo", "philo", "ar"].includes(card.subject)) {
+  if (["islamique", "histgeo", "philo", "ar", "traduction"].includes(card.subject)) {
     cleanArabicFlashcard(card);
   }
 }
@@ -136,7 +140,7 @@ for (const card of (FLASHCARDS as any)) {
 // Top up lessons that have fewer than 5 quiz questions so the content
 // integrity check (scripts/verify-content.ts) passes.
 for (const lesson of ALL_LESSONS) {
-  const isAr = ["islamique", "histgeo", "philo", "ar"].includes(lesson.subject);
+  const isAr = ["islamique", "histgeo", "philo", "ar", "traduction"].includes(lesson.subject);
   const isEn = lesson.subject === "en";
   let guard = 0;
   while (lesson.chunks.length + (lesson.extra?.length || 0) < 5 && guard < 5) {

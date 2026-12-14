@@ -159,6 +159,11 @@ function LessonsContent() {
                           <Clock className="h-3 w-3" /> {lesson.minutes}{" "}
                           {t("lessons.minutes")}
                         </span>
+                        {lesson.examTag && (
+                          <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                            {lesson.examTag}
+                          </span>
+                        )}
                         {score && (
                           <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 text-emerald-700 dark:text-emerald-300">
                             {t("lessons.score")} {score.score}/{score.total}

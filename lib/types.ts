@@ -14,7 +14,8 @@ export type SubjectId =
   | "eco"
   | "gestion"
   | "islamique"
-  | "si";
+  | "si"
+  | "traduction";
 
 export type Localized = { fr: string; ar: string; dar?: string };
 
@@ -88,6 +89,8 @@ export type Lesson = {
   extraAr?: Question[];
   /** Thematic module / unit name (official Bac module structure). */
   module?: string;
+  /** Official exam tag: National or Régional. */
+  examTag?: "National" | "Régional";
   /** Structured summary sheet (Fiche de synthèse) content. */
   fiche?: Localized;
   /** Vidéos explicatives, une par chapitre de la leçon. */
