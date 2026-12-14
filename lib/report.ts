@@ -103,6 +103,10 @@ export function reportHref(args: {
   return `/report?${params.toString()}`;
 }
 
+export function reportSubject(payload: ReportPayload): string {
+  return `[9rayti report] ${payload.category}${payload.subject ? ` · ${payload.subject}` : ""}`;
+}
+
 export function buildReportMailto(payload: ReportPayload): string {
   const subject = `[9rayti] ${payload.category}${payload.subject ? ` · ${payload.subject}` : ""}`;
   const body = [
@@ -114,6 +118,86 @@ export function buildReportMailto(payload: ReportPayload): string {
     .join("\n")
     .slice(0, 1800);
   return `mailto:${REPORT_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/**
+ * Public Web3Forms key. The free plan only accepts submissions sent from the
+ * browser, so the report form posts to Web3Forms directly when this is set.
+ */
+export function web3FormsKey(): string {
+  return (process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "").trim();
+}
+
+function dataUrlToBlob(dataUrl: string): Blob | null {
+  const match = /^data:([^;,]+)?(;base64)?,(.*)$/s.exec(dataUrl);
+  if (!match) return null;
+  try {
+    const type = match[1] || "image/jpeg";
+    const raw = match[2] ? atob(match[3]) : decodeURIComponent(match[3]);
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    return new Blob([bytes], { type });
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Send a report straight from the browser to Web3Forms. Returns false when the
+ * key is missing, the browser is offline or Web3Forms rejects the request, so
+ * the caller can fall back to the server route or the mail app.
+ */
+export async function sendReportDirect(
+  payload: ReportPayload,
+  key: string = web3FormsKey()
+): Promise<boolean> {
+  if (!key || typeof window === "undefined") return false;
+
+  const form = new FormData();
+  form.append("access_key", key);
+  form.append("subject", reportSubject(payload));
+  form.append("from_name", payload.name || "9rayti");
+  if (payload.email) form.append("email", payload.email);
+  form.append(
+    "message",
+    [
+      payload.message,
+      "",
+      "---",
+      reportMetadata(payload),
+      payload.screenshot ? `Capture: ${payload.screenshot.name}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n")
+  );
+  form.append("botcheck", "");
+
+  const blob = payload.screenshot ? dataUrlToBlob(payload.screenshot.data) : null;
+
+  try {
+    // Screenshots are a Web3Forms Pro feature. Send the file first, and keep
+    // the report itself if the free plan rejects it.
+    if (blob) {
+      const withFile = new FormData();
+      for (const [name, value] of form.entries()) withFile.append(name, value);
+      withFile.append("attachment", blob, payload.screenshot?.name || "capture.jpg");
+      const first = await postReport(withFile);
+      if (first) return true;
+    }
+    return await postReport(form);
+  } catch {
+    return false;
+  }
+}
+
+async function postReport(form: FormData): Promise<boolean> {
+  const res = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { Accept: "application/json" },
+    body: form,
+  });
+  const data = (await res.json().catch(() => ({}))) as { success?: boolean };
+  return res.ok && data.success === true;
 }
 
 /**
@@ -130,6 +214,11 @@ export async function flushReportQueue(): Promise<number> {
   let sent = 0;
   for (const item of queue) {
     try {
+      if (await sendReportDirect(item.payload)) {
+        removeQueuedReport(item.id);
+        sent++;
+        continue;
+      }
       const res = await fetch("/api/report", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

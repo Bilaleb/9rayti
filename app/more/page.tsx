@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Check,
+  ChevronRight,
+  Flag,
   Globe2,
   GraduationCap,
   Info,
@@ -86,6 +88,22 @@ export default function MorePage() {
           </p>
         )}
       </section>
+
+      {/* Report a problem */}
+      <Link href="/report?from=more" className="card flex items-center gap-3 p-3">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-orange-soft text-orange-dark dark:bg-orange-950/40">
+          <Flag className="h-4 w-4" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[12px] font-bold text-navy dark:text-slate-100">
+            {t("report.moreTitle")}
+          </span>
+          <span className="block text-[10.5px] text-slate-500 dark:text-slate-400">
+            {t("report.moreSub")}
+          </span>
+        </span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 rtl:rotate-180 dark:text-slate-600" />
+      </Link>
 
       {/* Level & track */}
       <section className="card p-4">

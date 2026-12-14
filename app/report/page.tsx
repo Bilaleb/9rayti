@@ -25,6 +25,7 @@ import {
   flushReportQueue,
   queueReport,
   readReportQueue,
+  sendReportDirect,
   type ReportCategory,
   type ReportPayload,
   type ReportScreenshot,
@@ -193,6 +194,13 @@ function ReportForm() {
     }
 
     setStatus("sending");
+    if (await sendReportDirect(payload)) {
+      setStatus("sent");
+      setMessage("");
+      setScreenshot(null);
+      setQueueCount(readReportQueue().length);
+      return;
+    }
     try {
       const res = await fetch("/api/report", {
         method: "POST",
