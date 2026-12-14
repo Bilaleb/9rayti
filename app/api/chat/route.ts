@@ -24,6 +24,13 @@ const SUBJECT_IDS: SubjectId[] = [
 ];
 
 export async function POST(request: Request) {
+  if (Date.now() < new Date("2026-12-15T03:00:00Z").getTime()) {
+    return NextResponse.json(
+      { error: "maintenance", message: "9ray AI is under maintenance until December 15, 3:00 AM GMT." },
+      { status: 503 }
+    );
+  }
+
   if (!isConfigured()) {
     return NextResponse.json(
       {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { BookMarked, BookOpen, Download, Flag, Layers, Sparkles } from "lucide-react";
 import { useApp } from "@/lib/store";
@@ -27,12 +27,9 @@ import MathText from "@/components/MathText";
 import ShareFicheButton from "@/components/ShareFicheButton";
 import { reportHref } from "@/lib/report";
 import { cn } from "@/lib/utils";
-import { useReadingPrefs } from "@/lib/reading";
-import ReadingToolbar from "@/components/ReadingToolbar";
 
 export default function VaultPage() {
   const { state, t } = useApp();
-  const reading = useReadingPrefs();
   const [topic, setTopic] = useState<string>("math");
   const [highlight, setHighlight] = useState<string | null>(null);
   const [saved, setSaved] = useState<Record<string, boolean>>({});
@@ -96,27 +93,13 @@ export default function VaultPage() {
   }
 
   return (
-    <div
-      className={cn(
-        "reading-area fade-up space-y-4",
-        reading.theme === "sepia" && "reading-theme-sepia",
-        reading.theme === "dark" && "reading-theme-dark"
-      )}
-      style={
-        {
-          "--reading-size": `${reading.size}px`,
-          "--reading-leading": `${(1.45 + reading.size / 32).toFixed(2)}`,
-        } as CSSProperties
-      }
-    >
+    <div className="fade-up space-y-4">
       <header>
         <h1 className="flex items-center gap-2 text-xl font-extrabold text-navy dark:text-slate-100">
           <BookMarked className="h-5 w-5 text-orange" /> {t("vault.title")}
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">{t("vault.sub")}</p>
       </header>
-
-      <ReadingToolbar prefs={reading} />
 
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {VAULT_TOPICS.map((tr) => {

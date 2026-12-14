@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -55,8 +55,6 @@ import LessonDiagram from "./LessonDiagram";
 import SimulationLab from "./SimulationLab";
 import { cn } from "@/lib/utils";
 import { reportHref } from "@/lib/report";
-import { useReadingPrefs } from "@/lib/reading";
-import ReadingToolbar from "./ReadingToolbar";
 
 // A lesson counts as validated from 60 % of its quiz (3/5 for the usual quiz).
 function passMark(total: number) {
@@ -65,7 +63,6 @@ function passMark(total: number) {
 
 export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson }) {
   const { state, t, saveQuiz, completeLesson, isOnline } = useApp();
-  const reading = useReadingPrefs();
   const [lesson, setLesson] = useState<Lesson>(lessonProp);
   const [step, setStep] = useState(0);
   const [answered, setAnswered] = useState(false);
@@ -141,19 +138,7 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
   const chunk = lesson.chunks[step];
 
   return (
-    <div
-      className={cn(
-        "reading-area fade-up space-y-4",
-        reading.theme === "sepia" && "reading-theme-sepia",
-        reading.theme === "dark" && "reading-theme-dark"
-      )}
-      style={
-        {
-          "--reading-size": `${reading.size}px`,
-          "--reading-leading": `${(1.45 + reading.size / 32).toFixed(2)}`,
-        } as CSSProperties
-      }
-    >
+    <div className="fade-up space-y-4">
       <div className="flex items-center justify-between gap-2">
         <Link
           href="/lessons"
@@ -204,8 +189,6 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
           {savedOffline ? "✓" : "⬇"}
         </button>
       </div>
-
-      <ReadingToolbar prefs={reading} />
 
       <div className="flex flex-wrap gap-2">
         <button

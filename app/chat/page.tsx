@@ -30,6 +30,7 @@ type Msg = { role: "user" | "assistant"; content: string; image?: string };
 
 function ChatContent() {
   const { state, t, isOnline } = useApp();
+  const maintenance = Date.now() < new Date("2026-12-15T03:00:00Z").getTime();
   const searchParams = useSearchParams();
   const [subject, setSubject] = useState<SubjectId | null>(null);
   const [lessonTitle, setLessonTitle] = useState<string | null>(null);
@@ -95,6 +96,10 @@ function ChatContent() {
   }
 
   async function send(text: string) {
+    if (maintenance) {
+      setError(t("chat.maintenance"));
+      return;
+    }
     const clean = text.trim();
     if ((!clean && !image) || busy) return;
     if (!isOnline) {
@@ -143,7 +148,13 @@ function ChatContent() {
         } catch {
           /* ignore */
         }
-        setError(data.error === "unconfigured" ? t("chat.setup") : t("chat.error"));
+        setError(
+          data.error === "maintenance"
+            ? t("chat.maintenance")
+            : data.error === "unconfigured"
+              ? t("chat.setup")
+              : t("chat.error")
+        );
         return;
       }
 
@@ -299,6 +310,12 @@ function ChatContent() {
         onChange={(e) => handleFile(e.target.files?.[0])}
       />
 
+      {maintenance && (
+        <div className="mb-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11.5px] leading-snug text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/40 dark:text-amber-200">
+          {t("chat.maintenance")}
+        </div>
+      )}
+
       {contextText && (
         <div className="mb-2 flex items-start gap-1.5 rounded-xl border border-orange/25 bg-orange-soft px-3 py-2 text-[11px] leading-snug text-orange-dark dark:bg-orange-950/40">
           <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -352,6 +369,7 @@ function ChatContent() {
                 {t("chat.welcome")}
               </div>
             </div>
+            {!maintenance && (
             <div className="flex flex-wrap gap-2 ps-9">
               {[t("chat.suggestion1"), t("chat.suggestion2"), t("chat.suggestion3")].map(
                 (s) => (
@@ -365,6 +383,7 @@ function ChatContent() {
                 )
               )}
             </div>
+            )}
           </div>
         )}
 
@@ -477,7 +496,7 @@ function ChatContent() {
           <button
             type="button"
             onClick={() => cameraRef.current?.click()}
-            disabled={compressing}
+            disabled={compressing || maintenance}
             aria-label={t("chat.camera")}
             className="grid h-8 w-8 place-items-center rounded-lg bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
           >
@@ -490,7 +509,7 @@ function ChatContent() {
           <button
             type="button"
             onClick={() => galleryRef.current?.click()}
-            disabled={compressing}
+            disabled={compressing || maintenance}
             aria-label={t("chat.upload")}
             className="grid h-8 w-8 place-items-center rounded-lg bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
           >
@@ -511,12 +530,14 @@ function ChatContent() {
               }
             }}
             rows={1}
+            disabled={maintenance}
             placeholder={t("chat.placeholder")}
             className="max-h-24 min-h-[42px] flex-1 resize-none rounded-xl bg-slate-50 dark:bg-slate-900 px-3 py-2.5 text-sm text-navy dark:text-slate-100 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500 dark:text-slate-500"
           />
           <button
             type="button"
             onClick={listening ? stopVoice : startVoice}
+            disabled={maintenance}
             aria-label={t("chat.voice")}
             className={cn(
               "grid h-10 w-10 shrink-0 place-items-center rounded-xl transition",
@@ -534,7 +555,7 @@ function ChatContent() {
           <button
             type="button"
             onClick={() => send(input)}
-            disabled={busy || (!input.trim() && !image)}
+            disabled={busy || maintenance || (!input.trim() && !image)}
             aria-label={t("chat.send")}
             className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange text-white disabled:opacity-40"
           >

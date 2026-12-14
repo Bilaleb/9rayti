@@ -13,8 +13,6 @@ import {
   EyeOff,
   Flag,
   Layers,
-  Maximize2,
-  Minimize2,
   Pause,
   Play,
   RotateCcw,
@@ -40,7 +38,6 @@ import ReferenceDrawer from "./ReferenceDrawer";
 import { addMistakes } from "@/lib/mistakes";
 import { enqueueSrs } from "@/lib/srs";
 import { cn } from "@/lib/utils";
-import { useReadingPrefs } from "@/lib/reading";
 
 function mmss(total: number) {
   const m = Math.floor(total / 60);
@@ -52,7 +49,6 @@ const EXAM_STORAGE_KEY = (id: string) => `9rayti:exam:${id}:v1`;
 
 export default function ExamRunner({ exam }: { exam: MockExam }) {
   const { state, t, saveExam, isOnline, syncPending } = useApp();
-  const reading = useReadingPrefs();
   const syncLabel = isOnline ? t("sync.pending") : t("sync.offlinePending");
   const syncBadge = (!isOnline || syncPending) && (
     <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
@@ -370,7 +366,7 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
       <div
         className={cn(
           "sticky z-20 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 shadow-card",
-          reading.focus ? "top-2" : "top-[92px]"
+"top-[92px]"
         )}
       >
         <div className="flex items-center justify-between gap-2">
@@ -384,24 +380,6 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
             {mmss(remaining)}
           </div>
           <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={reading.toggleFocus}
-              title={reading.focus ? t("reading.exitFocus") : t("reading.focus")}
-              aria-label={reading.focus ? t("reading.exitFocus") : t("reading.focus")}
-              className={cn(
-                "grid h-9 w-9 place-items-center rounded-xl active:scale-95",
-                reading.focus
-                  ? "bg-orange text-white"
-                  : "bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
-              )}
-            >
-              {reading.focus ? (
-                <Minimize2 className="h-4 w-4" />
-              ) : (
-                <Maximize2 className="h-4 w-4" />
-              )}
-            </button>
             <button
               onClick={() => setPaused((p) => !p)}
               disabled={timeUp}
