@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { generate, isConfigured, type ChatMessage } from "@/lib/ai";
+import { generate, isConfigured, AI_USER_ERROR, type ChatMessage } from "@/lib/ai";
 import { correctorSystemPrompt } from "@/lib/prompts";
 
 export const runtime = "nodejs";
@@ -63,7 +63,7 @@ export async function POST(request: Request) {
 
   if (!result.ok) {
     return NextResponse.json(
-      { error: result.code, message: result.message },
+      { error: result.code, message: AI_USER_ERROR },
       { status: result.code === "unconfigured" ? 503 : 502 }
     );
   }

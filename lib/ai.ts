@@ -34,9 +34,39 @@ function geminiModels(): string[] {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/**
+ * User-facing error text. Raw provider messages (status codes, model names,
+ * upstream JSON) are logged server-side only and never sent to the client.
+ */
+export const AI_USER_ERROR =
+  "Le prof IA est momentanément indisponible. Réessaie dans un instant.";
+export const AI_UNCONFIGURED_ERROR =
+  "Le prof IA n'est pas encore activé sur ce serveur.";
+
+/** Log the real provider failure on the server. Never throws. */
+function logProviderError(where: string, detail: string): void {
+  try {
+    console.error(`[ai] ${where}: ${detail.slice(0, 400)}`);
+  } catch {
+    /* logging must never break the request path */
+  }
+}
+
 /** Statuses worth a short retry: busy model (503) or rate limit (429). */
 function isTransient(status: number): boolean {
   return status === 429 || status === 503;
+}
+
+/**
+ * Total retry budget for one generate() call. The API routes allow 60 s
+ * (maxDuration). We stop trying new attempts after ~55 s so the route still
+ * has time to send its response. Each attempt gets only the remaining time.
+ */
+const AI_TOTAL_BUDGET_MS = 55_000;
+const AI_MIN_ATTEMPT_MS = 4_000;
+
+function remainingBudget(startedAt: number): number {
+  return AI_TOTAL_BUDGET_MS - (Date.now() - startedAt);
 }
 
 async function gemini({
@@ -46,6 +76,7 @@ async function gemini({
 }: GenerateArgs): Promise<AiResult> {
   const key = (process.env.GEMINI_API_KEY || "").trim();
   const models = geminiModels();
+  const startedAt = Date.now();
 
   const contents = messages.map((m) => ({
     role: m.role === "assistant" ? "model" : "user",
@@ -60,12 +91,15 @@ async function gemini({
     });
   }
 
-  let lastError: AiResult = { ok: false, code: "error", message: "Aucun modèle Gemini disponible" };
+  let lastError: AiResult = { ok: false, code: "error", message: AI_USER_ERROR };
   for (const model of models) {
     for (let attempt = 0; attempt < 2; attempt++) {
+      // Stop starting attempts that cannot finish inside the 60 s route limit.
+      const budgetLeft = remainingBudget(startedAt);
+      if (budgetLeft < AI_MIN_ATTEMPT_MS) break;
       try {
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 50000);
+        const timeout = setTimeout(() => controller.abort(), Math.max(budgetLeft, 1000));
         const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
         {
@@ -93,18 +127,18 @@ async function gemini({
 
         if (!res.ok) {
           const detail = await res.text().catch(() => "");
-          lastError = {
-            ok: false,
-            code: "error",
-            message: `Gemini ${res.status}: ${detail.slice(0, 200)}`,
-          };
+          logProviderError("gemini", `${model} HTTP ${res.status}: ${detail}`);
+          lastError = { ok: false, code: "error", message: AI_USER_ERROR };
           // Bad request / auth will not succeed on retry or another model.
           if ([400, 401, 403].includes(res.status)) return lastError;
           // Busy (503) or rate-limited (429): one short retry on this model,
           // then move on to the next model in the list.
           if (isTransient(res.status) && attempt === 0) {
-            await sleep(1500);
-            continue;
+            // Retry only if the pause and the next attempt fit the budget.
+            if (remainingBudget(startedAt) > AI_MIN_ATTEMPT_MS + 1500) {
+              await sleep(1500);
+              continue;
+            }
           }
           break;
         }
@@ -123,24 +157,21 @@ async function gemini({
         .trim();
 
       if (!text) {
-        lastError = {
-          ok: false,
-          code: "error",
-          message:
-            json.promptFeedback?.blockReason
-              ? `Requête bloquée (${json.promptFeedback.blockReason})`
-              : "Réponse vide du modèle",
-        };
+        logProviderError(
+          "gemini",
+          `${model} empty response${json.promptFeedback?.blockReason ? ` (blocked: ${json.promptFeedback.blockReason})` : ""}`
+        );
+        lastError = { ok: false, code: "error", message: AI_USER_ERROR };
         continue;
       }
 
       return { ok: true, text };
       } catch (error) {
-        lastError = {
-          ok: false,
-          code: "error",
-          message: error instanceof Error ? error.message : "Erreur inconnue",
-        };
+        logProviderError(
+          "gemini",
+          `${model} ${error instanceof Error ? error.message : String(error)}`
+        );
+        lastError = { ok: false, code: "error", message: AI_USER_ERROR };
       }
     }
   }
@@ -172,18 +203,15 @@ async function openRouter({
   });
 
   if (!res.ok) {
-    return {
-      ok: false,
-      code: "error",
-      message: `OpenRouter ${res.status}: ${(await res.text()).slice(0, 300)}`,
-    };
+    logProviderError("openrouter", `${model} HTTP ${res.status}: ${(await res.text().catch(() => ""))}`);
+    return { ok: false, code: "error", message: AI_USER_ERROR };
   }
 
   const json = (await res.json()) as {
     choices?: { message?: { content?: string } }[];
   };
   const text = json.choices?.[0]?.message?.content?.trim();
-  if (!text) return { ok: false, code: "error", message: "Réponse vide" };
+  if (!text) return { ok: false, code: "error", message: AI_USER_ERROR };
   return { ok: true, text };
 }
 
@@ -233,30 +261,23 @@ async function openAiCompatible({
   });
 
   if (!res.ok) {
-    return {
-      ok: false,
-      code: "error",
-      message: `API ${res.status}: ${(await res.text()).slice(0, 300)}`,
-    };
+    logProviderError("openai-compat", `${model} HTTP ${res.status}: ${(await res.text().catch(() => ""))}`);
+    return { ok: false, code: "error", message: AI_USER_ERROR };
   }
 
   const json = (await res.json()) as {
     choices?: { message?: { content?: string } }[];
   };
   const text = json.choices?.[0]?.message?.content?.trim();
-  if (!text) return { ok: false, code: "error", message: "Réponse vide" };
+  if (!text) return { ok: false, code: "error", message: AI_USER_ERROR };
   return { ok: true, text };
 }
 
 export async function generate(args: GenerateArgs): Promise<AiResult> {
   if (!isConfigured()) {
-    return {
-      ok: false,
-      code: "unconfigured",
-      message:
-        "Aucun fournisseur IA configuré. Ajoute GEMINI_API_KEY (gratuit) ou OPENROUTER_API_KEY.",
-    };
+    return { ok: false, code: "unconfigured", message: AI_UNCONFIGURED_ERROR };
   }
+  const startedAt = Date.now();
 
   const attempts: (() => Promise<AiResult>)[] = [];
   if (process.env.GEMINI_API_KEY) attempts.push(() => gemini(args));
@@ -265,21 +286,24 @@ export async function generate(args: GenerateArgs): Promise<AiResult> {
 
   let lastError: AiResult | null = null;
   for (const attempt of attempts) {
+    // A slow provider must not starve the others or break the 60 s limit.
+    if (remainingBudget(startedAt) < AI_MIN_ATTEMPT_MS) break;
     try {
       const result = await attempt();
       if (result.ok) return result;
       lastError = result;
     } catch (error) {
-      lastError = {
-        ok: false,
-        code: "error",
-        message: error instanceof Error ? error.message : "Erreur inconnue",
-      };
+      logProviderError(
+        "generate",
+        error instanceof Error ? error.message : String(error)
+      );
+      lastError = { ok: false, code: "error", message: AI_USER_ERROR };
     }
   }
 
+  // Wrap whatever failed inside the providers with the safe user text.
   return (
-    lastError ?? { ok: false, code: "error", message: "Aucun fournisseur disponible" }
+    lastError ?? { ok: false, code: "error", message: AI_USER_ERROR }
   );
 }
 

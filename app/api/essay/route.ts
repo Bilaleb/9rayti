@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { generate, isConfigured, type ChatMessage } from "@/lib/ai";
+import { generate, isConfigured, AI_USER_ERROR, type ChatMessage } from "@/lib/ai";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -18,6 +18,6 @@ export async function POST(request: Request) {
 Évalue la copie selon : problématisation, plan (thèse/antithèse/synthèse), arguments et références, langue et style. Donne une note sur 20 avec justification, puis des conseils concrets pour améliorer. Sois bienveillant mais précis. Format Markdown court.`;
 
   const result = await generate({ system, messages: [{ role: "user", content: text }] });
-  if (!result.ok) return NextResponse.json({ error: result.code, message: result.message }, { status: 502 });
+  if (!result.ok) return NextResponse.json({ error: result.code, message: AI_USER_ERROR }, { status: 502 });
   return NextResponse.json({ text: result.text });
 }
