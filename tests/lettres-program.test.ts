@@ -170,3 +170,34 @@ test("1ère Bac Éco/Gestion: 4 Régional subjects + Math, Économie Générale,
   assert.ok(ccSlugs.includes("eco-1bac-generale"));
   assert.ok(ccSlugs.includes("gestion-1bac-comptabilite"));
 });
+
+test("1ère Bac vault: no Bac Libre cards, no untagged cards, lettres stays strict", () => {
+  const all1bac: Profile[] = [
+    { level: "1bac", track: "sciExp", name: "t", onboarded: true },
+    { level: "1bac", track: "sm", name: "t", onboarded: true },
+    { level: "1bac", track: "eco", name: "t", onboarded: true },
+    { level: "1bac", track: "lettres", name: "t", onboarded: true },
+  ];
+  for (const p of all1bac) {
+    const cards = vaultCardsFor(p);
+    assert.equal(cards.some((c) => c.id.startsWith("baclibre-")), false, `baclibre leak for ${p.track}`);
+    assert.equal(cards.some((c) => c.id === "fr-baclibre-oeuvres"), false);
+    assert.equal(cards.some((c) => c.id === "fr-traduction"), false);
+    assert.equal(cards.every((c) => c.levels && c.levels.includes("1bac")), true);
+    assert.equal(cards.some((c) => c.topic === "philo"), false);
+  }
+  // Lettres 1BAC vault topics stay within the regional set.
+  const topics = [...new Set(vaultCardsFor(all1bac[3]).map((c) => c.topic))].sort();
+  assert.deepEqual(topics, ["fr", "histgeo", "islamique", "math"]);
+});
+
+test("1ère Bac vault keeps core regional cards for sciences and éco", () => {
+  const sci: Profile = { level: "1bac", track: "sciExp", name: "t", onboarded: true };
+  const sciTopics = new Set(vaultCardsFor(sci).map((c) => c.topic));
+  for (const s of ["fr", "histgeo", "islamique", "math", "pc", "svt"]) assert.equal(sciTopics.has(s), true);
+  const eco: Profile = { level: "1bac", track: "eco", name: "t", onboarded: true };
+  const ecoTopics = new Set(vaultCardsFor(eco).map((c) => c.topic));
+  for (const s of ["fr", "histgeo", "islamique", "math", "eco", "gestion"]) assert.equal(ecoTopics.has(s), true);
+  assert.equal(ecoTopics.has("pc"), false);
+  assert.equal(sciTopics.has("eco"), false);
+});

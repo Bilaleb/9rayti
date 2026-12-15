@@ -310,7 +310,11 @@ export function vaultCardsFor(profile: Profile | null, topic?: string): VaultCar
       if (c.tracks && !c.tracks.some((t) => tracks.includes(t))) return false;
       return true;
     }
-    if (c.levels && !c.levels.includes(profile.level)) return false;
+    // Cards without a level tag are not part of any official programme,
+    // and Bac Libre cards are only for free candidates.
+    if (!c.levels) return false;
+    if (!c.levels.includes(profile.level)) return false;
+    if (c.id.startsWith("baclibre-") || c.id === "fr-baclibre-oeuvres") return false;
     if (c.tracks && !c.tracks.some((t) => tracks.includes(t))) return false;
     return true;
   });

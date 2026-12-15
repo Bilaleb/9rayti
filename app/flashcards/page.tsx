@@ -104,7 +104,10 @@ export default function FlashcardsPage() {
           });
         }
       }
+      const ownSubjects = state.profile ? lessons.length ? new Set(lessons.map((l) => l.subject)) : null : null;
       for (const f of custom) {
+        // Keep the student's own cards only for subjects in their programme.
+        if (ownSubjects && !ownSubjects.has(f.subject)) continue;
         out.push({
           id: `custom:${f.id}`,
           slug: "",

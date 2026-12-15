@@ -84,7 +84,7 @@ export const VAULT: VaultCard[] = [
       "مشتقة الدالة المركبة: $(u\\circ v)' = v' \\times (u'\\circ v)$",
     ],
     ["1bac", "2bac"],
-    MATH_TRACKS
+    ["sm", "pc", "svt", "eco"]
   ),
   B(
     "math-limites",
@@ -106,7 +106,7 @@ export const VAULT: VaultCard[] = [
       "حالات عدم التعيين: $\\frac{0}{0},\\ \\frac{\\infty}{\\infty},\\ \\infty-\\infty,\\ 0\\times\\infty$",
     ],
     ["1bac", "2bac"],
-    MATH_TRACKS
+    ["sm", "pc", "svt", "eco"]
   ),
   B(
     "math-continuite",
@@ -126,7 +126,7 @@ export const VAULT: VaultCard[] = [
       "العكس غير صحيح: الدالة $|x|$ مستمرة لكنها غير قابلة للاشتقاق في $0$",
     ],
     ["1bac", "2bac"],
-    MATH_TRACKS
+    ["sm", "pc", "svt", "eco"]
   ),
   B(
     "math-log-exp",
@@ -148,7 +148,7 @@ export const VAULT: VaultCard[] = [
       "$e^{\\ln x} = x$ و $\\ln(e^x) = x$",
     ],
     ["1bac", "2bac"],
-    MATH_TRACKS
+    ["sm", "pc", "svt", "eco"]
   ),
   B(
     "math-suites",
@@ -170,7 +170,7 @@ export const VAULT: VaultCard[] = [
       "إذا كان $|q| < 1$ فإن $q^n \\to 0$",
     ],
     ["1bac", "2bac"],
-    MATH_TRACKS
+    ["sm", "pc", "svt", "eco"]
   ),
   B(
     "math-complexes",
@@ -214,7 +214,7 @@ export const VAULT: VaultCard[] = [
       "$\\cos(2x) = \\cos^2 x - \\sin^2 x$",
     ],
     ["1bac", "2bac"],
-    MATH_TRACKS
+    ["sm", "pc", "svt", "eco"]
   ),
   B(
     "math-proba",
@@ -2736,7 +2736,7 @@ export const VAULT: VaultCard[] = [
       "كان يا ما كان = رواية مغربية (خير الدين)",
       "الحجاج = أطروحة + حجج + أمثلة",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   B(
@@ -2756,7 +2756,7 @@ export const VAULT: VaultCard[] = [
       "Cellule تعني الخلية",
       "Mole تعني المول",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
 
@@ -4675,7 +4675,7 @@ export const VAULT: VaultCard[] = [
       "المعاملات الرسمية: بوابة candidaturesbac.men.gov.ma",
       "التسجيل: ملف إداري ووثائق",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   B(
@@ -4697,7 +4697,7 @@ export const VAULT: VaultCard[] = [
       "احتفظ بيوم راحة كل أسبوع",
       "حاكِ يوم الامتحان (الأوقات والمدة)",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   B(
@@ -4719,7 +4719,7 @@ export const VAULT: VaultCard[] = [
       "المنهجية: خطة مفصلة، تواريخ وخرائط",
       "اقرأ الوثائق المقترحة في الامتحان",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
 
@@ -4801,7 +4801,7 @@ export const VAULT: VaultCard[] = [
       "تدرّب على الامتحانات الجهوية والوطنية",
       "نظّم وقتك: أربع مواد في اليوم نفسه",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
 ];

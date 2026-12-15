@@ -40,6 +40,21 @@ export default function VaultPage() {
     [topic, state.profile]
   );
 
+  // Show only topic tabs that have cards for this profile.
+  const visibleTopics = useMemo(
+    () =>
+      VAULT_TOPICS.filter(
+        (tr) => vaultCardsFor(state.profile, tr.id).length > 0
+      ),
+    [state.profile]
+  );
+
+  useEffect(() => {
+    if (visibleTopics.length && !visibleTopics.some((tr) => tr.id === topic)) {
+      setTopic(visibleTopics[0].id);
+    }
+  }, [visibleTopics, topic]);
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const cardId = params.get("card");
@@ -103,7 +118,7 @@ export default function VaultPage() {
       </header>
 
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
-        {VAULT_TOPICS.map((tr) => {
+        {visibleTopics.map((tr) => {
           const subject = getSubject(tr.id);
           return (
             <button
