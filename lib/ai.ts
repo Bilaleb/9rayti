@@ -21,15 +21,31 @@ export function isConfigured(): boolean {
   );
 }
 
+const GEMINI_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-flash-latest",
+  "gemini-3.5-flash",
+  "gemini-3.1-flash-lite",
+];
+
+function geminiModels(): string[] {
+  return process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : GEMINI_MODELS;
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Statuses worth a short retry: busy model (503) or rate limit (429). */
+function isTransient(status: number): boolean {
+  return status === 429 || status === 503;
+}
+
 async function gemini({
   system,
   messages,
   image,
 }: GenerateArgs): Promise<AiResult> {
   const key = (process.env.GEMINI_API_KEY || "").trim();
-  const models = process.env.GEMINI_MODEL
-    ? [process.env.GEMINI_MODEL]
-    : ["gemini-3.5-flash-lite", "gemini-flash-latest"];
+  const models = geminiModels();
 
   const contents = messages.map((m) => ({
     role: m.role === "assistant" ? "model" : "user",
@@ -46,10 +62,11 @@ async function gemini({
 
   let lastError: AiResult = { ok: false, code: "error", message: "Aucun modèle Gemini disponible" };
   for (const model of models) {
-    try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 50000);
-      const res = await fetch(
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 50000);
+        const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
         {
           method: "POST",
@@ -72,19 +89,25 @@ async function gemini({
           }),
         }
       );
-      clearTimeout(timeout);
+        clearTimeout(timeout);
 
-      if (!res.ok) {
-        const detail = await res.text().catch(() => "");
-        lastError = {
-          ok: false,
-          code: "error",
-          message: `Gemini ${res.status}: ${detail.slice(0, 200)}`,
-        };
-        // Try next model on transient/not-found errors.
-        if (![400, 401, 403].includes(res.status)) continue;
-        return lastError;
-      }
+        if (!res.ok) {
+          const detail = await res.text().catch(() => "");
+          lastError = {
+            ok: false,
+            code: "error",
+            message: `Gemini ${res.status}: ${detail.slice(0, 200)}`,
+          };
+          // Bad request / auth will not succeed on retry or another model.
+          if ([400, 401, 403].includes(res.status)) return lastError;
+          // Busy (503) or rate-limited (429): one short retry on this model,
+          // then move on to the next model in the list.
+          if (isTransient(res.status) && attempt === 0) {
+            await sleep(1500);
+            continue;
+          }
+          break;
+        }
 
       const json = (await res.json()) as {
         candidates?: {
@@ -112,12 +135,13 @@ async function gemini({
       }
 
       return { ok: true, text };
-    } catch (error) {
-      lastError = {
-        ok: false,
-        code: "error",
-        message: error instanceof Error ? error.message : "Erreur inconnue",
-      };
+      } catch (error) {
+        lastError = {
+          ok: false,
+          code: "error",
+          message: error instanceof Error ? error.message : "Erreur inconnue",
+        };
+      }
     }
   }
 
@@ -331,9 +355,7 @@ async function* geminiStream({
   image,
 }: GenerateArgs): AsyncGenerator<string> {
   const key = (process.env.GEMINI_API_KEY || "").trim();
-  const models = process.env.GEMINI_MODEL
-    ? [process.env.GEMINI_MODEL]
-    : ["gemini-3.5-flash-lite", "gemini-flash-latest"];
+  const models = geminiModels();
 
   const contents = messages.map((m) => ({
     role: m.role === "assistant" ? "model" : "user",
