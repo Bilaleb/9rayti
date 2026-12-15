@@ -9,7 +9,7 @@ const ALL_TRACKS: Track[] = ["sm", "pc", "svt", "eco", "lettres"];
 /** 1ère Bac and 2ème Bac science streams (SM, PC, SVT). */
 const SCIENCE_TRACKS: Track[] = ["sm", "pc", "svt"];
 /** 2ème Bac maths: SM, PC, SVT and Économie (Lettres has no maths in 2ème Bac). */
-const MATH_TRACKS: Track[] = ["sm", "pc", "svt", "eco"];
+const MATH_TRACKS: Track[] = ["sm", "pc", "svt", "eco", "lettres"];
 /** Économie & Gestion filière. */
 const ECO_TRACKS: Track[] = ["eco"];
 /** Sciences de l'Ingénieur: 1ère Bac SM and PC only. */

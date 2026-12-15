@@ -59,6 +59,23 @@ export {
 // French predecessors (e.g. philo-liberte).
 const LESSON_POOL: Lesson[] = [
   ...LESSONS_OFFICIAL,
+  // 1ère Bac lessons: the official (2ème Bac) versions above reuse some slugs
+  // (math-suites, fr-argumentatif, histgeo-1bac-monde) with 2ème Bac tags, so
+  // the 1ère Bac editions are spread in afterwards under renamed slugs.
+  ...LESSONS_ISLAMIQUE.filter((l) => l.levels.includes("1bac")),
+  ...LESSONS_1BAC.map((l) =>
+    l.slug === "math-suites"
+      ? { ...l, slug: "math-suites-1bac", tracks: [...l.tracks, "lettres" as const] }
+      : l.slug === "fr-argumentatif"
+        ? { ...l, slug: "fr-argumentatif-1bac" }
+        : l
+  ),
+  ...LESSONS_EXTRA_1BAC.map((l) =>
+    l.slug === "math-trigo"
+      ? { ...l, tracks: [...l.tracks, "lettres" as const] }
+      : l
+  ),
+  ...LESSONS_HISTGEO_1BAC_EXTRA,
   /* legacy lesson arrays disabled for the official Bac Libre syllabus
   ...LESSONS_1BAC,
   ...LESSONS_EXTRA_1BAC,
