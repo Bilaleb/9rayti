@@ -50,7 +50,7 @@ function VideoCard({
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[11.5px] font-bold text-navy dark:text-slate-100">
-          {state.lang === "ar" ? video.titleAr : video.title}
+          {state.lang === "ar" ? video.titleAr ?? video.title : video.title}
         </span>
         <span className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-400 dark:text-slate-500">
           <Youtube className="h-3 w-3 text-rose-500" />
@@ -109,7 +109,7 @@ export default function LessonVideos({
                   key={current.youtubeId}
                   src={`https://www.youtube-nocookie.com/embed/${current.youtubeId}?rel=0&modestbranding=1`}
                   title={
-                    state.lang === "ar" ? current.titleAr : current.title
+                    state.lang === "ar" ? current.titleAr ?? current.title : current.title
                   }
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

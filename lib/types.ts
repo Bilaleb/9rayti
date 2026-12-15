@@ -68,7 +68,7 @@ export type Chunk = {
 
 export type LessonVideo = {
   title: string;
-  titleAr: string;
+  titleAr?: string;
   channel: string;
   youtubeId: string;
   lang: "fr" | "ar" | "en";
