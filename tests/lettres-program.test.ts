@@ -138,7 +138,9 @@ test("1ère Bac Sciences Expérimentales: Régional subjects + 1BAC Contrôle Co
   assert.equal(subjects.has("philo"), false);
   const cc = lessonsFor(p1).filter((l) => l.examTag === "Contrôle Continu");
   const ccSubjects = new Set(cc.map((l) => l.subject));
-  assert.equal(ccSubjects.has("ar"), true);
+  // 1BAC Arabic is the single strong ar-1bac-regional Régional lesson;
+  // the weak ar-lesson-1..9 stubs were removed (see dedupe test below).
+  assert.deepEqual([...ccSubjects].sort(), ["math", "pc", "svt"]);
   const titles = cc.map((l) => l.title.fr).join(" | ");
   assert.match(titles, /Logique/);
   assert.match(titles, /Rotation/);
@@ -312,43 +314,44 @@ test("flashcards deck is restricted by level", async () => {
   assert.equal(FLASHCARDS.every((f) => Array.isArray(f.levels) && f.levels.length > 0), true);
 });
 
-test("mis-leveled Arabic lessons retagged to 1BAC, off-programme Islamic lessons hidden", () => {
-  // Arabic topics in ar-lesson-1..9 are 1BAC science/éco topics, not 2BAC.
-  for (let i = 1; i <= 9; i++) {
-    const lesson = findLesson(`ar-lesson-${i}`)!;
-    assert.ok(lesson, `ar-lesson-${i} missing`);
-    assert.deepEqual(lesson.levels, ["1bac"], `ar-lesson-${i} levels`);
-    assert.equal(lesson.tracks.includes("lettres"), false, `ar-lesson-${i} must not carry lettres track`);
-    assert.equal(lesson.examTag, "Contrôle Continu", `ar-lesson-${i} exam tag`);
-    assert.equal((lesson.videos ?? []).length, 0, `ar-lesson-${i} must have no video`);
-  }
+test("removed lessons are gone and Arabic stubs deduped to ar-1bac-regional", () => {
+  const removed = [
+    "islamique-lesson-21",
+    "islamique-lesson-24",
+    ...Array.from({ length: 9 }, (_, i) => `ar-lesson-${i + 1}`),
+  ];
   const profiles: Profile[] = [
     { level: "1bac", track: "sciExp", name: "t", onboarded: true },
     { level: "1bac", track: "eco", name: "t", onboarded: true },
     { level: "1bac", track: "sm", name: "t", onboarded: true },
+    { level: "1bac", track: "lettres", name: "t", onboarded: true },
     { level: "2bac", track: "pc", name: "t", onboarded: true },
     { level: "2bac", track: "lettres", name: "t", onboarded: true },
     { level: "2bac", track: "lettres", name: "t", onboarded: true, bacLibre: true },
-    lettres1,
   ];
+  for (const slug of removed) {
+    // Nobody can open them by direct link: the slug no longer exists.
+    assert.equal(findLesson(slug), undefined, `${slug} must be fully removed`);
+    for (const p of profiles) {
+      assert.equal(lessonsFor(p).some((l) => l.slug === slug), false, `${slug} visible for ${p.level}/${p.track}`);
+    }
+  }
+  // The one strong 1BAC Arabic lesson stays, for 1BAC science/éco only.
+  const regional = findLesson("ar-1bac-regional")!;
+  assert.ok(regional, "ar-1bac-regional missing");
+  assert.deepEqual(regional.levels, ["1bac"]);
+  assert.equal(regional.tracks.includes("lettres"), false);
+  assert.equal(regional.examTag, "Régional");
+  assert.ok(regional.chunks.length >= 4);
+  assert.ok((regional.videos ?? []).length > 0);
   for (const p of profiles) {
-    const slugs = new Set(lessonsFor(p).map((l) => l.slug));
-    for (let i = 1; i <= 9; i++) {
-      const slug = `ar-lesson-${i}`;
-      const is1bacScienceEco = p.level === "1bac" && ["sciExp", "eco", "sm"].includes(p.track);
-      assert.equal(slugs.has(slug), is1bacScienceEco, `${slug} for ${p.level}/${p.track}`);
-    }
-    for (const slug of ["islamique-lesson-21", "islamique-lesson-24"]) {
-      assert.equal(slugs.has(slug), false, `${slug} must stay hidden for ${p.level}/${p.track}`);
-    }
+    const visible = lessonsFor(p).some((l) => l.slug === "ar-1bac-regional");
+    const expected = p.level === "1bac" && ["sciExp", "eco", "sm"].includes(p.track);
+    assert.equal(visible, expected, `ar-1bac-regional for ${p.level}/${p.track}`);
+    assert.equal(lessonAllowedForProfile(regional, p), expected, `ar-1bac-regional gate ${p.level}/${p.track}`);
   }
-  // Direct URL gate: hidden Islamic lessons blocked for every signed-in profile.
-  for (const slug of ["islamique-lesson-21", "islamique-lesson-24"]) {
-    const lesson = findLesson(slug)!;
-    assert.deepEqual(lesson.levels, [], `${slug} must carry no school level`);
-    for (const p of profiles) assert.equal(lessonAllowedForProfile(lesson, p), false, slug);
-  }
-  // Retagged Arabic lessons blocked for 2BAC and for 1BAC Lettres by direct URL.
-  assert.equal(lessonAllowedForProfile(findLesson("ar-lesson-1")!, lettres2), false);
-  assert.equal(lessonAllowedForProfile(findLesson("ar-lesson-1")!, lettres1), false);
+  // Correct neighbours stay.
+  assert.ok(findLesson("islamique-lesson-22"));
+  const pc2: Profile = { level: "2bac", track: "pc", name: "t", onboarded: true };
+  assert.equal(lessonsFor(pc2).some((l) => l.slug === "islamique-lesson-22"), true);
 });
