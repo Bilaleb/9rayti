@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { ChevronRight, Clock, Flag, Timer } from "lucide-react";
 import { useApp } from "@/lib/store";
 import {
@@ -13,11 +14,26 @@ import {
   pickFor,
 } from "@/lib/content";
 
+type ExamKindFilter = "all" | "annale" | "bacblanc";
+
 export default function ExamPage() {
   const { state, t, ready } = useApp();
+  const [kindFilter, setKindFilter] = useState<ExamKindFilter>("all");
   if (!ready) return null;
 
-  const exams = examsFor(state.profile);
+  const allExams = examsFor(state.profile);
+  const exams =
+    kindFilter === "all"
+      ? allExams
+      : allExams.filter((e) =>
+          kindFilter === "bacblanc" ? e.kind === "bacblanc" : e.kind !== "bacblanc"
+        );
+  const countOf = (k: ExamKindFilter) =>
+    k === "all"
+      ? allExams.length
+      : allExams.filter((e) =>
+          k === "bacblanc" ? e.kind === "bacblanc" : e.kind !== "bacblanc"
+        ).length;
   const arabicContent =
     canUseArabicOption(state.profile?.track) &&
     (state.lang === "ar" || !!state.profile?.arabicOption);
@@ -30,6 +46,30 @@ export default function ExamPage() {
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">{t("exam.sub")}</p>
       </header>
+
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t("exam.title")}>
+        {(
+          [
+            ["all", t("exam.all")],
+            ["annale", t("exam.annales")],
+            ["bacblanc", t("exam.bacblanc")],
+          ] as [ExamKindFilter, string][]
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => setKindFilter(key)}
+            aria-pressed={kindFilter === key}
+            className={
+              kindFilter === key
+                ? "rounded-full bg-navy px-3 py-1.5 text-xs font-bold text-white dark:bg-slate-100 dark:text-navy"
+                : "rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-navy dark:bg-slate-800 dark:text-slate-100"
+            }
+          >
+            {label} ({countOf(key)})
+          </button>
+        ))}
+      </div>
 
       {exams.length === 0 && (
         <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">
@@ -77,6 +117,15 @@ export default function ExamPage() {
                     <span className="flex items-center gap-1">
                       <Flag className="h-3 w-3" /> {exam.totalPoints}{" "}
                       {t("exam.points")}
+                    </span>
+                    <span
+                      className={
+                        exam.kind === "bacblanc"
+                          ? "rounded-full bg-orange-50 dark:bg-orange-950/40 px-1.5 py-0.5 text-orange-700 dark:text-orange-300"
+                          : "rounded-full bg-sky-50 dark:bg-sky-950/40 px-1.5 py-0.5 text-sky-700 dark:text-sky-300"
+                      }
+                    >
+                      {exam.kind === "bacblanc" ? t("exam.bacblancBadge") : t("exam.annaleBadge")}
                     </span>
                     {best !== undefined && (
                       <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 text-emerald-700 dark:text-emerald-300">

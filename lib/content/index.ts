@@ -43,6 +43,8 @@ import { EXAMS } from "./exams";
 import { SUBJECTS } from "./subjects";
 import { LESSON_MEDIA, normalizeVideos } from "./media";
 
+export const ALL_EXAMS: MockExam[] = EXAMS;
+
 export { SUBJECTS, VAULT, EXAMS, FLASHCARDS };
 export {
   getSubject,
@@ -285,12 +287,12 @@ export function vaultCardsFor(profile: Profile | null, topic?: string): VaultCar
 }
 
 export function examsFor(profile: Profile | null): MockExam[] {
-  if (!profile) return EXAMS;
+  if (!profile) return ALL_EXAMS;
   const tracks = profileTracks(profile);
   // Bac Libre: 2ème Bac mocks, the 1ère Bac History-Geography regional
   // and every exam flagged as reserved for free candidates.
   if (profile.bacLibre) {
-    return EXAMS.filter(
+    return ALL_EXAMS.filter(
       (e) =>
         e.tracks.some((t) => tracks.includes(t)) &&
         (e.levels.includes("2bac") ||
@@ -299,7 +301,7 @@ export function examsFor(profile: Profile | null): MockExam[] {
           (e.subject === "fr" && e.levels.includes("1bac")))
     );
   }
-  return EXAMS.filter(
+  return ALL_EXAMS.filter(
     (e) =>
       !e.bacLibreOnly &&
       e.levels.includes(profile.level) &&
@@ -308,7 +310,7 @@ export function examsFor(profile: Profile | null): MockExam[] {
 }
 
 export function findExam(id: string): MockExam | undefined {
-  return EXAMS.find((e) => e.id === id);
+  return ALL_EXAMS.find((e) => e.id === id);
 }
 
 export function subjectsWithLessons(profile: Profile | null): SubjectId[] {

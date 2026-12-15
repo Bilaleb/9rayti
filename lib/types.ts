@@ -165,6 +165,8 @@ export type MockExam = {
   questions: ExamQuestion[];
   /** Épreuve réservée aux candidats libres (Bac Libre). */
   bacLibreOnly?: boolean;
+  /** Annale officielle (2022-2024) ou Bac Blanc d'entraînement. Absent = annale. */
+  kind?: "annale" | "bacblanc";
   /** Titre arabe de l'épreuve (خيار عربي). */
   titleAr?: string;
   /** Consignes officielles en arabe. */
