@@ -44,9 +44,9 @@ export default function SearchPage() {
       }
     }
     for (const v of vaultCardsFor(profile)) {
-      const haystack = [v.title.fr, v.title.ar, ...v.rules].join(" ").toLowerCase();
+      const haystack = [v.title.fr, v.title.ar, ...v.rules, ...(v.rulesAr ?? [])].join(" ").toLowerCase();
       if (haystack.includes(term)) {
-        out.push({ kind: t("search.kindCard"), id: v.id, title: pickFor(v.topic, v.title, contentLangFor(state.lang, profile), profile?.track), href: `/vault`, snippet: (v.rules[0] || "").slice(0, 90) });
+        out.push({ kind: t("search.kindCard"), id: v.id, title: pickFor(v.topic, v.title, contentLangFor(state.lang, profile), profile?.track), href: `/vault`, snippet: ((contentLangFor(state.lang, profile) === "ar" && !isArabicSubject(v.topic) && !isEnglishSubject(v.topic) && v.rulesAr?.[0]) || v.rulesAr?.[0] && isArabicSubject(v.topic) ? (v.rulesAr?.[0] ?? v.rules[0] ?? "") : (v.rules[0] || "")).slice(0, 90) });
       }
     }
     return out.slice(0, 40);

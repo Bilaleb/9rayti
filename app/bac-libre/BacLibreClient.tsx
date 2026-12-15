@@ -205,7 +205,7 @@ function CoefficientsSection() {
         {rows.map((r, i) => (
           <tr key={i} className="border-b border-slate-100 dark:border-slate-800">
             <td className="py-1.5 text-navy dark:text-slate-100">
-              {state.lang === "ar" ? r.label.ar : r.label.fr}
+              {(state.lang === "ar" || (r.subject === "pc" || r.subject === "svt") && state.profile?.arabicOption) ? r.label.ar : r.label.fr}
               {r.note && <span className="ms-1 text-[10px] text-slate-400">({r.note})</span>}
             </td>
             <td className="py-1.5 text-end font-bold text-orange">{r.coeff}</td>

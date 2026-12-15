@@ -340,7 +340,7 @@ function ChatContent() {
                 : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
             )}
           >
-            {s.emoji} {pickFor(s.id, s.name, state.lang)}
+            {s.emoji} {pickFor(s.id, s.name, contentLangFor(state.lang, state.profile), state.profile?.track)}
           </button>
         ))}
       </div>

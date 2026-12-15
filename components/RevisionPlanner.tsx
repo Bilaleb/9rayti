@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { buildDailyPlan, planDoneFor, togglePlanTask } from "@/lib/planner";
-import { SUBJECTS, pickFor } from "@/lib/content";
+import { SUBJECTS, contentLangFor, pickFor } from "@/lib/content";
 
 const ICONS = {
   review: Sparkles,
@@ -103,7 +103,7 @@ export default function RevisionPlanner() {
                 </p>
                 <p className="truncate text-[10px] text-slate-400 dark:text-slate-500">
                   {subject?.emoji}{" "}
-                  {subject ? pickFor(subject.id, subject.name, state.lang) : ""} ·{" "}
+                  {subject ? pickFor(subject.id, subject.name, contentLangFor(state.lang, state.profile), state.profile?.track) : ""} ·{" "}
                   {reason}
                   {task.coefficient ? ` · ×${task.coefficient}` : ""}
                 </p>

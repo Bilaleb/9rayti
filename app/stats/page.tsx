@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { SUBJECTS, getSubject, lessonsFor } from "@/lib/content";
+import { SUBJECTS, contentLangFor, getSubject, lessonsFor } from "@/lib/content";
 import { pickFor } from "@/lib/content/subjects";
 import { weakSubjects } from "@/lib/weakTopics";
 import ProgressBar from "@/components/ProgressBar";
@@ -84,7 +84,7 @@ export default function StatsPage() {
               <Link key={s.id} href={`/lessons?subject=${s.id}`} className="block">
                 <div className="mb-1 flex items-center justify-between gap-2 text-[12px] font-semibold text-navy dark:text-slate-100">
                   <span className="truncate">
-                    {s.emoji} {pickFor(s.id, s.name, state.lang)}
+                    {s.emoji} {pickFor(s.id, s.name, contentLangFor(state.lang, state.profile), state.profile?.track)}
                   </span>
                   <span className="shrink-0 text-[11px] text-slate-500 dark:text-slate-400">
                     {done}/{total}
@@ -105,7 +105,7 @@ export default function StatsPage() {
             {weak.map((id) => (
               <li key={id} className="text-sm text-navy dark:text-slate-100">
                 <Link href={`/lessons?subject=${id}`} className="hover:underline">
-                  • {SUBJECTS.find((s) => s.id === id)?.emoji} {pickFor(id, getSubject(id).name, state.lang)}
+                  • {SUBJECTS.find((s) => s.id === id)?.emoji} {pickFor(id, getSubject(id).name, contentLangFor(state.lang, state.profile), state.profile?.track)}
                 </Link>
               </li>
             ))}
@@ -119,7 +119,7 @@ export default function StatsPage() {
           {(weak.length ? weak : perSubject.filter((x) => x.done < x.total).map((x) => x.s.id as any))
             .slice(0, 2)
             .map((id: any) => (
-              <li key={id}>• {t("stats.review")} {SUBJECTS.find((s) => s.id === id)?.emoji} {pickFor(id, getSubject(id).name, state.lang)}</li>
+              <li key={id}>• {t("stats.review")} {SUBJECTS.find((s) => s.id === id)?.emoji} {pickFor(id, getSubject(id).name, contentLangFor(state.lang, state.profile), state.profile?.track)}</li>
             ))}
           <li>• {t("stats.finishLesson")}</li>
           <li>• {t("stats.flashcards")}</li>

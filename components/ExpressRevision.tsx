@@ -6,7 +6,7 @@ import { Clock, Sparkles, Timer } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { recommendedReview } from "@/lib/weakTopics";
 import { nationalBacDate, regionalBacDate, daysUntil } from "@/lib/utils";
-import { SUBJECTS, pickFor } from "@/lib/content";
+import { SUBJECTS, contentLangFor, pickFor } from "@/lib/content";
 import { chatHref, lessonQuizHref, vaultHref } from "@/lib/linking";
 import type { ReviewItem } from "@/lib/weakTopics";
 
@@ -86,7 +86,7 @@ export default function ExpressRevision() {
                     {item.lessonTitle ?? reason}
                   </p>
                   <p className="text-[10px] font-semibold text-slate-400 dark:text-slate-500">
-                    {subject ? pickFor(subject.id, subject.name, state.lang) : item.subject}{" "}
+                    {subject ? pickFor(subject.id, subject.name, contentLangFor(state.lang, state.profile), state.profile?.track) : item.subject}{" "}
                     · {reason}
                   </p>
                 </div>

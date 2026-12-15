@@ -189,7 +189,7 @@ export default function MistakesPage() {
             >
               {SUBJECTS.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.emoji} {s.name[state.lang] ?? s.name.fr}
+                  {s.emoji} {pickFor(s.id, s.name, contentLangFor(state.lang, state.profile), state.profile?.track)}
                 </option>
               ))}
             </select>

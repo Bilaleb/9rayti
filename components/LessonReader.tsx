@@ -183,7 +183,7 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
           <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> {t("common.back")}
         </Link>
         <span className="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-          {subject.emoji} {pickFor(subject.id, subject.name, state.lang)}
+          {subject.emoji} {pickFor(subject.id, subject.name, contentLang, state.profile?.track)}
         </span>
         {lesson.module && (
           <span className="chip bg-orange-soft dark:bg-orange-950/40 text-orange-dark">

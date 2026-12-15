@@ -172,7 +172,7 @@ export default function CheckpointPage() {
                 : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
             }`}
           >
-            {s.emoji} {pickFor(s.id, s.name, state.lang)}
+            {s.emoji} {pickFor(s.id, s.name, contentLangFor(state.lang, state.profile), state.profile?.track)}
           </button>
         ))}
       </div>

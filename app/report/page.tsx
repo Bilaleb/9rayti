@@ -15,7 +15,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { SUBJECTS } from "@/lib/content";
+import { SUBJECTS, contentLangFor, pickFor } from "@/lib/content";
 import { TRACKS, translate } from "@/lib/i18n";
 import { getSupabase } from "@/lib/supabase";
 import { compressImage } from "@/lib/utils";
@@ -309,7 +309,7 @@ function ReportForm() {
             <option value="">—</option>
             {SUBJECTS.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.emoji} {item.name[state.lang] ?? item.name.fr}
+                {item.emoji} {pickFor(item.id, item.name, contentLangFor(state.lang, state.profile), state.profile?.track)}
               </option>
             ))}
           </select>

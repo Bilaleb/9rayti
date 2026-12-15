@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { BookMarked, BookOpen, Layers, Sparkles } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { SUBJECTS, pickFor } from "@/lib/content";
+import { SUBJECTS, contentLangFor, pickFor } from "@/lib/content";
 import { chatHref, flashcardsHref, lessonQuizHref, vaultHref } from "@/lib/linking";
 import type { ReviewItem } from "@/lib/weakTopics";
 
@@ -52,7 +52,7 @@ export default function ReviewRecommendation({
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                    {subject ? pickFor(subject.id, subject.name, state.lang) : item.subject}
+                    {subject ? pickFor(subject.id, subject.name, contentLangFor(state.lang, state.profile), state.profile?.track) : item.subject}
                     {item.total && item.score !== undefined ? (
                       <span className="ms-1.5 rounded-full bg-rose-50 px-1.5 py-0.5 text-[9.5px] font-black text-rose-600 dark:bg-rose-950/40 dark:text-rose-300">
                         {item.reason === "mistake"

@@ -5,7 +5,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, ChevronRight, Clock } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { SUBJECTS, lessonsFor, pickFor } from "@/lib/content";
+import { SUBJECTS, contentLangFor, lessonsFor, pickFor } from "@/lib/content";
 import { LEVEL_CHOICES, TRACKS } from "@/lib/i18n";
 import { coefficientForSubject, coefficientsForTrack, EXAM_SPLIT, moduleLabel } from "@/lib/content/curriculum";
 import { cn } from "@/lib/utils";
@@ -96,7 +96,7 @@ function LessonsContent() {
                 : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
             )}
           >
-            {s.emoji} {pickFor(s.id, s.name, state.lang)}
+            {s.emoji} {pickFor(s.id, s.name, contentLangFor(state.lang, state.profile), state.profile?.track)}
           </button>
         ))}
       </div>
@@ -113,7 +113,7 @@ function LessonsContent() {
           if (filter === "all") {
             for (const l of lessons) {
               const subject = SUBJECTS.find((s) => s.id === l.subject)!;
-              const key = pickFor(l.subject, subject.name, state.lang);
+              const key = pickFor(l.subject, subject.name, contentLangFor(state.lang, state.profile), state.profile?.track);
               if (!groups.has(key)) groups.set(key, [] as any);
               groups.get(key)!.push(l);
             }
