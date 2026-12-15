@@ -102,34 +102,55 @@ Données : m(¹³¹₅₃I) = 130,906125 u ; m(ᴬ_Z X) = 130,905082 u ; m(β⁻
         prompt: String.raw`**Exercice 3 (4,5 points).**
 
 **1. Réponse d'un dipôle RC à un échelon de tension.**
+
 Montage : générateur de f.é.m. E, condensateur de capacité C, bobine (L, r), conducteur ohmique R, interrupteur à deux positions. À t = 0, K en position (1). Les courbes (C₁) et (C₂) donnent uC(t) et i(t) ; (T) est la tangente à (C₁) en t = 0. On lit uC(∞) = 12 V, i(0) = 12 mA.
+
 1.1. Montrer que duC/dt + uC/(RC) = E/(RC).
+
 1.2.1. Établir l'expression de i(t) en fonction de E, R, C et t.
+
 1.2.2. Déterminer la valeur de R.
+
 1.2.3. Montrer que C = 50 µF.
 
 **2. Oscillations libres dans un circuit RLC série.**
+
 Le condensateur (C = 50 µF) chargé se décharge dans la bobine (L, r) à t = 0.
+
 2.1.1. Montrer que d²uC/dt² + uC/(LC) = 0.
+
 2.1.2. Choisir, parmi (C₁), (C₂) et (C₃), la courbe de uC(t) quand r est négligeable. Justifier.
+
 2.1.3.a. Donner l'expression de T₀ en fonction de L et C.
+
 2.1.3.b. Montrer que L = 0,05 H (on prend π² = 10).
 
 **2.2. Deuxième cas : r n'est pas négligeable.** La figure 4 donne uC(t) et i(t).
+
 2.2.1. Écrire l'expression de l'énergie totale Et du circuit en fonction de C, uC(t), L et i(t).
+
 2.2.2. En exploitant la figure 4, trouver l'énergie ΔE dissipée dans le circuit entre t₀ = 0 et t₁ = 9 ms.`,
         points: 4.5,
         solution: String.raw`**Corrigé (barème).**
 
 1.1. Loi des mailles : E = uR + uC = R·i + uC avec i = C·duC/dt ⇒ **RC·duC/dt + uC = E**, soit duC/dt + uC/(RC) = E/(RC). (0,25)
+
 1.2.1. uC(t) = E(1 − e^(−t/RC)) ⇒ i(t) = C·duC/dt = **(E/R)·e^(−t/RC)**. (0,5)
+
 1.2.2. À t = 0 : i(0) = E/R = 12 mA ⇒ R = 12/0,012 = **1,0 kΩ**. (0,5)
+
 1.2.3. À t = τ, uC = 0,63·E = 7,56 V : la lecture de (C₁) donne τ ≈ 50 ms ⇒ C = τ/R = 0,05/1000 = **50 µF**. (0,5)
+
 2.1.1. uC + L·di/dt = 0 avec i = C·duC/dt ⇒ **LC·d²uC/dt² + uC = 0**. (0,5)
+
 2.1.2. Si r est négligeable, les oscillations sont **sinusoïdales** : c'est la courbe **(C₁)** (amplitude constante, période 10 ms). (0,5)
+
 2.1.3.a. **T₀ = 2π√(LC)**. (0,25)
+
 2.1.3.b. T₀ = 10 ms ⇒ L = T₀²/(4π²C) = (10⁻²)²/(40 × 50·10⁻⁶) = **0,05 H**. (0,5)
+
 2.2.1. **Et = ½C·uC²(t) + ½L·i²(t)**. (0,5)
+
 2.2.2. À t₀ = 0 : uC = 12 V et i = 0 ⇒ E₀ = ½ × 50·10⁻⁶ × 12² = 3,6·10⁻³ J. À t₁ = 9 ms (lecture de la figure 4) : uC ≈ 6 V et i ≈ 140 mA ⇒ E₁ = ½ × 50·10⁻⁶ × 6² + ½ × 0,05 × 0,14² ≈ 1,39·10⁻³ J. **ΔE = |E₁ − E₀| ≈ 2,21·10⁻³ J**, dissipée par effet Joule dans r. (0,75)`,
       },
       {

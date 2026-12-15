@@ -319,7 +319,9 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
                   {"Votre réponse"} : {" "}
                   {mark === "correct" ? "✓" : mark === "wrong" ? "✗" : "—"}
                 </p>
-                <MathText>{q.solution}</MathText>
+                <div dir="auto">
+                  <MathText>{q.solution}</MathText>
+                </div>
                 {mark !== "correct" && (
                   <Link
                     href={chatHref({
@@ -425,7 +427,9 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
             </span>
           </div>
 
-          <MathText>{q.prompt}</MathText>
+          <div dir="auto">
+            <MathText>{q.prompt}</MathText>
+          </div>
 
           <button
             onClick={() => setRevealed((r) => ({ ...r, [i]: !r[i] }))}
@@ -445,7 +449,9 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
           {revealed[i] && (
             <div className="fade-up mt-3 space-y-3">
               <div className="rounded-xl bg-slate-50 dark:bg-slate-900 p-3">
-                <MathText>{q.solution}</MathText>
+                <div dir="auto">
+                  <MathText>{q.solution}</MathText>
+                </div>
               </div>
               <Link
                 href={chatHref({
