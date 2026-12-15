@@ -15,6 +15,7 @@ import {
   contentLangFor,
   deckCardsFor,
   findLesson,
+  getLocalizedLesson,
   isArabicSubject,
   isEnglishSubject,
   lessonAllowedForProfile,
@@ -75,7 +76,11 @@ export default function FlashcardsPage() {
     if (!lessonFilter) return null;
     const lesson = findLesson(lessonFilter);
     return lesson && lessonAllowedForProfile(lesson, state.profile)
-      ? pickFor(lesson.subject, lesson.title, contentLangFor(state.lang, state.profile), state.profile?.track)
+      ? getLocalizedLesson(lesson, {
+          uiLang: state.lang,
+          arabicOption: state.profile?.arabicOption,
+          track: state.profile?.track,
+        }).title
       : null;
   }, [lessonFilter, state.lang, state.profile]);
 

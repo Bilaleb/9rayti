@@ -5,7 +5,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, ChevronRight, Clock } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { SUBJECTS, contentLangFor, lessonsFor, pickFor } from "@/lib/content";
+import { SUBJECTS, contentLangFor, getLocalizedLesson, lessonsFor, pickFor } from "@/lib/content";
 import { LEVEL_CHOICES, TRACKS, trackForLevel } from "@/lib/i18n";
 import { coefficientForSubject, coefficientsForTrack, EXAM_SPLIT, moduleLabel } from "@/lib/content/curriculum";
 import { cn } from "@/lib/utils";
@@ -135,6 +135,11 @@ function LessonsContent() {
                 const subject = SUBJECTS.find((s) => s.id === lesson.subject)!;
                 const done = state.completed.includes(lesson.slug);
                 const score = state.quiz[lesson.slug];
+                const loc = getLocalizedLesson(lesson, {
+                  uiLang: state.lang,
+                  arabicOption: profile?.arabicOption,
+                  track,
+                });
                 return (
                   <Link
                     key={lesson.slug}
@@ -150,14 +155,14 @@ function LessonsContent() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
                         <h2 className="text-sm font-bold leading-snug text-navy dark:text-slate-100">
-                          {pickFor(lesson.subject, lesson.title, contentLang, track)}
+                          {loc.title}
                         </h2>
                         {done && (
                           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                         )}
                       </div>
                       <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-slate-500 dark:text-slate-400">
-                        {pickFor(lesson.subject, lesson.summary, contentLang, track)}
+                        {loc.summary}
                       </p>
                       <div className="mt-1.5 flex items-center gap-2 text-[10.5px] font-semibold text-slate-400 dark:text-slate-500">
                         <span className="inline-flex items-center gap-1">

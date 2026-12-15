@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { contentLangFor, lessonsFor, pickFor, vaultCardsFor } from "@/lib/content";
+import { contentLangFor, getLocalizedLesson, lessonsFor, pickFor, vaultCardsFor } from "@/lib/content";
 import type { Lang } from "@/lib/types";
 
 type Kind = "lesson" | "vault" | "deck" | "tool";
@@ -89,8 +89,9 @@ export default function QuickJump() {
     const lang = contentLangFor(state.lang, state.profile);
     const track = state.profile?.track;
     const lessonResults: Result[] = lessons.map((lesson) => {
-      const title = pickFor(lesson.subject, lesson.title, lang, track);
-      const summary = pickFor(lesson.subject, lesson.summary, lang, track);
+      const loc = getLocalizedLesson(lesson, { uiLang: state.lang, arabicOption: state.profile?.arabicOption, track });
+      const title = loc.title;
+      const summary = loc.summary;
       return {
         id: `lesson:${lesson.slug}`,
         kind: "lesson",
@@ -102,7 +103,7 @@ export default function QuickJump() {
     });
 
     const decks: Result[] = lessons.map((lesson) => {
-      const title = pickFor(lesson.subject, lesson.title, lang, track);
+      const title = getLocalizedLesson(lesson, { uiLang: state.lang, arabicOption: state.profile?.arabicOption, track }).title;
       return {
         id: `deck:${lesson.slug}`,
         kind: "deck",

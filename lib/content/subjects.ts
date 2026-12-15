@@ -1,4 +1,4 @@
-import type { Lang, Localized, SubjectId } from "../types";
+import type { Lang, Lesson, Localized, SubjectId } from "../types";
 
 export type Subject = {
   id: SubjectId;
@@ -76,6 +76,52 @@ export function pickFor(
     if (track && !canUseArabicOption(track)) return value.fr;
   }
   return value[lang] ?? value.fr;
+}
+
+/**
+ * Unified language decision for a lesson's display (title, summary, body).
+ * Returns the localized title/summary strings plus the content language and
+ * text direction, so cards and detail views agree.
+ *
+ * - Arabic-only subjects: always Arabic / rtl.
+ * - French-only or English subjects: always French / ltr.
+ * - Math / PC / SVT: Arabic / rtl only when the خيار عربي option is on and
+ *   the track allows it; otherwise French / ltr.
+ * - Other subjects: follow the UI language.
+ */
+export type LocalizedLesson = {
+  title: string;
+  summary: string;
+  contentLang: Lang;
+  dir: "ltr" | "rtl";
+};
+
+export function getLocalizedLesson(
+  lesson: Lesson,
+  opts: { uiLang: Lang; arabicOption?: boolean | null; track?: string | null }
+): LocalizedLesson {
+  const { uiLang, arabicOption, track } = opts;
+  const subject = lesson.subject;
+  if (isArabicSubject(subject)) {
+    return { title: lesson.title.ar, summary: lesson.summary.ar, contentLang: "ar", dir: "rtl" };
+  }
+  if (isFrenchOnlySubject(subject)) {
+    return { title: lesson.title.fr, summary: lesson.summary.fr, contentLang: "fr", dir: "ltr" };
+  }
+  if (isEnglishSubject(subject)) {
+    return { title: lesson.title.fr, summary: lesson.summary.fr, contentLang: "fr", dir: "ltr" };
+  }
+  if (subject === "math" || subject === "pc" || subject === "svt") {
+    const canAr = !!arabicOption && canUseArabicOption(track);
+    if (canAr) {
+      return { title: lesson.title.ar, summary: lesson.summary.ar, contentLang: "ar", dir: "rtl" };
+    }
+    return { title: lesson.title.fr, summary: lesson.summary.fr, contentLang: "fr", dir: "ltr" };
+  }
+  if (uiLang === "ar") {
+    return { title: lesson.title.ar, summary: lesson.summary.ar, contentLang: "ar", dir: "rtl" };
+  }
+  return { title: lesson.title.fr, summary: lesson.summary.fr, contentLang: "fr", dir: "ltr" };
 }
 
 export const SUBJECTS: Subject[] = [

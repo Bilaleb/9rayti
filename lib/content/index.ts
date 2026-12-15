@@ -56,6 +56,8 @@ export {
   canUseArabicOption,
   contentLangFor,
   pickFor,
+  getLocalizedLesson,
+  type LocalizedLesson,
   type Subject,
 } from "./subjects";
 

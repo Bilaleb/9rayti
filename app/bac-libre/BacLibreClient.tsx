@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, BookOpen, CheckCircle2, GraduationCap, Landmark, Timer } from "lucide-react";
-import { ALL_LESSONS, SUBJECTS, contentLangFor, pickFor } from "@/lib/content";
+import { ALL_LESSONS, SUBJECTS, contentLangFor, getLocalizedLesson, pickFor } from "@/lib/content";
 import { TRACK_COEFFICIENTS, PROVINCE_NOTE, type CoeffRow } from "@/lib/content/curriculum";
 import type { Track } from "@/lib/types";
 import { useApp } from "@/lib/store";
@@ -83,10 +83,10 @@ function LessonList({
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-bold text-navy dark:text-slate-100">
-                {pickFor(l.subject, l.title, contentLangFor(state.lang, state.profile), state.profile?.track)}
+                {getLocalizedLesson(l, { uiLang: state.lang, arabicOption: state.profile?.arabicOption, track: state.profile?.track }).title}
               </p>
               <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
-                {pickFor(l.subject, l.summary, contentLangFor(state.lang, state.profile), state.profile?.track)}
+                {getLocalizedLesson(l, { uiLang: state.lang, arabicOption: state.profile?.arabicOption, track: state.profile?.track }).summary}
               </p>
             </div>
             <ArrowRight className="h-4 w-4 shrink-0 text-slate-300 rtl:rotate-180" />

@@ -13,7 +13,7 @@ import {
   Target,
 } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { SUBJECTS, contentLangFor, lessonsFor, pickFor } from "@/lib/content";
+import { SUBJECTS, contentLangFor, getLocalizedLesson, lessonsFor, pickFor } from "@/lib/content";
 import type { Question, SubjectId } from "@/lib/types";
 import { recommendedReview } from "@/lib/weakTopics";
 import { lessonQuizHref } from "@/lib/linking";
@@ -68,7 +68,7 @@ export default function CheckpointPage() {
         const failed = !!result && scorePct < 50;
         return {
           slug: l.slug,
-          title: pickFor(l.subject, l.title, contentLangFor(state.lang, state.profile), state.profile?.track),
+          title: getLocalizedLesson(l, { uiLang: state.lang, arabicOption: state.profile?.arabicOption, track: state.profile?.track }).title,
           subject: l.subject,
           status,
           pct,

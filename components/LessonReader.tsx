@@ -28,6 +28,7 @@ import {
 } from "@/lib/offlineDb";
 import {
   getSubject,
+  getLocalizedLesson,
   isArabicSubject,
   isEnglishSubject,
   lessonAllowedForProfile,
@@ -84,18 +85,16 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
   // off-programme 1BAC lessons), so a direct URL cannot open a hidden
   // lesson. Bac Libre uses the shared libre rule too.
   const _trackAllowed = !ready || lessonAllowedForProfile(lesson, _profile);
+  const _loc = getLocalizedLesson(lesson, {
+    uiLang: state.lang,
+    arabicOption: _profile?.arabicOption,
+    track: _profile?.track,
+  });
+  const contentLang = _loc.contentLang;
   const useArabicChunk =
-    (state.lang === "ar" ||
-      (!!_profile?.arabicOption && (_profile.track === "pc" || _profile.track === "svt"))) &&
+    contentLang === "ar" &&
     !["eco", "gestion", "si"].includes(lesson.subject) &&
     !(lesson.subject === "math" && lesson.tracks.includes("sm") && !lesson.tracks.includes("pc"));
-  const contentLang = isArabicSubject(lesson.subject)
-    ? "ar"
-    : isEnglishSubject(lesson.subject)
-      ? "fr"
-      : useArabicChunk
-        ? "ar"
-        : state.lang;
   useEffect(() => {
     if (!_trackAllowed) return;
     setBookmarked(isBookmarked(lesson.slug));
