@@ -17,6 +17,11 @@ export type Subject = {
    * soit la langue de l'interface.
    */
   englishOnly?: boolean;
+  /**
+   * Matière enseignée en français uniquement (SM/SE/SGC) : son contenu reste
+   * en français même si l'interface est en arabe. Jamais de version arabe.
+   */
+  frenchOnly?: boolean;
 };
 
 /** Vrai si la matière est enseignée en arabe : son contenu reste en arabe. */
@@ -25,6 +30,15 @@ export function isArabicSubject(id: SubjectId): boolean {
 }
 
 /** Vrai si la matière est enseignée en anglais : son contenu reste en anglais. */
+export function isFrenchOnlySubject(id: SubjectId): boolean {
+  return SUBJECTS.find((s) => s.id === id)?.frenchOnly === true;
+}
+
+/** خيار عربي réservé aux Sciences Expérimentales (PC/SVT). */
+export function canUseArabicOption(track?: string | null): boolean {
+  return track === "pc" || track === "svt";
+}
+
 export function isEnglishSubject(id: SubjectId): boolean {
   return SUBJECTS.find((s) => s.id === id)?.englishOnly === true;
 }
@@ -37,10 +51,16 @@ export function isEnglishSubject(id: SubjectId): boolean {
 export function pickFor(
   id: SubjectId,
   value: Localized,
-  lang: Lang
+  lang: Lang,
+  track?: string | null
 ): string {
   if (isArabicSubject(id)) return value.ar;
   if (isEnglishSubject(id)) return value.fr;
+  if (isFrenchOnlySubject(id)) return value.fr;
+  // Math/PC/SVT: Arabic label only for PC/SVT with the Arabic option; SM stays French.
+  if (id === "math" || id === "pc" || id === "svt") {
+    if (track && !canUseArabicOption(track)) return value.fr;
+  }
   return value[lang] ?? value.fr;
 }
 
@@ -115,6 +135,7 @@ export const SUBJECTS: Subject[] = [
     emoji: "📈",
     color: "#16A34A",
     bg: "#F0FDF4",
+    frenchOnly: true,
   },
   {
     id: "gestion",
@@ -122,6 +143,7 @@ export const SUBJECTS: Subject[] = [
     emoji: "🧾",
     color: "#CA8A04",
     bg: "#FEFCE8",
+    frenchOnly: true,
   },
   {
     id: "islamique",
@@ -137,6 +159,7 @@ export const SUBJECTS: Subject[] = [
     emoji: "⚙️",
     color: "#0369A1",
     bg: "#E0F2FE",
+    frenchOnly: true,
   },
   {
     id: "traduction",

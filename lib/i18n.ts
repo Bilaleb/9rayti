@@ -24,10 +24,10 @@ export const LEVEL_CHOICES: { id: LevelChoice; label: Localized }[] = [
 ];
 
 export const TRACKS: { id: Track; label: Localized; emoji: string }[] = [
-  { id: "sm", label: { fr: "Sciences Maths", ar: "علوم رياضية", dar: "Sciences Maths" }, emoji: "📐" },
+  { id: "sm", label: { fr: "Sciences Maths (SM-A / SM-B)", ar: "علوم رياضية", dar: "Sciences Maths (SM-A / SM-B)" }, emoji: "📐" },
   { id: "pc", label: { fr: "Sciences Physiques", ar: "علوم فيزيائية", dar: "Sciences Physiques" }, emoji: "⚛️" },
   { id: "svt", label: { fr: "SVT", ar: "علوم الحياة والأرض", dar: "SVT" }, emoji: "🧬" },
-  { id: "eco", label: { fr: "Économie", ar: "علوم اقتصادية", dar: "Économie" }, emoji: "📊" },
+  { id: "eco", label: { fr: "Économie (SE) / Gestion (SGC)", ar: "علوم اقتصادية وتدبيرية", dar: "Économie (SE) / Gestion (SGC)" }, emoji: "📊" },
   { id: "lettres", label: { fr: "Lettres", ar: "الآداب", dar: "Lettres" }, emoji: "📚" },
 ];
 

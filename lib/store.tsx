@@ -8,6 +8,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { canUseArabicOption } from "./types";
 import type { AppState, Lang, Level, Profile, Track } from "./types";
 import { translate } from "./i18n";
 import { localDayKey as todayKey } from "./utils";
@@ -251,7 +252,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [ready, state.lang]);
 
   const saveProfile = useCallback((profile: Profile) => {
-    setState((s) => ({ ...s, profile: { ...profile, onboarded: true } }));
+    const clean: Profile = {
+      ...profile,
+      arabicOption: canUseArabicOption(profile.track) ? profile.arabicOption : false,
+    };
+    setState((s) => ({ ...s, profile: { ...clean, onboarded: true } }));
   }, []);
 
   const setProfileName = useCallback((name: string) => {
@@ -274,7 +279,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const setTrack = useCallback((track: Track) => {
     setState((s) =>
-      s.profile ? { ...s, profile: { ...s.profile, track } } : s
+      s.profile
+        ? {
+            ...s,
+            profile: {
+              ...s.profile,
+              track,
+              arabicOption: canUseArabicOption(track) ? s.profile.arabicOption : false,
+            },
+          }
+        : s
     );
   }, []);
 

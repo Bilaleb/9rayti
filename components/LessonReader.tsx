@@ -75,7 +75,10 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
   const [noteOpen, setNoteOpen] = useState(false);
   const [fullView, setFullView] = useState(false);
   const [savedOffline, setSavedOffline] = useState(false);
-  const useArabicChunk = state.lang === "ar";
+  const useArabicChunk =
+    state.lang === "ar" &&
+    !["eco", "gestion", "si"].includes(lesson.subject) &&
+    !(lesson.subject === "math" && lesson.tracks.includes("sm") && !lesson.tracks.includes("pc"));
   const contentLang = isArabicSubject(lesson.subject)
     ? "ar"
     : isEnglishSubject(lesson.subject)
@@ -101,14 +104,15 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
 
   const subject = getSubject(lesson.subject);
   const ficheText = lesson.fiche
-    ? pickFor(lesson.subject, lesson.fiche, state.lang)
+    ? pickFor(lesson.subject, lesson.fiche, state.lang, state.profile?.track)
     : "";
   const vaultCard = vaultCardsForLesson(lesson)[0] ?? null;
-  const lessonTitleText = pickFor(lesson.subject, lesson.title, state.lang);
+  const lessonTitleText = pickFor(lesson.subject, lesson.title, state.lang, state.profile?.track);
   const aiContext = `${lessonTitleText}. ${pickFor(
     lesson.subject,
     lesson.summary,
-    state.lang
+    state.lang,
+    state.profile?.track
   )} ${ficheText}`.slice(0, 1200);
   const reviewItems =
     quizResult && !passed
@@ -252,7 +256,7 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
 
       <div>
         <h1 className="text-xl font-extrabold leading-tight text-navy dark:text-slate-100">
-          {pickFor(lesson.subject, lesson.title, state.lang)}
+          {pickFor(lesson.subject, lesson.title, state.lang, state.profile?.track)}
         </h1>
         <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
           <Clock className="h-3 w-3" /> {lesson.minutes} {t("lessons.minutes")} ·{" "}
@@ -283,7 +287,7 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
               {t("lessons.fiche")}
             </h2>
             <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
-              {pickFor(lesson.subject, lesson.summary, state.lang)}
+              {pickFor(lesson.subject, lesson.summary, state.lang, state.profile?.track)}
             </p>
             {lesson.fiche && showFicheBody && (
               <MathText>{ficheText}</MathText>

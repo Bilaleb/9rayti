@@ -21,7 +21,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { getSubject, isArabicSubject, pickFor } from "@/lib/content";
+import { getSubject, isArabicSubject, isFrenchOnlySubject, canUseArabicOption, pickFor } from "@/lib/content";
 import {
   chatHref,
   findLessonByText,
@@ -57,16 +57,21 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
   );
   const subject = getSubject(exam.subject);
   const arabicOnly = isArabicSubject(exam.subject);
-  const uiArabic = state.lang === "ar" || !!state.profile?.arabicOption;
+  const isSmMathOrPc = exam.tracks.length === 1 && exam.tracks[0] === "sm";
+  const frenchOnlyContent =
+    isFrenchOnlySubject(exam.subject) || isSmMathOrPc || !canUseArabicOption(state.profile?.track);
+  const uiArabic =
+    !frenchOnlyContent &&
+    (state.lang === "ar" || !!state.profile?.arabicOption);
   const arabicContent = arabicOnly || uiArabic;
-  const instructions = uiArabic ? exam.instructionsAr : exam.instructionsFr;
+  const instructions = frenchOnlyContent && !arabicOnly ? exam.instructionsFr : uiArabic ? exam.instructionsAr : exam.instructionsFr;
   const examTitle = arabicContent
-    ? exam.titleAr ?? pickFor(exam.subject, exam.title, "ar")
-    : pickFor(exam.subject, exam.title, "fr");
+    ? exam.titleAr ?? pickFor(exam.subject, exam.title, "ar", state.profile?.track)
+    : pickFor(exam.subject, exam.title, "fr", state.profile?.track);
   const examText = `${examTitle} ${exam.questions
     .map((q) => (arabicContent ? q.questionAr ?? q.prompt : q.prompt))
     .join(" ")}`;
-  const subjectLabel = pickFor(subject.id, subject.name, arabicContent ? "ar" : "fr");
+  const subjectLabel = pickFor(subject.id, subject.name, arabicContent ? "ar" : "fr", state.profile?.track);
   const questionText = (q: MockExam["questions"][number]) =>
     arabicContent ? q.questionAr ?? q.prompt : q.prompt;
   const solutionText = (q: MockExam["questions"][number]) =>

@@ -8,6 +8,8 @@ import {
   getSubject,
   isArabicSubject,
   isEnglishSubject,
+  isFrenchOnlySubject,
+  canUseArabicOption,
   pickFor,
 } from "@/lib/content";
 
@@ -16,7 +18,9 @@ export default function ExamPage() {
   if (!ready) return null;
 
   const exams = examsFor(state.profile);
-  const arabicContent = state.lang === "ar" || !!state.profile?.arabicOption;
+  const arabicContent =
+    canUseArabicOption(state.profile?.track) &&
+    (state.lang === "ar" || !!state.profile?.arabicOption);
 
   return (
     <div className="fade-up space-y-4">
@@ -37,13 +41,15 @@ export default function ExamPage() {
         {exams.map((exam) => {
           const subject = getSubject(exam.subject);
           const best = state.exams[exam.id];
-          const rtl = arabicContent || isArabicSubject(exam.subject);
-          const title = arabicContent
+          const frenchOnlyExam = isFrenchOnlySubject(exam.subject) || (exam.tracks.length === 1 && exam.tracks[0] === "sm");
+          const showArabic = !frenchOnlyExam && (arabicContent || isArabicSubject(exam.subject));
+          const rtl = showArabic;
+          const title = showArabic
             ? exam.titleAr ??
               (isEnglishSubject(exam.subject)
                 ? exam.title.ar
-                : pickFor(exam.subject, exam.title, "ar"))
-            : pickFor(exam.subject, exam.title, "fr");
+                : pickFor(exam.subject, exam.title, "ar", state.profile?.track))
+            : pickFor(exam.subject, exam.title, "fr", state.profile?.track);
           return (
             <Link
               key={exam.id}

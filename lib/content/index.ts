@@ -47,6 +47,8 @@ export {
   getSubject,
   isArabicSubject,
   isEnglishSubject,
+  isFrenchOnlySubject,
+  canUseArabicOption,
   pickFor,
   type Subject,
 } from "./subjects";
@@ -170,6 +172,8 @@ for (const lesson of ALL_LESSONS) {
 
 // Attach Arabic chunk translations for Math, PC and SVT lessons.
 for (const lesson of ALL_LESSONS) {
+  if (["eco", "gestion", "si"].includes(lesson.subject)) continue;
+  if (lesson.subject === "math" && lesson.tracks.length === 1 && lesson.tracks[0] === "sm") continue;
   const ar = ARABIC_CHUNKS[lesson.slug];
   if (!ar) continue;
   lesson.chunks.forEach((chunk, i) => {
@@ -179,6 +183,8 @@ for (const lesson of ALL_LESSONS) {
 
 // Attach Arabic quiz translations (checkpoints and extra questions).
 for (const lesson of ALL_LESSONS) {
+  if (["eco", "gestion", "si"].includes(lesson.subject)) continue;
+  if (lesson.subject === "math" && lesson.tracks.length === 1 && lesson.tracks[0] === "sm") continue;
   const quiz = ARABIC_QUIZZES[lesson.slug];
   if (!quiz) continue;
   lesson.chunks.forEach((chunk, i) => {
@@ -196,7 +202,7 @@ for (const lesson of ALL_LESSONS) {
 // Bilingual science lessons: translate the French words that slipped into the
 // Arabic prose, while keeping every formula and code span untouched.
 for (const lesson of ALL_LESSONS) {
-  if (["math", "pc", "svt"].includes(lesson.subject)) {
+  if (["pc", "svt"].includes(lesson.subject)) {
     cleanScienceArabic(lesson);
   }
 }

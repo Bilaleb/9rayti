@@ -19,6 +19,11 @@ export type SubjectId =
 
 export type Localized = { fr: string; ar: string; dar?: string };
 
+/** خيار عربي (BIOF) ne concerne que les Sciences Expérimentales (PC/SVT). */
+export function canUseArabicOption(track?: Track | null): boolean {
+  return track === "pc" || track === "svt";
+}
+
 export type Profile = {
   level: Level;
   track: Track;

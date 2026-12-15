@@ -9,6 +9,9 @@ import { ARABE_LESSONS } from "./arabe";
 import { HG_LESSONS } from "./hg";
 import { EI_LESSONS } from "./ei";
 import { TRADUCTION_LESSONS } from "./traduction";
+import { SM_LESSONS, SI_SMB_LESSONS } from "./sm";
+import { ECO_FR_LESSONS } from "./eco-gestion-fr";
+import { LSH_LESSONS } from "./lsh";
 
 export const LESSONS_OFFICIAL: Lesson[] = [
   ...MATH_LESSONS,
@@ -21,6 +24,10 @@ export const LESSONS_OFFICIAL: Lesson[] = [
   ...HG_LESSONS,
   ...EI_LESSONS,
   ...TRADUCTION_LESSONS,
+  ...SM_LESSONS,
+  ...SI_SMB_LESSONS,
+  ...ECO_FR_LESSONS,
+  ...LSH_LESSONS,
 ];
 
 export {
@@ -34,4 +41,8 @@ export {
   HG_LESSONS,
   EI_LESSONS,
   TRADUCTION_LESSONS,
+  SM_LESSONS,
+  SI_SMB_LESSONS,
+  ECO_FR_LESSONS,
+  LSH_LESSONS,
 };

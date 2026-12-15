@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { LANGS, LEVEL_CHOICES, TRACKS } from "@/lib/i18n";
+import { canUseArabicOption } from "@/lib/content/subjects";
 import type { Lang, LevelChoice, Track } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -109,6 +110,7 @@ export default function Onboarding() {
             </div>
           </div>
 
+          {canUseArabicOption(track) && (
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               {t("more.lang")}
@@ -128,6 +130,7 @@ export default function Onboarding() {
               {arabicOption && <Check className="h-4 w-4 text-orange" />}
             </button>
           </div>
+          )}
 
           <input
             value={name}
@@ -144,7 +147,7 @@ export default function Onboarding() {
                 level: level === "1bac" ? "1bac" : "2bac",
                 bacLibre: level === "baclibre",
                 track,
-                arabicOption,
+                arabicOption: canUseArabicOption(track) ? arabicOption : false,
                 name: name.trim(),
                 onboarded: true,
               })

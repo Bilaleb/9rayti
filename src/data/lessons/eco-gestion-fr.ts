@@ -1,0 +1,168 @@
+import type { Lesson } from "../../../lib/types";
+
+// SE & SGC — enseignement en français uniquement.
+// EUC/SGC content stays in French even when the UI is in Arabic.
+const ECO = ["eco"] as Lesson["tracks"];
+
+export const ECO_FR_LESSONS: Lesson[] = [
+  {
+    slug: "eco-agregats-comptabilite-nationale",
+    subject: "eco",
+    levels: ["2bac"],
+    tracks: ECO,
+    title: { fr: "Agrégats de la comptabilité nationale", ar: "مجاميع المحاسبة الوطنية", dar: "Agrégats nationaux" },
+    summary: { fr: "PIB, PNB, revenu national, valeur ajoutée : mesurer la richesse produite au Maroc.", ar: "الناتج الداخلي الخام والدخل الوطني والقيمة المضافة.", dar: "PIB, VA, revenu national" },
+    minutes: 22,
+    module: "Économie générale — SE/SGC",
+    examTag: "National",
+    chunks: [
+      { title: "Valeur ajoutée et PIB (approche production)", body: String.raw`La **valeur ajoutée** d'une entreprise = production − consommations intermédiaires. Le **PIB** = somme des valeurs ajoutées des unités résidentes + impôts nets de subventions sur les produits. C'est la mesure de la richesse **créée sur le territoire**.`, checkpoint: { q: "Production 500, consommations intermédiaires 200. La VA vaut :", options: ["300", "700", "200", "500"], answer: 0, explain: "VA = 500 − 200 = 300." } },
+      { title: "Du PIB au revenu national", body: String.raw`Chaîne des agrégats : **PIB** (intérieur) → (± revenus nets de facteurs avec l'extérieur) → **PNB** → (− amortissements du capital fixe) → **revenu national net**. Chaque passage a un sens économique : territoire, nationalité, puis revenu disponible après usure du capital.`, checkpoint: { q: "Le PNB diffère du PIB par :", options: ["Les revenus nets reçus de / versés à l'étranger", "Les impôts indirects", "L'amortissement", "Les subventions"], answer: 0, explain: "PIB = territoire ; PNB = résidents, donc on ajoute les revenus nets extérieurs." } },
+      { title: "PIB en volume et pouvoir d'achat", body: String.raw`Le **PIB nominal** est valorisé aux prix courants ; le **PIB réel (en volume)** corrige l'inflation pour mesurer les quantités. Le **PIB par habitant** divise par la population. Un PIB qui croît moins vite que la population fait baisser le PIB/habitant, même avec une croissance positive.`, checkpoint: { q: "Le PIB en volume sert à :", options: ["Mesurer l'évolution des quantités hors inflation", "Compter la monnaie", "Ignorer la population", "Remplacer le PNB"], answer: 0, explain: "On déflate les prix pour isoler les volumes." } },
+    ],
+    extra: [
+      { q: "La somme des VA donne, hors impôts nets sur produits :", options: ["Le PIB", "Le revenu national", "La balance commerciale", "Le taux de chômage"], answer: 0, explain: "Approche production du PIB." },
+      { q: "Si le PIB croît de 2 % et la population de 3 %, le PIB/habitant :", options: ["Baisse", "Augmente de 5 %", "Reste constant", "Double"], answer: 0, explain: "Le dénominateur croît plus vite que le numérateur." },
+    ],
+  },
+  {
+    slug: "eco-regulation-marche",
+    subject: "eco",
+    levels: ["2bac"],
+    tracks: ECO,
+    title: { fr: "Régulation par le marché", ar: "الضبط عبر السوق", dar: "Marché, offre et demande" },
+    summary: { fr: "Offre, demande, équilibre, élasticités et défaillances du marché.", ar: "العرض والطلب والتوازن والمرونة وإخفاقات السوق.", dar: "Offre, demande, équilibre" },
+    minutes: 22,
+    module: "Économie générale — SE/SGC",
+    examTag: "National",
+    chunks: [
+      { title: "Offre et demande", body: String.raw`La **demande** diminue quand le prix augmente (toutes choses égales) ; l'**offre** augmente quand le prix augmente. Le **prix d'équilibre** égalise les quantités offertes et demandées. Un choc (revenu, coût) déplace les courbes ; seul un changement de prix déplace le long de la courbe.`, checkpoint: { q: "Un revenu des consommateurs en hausse déplace :", options: ["La courbe de demande vers la droite", "La courbe d'offre", "Le long de la demande", "Rien"], answer: 0, explain: "Choc de revenu ⇒ déplacement de la demande." } },
+      { title: "Élasticité-prix de la demande", body: String.raw`$E_{p}=\dfrac{\text{variation \% de la quantité}}{\text{variation \% du prix}}$. Si $|E_p|>1$, la demande est **élastique** (les biens substituables) ; si $|E_p|<1$, elle est **inélastique** (biens essentiels). Variation de quantité −20 % pour +10 % de prix ⇒ $E_p=-2$.`, checkpoint: { q: "Quantité −10 %, prix +20 % : l'élasticité vaut :", options: ["-0,5 (inélastique)", "-2 (élastique)", "2", "-30"], answer: 0, explain: "-10/20 = -0,5, valeur absolue < 1." } },
+      { title: "Défaillances du marché", body: String.raw`Le marché seul ne gère pas bien les **externalités** (pollution), les **biens publics** (défense), l'**asymétrie d'information** ni les **pouvoirs de marché** (monopole). L'État y répond par taxes, subventions, règles et production publique : c'est la justification économique de son intervention.`, checkpoint: { q: "La pollution est une externalité :", options: ["Négative non prise en compte par le prix", "Positive", "Un bien public pur", "Une asymétrie d'information"], answer: 0, explain: "Coût imposé à des tiers, absent du prix." } },
+    ],
+    extra: [
+      { q: "À l'équilibre de marché, offre et demande sont :", options: ["Égales en quantité", "Nulles", "Maximales toutes les deux", "Indépendantes du prix"], answer: 0, explain: "Par définition du prix d'équilibre." },
+      { q: "Un bien public pur se caractérise par :", options: ["Non-rivalité et non-exclusion", "Rivalité forte", "Prix élevé", "Rareté totale"], answer: 0, explain: "Défense nationale : chacun en profite sans exclure." },
+    ],
+  },
+  {
+    slug: "eco-monnaie-politique-monetaire",
+    subject: "eco",
+    levels: ["2bac"],
+    tracks: ECO,
+    title: { fr: "Monnaie et politique monétaire", ar: "النقود والسياسة النقدية", dar: "Monnaie et Bank Al-Maghrib" },
+    summary: { fr: "Fonctions de la monnaie, masse monétaire et instruments de Bank Al-Maghrib.", ar: "وظائف النقود والكتلة النقدية وأدوات بنك المغرب.", dar: "Monnaie, BAM, taux directeur" },
+    minutes: 22,
+    module: "Économie générale — SE/SGC",
+    examTag: "National",
+    chunks: [
+      { title: "Les trois fonctions de la monnaie", body: String.raw`La monnaie sert d'**intermédiaire des échanges** (évite le troc), d'**unité de compte** (mesure des valeurs) et de **réserve de valeur** (report du pouvoir d'achat). Au Maroc, Bank Al-Maghrib émet la monnaie fiduciaire et conduit la politique monétaire.`, checkpoint: { q: "Mesurer toutes les valeurs dans la même unité est la fonction :", options: ["Unité de compte", "Intermédiaire des échanges", "Réserve de valeur", "Moyen de crédit"], answer: 0, explain: "Le dirham comme étalon de mesure." } },
+      { title: "Masse monétaire et liquidité", body: String.raw`La **masse monétaire** regroupe la monnaie en circulation et les dépôts à vue (M1), puis les placements liquides (agrégats plus larges). Si la banque centrale injecte des liquidités, le crédit et la demande peuvent croître ; l'inverse freine l'activité et les prix.`, checkpoint: { q: "La masse monétaire M1 comprend :", options: ["Monnaie fiduciaire + dépôts à vue", "Uniquement les billets", "Les actions en bourse", "Le PIB"], answer: 0, explain: "Definition de l'agrégat M1." } },
+      { title: "Les instruments de la politique monétaire", body: String.raw`Bank Al-Maghrib agit par le **taux directeur** (conditions du refinancement des banques), les **réserves obligatoires** et l'**open market**. Baisser le taux directeur renchérit moins le crédit, soutient la demande ; le relever lutte contre l'inflation. Objectif au Maroc : **stabilité des prix**.`, checkpoint: { q: "Pour lutter contre l'inflation, la banque centrale :", options: ["Relève son taux directeur", "Baisse son taux directeur", "Imprime plus de billets", "Supprime les réserves obligatoires"], answer: 0, explain: "Crédit plus cher ⇒ demande et prix ralentissent." } },
+    ],
+    extra: [
+      { q: "Au Maroc, la politique monétaire est conduite par :", options: ["Bank Al-Maghrib", "Le ministère des Finances seul", "Les communes", "La Bourse"], answer: 0, explain: "BAM est la banque centrale." },
+      { q: "Le troc est remplacé par la monnaie comme :", options: ["Intermédiaire des échanges", "Unité de compte", "Réserve de valeur", "Dette publique"], answer: 0, explain: "Première fonction historique de la monnaie." },
+    ],
+  },
+  {
+    slug: "eco-politique-budgetaire",
+    subject: "eco",
+    levels: ["2bac"],
+    tracks: ECO,
+    title: { fr: "Politique budgétaire", ar: "السياسة الميزانية", dar: "Budget, déficit, relance" },
+    summary: { fr: "Solde budgétaire, déficit, dette publique et effets de la relance.", ar: "التوازن الميزاناتي والعجز والدين العمومي وآثار الإنعاش.", dar: "Budget, déficit, dette" },
+    minutes: 22,
+    module: "Économie générale — SE/SGC",
+    examTag: "National",
+    chunks: [
+      { title: "Solde et déficit budgétaires", body: String.raw`**Solde** = recettes − dépenses de l'État. Solde négatif = **déficit**, positif = excédent. Le déficit se finance par l'emprunt (→ **dette publique**, cumul des déficits passés). La loi de finances vote le budget chaque année.`, checkpoint: { q: "Recettes 220, dépenses 250 (milliards). Le solde est :", options: ["-30 : déficit de 30", "+30 : excédent", "0", "470"], answer: 0, explain: "220 − 250 = −30." } },
+      { title: "Politique budgétaire expansionniste ou restrictive", body: String.raw`En récession, une politique **expansionniste** (baisse d'impôts, hausse des dépenses) soutient la demande. En surchauffe/inflation, une politique **restrictive** fait l'inverse. Attention : multiplier la dépense n'est efficace que si elle ne fuit pas en importations ou en épargne.`, checkpoint: { q: "Pour relancer en récession, l'État peut :", options: ["Augmenter ses dépenses ou baisser les impôts", "Augmenter les impôts", "Réduire ses dépenses", "Ne rien faire"], answer: 0, explain: "Stimulus budgétaire sur la demande." } },
+      { title: "Dette publique et soutenabilité", body: String.raw`La **dette publique** se mesure en % du PIB. Elle est soutenable si la croissance et l'excédent primaire permettent de la stabiliser. Une dette excessive détourne l'épargne, fait monter les taux et réduit les marges de manœuvre.`, checkpoint: { q: "La dette publique est le cumul :", options: ["Des déficits budgétaires passés financés par emprunt", "Des excédents", "Des recettes fiscales d'un an", "Des exportations"], answer: 0, explain: "Stock issu des déficits financés." } },
+    ],
+    extra: [
+      { q: "Le budget de l'État est voté par :", options: ["La loi de finances", "La banque centrale", "Le gouvernement seul sans vote", "Les régions"], answer: 0, explain: "Vote annuel du Parlement." },
+      { q: "Un excédent budgétaire réduit, toutes choses égales, :", options: ["Le besoin d'emprunt", "Les recettes", "Le PIB automatiquement", "L'inflation par lui-même"], answer: 0, explain: "Moins de déficit à financer." },
+    ],
+  },
+  {
+    slug: "eco-commerce-exterieur-developpement",
+    subject: "eco",
+    levels: ["2bac"],
+    tracks: ECO,
+    title: { fr: "Commerce extérieur et développement", ar: "التجارة الخارجية والتنمية", dar: "Commerce extérieur, développement" },
+    summary: { fr: "Balance commerciale, taux de couverture, compétitivité et stratégies de développement.", ar: "الميزان التجاري ونسبة التغطية والتنافسية واستراتيجيات التنمية.", dar: "Balance, compétitivité, développement" },
+    minutes: 22,
+    module: "Économie générale — SE/SGC",
+    examTag: "National",
+    chunks: [
+      { title: "Balance commerciale et taux de couverture", body: String.raw`**Balance commerciale** = exportations − importations de biens. **Taux de couverture** = $X/M\times100$. $X=80,\ M=100$ ⇒ taux $80\%$ et déficit de $20$. Le déficit peut refléter des importations d'équipement (investissement) autant qu'une perte de compétitivité.`, checkpoint: { q: "Exportations 90, importations 120. Le taux de couverture vaut :", options: ["75 %", "133 %", "30 %", "90 %"], answer: 0, explain: "90/120 = 0,75." } },
+      { title: "Compétitivité prix et hors prix", body: String.raw`La **compétitivité-prix** dépend des coûts et du taux de change ; la **compétitivité hors prix** (qualité, innovation, délais, image) permet de vendre sans brader. Monter en gamme protège des chocs de change et de la concurrence par les coûts.`, checkpoint: { q: "Vendre grâce à la qualité plutôt qu'au prix bas relève de :", options: ["La compétitivité hors prix", "La compétitivité-prix", "Du protectionnisme", "De la balance commerciale"], answer: 0, explain: "Différenciation par la qualité." } },
+      { title: "Stratégies de développement", body: String.raw`Au-delà de la croissance (plus de production), le **développement** améliore durablement les conditions de vie : éducation, santé, institutions, diversification productive. Les stratégies d'**exportation** et de **substitution aux importations** ont des effets opposés sur la spécialisation.`, checkpoint: { q: "Le développement se distingue de la croissance par :", options: ["L'amélioration durable des conditions de vie", "La seule hausse du PIB", "La hausse des prix", "Le volume des importations"], answer: 0, explain: "Dimension qualitative et sociale." } },
+    ],
+    extra: [
+      { q: "Un solde commercial négatif signifie :", options: ["Importations supérieures aux exportations", "Exportations en hausse", "Dette publique nulle", "Inflation nulle"], answer: 0, explain: "Déficit commercial." },
+      { q: "Une dépréciation du dirham rend les exportations marocaines :", options: ["Moins chères en devises (compétitivité-prix ↑)", "Plus chères partout", "Interdites", "Sans effet"], answer: 0, explain: "Effet prix du change." },
+    ],
+  },
+  {
+    slug: "gestion-amortissements-provisions",
+    subject: "gestion",
+    levels: ["2bac"],
+    tracks: ECO,
+    title: { fr: "Amortissements et provisions", ar: "الإهتلاكات والمؤونات", dar: "Amortissements, provisions" },
+    summary: { fr: "Plan d'amortissement linéaire et dégressif, provisions pour risques et charges.", ar: "جدول الإهتلاك الخطي والمتناقص ومؤونات المخاطر والأعباء.", dar: "Dotations, provisions" },
+    minutes: 24,
+    module: "Comptabilité & maths financières — SGC",
+    examTag: "National",
+    chunks: [
+      { title: "Amortissement linéaire", body: String.raw`Répartir le coût d'un bien sur sa durée d'utilisation : **annuité** $=\dfrac{\text{valeur d'origine}-\text{valeur résiduelle}}{\text{durée}}$. **Valeur nette d'amortissement (VNA)** = VO − amortissements cumulés. Machine $100\,000$, 5 ans, résidu $0$ ⇒ $20\,000$/an ; après 2 ans, VNA $=60\,000$.`, checkpoint: { q: "VO 120 000, durée 4 ans, résidu 0. L'annuité linéaire vaut :", options: ["30 000", "12 000", "48 000", "120 000"], answer: 0, explain: "120 000 / 4 = 30 000." } },
+      { title: "Amortissement dégressif", body: String.raw`Le **dégressif** charge plus les premières années : taux $=\dfrac1{\text{durée}}\times\text{coefficient}$ appliqué à la VNA début d'exercice. Il convient aux biens qui perdent vite de la valeur (informatique). Les annuités diminuent au fil du temps.`, checkpoint: { q: "En dégressif, les annuités :", options: ["Diminuent d'année en année", "Sont constantes", "Augmentent toujours", "Sont nulles"], answer: 0, explain: "Taux appliqué à une VNA décroissante." } },
+      { title: "Provisions pour risques et charges", body: String.raw`Une **provision** constate un risque ou une charge probable mais incertaine : litige prud'homal, garantie client. La **dotation** est une charge ; la reprise annule la provision devenue sans objet. Règle prudente : ne pas provisionner un risque simplement possible sans chiffrage fiable.`, checkpoint: { q: "Constater une provision pour litige probable est :", options: ["Une dotation (charge)", "Un produit", "Une recette", "Un emprunt"], answer: 0, explain: "La dotation aux provisions est une charge." } },
+    ],
+    extra: [
+      { q: "La VNA après 3 annuités de 20 000 sur une VO de 100 000 vaut :", options: ["40 000", "60 000", "100 000", "20 000"], answer: 0, explain: "100 000 − 60 000 = 40 000." },
+      { q: "L'amortissement répond à :", options: ["L'usure du bien dans le temps", "La vente du bien", "L'emprunt bancaire", "Le solde client"], answer: 0, explain: "Répartition du coût sur la durée d'usage." },
+    ],
+  },
+  {
+    slug: "gestion-regularisation-analyse-financiere",
+    subject: "gestion",
+    levels: ["2bac"],
+    tracks: ECO,
+    title: { fr: "Régularisation des charges et produits · Analyse financière", ar: "تسوية الأعباء والمنتوجات والتحليل المالي", dar: "Régularisations, ratios" },
+    summary: { fr: "Charges et produits constatés d'avance, à payer/recevoir, puis ratios de structure et de rentabilité.", ar: "أعباء ومنتوجات مسجلة مسبقا ومستحقة ثم نسب البنية والمردودية.", dar: "CCA, PCA, ratios financiers" },
+    minutes: 24,
+    module: "Comptabilité & maths financières — SGC",
+    examTag: "National",
+    chunks: [
+      { title: "Charges et produits constatés d'avance", body: String.raw`Clôture au 31/12 : une assurance payée d'avance pour janvier–mars est une **charge constatée d'avance** (actif de régularisation) ; un loyer reçu d'avance est un **produit constaté d'avance** (passif). Principe : rattacher chaque charge/produit au bon exercice (**indépendance des exercices**).`, checkpoint: { q: "Prime d'assurance payée en décembre pour l'an prochain : à la clôture c'est :", options: ["Une charge constatée d'avance", "Une charge de l'exercice", "Un produit", "Une dette fournisseurs"], answer: 0, explain: "Charge payée mais non consommée." } },
+      { title: "Charges à payer et produits à recevoir", body: String.raw`L'électricité consommée en décembre mais facturée en janvier = **charge à payer** (compte 4491). La marchandise livrée non encore facturée = **produit à recevoir**. Ces régularisations alignent le résultat sur la réalité économique de l'exercice.`, checkpoint: { q: "Facture d'électricité de décembre reçue en janvier :", options: ["Charge à payer au 31/12", "Charge de janvier seulement", "Produit constaté d'avance", "Provision"], answer: 0, explain: "Charge de l'exercice, payée après." } },
+      { title: "Ratios d'analyse financière", body: String.raw`Ratios clés : **rentabilité** $\text{ROE}=\dfrac{\text{résultat net}}{\text{capitaux propres}}$, **liquidité générale** $=\dfrac{\text{actif circulant}}{\text{passif circulant}}$, **endettement** $=\dfrac{\text{dettes}}{\text{capitaux propres}}$. Exemple : résultat $50\,000$, capitaux propres $250\,000$ ⇒ ROE $=20\%$.`, checkpoint: { q: "Résultat net 80 000, capitaux propres 400 000. Le ROE vaut :", options: ["20 %", "5 %", "80 %", "2 %"], answer: 0, explain: "80 000 / 400 000 = 20 %." } },
+    ],
+    extra: [
+      { q: "Le principe d'indépendance des exercices impose de :", options: ["Rattacher charges et produits au bon exercice", "Tout comptabiliser en caisse", "Ignorer les factures de janvier", "Provisionner tout"], answer: 0, explain: "Régularisations de clôture." },
+      { q: "Une liquidité générale inférieure à 1 signale :", options: ["Un risque de tension de trésorerie", "Une rentabilité parfaite", "Aucun risque", "Un surendettement impossible"], answer: 0, explain: "L'actif circulant couvre mal le court terme." },
+    ],
+  },
+  {
+    slug: "eoae-strategie-ressources-humaines",
+    subject: "gestion",
+    levels: ["2bac"],
+    tracks: ECO,
+    title: { fr: "EOAE — Stratégie, croissance et GRH", ar: "الاقتصاد والتنظيم الإداري للمقاولات: الاستراتيجية وتدبير الموارد البشرية", dar: "EOAE — stratégie et RH" },
+    summary: { fr: "Diagnostic SWOT, stratégies de croissance et gestion des ressources humaines.", ar: "التشخيص الاستراتيجي وخيارات النمو وتدبير الموارد البشرية.", dar: "Stratégie, croissance, GRH" },
+    minutes: 22,
+    module: "EOAE — SE/SGC",
+    examTag: "National",
+    chunks: [
+      { title: "Diagnostic stratégique (SWOT)", body: String.raw`Le diagnostic interne repère **forces et faiblesses** ; l'environnement externe, **opportunités et menaces**. La matrice **SWOT** croise les quatre pour choisir une stratégie réaliste. Une force n'est utile que face à une opportunité : d'où le croisement.`, checkpoint: { q: "Dans SWOT, une faiblesse est :", options: ["Un facteur interne défavorable", "Un facteur externe", "Une opportunité", "Une menace"], answer: 0, explain: "Interne + défavorable = faiblesse." } },
+      { title: "Stratégies de croissance", body: String.raw`Croissance **interne** (investir, recruter), **externe** (acquisition, fusion), **conjointes** (alliances). Historique d'Ansoff : pénétration, développement de marché/produit, diversification. La croissance externe est rapide mais coûteuse et risquée (intégration).`, checkpoint: { q: "Racheter un concurrent est une croissance :", options: ["Externe", "Interne", "Nulle", "Budgétaire"], answer: 0, explain: "Par acquisition d'une autre entreprise." } },
+      { title: "Gestion des ressources humaines", body: String.raw`La **GRH** couvre recrutement, formation, évaluation, rémunération et motivation. Outils de motivation : objectifs clairs, reconnaissance, perspective d'évolution. Un bon climat social réduit l'absentéisme et le turnover.`, checkpoint: { q: "La GRH comprend :", options: ["Recrutement, formation, évaluation, rémunération", "Uniquement la paie", "Uniquement le recrutement", "La seule publicité"], answer: 0, explain: "Ensemble du cycle de vie salarié." } },
+    ],
+    extra: [
+      { q: "La matrice SWOT sert à :", options: ["Faire le diagnostic stratégique", "Établir le bilan comptable", "Calculer la paie", "Fixer les dotations"], answer: 0, explain: "Forces/faiblesses × opportunités/menaces." },
+      { q: "Le turnover mesure :", options: ["La rotation du personnel", "La marge commerciale", "La dette", "Le taux de marge"], answer: 0, explain: "Fréquence des départs et remplacements." },
+    ],
+  },
+];

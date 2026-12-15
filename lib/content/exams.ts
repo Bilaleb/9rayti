@@ -8,6 +8,9 @@ import { ARABE_REGIONAL_EXAMS } from "./exams-arabe";
 import { EI_REGIONAL_EXAMS } from "./exams-ei";
 import { HG_REGIONAL_EXAMS } from "./exams-hg";
 import { ANGLAIS_NATIONAL_EXAMS } from "./exams-anglais";
+import { SM_NATIONAL_EXAMS } from "./exams-sm";
+import { ECO_NATIONAL_EXAMS } from "./exams-eco";
+import { LSH_NATIONAL_EXAMS } from "./exams-lsh";
 
 export const EXAMS: MockExam[] = [
   {
@@ -1509,6 +1512,9 @@ Le 6ᵉ rapport du GIEC indique une hausse de 1,1 °C depuis 1900. Les océans s
   ...EI_REGIONAL_EXAMS,
   ...HG_REGIONAL_EXAMS,
   ...ANGLAIS_NATIONAL_EXAMS,
+  ...SM_NATIONAL_EXAMS,
+  ...ECO_NATIONAL_EXAMS,
+  ...LSH_NATIONAL_EXAMS,
 ];
 
 // Attach the full Arabic versions (خيار عربي) of the 2022–2024 national

@@ -17,6 +17,7 @@ import {
 import { getSupabase } from "@/lib/supabase";
 import { useApp } from "@/lib/store";
 import { LANGS, LEVEL_CHOICES, TRACKS } from "@/lib/i18n";
+import { canUseArabicOption } from "@/lib/content/subjects";
 import { cn } from "@/lib/utils";
 import ShareButton from "@/components/ShareButton";
 import ToolsDirectory from "@/components/ToolsDirectory";
@@ -173,6 +174,7 @@ export default function MorePage() {
             </button>
           ))}
         </div>
+        {canUseArabicOption(profile?.track) && (
         <button
           type="button"
           dir="auto"
@@ -190,6 +192,7 @@ export default function MorePage() {
           <span>{t("profile.arabicOption")}</span>
           {profile?.arabicOption && <Check className="h-4 w-4 text-orange" />}
         </button>
+        )}
       </section>
 
       {/* Share */}
