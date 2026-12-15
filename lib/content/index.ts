@@ -78,6 +78,9 @@ const LESSON_POOL: Lesson[] = [
       : l
   ),
   ...LESSONS_HISTGEO_1BAC_EXTRA,
+  // 1ère Bac French works (La Boîte à Merveilles, Antigone, Le Dernier Jour d'un Condamné):
+  // the lesson sits in the disabled legacy pool, so pull out only this slug.
+  ...LESSONS_COMPLETE.filter((l) => l.slug === "fr-1bac-oeuvres"),
   /* legacy lesson arrays disabled for the official Bac Libre syllabus
   ...LESSONS_1BAC,
   ...LESSONS_EXTRA_1BAC,

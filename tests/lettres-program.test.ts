@@ -82,3 +82,49 @@ test("strict Lettres sets hide every other subject", () => {
   assert.equal(nationalVault.includes("math"), false);
   assert.equal(nationalVault.includes("traduction"), false);
 });
+
+test("AlloSchool-verified track rules", () => {
+  const pc2: Profile = { level: "2bac", track: "pc", name: "t", onboarded: true };
+  const svt2: Profile = { level: "2bac", track: "svt", name: "t", onboarded: true };
+  const sm2: Profile = { level: "2bac", track: "sm", name: "t", onboarded: true };
+  const eco2: Profile = { level: "2bac", track: "eco", name: "t", onboarded: true };
+
+  // 1ère Bac Lettres Régional: French works are the three official works.
+  const frSlugs = lessonsFor(lettres1).filter((l) => l.subject === "fr").map((l) => l.slug);
+  assert.equal(frSlugs.includes("fr-1bac-oeuvres"), true);
+  const oeuvres = lessonsFor(lettres1).find((l) => l.slug === "fr-1bac-oeuvres")!;
+  const chunkTitles = oeuvres.chunks.map((c) => c.title).join(" | ");
+  assert.match(chunkTitles, /La Boîte à Merveilles/);
+  assert.match(chunkTitles, /Antigone/);
+  assert.match(chunkTitles, /Le Dernier Jour d'un Condamné/);
+
+  // 1ère Bac Lettres Régional: Islamic = Sourate Youssef + the 5 مداخل.
+  const isl = lessonsFor(lettres1).find((l) => l.subject === "islamique")!;
+  const islTitles = isl.chunks.map((c) => c.title).join(" | ");
+  assert.match(islTitles, /سورة يوسف/);
+  for (const m of ["التزكية", "الاقتداء", "الاستجابة", "القسط", "الحكمة"]) {
+    assert.match(islTitles, new RegExp(m));
+  }
+  assert.doesNotMatch(islTitles, /سورة يس/);
+
+  // 2ème Bac PC vs SVT: main-science chapters and exams do not cross.
+  const pcLessonSlugs = new Set(lessonsFor(pc2).map((l) => l.slug));
+  const svtLessonSlugs = new Set(lessonsFor(svt2).map((l) => l.slug));
+  assert.equal(svtLessonSlugs.has("pc-modulation-amplitude"), false);
+  assert.equal(svtLessonSlugs.has("pc-chute-frottements-champs"), false);
+  assert.equal(pcLessonSlugs.has("svt-genetique-pop"), false);
+  assert.equal(pcLessonSlugs.has("svt-immunologie"), false);
+  assert.equal(examsFor(svt2).some((e) => e.subject === "pc"), false);
+  assert.equal(examsFor(pc2).some((e) => e.subject === "svt"), false);
+  // SM has its own PC exams and no SVT exams.
+  assert.equal(examsFor(sm2).some((e) => e.subject === "pc"), true);
+  assert.equal(examsFor(sm2).some((e) => e.subject === "svt"), false);
+  assert.equal(lessonsFor(sm2).some((l) => l.subject === "svt"), false);
+
+  // Économie/Gestion lessons carry no Arabic chunk translation (French only).
+  for (const l of lessonsFor(eco2)) {
+    if (l.subject === "eco" || l.subject === "gestion") {
+      assert.equal(l.chunks.every((c) => !c.ar), true, l.slug);
+    }
+  }
+});
