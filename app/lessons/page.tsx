@@ -35,6 +35,11 @@ function LessonsContent() {
   const coeff = selectedSubject
     ? coefficientForSubject(track, selectedSubject, level)
     : undefined;
+  // خيار عربي: PC/SVT titles and summaries show Arabic even in a French UI.
+  const contentLang =
+    state.lang === "ar" || (!!profile?.arabicOption && (track === "pc" || track === "svt"))
+      ? "ar"
+      : "fr";
 
   return (
     <div className="fade-up space-y-4">
@@ -145,14 +150,14 @@ function LessonsContent() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
                         <h2 className="text-sm font-bold leading-snug text-navy dark:text-slate-100">
-                          {pickFor(lesson.subject, lesson.title, state.lang)}
+                          {pickFor(lesson.subject, lesson.title, contentLang, track)}
                         </h2>
                         {done && (
                           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                         )}
                       </div>
                       <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-slate-500 dark:text-slate-400">
-                        {pickFor(lesson.subject, lesson.summary, state.lang)}
+                        {pickFor(lesson.subject, lesson.summary, contentLang, track)}
                       </p>
                       <div className="mt-1.5 flex items-center gap-2 text-[10.5px] font-semibold text-slate-400 dark:text-slate-500">
                         <span className="inline-flex items-center gap-1">
