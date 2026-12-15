@@ -9,7 +9,7 @@ export const SVT_NATIONAL_EXAMS: MockExam[] = [
     id: "svt-national-2022",
     subject: "svt",
     levels: ["2bac"],
-    tracks: ["pc", "svt", "sm"],
+    tracks: ["svt"],
     title: {
       fr: "SVT · Examen national 2022 (session normale)",
       ar: "علوم الحياة والأرض · الامتحان الوطني 2022 (الدورة العادية)",
@@ -131,7 +131,7 @@ Résultats : ailes longues/corps clair **40,5 %** ; ailes vestigiales/corps noir
     id: "svt-national-2023",
     subject: "svt",
     levels: ["2bac"],
-    tracks: ["pc", "svt", "sm"],
+    tracks: ["svt"],
     title: {
       fr: "SVT · Examen national 2023 (session normale)",
       ar: "علوم الحياة والأرض · الامتحان الوطني 2023 (الدورة العادية)",

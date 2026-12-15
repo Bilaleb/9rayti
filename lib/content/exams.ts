@@ -80,7 +80,7 @@ export const EXAMS: MockExam[] = [
     id: "pc-national",
     subject: "pc",
     levels: ["2bac"],
-    tracks: ["sm", "pc", "svt"],
+    tracks: ["pc"],
     title: {
       fr: "Physique-Chimie · Épreuve nationale",
       ar: "الفيزياء والكيمياء · الامتحان الوطني",
@@ -140,7 +140,7 @@ export const EXAMS: MockExam[] = [
     id: "svt-national",
     subject: "svt",
     levels: ["2bac"],
-    tracks: ["sm", "pc", "svt"],
+    tracks: ["svt"],
     title: {
       fr: "SVT · Épreuve nationale",
       ar: "علوم الحياة والأرض · الامتحان الوطني",
@@ -1123,7 +1123,7 @@ $S = 1$ quand $a = b$ : c'est la fonction **XNOR** (équivalence).`,
     id: "pc-national-2025",
     subject: "pc",
     levels: ["2bac"],
-    tracks: ["pc", "svt", "sm"],
+    tracks: ["pc"],
     title: {
       fr: "Physique-Chimie · Examen national 2025 (session normale)",
       ar: "الفيزياء والكيمياء · الامتحان الوطني 2025 (الدورة العادية)",
@@ -1388,7 +1388,7 @@ b) Décroissante et minorée par 1 : elle converge. La limite ℓ vérifie f(ℓ
     id: "svt-national-2024",
     subject: "svt",
     levels: ["2bac"],
-    tracks: ["pc", "svt", "sm"],
+    tracks: ["svt"],
     title: {
       fr: "SVT · Examen national 2024 (session normale)",
       ar: "علوم الحياة والأرض · الامتحان الوطني 2024 (الدورة العادية)",

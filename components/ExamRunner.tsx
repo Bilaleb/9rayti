@@ -48,7 +48,7 @@ function mmss(total: number) {
 const EXAM_STORAGE_KEY = (id: string) => `9rayti:exam:${id}:v1`;
 
 export default function ExamRunner({ exam }: { exam: MockExam }) {
-  const { state, t, saveExam, isOnline, syncPending } = useApp();
+  const { state, t, saveExam, isOnline, syncPending, ready } = useApp();
   const syncLabel = isOnline ? t("sync.pending") : t("sync.offlinePending");
   const syncBadge = (!isOnline || syncPending) && (
     <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
@@ -129,8 +129,21 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
     return () => clearInterval(timer);
   }, [started, paused, finished, exam.questions]);
 
+  // Strict PC vs SVT gate: an exam outside the current track (or level,
+  // with the Bac Libre 2bac + histgeo rule) is hidden even by direct URL.
+  // Hooks below are skipped when blocked.
+  const _profile = state.profile;
+  const _trackAllowed =
+    !ready ||
+    !_profile ||
+    (_profile.bacLibre
+      ? exam.tracks.includes(_profile.track) &&
+        (exam.levels.includes("2bac") || exam.subject === "histgeo" || exam.bacLibreOnly === true || (exam.subject === "fr" && exam.levels.includes("1bac")))
+      : !exam.bacLibreOnly && exam.levels.includes(_profile.level) && exam.tracks.includes(_profile.track));
+
   // Persist in-progress exam state so a mobile reload never loses progress.
   useEffect(() => {
+    if (!_trackAllowed) return;
     try {
       localStorage.setItem(
         EXAM_STORAGE_KEY(exam.id),
@@ -138,6 +151,22 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
       );
     } catch { /* ignore */ }
   }, [exam.id, started, remaining, paused, timeUp, revealed, marks, finished]);
+
+  const profile = state.profile;
+  if (!ready) return null;
+  const trackAllowed = _trackAllowed;
+  if (!trackAllowed) {
+    return (
+      <div className="fade-up space-y-4">
+        <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">
+          <p className="font-bold text-navy dark:text-slate-100">{t("exam.empty")}</p>
+          <Link href="/exam" className="btn-primary mt-3 inline-flex">
+            {t("exam.title")}
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   const score = useMemo(
     () =>

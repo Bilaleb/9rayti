@@ -62,7 +62,7 @@ function passMark(total: number) {
 }
 
 export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson }) {
-  const { state, t, saveQuiz, completeLesson, isOnline } = useApp();
+  const { state, t, saveQuiz, completeLesson, isOnline, ready } = useApp();
   const [lesson, setLesson] = useState<Lesson>(lessonProp);
   const [step, setStep] = useState(0);
   const [answered, setAnswered] = useState(false);
@@ -75,6 +75,18 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
   const [noteOpen, setNoteOpen] = useState(false);
   const [fullView, setFullView] = useState(false);
   const [savedOffline, setSavedOffline] = useState(false);
+  // Strict PC vs SVT gate, computed before any effect so a blocked lesson
+  // never starts work (or renders) on a direct URL. Bac Libre uses the
+  // same track rule. Hooks below are skipped when blocked.
+  const _profile = state.profile;
+  const _trackAllowed =
+    !ready ||
+    !_profile ||
+    (_profile.bacLibre
+      ? lesson.subject === "histgeo"
+        ? lesson.levels.includes("1bac")
+        : lesson.levels.includes("2bac") && lesson.tracks.includes(_profile.track)
+      : lesson.levels.includes(_profile.level) && lesson.tracks.includes(_profile.track));
   const useArabicChunk =
     state.lang === "ar" &&
     !["eco", "gestion", "si"].includes(lesson.subject) &&
@@ -85,6 +97,7 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
       ? "fr"
       : state.lang;
   useEffect(() => {
+    if (!_trackAllowed) return;
     setBookmarked(isBookmarked(lesson.slug));
     setNoteText(getNote(lesson.slug));
     isLessonOffline(lesson.slug).then(setSavedOffline).catch(() => {});
@@ -103,6 +116,21 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
     : 0;
 
   const subject = getSubject(lesson.subject);
+  const profile = state.profile;
+  if (!ready) return null;
+  const trackAllowed = _trackAllowed;
+  if (!trackAllowed) {
+    return (
+      <div className="fade-up space-y-4">
+        <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">
+          <p className="font-bold text-navy dark:text-slate-100">{t("lessons.empty")}</p>
+          <Link href="/lessons" className="btn-primary mt-3 inline-flex">
+            {t("nav.lessons")}
+          </Link>
+        </div>
+      </div>
+    );
+  }
   const ficheText = lesson.fiche
     ? pickFor(lesson.subject, lesson.fiche, state.lang, state.profile?.track)
     : "";
@@ -130,6 +158,7 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
       : [];
 
   useEffect(() => {
+    if (!_trackAllowed) return;
     const params = new URLSearchParams(window.location.search);
     if (params.get("quiz") === "1") setStep(lesson.chunks.length);
   }, [lesson.slug, lesson.chunks.length]);

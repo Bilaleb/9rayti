@@ -57,8 +57,11 @@ export default function FlashcardsPage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const slug = params.get("lesson");
-    if (slug && findLesson(slug)) setLessonFilter(slug);
+    // Honor the lesson filter only when that lesson belongs to the current
+    // profile (strict PC vs SVT filtering, incl. Bac Libre).
+    if (slug && lessonsFor(state.profile).some((l) => l.slug === slug)) setLessonFilter(slug);
     setCustomOnly(params.get("custom") === "1");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

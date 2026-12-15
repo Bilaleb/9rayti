@@ -10,7 +10,7 @@ export const PC_NATIONAL_EXAMS: MockExam[] = [
     id: "pc-national-2022",
     subject: "pc",
     levels: ["2bac"],
-    tracks: ["pc", "svt", "sm"],
+    tracks: ["pc"],
     title: {
       fr: "Physique-Chimie · Examen national 2022 (session normale)",
       ar: "الفيزياء والكيمياء · الامتحان الوطني 2022 (الدورة العادية)",
@@ -202,7 +202,7 @@ D. G·(MT·ms)²/(RT+h₁)².
     id: "pc-national-2023",
     subject: "pc",
     levels: ["2bac"],
-    tracks: ["pc", "svt", "sm"],
+    tracks: ["pc"],
     title: {
       fr: "Physique-Chimie · Examen national 2023 (session normale)",
       ar: "الفيزياء والكيمياء · الامتحان الوطني 2023 (الدورة العادية)",
@@ -362,7 +362,7 @@ Pendule de masse m, tige de longueur ℓ = 2,4 m, moment d'inertie J_Δ = m·ℓ
     id: "pc-national-2024",
     subject: "pc",
     levels: ["2bac"],
-    tracks: ["pc", "svt", "sm"],
+    tracks: ["pc"],
     title: {
       fr: "Physique-Chimie · Examen national 2024 (session normale)",
       ar: "الفيزياء والكيمياء · الامتحان الوطني 2024 (الدورة العادية)",
