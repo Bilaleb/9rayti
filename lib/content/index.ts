@@ -11,6 +11,8 @@ import { profileTracks } from "../types";
 import { LESSONS_2BAC } from "./lessons-2bac";
 import { LESSONS_1BAC } from "./lessons-1bac";
 import { LESSONS_EXTRA_1BAC } from "./lessons-extra-1bac";
+import { LESSONS_1BAC_CC } from "./lessons-1bac-cc";
+import { LESSONS_1BAC_AR_ECO } from "./lessons-1bac-ar-eco";
 import { LESSONS_EXTRA_2BAC } from "./lessons-extra-2bac";
 import { LESSONS_ARABIC } from "./lessons-arabic";
 import { LESSONS_BAC } from "./lessons-bac";
@@ -81,6 +83,8 @@ const LESSON_POOL: Lesson[] = [
   // 1ère Bac French works (La Boîte à Merveilles, Antigone, Le Dernier Jour d'un Condamné):
   // the lesson sits in the disabled legacy pool, so pull out only this slug.
   ...LESSONS_COMPLETE.filter((l) => l.slug === "fr-1bac-oeuvres"),
+  ...LESSONS_1BAC_CC,
+  ...LESSONS_1BAC_AR_ECO,
   /* legacy lesson arrays disabled for the official Bac Libre syllabus
   ...LESSONS_1BAC,
   ...LESSONS_EXTRA_1BAC,

@@ -113,7 +113,7 @@ export type Lesson = {
   /** Thematic module / unit name (official Bac module structure). */
   module?: string;
   /** Official exam tag: National or Régional. */
-  examTag?: "National" | "Régional";
+  examTag?: "National" | "Régional" | "Contrôle Continu";
   /** Structured summary sheet (Fiche de synthèse) content. */
   fiche?: Localized;
   /** Vidéos explicatives, une par chapitre de la leçon. */

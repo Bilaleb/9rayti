@@ -143,7 +143,7 @@ export const PROVINCE_NOTE = {
 
 export const EXAM_SPLIT = {
   regional: {
-    fr: "Examen Régional (Programme 1ère Bac)",
+    fr: "Examen Régional — Programme officiel de la 1ère année du Baccalauréat",
     ar: "الامتحان الجهوي (برنامج الأولى باكالوريا)",
   },
   national: {

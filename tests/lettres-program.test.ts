@@ -30,7 +30,7 @@ test("Lettres coefficients match the official regional and national subjects", (
 });
 
 test("regional banner states the 1ère Bac programme", () => {
-  assert.equal(EXAM_SPLIT.regional.fr, "Examen Régional (Programme 1ère Bac)");
+  assert.equal(EXAM_SPLIT.regional.fr, "Examen Régional — Programme officiel de la 1ère année du Baccalauréat");
   assert.match(EXAM_SPLIT.regional.ar, /الأولى باك/);
 });
 
@@ -127,4 +127,46 @@ test("AlloSchool-verified track rules", () => {
       assert.equal(l.chunks.every((c) => !c.ar), true, l.slug);
     }
   }
+});
+
+test("1ère Bac Sciences Expérimentales: Régional subjects + 1BAC Contrôle Continu chapters, no philo", () => {
+  const p1: Profile = { level: "1bac", track: "sciExp", name: "t", onboarded: true };
+  const subjects = new Set(lessonsFor(p1).map((l) => l.subject));
+  for (const s of ["fr", "ar", "histgeo", "islamique", "math", "pc", "svt"] as const) {
+    assert.equal(subjects.has(s), true, `missing subject ${s}`);
+  }
+  assert.equal(subjects.has("philo"), false);
+  const cc = lessonsFor(p1).filter((l) => l.examTag === "Contrôle Continu");
+  const ccSubjects = new Set(cc.map((l) => l.subject));
+  assert.deepEqual([...ccSubjects].sort(), ["math", "pc", "svt"]);
+  const titles = cc.map((l) => l.title.fr).join(" | ");
+  assert.match(titles, /Logique/);
+  assert.match(titles, /Rotation/);
+  assert.match(titles, /Chimie organique/);
+  assert.match(titles, /géologiques/i);
+  assert.match(titles, /matière organique/i);
+  assert.match(titles, /hormonale/i);
+  // No philosophy in exams or vault at 1BAC either.
+  assert.equal(new Set(examsFor(p1).map((e) => e.subject)).has("philo"), false);
+  assert.equal(vaultCardsFor(p1).some((c) => c.topic === "philo"), false);
+});
+
+test("1ère Bac SM has Dénombrement; sciExp does not", () => {
+  const sm: Profile = { level: "1bac", track: "sm", name: "t", onboarded: true };
+  const sci: Profile = { level: "1bac", track: "sciExp", name: "t", onboarded: true };
+  const has = (p: Profile) => lessonsFor(p).some((l) => l.slug === "math-cc-denombrement");
+  assert.equal(has(sm), true);
+  assert.equal(has(sci), false);
+});
+
+test("1ère Bac Éco/Gestion: 4 Régional subjects + Math, Économie Générale, Comptabilité (Contrôle Continu)", () => {
+  const p1: Profile = { level: "1bac", track: "eco", name: "t", onboarded: true };
+  const subjects = new Set(lessonsFor(p1).map((l) => l.subject));
+  for (const s of ["fr", "ar", "histgeo", "islamique", "math", "eco", "gestion"] as const) {
+    assert.equal(subjects.has(s), true, `missing subject ${s}`);
+  }
+  assert.equal(subjects.has("philo"), false);
+  const ccSlugs = lessonsFor(p1).filter((l) => l.examTag === "Contrôle Continu").map((l) => l.slug);
+  assert.ok(ccSlugs.includes("eco-1bac-generale"));
+  assert.ok(ccSlugs.includes("gestion-1bac-comptabilite"));
 });
