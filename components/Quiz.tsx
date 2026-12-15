@@ -10,6 +10,7 @@ import type { Question, SubjectId } from "@/lib/types";
 import MathText from "./MathText";
 import { ProgressRing } from "./Skeleton";
 import { cn } from "@/lib/utils";
+import { recordWrong } from "@/lib/wrongAnswers";
 
 export default function Quiz({
   questions,
@@ -26,7 +27,7 @@ export default function Quiz({
   lessonSlug?: string;
   lessonTitle?: string;
 }) {
-  const { t } = useApp();
+  const { t, state } = useApp();
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -39,7 +40,30 @@ export default function Quiz({
   function choose(i: number) {
     if (revealed) return;
     setSelected(i);
-    if (i === q.answer) setScore((s) => s + 1);
+    if (i === q.answer) {
+      setScore((s) => s + 1);
+    } else if (lessonSlug && subject && state.profile) {
+      // Save the mistake at once so it is scheduled for review tomorrow.
+      recordWrong({
+        questionId: `${lessonSlug}:q${index}`,
+        lessonSlug,
+        subject,
+        filiere: state.profile.track,
+        level: state.profile.level,
+        bacLibre: state.profile.bacLibre === true,
+        language:
+          state.lang === "ar" ||
+          (!!state.profile.arabicOption &&
+            (state.profile.track === "pc" || state.profile.track === "svt"))
+            ? "AR"
+            : "FR",
+        questionText: q.q,
+        userAnswer: q.options[i],
+        correctAnswer: q.options[q.answer],
+        explanation: q.explain,
+        options: q.options,
+      });
+    }
   }
 
   function next() {

@@ -27,6 +27,7 @@ import { localDayKey } from "@/lib/utils";
 import { recommendedReview } from "@/lib/weakTopics";
 import ReviewRecommendation from "@/components/ReviewRecommendation";
 import ExpressRevision from "@/components/ExpressRevision";
+import ReviewVaultCard from "@/components/ReviewVaultCard";
 
 export default function HomePage() {
   const { state, t, ready } = useApp();
@@ -77,6 +78,8 @@ export default function HomePage() {
       </section>
 
       <ExamCountdown />
+
+      <ReviewVaultCard />
 
       {/* Quick actions */}
       <section className="grid grid-cols-2 gap-3">

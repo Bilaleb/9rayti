@@ -37,6 +37,7 @@ import ShareButton from "./ShareButton";
 import ReferenceDrawer from "./ReferenceDrawer";
 import { addMistakes } from "@/lib/mistakes";
 import { enqueueSrs } from "@/lib/srs";
+import { recordWrong } from "@/lib/wrongAnswers";
 import { cn } from "@/lib/utils";
 
 function mmss(total: number) {
@@ -200,6 +201,25 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
     addMistakes(items);
     for (const it of items) {
       enqueueSrs({ id: `${it.examId}:${it.questionIndex}`, kind: "mistake", subject: it.subject, title: it.prompt.slice(0, 60) });
+    }
+    // Wrong-Answers Vault: schedule each missed question for review.
+    const p = state.profile;
+    if (p) {
+      for (const it of items) {
+        recordWrong({
+          questionId: `${it.examId}:q${it.questionIndex}`,
+          examSlug: it.examId,
+          subject: it.subject,
+          filiere: p.track,
+          level: p.level,
+          bacLibre: p.bacLibre === true,
+          language: arabicContent ? "AR" : "FR",
+          questionText: it.prompt,
+          userAnswer: marks[it.questionIndex] === "wrong" ? "✗" : "—",
+          correctAnswer: it.solution,
+          explanation: it.solution,
+        });
+      }
     }
   }
 
