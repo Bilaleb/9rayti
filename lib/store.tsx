@@ -54,6 +54,21 @@ function loadStoredState(): AppState | null {
   }
 }
 
+function nowIso(): string {
+  return new Date().toISOString();
+}
+
+/**
+ * Merge and keep the current reference when nothing changed. A merge that
+ * changes nothing must not return a new state: every new state is saved,
+ * the save fires a storage event in the other tab, that tab merges and
+ * saves back, and two tabs loop forever.
+ */
+function mergeKeepRef(current: AppState, incoming: AppState): AppState {
+  const merged = mergeStates(current, incoming);
+  return JSON.stringify(merged) === JSON.stringify(current) ? current : merged;
+}
+
 type Store = {
   state: AppState;
   ready: boolean;
@@ -101,6 +116,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     // The Darija option was removed: fall back to French for old saves.
     if (loaded.lang !== "fr" && loaded.lang !== "ar") {
       loaded = { ...loaded, lang: "fr" };
+    }
+    // Old saves have no profile time stamp. Give the stored profile one, so
+    // a later merge does not silently keep an older copy. A stored profile
+    // with arabicOption is newer than the old default, so keep that choice.
+    if (loaded.profile && !loaded.profileUpdatedAt) {
+      loaded = { ...loaded, profileUpdatedAt: nowIso() };
+    }
+    // Old saves have no language time stamp either, so a stored non-French
+    // language wins over the old default instead of flipping back on reload.
+    if (loaded.lang && loaded.lang !== "fr" && !loaded.langUpdatedAt) {
+      loaded = { ...loaded, langUpdatedAt: nowIso() };
     }
     const today = todayKey();
     if (loaded.lastVisit !== today) {
@@ -153,7 +179,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const pull = async () => {
       const cloud = await loadCloudState();
       if (!active) return;
-      if (cloud) setState((current) => mergeStates(current, cloud));
+      if (cloud) setState((current) => mergeKeepRef(current, cloud));
       setCloudReady(true);
     };
     void pull();
@@ -169,7 +195,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setCloudReady(false);
       void loadCloudState().then((cloud) => {
         if (!active) return;
-        if (cloud) setState((current) => mergeStates(current, cloud));
+        if (cloud) setState((current) => mergeKeepRef(current, cloud));
         setCloudReady(true);
       });
     });
@@ -203,7 +229,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       try {
         const stored = loadStoredState();
         setState((current) => {
-          const merged = stored ? mergeStates(current, stored) : current;
+          const merged = stored ? mergeKeepRef(current, stored) : current;
           // Push the queued offline progress to the account after reconnecting.
           // Keep the pending marker until the account really accepts the save.
           void saveCloudState(merged).then((ok) => {
@@ -237,7 +263,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (!raw) return;
       try {
         const incoming = JSON.parse(raw) as AppState;
-        setState((current) => mergeStates(current, incoming));
+        setState((current) => mergeKeepRef(current, incoming));
       } catch {
         /* ignore malformed data */
       }
@@ -254,7 +280,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setLang = useCallback((lang: Lang) => {
-    setState((s) => ({ ...s, lang }));
+    setState((s) => (s.lang === lang ? s : { ...s, lang, langUpdatedAt: nowIso() }));
   }, []);
 
   useEffect(() => {
@@ -269,17 +295,27 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       ...normalized,
       arabicOption: canUseArabicOption(normalized.track) ? normalized.arabicOption : false,
     };
-    setState((s) => ({ ...s, profile: { ...clean, onboarded: true } }));
+    setState((s) => ({
+      ...s,
+      profile: { ...clean, onboarded: true },
+      profileUpdatedAt: nowIso(),
+    }));
   }, []);
 
   const setProfileName = useCallback((name: string) => {
     const clean = name.trim();
     if (!clean) return;
     setState((s) => {
-      if (s.profile) return { ...s, profile: { ...s.profile, name: clean } };
+      if (s.profile)
+        return {
+          ...s,
+          profile: { ...s.profile, name: clean },
+          profileUpdatedAt: nowIso(),
+        };
       return {
         ...s,
         profile: { level: "2bac", track: "pc", name: clean, onboarded: false },
+        profileUpdatedAt: nowIso(),
       };
     });
   }, []);
@@ -294,6 +330,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           ...next,
           arabicOption: canUseArabicOption(next.track) ? next.arabicOption : false,
         },
+        profileUpdatedAt: nowIso(),
       };
     });
   }, []);
@@ -308,6 +345,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
               track,
               arabicOption: canUseArabicOption(track) ? s.profile.arabicOption : false,
             },
+            profileUpdatedAt: nowIso(),
           }
         : s
     );

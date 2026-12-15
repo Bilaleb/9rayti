@@ -189,6 +189,10 @@ export type ExamArabic = {
 
 export type AppState = {
   profile: Profile | null;
+  /** ISO time of the last profile change. The newest profile wins when states merge. */
+  profileUpdatedAt?: string;
+  /** ISO time of the last language change. The newest language wins when states merge. */
+  langUpdatedAt?: string;
   lang: Lang;
   streakCount: number;
   lastVisit: string | null;

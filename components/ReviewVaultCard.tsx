@@ -6,7 +6,7 @@ import { ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
 import { useApp } from "@/lib/store";
 import {
   WRONG_EVENT,
-  dueWrongAnswers,
+  dueWrongAnswersForProfile,
   getWrongAnswers,
   pullWrongAnswers,
 } from "@/lib/wrongAnswers";
@@ -18,13 +18,18 @@ export default function ReviewVaultCard() {
 
   useEffect(() => {
     if (!ready) return;
-    const load = () => setDue(dueWrongAnswers(getWrongAnswers()).length);
+    const load = () =>
+      setDue(
+        dueWrongAnswersForProfile(getWrongAnswers(), state.profile, state.lang)
+          .length
+      );
     load();
     void pullWrongAnswers().then(load);
     const onChange = () => load();
     window.addEventListener(WRONG_EVENT, onChange);
     return () => window.removeEventListener(WRONG_EVENT, onChange);
-  }, [ready]);
+    // state.lang / state.profile are read by load: recount on change.
+  }, [ready, state.lang, state.profile]);
 
   if (!ready) return null;
 

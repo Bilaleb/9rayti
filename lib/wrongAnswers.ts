@@ -12,7 +12,9 @@
  */
 import { getSupabase } from "./supabase";
 import { addMistakes } from "./mistakes";
-import type { Level, SubjectId, Track } from "./types";
+import { SUBJECTS, contentLangFor } from "./content/subjects";
+import { profileTracks } from "./types";
+import type { Lang, Level, Profile, SubjectId, Track } from "./types";
 
 export const WRONG_KEY = "9rayti_wrong_answers";
 const CLOUD_KEY = "9rayti:wrong_answers";
@@ -217,6 +219,70 @@ export function dueWrongAnswers(
   return list.filter(
     (w) => !isMastered(w) && new Date(w.nextReviewAt).getTime() <= now.getTime()
   );
+}
+
+/**
+ * An item belongs to the active profile when its Niveau (level) and
+ * Filière (track) match the profile, and — for the bilingual science
+ * subjects (math/pc/svt) — its Langue matches the active content language
+ * (interface language, or خيار عربي for PC/SVT). Subjects taught in one
+ * language only (arabicOnly / frenchOnly / englishOnly, and SM science)
+ * keep their single version in every mode, so the language label never
+ * hides them. With no profile, level/track pass (like `lessonsFor(null)`)
+ * but the language filter still follows the interface language.
+ */
+export function wrongMatchesProfile(
+  w: WrongAnswer,
+  profile: Profile | null | undefined,
+  lang: Lang = "fr"
+): boolean {
+  if (profile) {
+    const tracks = profileTracks(profile);
+    // 1ère Bac items recorded under "sciExp" cover both pc and svt.
+    const itemTracks: Track[] =
+      w.filiere === "sciExp" ? ["pc", "svt", "sciExp"] : [w.filiere];
+    if (!itemTracks.some((t) => tracks.includes(t))) return false;
+    if (profile.bacLibre) {
+      // Bac Libre: 2bac (plus the 1ère Bac histgeo/fr regional papers).
+      const levelOk =
+        w.level === "2bac" ||
+        w.subject === "histgeo" ||
+        (w.subject === "fr" && w.level === "1bac");
+      if (!levelOk) return false;
+    } else if (w.level !== profile.level) return false;
+  }
+  if (w.subject === "math" || w.subject === "pc" || w.subject === "svt") {
+    const subject = SUBJECTS.find((s) => s.id === w.subject);
+    const singleLanguage =
+      subject?.arabicOnly === true ||
+      subject?.frenchOnly === true ||
+      subject?.englishOnly === true ||
+      w.filiere === "sm"; // SM science content stays in French.
+    if (!singleLanguage) {
+      const expected: WrongAnswer["language"] =
+        contentLangFor(lang, profile ?? null) === "ar" ? "AR" : "FR";
+      if (w.language !== expected) return false;
+    }
+  }
+  return true;
+}
+
+export function wrongAnswersForProfile(
+  list: WrongAnswer[],
+  profile: Profile | null | undefined,
+  lang: Lang = "fr"
+): WrongAnswer[] {
+  return list.filter((w) => wrongMatchesProfile(w, profile, lang));
+}
+
+/** Due items for the active Niveau/Filière/Langue. */
+export function dueWrongAnswersForProfile(
+  list: WrongAnswer[],
+  profile: Profile | null | undefined,
+  lang: Lang = "fr",
+  now: Date = new Date()
+): WrongAnswer[] {
+  return dueWrongAnswers(wrongAnswersForProfile(list, profile, lang), now);
 }
 
 /** Best-effort save to the signed-in user's Supabase metadata. */

@@ -22,6 +22,7 @@ import {
   gradeWrong,
   isMastered,
   pullWrongAnswers,
+  wrongAnswersForProfile,
   type WrongAnswer,
 } from "@/lib/wrongAnswers";
 import type { SubjectId } from "@/lib/types";
@@ -36,6 +37,13 @@ function stageLabelKey(w: WrongAnswer): string {
   if (w.stage === 2) return "reviewVault.stage7";
   return "reviewVault.stage1";
 }
+
+// Answer state for the question pinned on screen. `snapshot` is the exact
+// item that was graded; it stays visible until the student taps Next.
+type GradedState = {
+  result: "correct" | "wrong";
+  snapshot: WrongAnswer;
+};
 
 function fmtDate(iso: string): string {
   try {
@@ -57,7 +65,11 @@ export default function ReviewPage() {
   const [queueIdx, setQueueIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [freeText, setFreeText] = useState("");
-  const [graded, setGraded] = useState<"correct" | "wrong" | null>(null);
+  const [gradedState, setGradedState] = useState<GradedState | null>(null);
+  // Snapshot of the due queue for the running session. Grading an item
+  // schedules it out of "due" at once; the snapshot keeps the session
+  // order stable so feedback never jumps to the next question.
+  const [sessionQueue, setSessionQueue] = useState<WrongAnswer[] | null>(null);
 
   useEffect(() => {
     if (!ready) return;
@@ -70,23 +82,65 @@ export default function ReviewPage() {
   }, [ready]);
 
   const cl = contentLangFor(state.lang, state.profile);
+  // The due count respects the active Niveau/Filière/Langue (profile +
+  // خيار عربي / interface language), not every stored wrong answer.
+  const itemsForProfile = useMemo(
+    () => wrongAnswersForProfile(items, state.profile, state.lang),
+    [items, state.profile, state.lang]
+  );
   const subjectsPresent = useMemo(
     () =>
-      SUBJECTS.filter((s) => items.some((w) => w.subject === s.id)),
-    [items]
+      SUBJECTS.filter((s) => itemsForProfile.some((w) => w.subject === s.id)),
+    [itemsForProfile]
   );
   const bySubject = (list: WrongAnswer[]) =>
     subjectFilter === "all"
       ? list
       : list.filter((w) => w.subject === subjectFilter);
 
-  const due = bySubject(dueWrongAnswers(items));
-  const active = bySubject(items.filter((w) => !isMastered(w)));
-  const mastered = bySubject(items.filter((w) => isMastered(w)));
+  const dueLive = bySubject(dueWrongAnswers(itemsForProfile));
+  const active = bySubject(itemsForProfile.filter((w) => !isMastered(w)));
+  const mastered = bySubject(itemsForProfile.filter((w) => isMastered(w)));
+
+  // Session (due) queue: frozen snapshot. The live due count above still
+  // feeds the tab counter, so grading updates the count right away.
+  const due = sessionQueue ?? dueLive;
 
   const queue = tab === "due" ? due : tab === "active" ? active : mastered;
-  const current: WrongAnswer | undefined = queue[Math.min(queueIdx, Math.max(0, queue.length - 1))];
+  const liveCurrent: WrongAnswer | undefined =
+    queue[Math.min(queueIdx, Math.max(0, queue.length - 1))];
+  // After grading, show the pinned snapshot, not whatever the live
+  // recompute now points at (grading removes the item from "due").
+  const current: WrongAnswer | undefined = gradedState
+    ? gradedState.snapshot
+    : liveCurrent;
+  const graded = gradedState?.result ?? null;
   const inSession = tab === "due" && current && queue.length > 0;
+
+  // Start a session queue from the due items at hand. Runs after
+  // render only when no session is running, so grading cannot rebuild it.
+  useEffect(() => {
+    if (!ready || tab !== "due" || sessionQueue !== null || gradedState) return;
+    if (dueLive.length > 0) setSessionQueue(dueLive);
+  }, [ready, tab, sessionQueue, gradedState, dueLive]);
+
+  // A new Niveau/Filière/Langue changes the due set: drop the frozen
+  // session so the next effect snapshots the right queue. (Subject taps
+  // call resetSession() directly.)
+  const profileKey = `${state.lang}|${state.profile?.level ?? ""}|${
+    state.profile?.track ?? ""
+  }|${state.profile?.bacLibre ? "libre" : ""}|${
+    state.profile?.arabicOption ? "ar-opt" : ""
+  }`;
+  const [lastProfileKey, setLastProfileKey] = useState(profileKey);
+  if (profileKey !== lastProfileKey) {
+    setLastProfileKey(profileKey);
+    setSessionQueue(null);
+    setGradedState(null);
+    setPicked(null);
+    setFreeText("");
+    setQueueIdx(0);
+  }
 
   if (!ready) return null;
 
@@ -94,27 +148,34 @@ export default function ReviewPage() {
     setQueueIdx(0);
     setPicked(null);
     setFreeText("");
-    setGraded(null);
+    setGradedState(null);
+    setSessionQueue(null);
   }
 
   function grade(correct: boolean) {
-    if (!current) return;
+    if (!current || gradedState) return;
     const updated = gradeWrong(current.questionId, correct);
-    setGraded(correct ? "correct" : "wrong");
-    // Refresh the local list so counts and badges update at once.
+    // Pin the graded item (prefer the stored entry, stage/nextReviewAt
+    // included) so the feedback stays on this question until Next.
+    const snapshot = updated ?? current;
+    setGradedState({
+      result: correct ? "correct" : "wrong",
+      snapshot,
+    });
+    // Refresh the local list so counts and badges update at once. The
+    // frozen sessionQueue is untouched, so `current` cannot jump.
     setItems(getWrongAnswers());
-    void updated;
   }
 
   function next() {
     setPicked(null);
     setFreeText("");
-    setGraded(null);
+    setGradedState(null);
     setQueueIdx((i) => i + 1);
   }
 
   const isAr = current?.language === "AR" || /[\u0600-\u06FF]/.test(current?.questionText ?? "");
-  const sessionDone = tab === "due" && queueIdx >= due.length && due.length > 0;
+  const sessionDone = tab === "due" && queueIdx >= queue.length && queue.length > 0;
 
   return (
     <div className="fade-up space-y-4">
@@ -135,7 +196,7 @@ export default function ReviewPage() {
       <div className="flex flex-wrap gap-2" role="group" aria-label={t("reviewVault.title")}>
         {(
           [
-            ["due", `${t("reviewVault.due")} (${due.length})`],
+            ["due", `${t("reviewVault.due")} (${dueLive.length})`],
             ["active", `${t("reviewVault.active")} (${active.length})`],
             ["mastered", `${t("reviewVault.mastered")} (${mastered.length})`],
           ] as [Tab, string][]

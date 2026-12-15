@@ -7,11 +7,54 @@ function ts(a: string | undefined): number {
 }
 
 /**
+ * True when the incoming choice is the newest. A later time stamp wins. On
+ * an equal time stamp the larger key wins, so every tab picks the same
+ * winner and the copies converge instead of fighting. Two untimestamped
+ * choices keep the current one (legacy behaviour).
+ */
+function isNewer(
+  currentTs: number,
+  incomingTs: number,
+  currentKey: string,
+  incomingKey: string
+): boolean {
+  if (incomingTs !== currentTs) return incomingTs > currentTs;
+  return incomingTs > 0 && incomingKey > currentKey;
+}
+
+/**
  * Merge two progress states without losing work, using last-write-wins by
  * updated_at per item when timestamps are available, falling back to the
  * previous best-score behaviour for legacy records.
  */
 export function mergeStates(current: AppState, incoming: AppState): AppState {
+  // Profile: the newest change wins, by profileUpdatedAt.
+  const pickProfile =
+    !!incoming.profile &&
+    (!current.profile ||
+      isNewer(
+        ts(current.profileUpdatedAt),
+        ts(incoming.profileUpdatedAt),
+        JSON.stringify(current.profile ?? ""),
+        JSON.stringify(incoming.profile)
+      ));
+  const profile = pickProfile ? incoming.profile : current.profile;
+  const profileUpdatedAt = pickProfile
+    ? incoming.profileUpdatedAt
+    : current.profileUpdatedAt;
+
+  // Language: the newest change wins, by langUpdatedAt. Without this, two
+  // open tabs fight: each tab writes its own language, the storage event
+  // merges it back, and the saved language flips on reload.
+  const pickLang = isNewer(
+    ts(current.langUpdatedAt),
+    ts(incoming.langUpdatedAt),
+    current.lang,
+    incoming.lang
+  );
+  const lang = pickLang ? incoming.lang : current.lang;
+  const langUpdatedAt = pickLang ? incoming.langUpdatedAt : current.langUpdatedAt;
+
   // Quiz: per-slug last-write-wins by updatedAt, else best percentage.
   const quiz = { ...current.quiz };
   for (const [slug, result] of Object.entries(incoming.quiz ?? {})) {
@@ -56,7 +99,10 @@ export function mergeStates(current: AppState, incoming: AppState): AppState {
 
   return {
     ...current,
-    profile: current.profile ?? incoming.profile,
+    profile,
+    ...(profileUpdatedAt ? { profileUpdatedAt } : {}),
+    lang,
+    ...(langUpdatedAt ? { langUpdatedAt } : {}),
     completed,
     completedAt,
     quiz,
