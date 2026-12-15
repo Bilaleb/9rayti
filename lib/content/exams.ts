@@ -1,7 +1,7 @@
-import type { MockExam } from "../types";
-import { PC_NATIONAL_EXAMS } from "./exams-pc";
-import { SVT_NATIONAL_EXAMS } from "./exams-svt";
-import { MATH_NATIONAL_EXAMS } from "./exams-math";
+import type { ExamArabic, MockExam } from "../types";
+import { PC_NATIONAL_EXAMS, PC_NATIONAL_AR } from "./exams-pc";
+import { SVT_NATIONAL_EXAMS, SVT_NATIONAL_AR } from "./exams-svt";
+import { MATH_NATIONAL_EXAMS, MATH_NATIONAL_AR } from "./exams-math";
 
 export const EXAMS: MockExam[] = [
   {
@@ -1498,3 +1498,20 @@ Le 6ᵉ rapport du GIEC indique une hausse de 1,1 °C depuis 1900. Les océans s
   ...SVT_NATIONAL_EXAMS,
   ...MATH_NATIONAL_EXAMS,
 ];
+
+// Attach the full Arabic versions (خيار عربي) of the 2022–2024 national
+// papers to their French counterparts.
+const ARABIC_EXAMS: Record<string, ExamArabic> = {
+  ...MATH_NATIONAL_AR,
+  ...PC_NATIONAL_AR,
+  ...SVT_NATIONAL_AR,
+};
+for (const exam of EXAMS) {
+  const ar = ARABIC_EXAMS[exam.id];
+  if (!ar) continue;
+  exam.titleAr = ar.titleAr;
+  if (ar.instructionsAr) exam.instructionsAr = ar.instructionsAr;
+  ar.questions.forEach((q, i) => {
+    if (exam.questions[i]) Object.assign(exam.questions[i], q);
+  });
+}

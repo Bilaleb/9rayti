@@ -14,6 +14,9 @@ export default function Onboarding() {
   );
   const [track, setTrack] = useState<Track>(state.profile?.track ?? "pc");
   const [name, setName] = useState(state.profile?.name ?? "");
+  const [arabicOption, setArabicOption] = useState<boolean>(
+    state.profile?.arabicOption ?? false
+  );
 
   if (state.profile?.onboarded) return null;
 
@@ -106,6 +109,26 @@ export default function Onboarding() {
             </div>
           </div>
 
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {t("more.lang")}
+            </p>
+            <button
+              type="button"
+              dir="auto"
+              onClick={() => setArabicOption((v) => !v)}
+              className={cn(
+                "flex w-full items-center justify-between rounded-xl border px-3.5 py-3 text-start text-xs font-bold transition",
+                arabicOption
+                  ? "border-orange bg-orange-soft dark:bg-orange-950/40 text-orange-dark"
+                  : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+              )}
+            >
+              <span>{t("profile.arabicOption")}</span>
+              {arabicOption && <Check className="h-4 w-4 text-orange" />}
+            </button>
+          </div>
+
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -121,6 +144,7 @@ export default function Onboarding() {
                 level: level === "1bac" ? "1bac" : "2bac",
                 bacLibre: level === "baclibre",
                 track,
+                arabicOption,
                 name: name.trim(),
                 onboarded: true,
               })

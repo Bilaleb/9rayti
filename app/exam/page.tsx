@@ -3,13 +3,20 @@
 import Link from "next/link";
 import { ChevronRight, Clock, Flag, Timer } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { examsFor, getSubject, pickFor } from "@/lib/content";
+import {
+  examsFor,
+  getSubject,
+  isArabicSubject,
+  isEnglishSubject,
+  pickFor,
+} from "@/lib/content";
 
 export default function ExamPage() {
   const { state, t, ready } = useApp();
   if (!ready) return null;
 
   const exams = examsFor(state.profile);
+  const arabicContent = state.lang === "ar" || !!state.profile?.arabicOption;
 
   return (
     <div className="fade-up space-y-4">
@@ -30,6 +37,11 @@ export default function ExamPage() {
         {exams.map((exam) => {
           const subject = getSubject(exam.subject);
           const best = state.exams[exam.id];
+          const useArabic = !isEnglishSubject(exam.subject) && arabicContent;
+          const rtl = useArabic || isArabicSubject(exam.subject);
+          const title = useArabic
+            ? exam.titleAr ?? pickFor(exam.subject, exam.title, "ar")
+            : pickFor(exam.subject, exam.title, "fr");
           return (
             <Link
               key={exam.id}
@@ -44,8 +56,11 @@ export default function ExamPage() {
                   {subject.emoji}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-sm font-bold leading-snug text-navy dark:text-slate-100">
-                    {pickFor(exam.subject, exam.title, state.lang)}
+                  <h2
+                    dir={rtl ? "rtl" : undefined}
+                    className="text-sm font-bold leading-snug text-navy dark:text-slate-100"
+                  >
+                    {title}
                   </h2>
                   <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] font-semibold text-slate-400 dark:text-slate-500">
                     <span className="flex items-center gap-1">

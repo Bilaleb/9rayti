@@ -173,6 +173,23 @@ export default function MorePage() {
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          dir="auto"
+          onClick={() => {
+            if (!profile) return;
+            saveProfile({ ...profile, arabicOption: !profile.arabicOption });
+          }}
+          className={cn(
+            "mt-2 flex w-full items-center justify-between rounded-xl border px-3 py-2 text-xs font-bold transition",
+            profile?.arabicOption
+              ? "border-orange bg-orange-soft dark:bg-orange-950/40 text-orange-dark"
+              : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
+          )}
+        >
+          <span>{t("profile.arabicOption")}</span>
+          {profile?.arabicOption && <Check className="h-4 w-4 text-orange" />}
+        </button>
       </section>
 
       {/* Share */}

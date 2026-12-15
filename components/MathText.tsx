@@ -6,17 +6,41 @@ import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import { cn } from "@/lib/utils";
 
+// react-markdown v9 has no `breaks` prop: turn single newlines in text into <br>.
+function remarkHardBreaks() {
+  type Node = { type?: string; value?: string; children?: Node[] };
+  const walk = (node: Node) => {
+    if (!Array.isArray(node.children)) return;
+    const out: Node[] = [];
+    for (const child of node.children) {
+      if (child.type === "text" && typeof child.value === "string" && child.value.includes("\n")) {
+        child.value.split("\n").forEach((part, i) => {
+          if (i > 0) out.push({ type: "break" });
+          if (part !== "") out.push({ type: "text", value: part });
+        });
+      } else {
+        walk(child);
+        out.push(child);
+      }
+    }
+    node.children = out;
+  };
+  return (tree: Node) => walk(tree);
+}
+
 export default function MathText({
   children,
   className,
+  breaks = false,
 }: {
   children: string;
   className?: string;
+  breaks?: boolean;
 }) {
   return (
     <div className={cn("prose-lesson break-words text-[15px] text-slate-700 dark:text-slate-200", className)}>
       <ReactMarkdown
-        remarkPlugins={[remarkMath, remarkGfm]}
+        remarkPlugins={[...(breaks ? [remarkHardBreaks] : []), remarkMath, remarkGfm]}
         rehypePlugins={[[rehypeKatex, { throwOnError: false, strict: false }]]}
         components={{
           a: (props) => (

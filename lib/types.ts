@@ -26,6 +26,8 @@ export type Profile = {
   onboarded: boolean;
   /** Mode candidat libre : 2ème Bac + Histoire-Géographie de 1ère Bac. */
   bacLibre?: boolean;
+  /** Filière خيار عربي : épreuves scientifiques affichées en arabe. */
+  arabicOption?: boolean;
 };
 
 export type Question = {
@@ -121,6 +123,14 @@ export type ExamQuestion = {
   prompt: string;
   points: number;
   solution: string;
+  /** Version arabe de l'énoncé (filière خيار عربي). */
+  questionAr?: string;
+  /** Version arabe des propositions QCM. */
+  optionsAr?: string[];
+  /** Version arabe du corrigé détaillé. */
+  correctionAr?: string;
+  /** Étapes de correction en arabe (alias de correctionAr). */
+  solutionStepsAr?: string[];
 };
 
 export type MockExam = {
@@ -132,6 +142,22 @@ export type MockExam = {
   durationMin: number;
   totalPoints: number;
   questions: ExamQuestion[];
+  /** Titre arabe de l'épreuve (خيار عربي). */
+  titleAr?: string;
+  /** Consignes officielles en arabe. */
+  instructionsAr?: string;
+};
+
+/** Version arabe complète d'un examen national. */
+export type ExamArabic = {
+  titleAr: string;
+  instructionsAr?: string;
+  questions: {
+    questionAr: string;
+    optionsAr?: string[];
+    correctionAr: string;
+    solutionStepsAr?: string[];
+  }[];
 };
 
 export type AppState = {

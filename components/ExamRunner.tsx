@@ -21,7 +21,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { getSubject, pickFor } from "@/lib/content";
+import { getSubject, isArabicSubject, isEnglishSubject, pickFor } from "@/lib/content";
 import {
   chatHref,
   findLessonByText,
@@ -56,8 +56,26 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
     </span>
   );
   const subject = getSubject(exam.subject);
-  const examTitle = pickFor(exam.subject, exam.title, state.lang);
-  const examText = `${examTitle} ${exam.questions.map((q) => q.prompt).join(" ")}`;
+  const arabicOnly = isArabicSubject(exam.subject);
+  const englishOnly = isEnglishSubject(exam.subject);
+  const arabicContent =
+    !englishOnly &&
+    (arabicOnly || state.lang === "ar" || !!state.profile?.arabicOption);
+  const examTitle = arabicContent
+    ? exam.titleAr ?? pickFor(exam.subject, exam.title, "ar")
+    : pickFor(exam.subject, exam.title, "fr");
+  const examText = `${examTitle} ${exam.questions
+    .map((q) => (arabicContent ? q.questionAr ?? q.prompt : q.prompt))
+    .join(" ")}`;
+  const subjectLabel = pickFor(subject.id, subject.name, arabicContent ? "ar" : "fr");
+  const questionText = (q: MockExam["questions"][number]) =>
+    arabicContent ? q.questionAr ?? q.prompt : q.prompt;
+  const solutionText = (q: MockExam["questions"][number]) =>
+    arabicContent ? q.correctionAr ?? q.solution : q.solution;
+  const questionRtl = (q: MockExam["questions"][number]) =>
+    arabicOnly || (arabicContent && !!q.questionAr);
+  const solutionRtl = (q: MockExam["questions"][number]) =>
+    arabicOnly || (arabicContent && !!q.correctionAr);
   const linkedLesson =
     findLessonByText(exam.subject, examText, state.profile) ??
     lessonForSubject(exam.subject, state.profile);
@@ -65,7 +83,7 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
     ? vaultCardsForLesson(linkedLesson)[0] ?? null
     : null;
   const examContext = `${examTitle}. ${exam.questions
-    .map((q) => q.prompt)
+    .map((q) => (arabicContent ? q.questionAr ?? q.prompt : q.prompt))
     .join(" ")
     .slice(0, 900)}`;
 
@@ -140,9 +158,9 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
         examId: exam.id,
         subject: exam.subject,
         questionIndex: i,
-        prompt: q.prompt,
-        solution: q.solution,
-        date: new Date().toISOString().slice(0, 10),
+                          prompt: questionText(q),
+                  solution: solutionText(q),
+                  date: new Date().toISOString().slice(0, 10),
       }));
     addMistakes(items);
     for (const it of items) {
@@ -174,10 +192,13 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
         <div className="card overflow-hidden">
           <div className="bg-navy p-5 text-white">
             <span className="chip bg-white/10 dark:bg-slate-800/10 text-white">
-              {subject.emoji} {pickFor(subject.id, subject.name, state.lang)}
+              {subject.emoji} {subjectLabel}
             </span>
-            <h1 className="mt-2 text-xl font-extrabold leading-tight">
-              {pickFor(exam.subject, exam.title, state.lang)}
+            <h1
+              dir={arabicContent || arabicOnly ? "rtl" : undefined}
+              className="mt-2 text-xl font-extrabold leading-tight"
+            >
+              {examTitle}
             </h1>
             <div className="mt-3 flex gap-4 text-xs text-slate-300 dark:text-slate-400">
               <span className="flex items-center gap-1">
@@ -190,6 +211,14 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
             {syncBadge && <div className="mt-3">{syncBadge}</div>}
           </div>
           <div className="space-y-3 p-4">
+            {arabicContent && exam.instructionsAr && (
+              <div
+                dir="rtl"
+                className="rounded-xl bg-slate-50 dark:bg-slate-900 p-3"
+              >
+                <MathText breaks>{exam.instructionsAr}</MathText>
+              </div>
+            )}
             <p className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
               {t("exam.sub")}
             </p>
@@ -200,7 +229,7 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
                   className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-600 dark:text-slate-300"
                 >
                   <span>
-                    {t("exam.total").replace("Total", "Question")} {i + 1}
+                    {t("exam.question")} {i + 1}
                   </span>
                   <span className="font-bold text-orange-dark">
                     {q.points} {t("exam.points")}
@@ -301,7 +330,7 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
               <article key={i} className="card p-4">
                 <div className="mb-2 flex items-center justify-between">
                   <p className="text-xs font-bold text-orange-dark">
-                    {t("exam.total").replace("Total", "Question")} {i + 1} · {q.points}{" "}
+                    {t("exam.question")} {i + 1} · {q.points}{" "}
                     {t("exam.points")}
                   </p>
                   <span
@@ -316,11 +345,11 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
                   </span>
                 </div>
                 <p className="mb-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                  {"Votre réponse"} : {" "}
+                  {t("exam.yourAnswer")} : {" "}
                   {mark === "correct" ? "✓" : mark === "wrong" ? "✗" : "—"}
                 </p>
-                <div dir="auto">
-                  <MathText>{q.solution}</MathText>
+                <div dir={solutionRtl(q) ? "rtl" : "auto"}>
+                  <MathText breaks>{solutionText(q)}</MathText>
                 </div>
                 {mark !== "correct" && (
                   <Link
@@ -328,8 +357,8 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
                       subject: exam.subject,
                       lessonSlug: linkedLesson?.slug,
                       lessonTitle: examTitle,
-                      context: `${q.prompt} ${q.solution}`.slice(0, 1200),
-                      question: q.prompt,
+                      context: `${questionText(q)} ${solutionText(q)}`.slice(0, 1200),
+                      question: questionText(q),
                     })}
                     className="mt-2 inline-flex items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-2.5 py-1 text-[10.5px] font-bold text-orange-dark dark:bg-orange-950/40"
                   >
@@ -420,16 +449,23 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
         <article key={i} className="card p-4">
           <div className="mb-2 flex items-center justify-between">
             <span className="text-[11px] font-black uppercase tracking-wide text-orange">
-              Question {i + 1}
+              {t("exam.question")} {i + 1}
             </span>
             <span className="chip bg-orange-soft dark:bg-orange-950/40 text-orange-dark">
               {q.points} {t("exam.points")}
             </span>
           </div>
 
-          <div dir="auto">
-            <MathText>{q.prompt}</MathText>
+          <div dir={questionRtl(q) ? "rtl" : "auto"}>
+            <MathText breaks>{questionText(q)}</MathText>
           </div>
+          {arabicContent && q.optionsAr && q.optionsAr.length > 0 && (
+            <ul dir="rtl" className="mt-2 list-disc space-y-1 ps-5 text-[14px] text-slate-700 dark:text-slate-200">
+              {q.optionsAr.map((opt, k) => (
+                <li key={k}>{opt}</li>
+              ))}
+            </ul>
+          )}
 
           <button
             onClick={() => setRevealed((r) => ({ ...r, [i]: !r[i] }))}
@@ -449,8 +485,8 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
           {revealed[i] && (
             <div className="fade-up mt-3 space-y-3">
               <div className="rounded-xl bg-slate-50 dark:bg-slate-900 p-3">
-                <div dir="auto">
-                  <MathText>{q.solution}</MathText>
+                <div dir={solutionRtl(q) ? "rtl" : "auto"}>
+                  <MathText breaks>{solutionText(q)}</MathText>
                 </div>
               </div>
               <Link
@@ -458,8 +494,8 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
                   subject: exam.subject,
                   lessonSlug: linkedLesson?.slug,
                   lessonTitle: examTitle,
-                  context: `${q.prompt} ${q.solution}`.slice(0, 1200),
-                  question: q.prompt,
+                  context: `${questionText(q)} ${solutionText(q)}`.slice(0, 1200),
+                  question: questionText(q),
                 })}
                 className="inline-flex items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-2.5 py-1 text-[10.5px] font-bold text-orange-dark dark:bg-orange-950/40"
               >
