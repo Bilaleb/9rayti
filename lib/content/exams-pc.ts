@@ -247,7 +247,11 @@ E. Lors d'une fission nucléaire, de la masse est convertie en énergie.
 1.1. **E**. (A : le nombre de masse de ³₂He est 3 ; B : β⁻ concerne les noyaux riches en neutrons, même légers ; C : à 2t₁/₂, 75 % des noyaux sont désintégrés ; D : la masse d'un noyau est inférieure à la somme des masses des nucléons — défaut de masse.) (0,5)
 1.2. ³₁H → ³₂He + ⁰₋₁e. (0,25)
 1.3. N(t) = N₀·e^(−λt) et N(t₁/₂) = N₀/2 ⇒ e^(−λt₁/₂) = ½ ⇒ **t₁/₂ = ln2/λ**. (0,25)
-1.4. N₀ = (2·10⁻⁶/3) × 6,02·10²³ = 4,01·10¹⁷ ; λ = ln2/(12,32 × 3,16·10⁷) = 1,78·10⁻⁹ s⁻¹ ; à 90 % désintégrés N = 0,1 N₀ = 4,01·10¹⁶ ⇒ a₁ = λN ≈ **7,1·10⁷ Bq**. (0,5) (Le corrigé officiel imprime 7,15·10⁸ Bq : il omet le facteur 0,1 dans le calcul final.)
+1.4. Étape 1 : N₀ = (m₀/M)·N_A = (2·10⁻⁶/3) × 6,02·10²³ ≈ 4,01·10¹⁷ noyaux.
+Étape 2 : λ = ln2/t₁/₂ = 0,693/(12,32 × 3,16·10⁷) ≈ 1,78·10⁻⁹ s⁻¹ (soit a₀ = λN₀ ≈ 7,15·10⁸ Bq).
+Étape 3 : à 90 % désintégrés, il reste 10 % des noyaux : N₁ = 0,1 N₀ ≈ 4,01·10¹⁶.
+Étape 4 : a₁ = λN₁ = 0,1·λ·N₀ ≈ **7,15·10⁷ Bq**. (0,5)
+(Le corrigé officiel écrit bien a₁ = 0,1·λ·N₀, mais sa ligne de calcul donne 7,15·10⁸ Bq : cette valeur est a₀, l'activité à t = 0. Il manque le facteur 0,1.)
 2.1.a. **Vrai** : E(³₁H) = 8,475 MeV est l'énergie de liaison, donc l'énergie à fournir pour le dissocier. (0,25)
 2.1.b. **Vrai** : E/A = 8,475/3 = 2,83 MeV par nucléon pour ³₁H contre 2,366/2 = 1,18 MeV pour ²₁H : le tritium est plus stable. (0,25)
 2.2. E_lib = E(⁴₂He) − E(²₁H) − E(³₁H) = 28,296 − 2,366 − 8,475 = **17,455 MeV**. (0,5)`,
