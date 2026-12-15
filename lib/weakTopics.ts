@@ -1,5 +1,5 @@
 import type { AppState, Profile, SubjectId } from "./types";
-import { lessonsFor, EXAMS, VAULT } from "./content";
+import { lessonsFor, EXAMS, VAULT, contentLangFor, pickFor } from "./content";
 import { getMistakes } from "./mistakes";
 import { findLessonByText, vaultCardsForLesson } from "./linking";
 
@@ -55,9 +55,14 @@ export type ReviewItem = {
 
 function titleFor(
   lesson: ReturnType<typeof lessonsFor>[number],
-  lang: AppState["lang"]
+  state: AppState
 ): string {
-  return lang === "ar" ? lesson.title.ar : lesson.title.fr;
+  return pickFor(
+    lesson.subject,
+    lesson.title,
+    contentLangFor(state.lang, state.profile),
+    state.profile?.track
+  );
 }
 
 function vaultIdForLesson(
@@ -97,7 +102,7 @@ export function recommendedReview(
     items.push({
       subject: lesson.subject,
       lessonSlug: lesson.slug,
-      lessonTitle: titleFor(lesson, state.lang),
+      lessonTitle: titleFor(lesson, state),
       vaultId: vaultIdForLesson(lesson),
       reason: "quiz",
       score: q.score,
@@ -136,7 +141,7 @@ export function recommendedReview(
     items.push({
       subject: group.subject,
       lessonSlug: lesson.slug,
-      lessonTitle: titleFor(lesson, state.lang),
+      lessonTitle: titleFor(lesson, state),
       vaultId: vaultIdForLesson(lesson),
       reason: "mistake",
       score: group.count,
@@ -159,7 +164,7 @@ export function recommendedReview(
     items.push({
       subject: exam.subject,
       lessonSlug: next.slug,
-      lessonTitle: titleFor(next, state.lang),
+      lessonTitle: titleFor(next, state),
       vaultId: vaultIdForLesson(next),
       reason: "exam",
       score,
@@ -174,7 +179,7 @@ export function recommendedReview(
       items.push({
         subject: next.subject,
         lessonSlug: next.slug,
-        lessonTitle: titleFor(next, state.lang),
+        lessonTitle: titleFor(next, state),
         vaultId: vaultIdForLesson(next),
         reason: "quiz",
       });

@@ -26,7 +26,7 @@ import {
 } from "@/lib/mistakes";
 import { addCustomFlashcards } from "@/lib/customFlashcards";
 import { useApp } from "@/lib/store";
-import { SUBJECTS } from "@/lib/content";
+import { SUBJECTS, contentLangFor, pickFor } from "@/lib/content";
 import {
   chatHref,
   findLessonByText,
@@ -344,7 +344,14 @@ export default function MistakesPage() {
                     href={chatHref({
                       subject,
                       lessonSlug: lesson?.slug,
-                      lessonTitle: lesson?.title.fr,
+                      lessonTitle: lesson
+                        ? pickFor(
+                            lesson.subject,
+                            lesson.title,
+                            contentLangFor(state.lang, state.profile),
+                            state.profile?.track
+                          )
+                        : undefined,
                       context: `${m.prompt} ${m.solution}`.slice(0, 1200),
                       question: m.prompt,
                     })}

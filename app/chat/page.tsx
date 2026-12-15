@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { SkeletonLines } from "@/components/Skeleton";
-import { SUBJECTS, pickFor, findLesson } from "@/lib/content";
+import { SUBJECTS, contentLangFor, pickFor, findLesson } from "@/lib/content";
 import { weakSubjects } from "@/lib/weakTopics";
 import type { SubjectId } from "@/lib/types";
 import MathText from "@/components/MathText";
@@ -32,7 +32,6 @@ function ChatContent() {
   const { state, t, isOnline } = useApp();
   const searchParams = useSearchParams();
   const [subject, setSubject] = useState<SubjectId | null>(null);
-  const [lessonTitle, setLessonTitle] = useState<string | null>(null);
   const [contextText, setContextText] = useState<string | null>(null);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -46,21 +45,25 @@ function ChatContent() {
   useEffect(() => {
     const s = searchParams.get("subject");
     if (s && SUBJECTS.some((x) => x.id === s)) setSubject(s as SubjectId);
-    const lslug = searchParams.get("lesson");
-    setLessonSlug(lslug);
-    const titleParam = searchParams.get("title");
-    if (titleParam) {
-      setLessonTitle(titleParam);
-    } else if (lslug) {
-      const l = findLesson(lslug);
-      if (l) setLessonTitle(pickFor(l.subject, l.title, state.lang));
-    } else {
-      setLessonTitle(null);
-    }
+    setLessonSlug(searchParams.get("lesson"));
     setContextText(searchParams.get("context"));
     const question = searchParams.get("q");
     if (question) setInput(question);
-  }, [searchParams, state.lang]);
+  }, [searchParams]);
+
+  // Derive the title on every render so it follows the loaded profile:
+  // in خيار عربي PC/SVT lessons keep their Arabic title even when an
+  // old URL carries a French ?title=.
+  const lessonForTitle = lessonSlug ? findLesson(lessonSlug) : undefined;
+  const titleParam = searchParams.get("title");
+  const lessonTitle = lessonForTitle
+    ? pickFor(
+        lessonForTitle.subject,
+        lessonForTitle.title,
+        contentLangFor(state.lang, state.profile),
+        state.profile?.track
+      )
+    : titleParam;
   const [busy, setBusy] = useState(false);
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState<string | null>(null);

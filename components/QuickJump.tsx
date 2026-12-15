@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { lessonsFor, pickFor, vaultCardsFor } from "@/lib/content";
+import { contentLangFor, lessonsFor, pickFor, vaultCardsFor } from "@/lib/content";
 import type { Lang } from "@/lib/types";
 
 type Kind = "lesson" | "vault" | "deck" | "tool";
@@ -86,10 +86,11 @@ export default function QuickJump() {
   );
 
   const results = useMemo<Result[]>(() => {
-    const lang = state.lang as Lang;
+    const lang = contentLangFor(state.lang, state.profile);
+    const track = state.profile?.track;
     const lessonResults: Result[] = lessons.map((lesson) => {
-      const title = pickFor(lesson.subject, lesson.title, lang);
-      const summary = pickFor(lesson.subject, lesson.summary, lang);
+      const title = pickFor(lesson.subject, lesson.title, lang, track);
+      const summary = pickFor(lesson.subject, lesson.summary, lang, track);
       return {
         id: `lesson:${lesson.slug}`,
         kind: "lesson",
@@ -101,7 +102,7 @@ export default function QuickJump() {
     });
 
     const decks: Result[] = lessons.map((lesson) => {
-      const title = pickFor(lesson.subject, lesson.title, lang);
+      const title = pickFor(lesson.subject, lesson.title, lang, track);
       return {
         id: `deck:${lesson.slug}`,
         kind: "deck",
@@ -113,7 +114,7 @@ export default function QuickJump() {
     });
 
     const vault: Result[] = vaultCardsFor(state.profile).map((card) => {
-      const title = pickFor(card.topic, card.title, lang);
+      const title = pickFor(card.topic, card.title, lang, track);
       return {
         id: `vault:${card.id}`,
         kind: "vault",

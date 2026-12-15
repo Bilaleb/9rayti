@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useApp } from "@/lib/store";
 import {
+  contentLangFor,
   findLesson,
   isArabicSubject,
   isEnglishSubject,
@@ -71,8 +72,10 @@ export default function FlashcardsPage() {
   const lessonTitle = useMemo(() => {
     if (!lessonFilter) return null;
     const lesson = findLesson(lessonFilter);
-    return lesson ? pickFor(lesson.subject, lesson.title, state.lang) : null;
-  }, [lessonFilter, state.lang]);
+    return lesson
+      ? pickFor(lesson.subject, lesson.title, contentLangFor(state.lang, state.profile), state.profile?.track)
+      : null;
+  }, [lessonFilter, state.lang, state.profile]);
 
   const cards = useMemo<Card[]>(() => {
     const lessons = lessonsFor(state.profile);
@@ -95,9 +98,9 @@ export default function FlashcardsPage() {
             id: `deck:${f.id}`,
             slug: "",
             subject: f.subject,
-            q: pickFor(f.subject, f.q, state.lang),
-            answer: pickFor(f.subject, f.answer, state.lang),
-            explain: pickFor(f.subject, f.explain, state.lang),
+            q: pickFor(f.subject, f.q, contentLangFor(state.lang, state.profile), state.profile?.track),
+            answer: pickFor(f.subject, f.answer, contentLangFor(state.lang, state.profile), state.profile?.track),
+            explain: pickFor(f.subject, f.explain, contentLangFor(state.lang, state.profile), state.profile?.track),
           });
         }
       }

@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { Search as SearchIcon } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { examsFor, lessonsFor, vaultCardsFor } from "@/lib/content";
-import { pickFor } from "@/lib/content/subjects";
+import { contentLangFor, pickFor } from "@/lib/content/subjects";
 
 type Result = { kind: string; id: string; title: string; href: string; snippet: string };
 
@@ -21,7 +21,7 @@ export default function SearchPage() {
     for (const l of lessonsFor(profile)) {
       const haystack = [l.title.fr, l.title.ar, l.summary.fr, l.summary.ar, ...l.chunks.map((c) => c.title + " " + c.body)].join(" ").toLowerCase();
       if (haystack.includes(term)) {
-        out.push({ kind: t("search.kindLesson"), id: l.slug, title: pickFor(l.subject, l.title, state.lang), href: `/lessons/${l.slug}`, snippet: pickFor(l.subject, l.summary, state.lang).slice(0, 90) });
+        out.push({ kind: t("search.kindLesson"), id: l.slug, title: pickFor(l.subject, l.title, contentLangFor(state.lang, profile), profile?.track), href: `/lessons/${l.slug}`, snippet: pickFor(l.subject, l.summary, contentLangFor(state.lang, profile), profile?.track).slice(0, 90) });
       }
     }
     for (const e of examsFor(profile)) {
@@ -33,7 +33,7 @@ export default function SearchPage() {
     for (const v of vaultCardsFor(profile)) {
       const haystack = [v.title.fr, v.title.ar, ...v.rules].join(" ").toLowerCase();
       if (haystack.includes(term)) {
-        out.push({ kind: t("search.kindCard"), id: v.id, title: pickFor(v.topic, v.title, state.lang), href: `/vault`, snippet: (v.rules[0] || "").slice(0, 90) });
+        out.push({ kind: t("search.kindCard"), id: v.id, title: pickFor(v.topic, v.title, contentLangFor(state.lang, profile), profile?.track), href: `/vault`, snippet: (v.rules[0] || "").slice(0, 90) });
       }
     }
     return out.slice(0, 40);

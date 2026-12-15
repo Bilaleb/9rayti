@@ -39,6 +39,20 @@ export function canUseArabicOption(track?: string | null): boolean {
   return track === "pc" || track === "svt";
 }
 
+/**
+ * Langue du contenu d'affichage : l'arabe pour le PC/SVT en خيار عربي,
+ * même quand l'interface reste en français. À passer à pickFor.
+ */
+export function contentLangFor(
+  lang: Lang,
+  profile?: { track?: string | null; arabicOption?: boolean } | null
+): Lang {
+  return lang === "ar" ||
+    (!!profile?.arabicOption && canUseArabicOption(profile.track))
+    ? "ar"
+    : "fr";
+}
+
 export function isEnglishSubject(id: SubjectId): boolean {
   return SUBJECTS.find((s) => s.id === id)?.englishOnly === true;
 }

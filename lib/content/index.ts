@@ -49,6 +49,7 @@ export {
   isEnglishSubject,
   isFrenchOnlySubject,
   canUseArabicOption,
+  contentLangFor,
   pickFor,
   type Subject,
 } from "./subjects";
