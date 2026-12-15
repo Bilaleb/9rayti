@@ -63,3 +63,22 @@ test("1ère Bac Islamic exam uses Sourate Youssef, not Yassine", () => {
   assert.match(text, /يوسف/);
   assert.doesNotMatch(text, /يس/);
 });
+
+test("strict Lettres sets hide every other subject", () => {
+  const libre: Profile = { level: "2bac", track: "lettres", name: "t", onboarded: true, bacLibre: true };
+  const national = [...new Set(lessonsFor(lettres2).map((l) => l.subject))].sort();
+  assert.deepEqual(national, ["ar", "en", "histgeo", "philo"]);
+
+  const libreSubjects = [...new Set(lessonsFor(libre).map((l) => l.subject))].sort();
+  assert.deepEqual(libreSubjects, ["ar", "en", "histgeo", "philo"]);
+
+  const nationalExams = [...new Set(examsFor(lettres2).map((e) => e.subject))].sort();
+  assert.deepEqual(nationalExams, ["ar", "en", "histgeo", "philo"]);
+
+  const nationalVault: string[] = [...new Set(vaultCardsFor(lettres2).map((c) => c.topic))].sort();
+  for (const s of ["ar", "philo", "histgeo", "en"]) assert.equal(nationalVault.includes(s), true);
+  assert.equal(nationalVault.includes("fr"), false);
+  assert.equal(nationalVault.includes("islamique"), false);
+  assert.equal(nationalVault.includes("math"), false);
+  assert.equal(nationalVault.includes("traduction"), false);
+});

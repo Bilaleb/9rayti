@@ -228,20 +228,41 @@ for (const lesson of ALL_LESSONS) {
   }
 }
 
+
+// Official subject sets for Lettres & Sciences Humaines (see curriculum.ts):
+// 1ère Bac Régional = Français, Histoire-Géographie, Islamique, Maths.
+// 2ème Bac National = Langue arabe, Philosophie, Histoire-Géographie, Anglais.
+// Lessons, exams and vault cards outside these sets must never show for Lettres.
+const LETTRES_REGIONAL_SUBJECTS = ["fr", "histgeo", "islamique", "math"];
+const LETTRES_NATIONAL_SUBJECTS = ["ar", "philo", "histgeo", "en"];
+
+function lettresSubjectsFor(profile: Profile): string[] | null {
+  if (profile.track !== "lettres") return null;
+  if (profile.bacLibre) return LETTRES_NATIONAL_SUBJECTS;
+  return profile.level === "1bac" ? LETTRES_REGIONAL_SUBJECTS : LETTRES_NATIONAL_SUBJECTS;
+}
+
 export function lessonsFor(profile: Profile | null): Lesson[] {
   if (!profile) return ALL_LESSONS;
   const tracks = profileTracks(profile);
+  const lettresSubjects = lettresSubjectsFor(profile);
   // Bac Libre: 2ème Bac subjects + the 1ère Bac History-Geography
   // curriculum (the only 1ère Bac subject in the regional exam).
+  // For Lettres, the 1ère Bac programmes of the national subjects
+  // (Arabic, philosophy, English) and of the regional subjects
+  // (French, Islamic education, mathematics) stay hidden too.
   if (profile.bacLibre) {
     return ALL_LESSONS.filter((l) => {
-      if (l.subject === "histgeo") return l.levels.includes("1bac");
+      if (lettresSubjects && !lettresSubjects.includes(l.subject)) return false;
+      if (l.subject === "histgeo") return lettresSubjects ? (l.levels.includes("1bac") || l.levels.includes("2bac")) : l.levels.includes("1bac");
       return l.levels.includes("2bac") && l.tracks.some((t) => tracks.includes(t));
     });
   }
   return ALL_LESSONS.filter(
     (l) =>
-      l.levels.includes(profile.level) && l.tracks.some((t) => tracks.includes(t))
+      (!lettresSubjects || lettresSubjects.includes(l.subject)) &&
+      l.levels.includes(profile.level) &&
+      l.tracks.some((t) => tracks.includes(t))
   );
 }
 
@@ -272,10 +293,12 @@ export function vaultCardsFor(profile: Profile | null, topic?: string): VaultCar
     !topic || topic === "all" ? VAULT : VAULT.filter((c) => c.topic === topic);
   if (!profile) return cards;
   const tracks = profileTracks(profile);
+  const lettresSubjects = lettresSubjectsFor(profile);
   return cards.filter((c) => {
+    if (lettresSubjects && !lettresSubjects.includes(c.topic)) return false;
     // Bac Libre: 2ème Bac subjects plus the 1ère Bac History-Geography.
     if (profile.bacLibre) {
-      if (c.topic === "histgeo" && c.levels) return c.levels.includes("1bac");
+      if (c.topic === "histgeo" && c.levels) return lettresSubjects ? (c.levels.includes("1bac") || c.levels.includes("2bac")) : c.levels.includes("1bac");
       if (c.levels && !c.levels.includes("2bac")) return false;
       if (c.tracks && !c.tracks.some((t) => tracks.includes(t))) return false;
       return true;
@@ -289,11 +312,13 @@ export function vaultCardsFor(profile: Profile | null, topic?: string): VaultCar
 export function examsFor(profile: Profile | null): MockExam[] {
   if (!profile) return ALL_EXAMS;
   const tracks = profileTracks(profile);
+  const lettresSubjects = lettresSubjectsFor(profile);
   // Bac Libre: 2ème Bac mocks, the 1ère Bac History-Geography regional
   // and every exam flagged as reserved for free candidates.
   if (profile.bacLibre) {
     return ALL_EXAMS.filter(
       (e) =>
+        (!lettresSubjects || lettresSubjects.includes(e.subject)) &&
         e.tracks.some((t) => tracks.includes(t)) &&
         (e.levels.includes("2bac") ||
           e.subject === "histgeo" ||
@@ -303,6 +328,7 @@ export function examsFor(profile: Profile | null): MockExam[] {
   }
   return ALL_EXAMS.filter(
     (e) =>
+      (!lettresSubjects || lettresSubjects.includes(e.subject)) &&
       !e.bacLibreOnly &&
       e.levels.includes(profile.level) &&
       e.tracks.some((t) => tracks.includes(t))
