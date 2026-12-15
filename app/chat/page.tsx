@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { SkeletonLines } from "@/components/Skeleton";
-import { SUBJECTS, contentLangFor, pickFor, findLesson } from "@/lib/content";
+import { SUBJECTS, contentLangFor, pickFor, findLesson, lessonAllowedForProfile } from "@/lib/content";
 import { weakSubjects } from "@/lib/weakTopics";
 import type { SubjectId } from "@/lib/types";
 import MathText from "@/components/MathText";
@@ -54,7 +54,11 @@ function ChatContent() {
   // Derive the title on every render so it follows the loaded profile:
   // in خيار عربي PC/SVT lessons keep their Arabic title even when an
   // old URL carries a French ?title=.
-  const lessonForTitle = lessonSlug ? findLesson(lessonSlug) : undefined;
+  const lessonForTitleRaw = lessonSlug ? findLesson(lessonSlug) : undefined;
+  const lessonForTitle =
+    lessonForTitleRaw && lessonAllowedForProfile(lessonForTitleRaw, state.profile)
+      ? lessonForTitleRaw
+      : undefined;
   const titleParam = searchParams.get("title");
   const lessonTitle = lessonForTitle
     ? pickFor(

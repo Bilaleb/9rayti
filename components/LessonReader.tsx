@@ -30,6 +30,7 @@ import {
   getSubject,
   isArabicSubject,
   isEnglishSubject,
+  lessonAllowedForProfile,
   lessonQuiz,
   SUBJECTS,
   pickFor,
@@ -79,14 +80,10 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
   // never starts work (or renders) on a direct URL. Bac Libre uses the
   // same track rule. Hooks below are skipped when blocked.
   const _profile = state.profile;
-  const _trackAllowed =
-    !ready ||
-    !_profile ||
-    (_profile.bacLibre
-      ? lesson.subject === "histgeo"
-        ? lesson.levels.includes("1bac")
-        : lesson.levels.includes("2bac") && lesson.tracks.includes(_profile.track)
-      : lesson.levels.includes(_profile.level) && lesson.tracks.includes(_profile.track));
+  // Same programme rule as the lesson list (level, track, Lettres set,
+  // off-programme 1BAC lessons), so a direct URL cannot open a hidden
+  // lesson. Bac Libre uses the shared libre rule too.
+  const _trackAllowed = !ready || lessonAllowedForProfile(lesson, _profile);
   const useArabicChunk =
     (state.lang === "ar" ||
       (!!_profile?.arabicOption && (_profile.track === "pc" || _profile.track === "svt"))) &&

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { lessonsFor, examsFor, vaultCardsFor } from "../lib/content/index";
+import { lessonsFor, examsFor, vaultCardsFor, lessonAllowedForProfile, findLesson } from "../lib/content/index";
 import { TRACK_COEFFICIENTS, EXAM_SPLIT } from "../lib/content/curriculum";
 import type { Profile } from "../lib/types";
 
@@ -259,6 +259,25 @@ test("vault French method cards restored with programme levels", () => {
   for (const id of ["fr-figures", "fr-connecteurs", "fr-argumentation", "fr-regional-comprehension"]) {
     assert.equal(sci1Fr.has(id), true, `missing ${id} for 1BAC sciences`);
   }
+});
+
+test("direct URL gate: off-programme and foreign lessons blocked for the profile", () => {
+  const sci1: Profile = { level: "1bac", track: "sciExp", name: "t", onboarded: true };
+  for (const slug of ["svt-cellule", "svt-reproduction", "pc-force-equilibre"]) {
+    const lesson = findLesson(slug)!;
+    assert.equal(lessonAllowedForProfile(lesson, sci1), false, `${slug} must be blocked at 1BAC`);
+  }
+  // An on-programme 1BAC lesson still passes.
+  assert.equal(lessonAllowedForProfile(findLesson("pc-mole")!, sci1), true);
+  // Lettres 1BAC cannot open a physics lesson or an off-programme SVT lesson.
+  assert.equal(lessonAllowedForProfile(findLesson("pc-force-equilibre")!, lettres1), false);
+  assert.equal(lessonAllowedForProfile(findLesson("svt-reproduction")!, lettres1), false);
+  // A 2BAC science profile can open them (they are not hidden at 2BAC by this rule;
+  // track/level rules still apply).
+  const pc2: Profile = { level: "2bac", track: "pc", name: "t", onboarded: true };
+  assert.equal(lessonAllowedForProfile(findLesson("pc-force-equilibre")!, pc2), false); // 1bac-tagged
+  // No profile: gate is open (public visitors, SEO pre-render).
+  assert.equal(lessonAllowedForProfile(findLesson("svt-cellule")!, null), true);
 });
 
 test("flashcards deck is restricted by level", async () => {

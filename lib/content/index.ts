@@ -263,29 +263,35 @@ function lettresSubjectsFor(profile: Profile): string[] | null {
   return profile.level === "1bac" ? LETTRES_REGIONAL_SUBJECTS : LETTRES_NATIONAL_SUBJECTS;
 }
 
-export function lessonsFor(profile: Profile | null): Lesson[] {
-  if (!profile) return ALL_LESSONS;
+/** True when this lesson belongs to the profile programme (same rule as lessonsFor). */
+export function lessonAllowedForProfile(lesson: Lesson, profile: Profile | null): boolean {
+  if (!profile) return true;
   const tracks = profileTracks(profile);
   const lettresSubjects = lettresSubjectsFor(profile);
+  if (profile.bacLibre) {
+    if (lettresSubjects && !lettresSubjects.includes(lesson.subject)) return false;
+    if (lesson.subject === "histgeo")
+      return lettresSubjects
+        ? lesson.levels.includes("1bac") || lesson.levels.includes("2bac")
+        : lesson.levels.includes("1bac");
+    return lesson.levels.includes("2bac") && lesson.tracks.some((t) => tracks.includes(t));
+  }
+  return (
+    !(profile.level === "1bac" && OFF_PROGRAMME_1BAC.has(lesson.slug)) &&
+    (!lettresSubjects || lettresSubjects.includes(lesson.subject)) &&
+    lesson.levels.includes(profile.level) &&
+    lesson.tracks.some((t) => tracks.includes(t))
+  );
+}
+
+export function lessonsFor(profile: Profile | null): Lesson[] {
+  if (!profile) return ALL_LESSONS;
   // Bac Libre: 2ème Bac subjects + the 1ère Bac History-Geography
   // curriculum (the only 1ère Bac subject in the regional exam).
   // For Lettres, the 1ère Bac programmes of the national subjects
   // (Arabic, philosophy, English) and of the regional subjects
   // (French, Islamic education, mathematics) stay hidden too.
-  if (profile.bacLibre) {
-    return ALL_LESSONS.filter((l) => {
-      if (lettresSubjects && !lettresSubjects.includes(l.subject)) return false;
-      if (l.subject === "histgeo") return lettresSubjects ? (l.levels.includes("1bac") || l.levels.includes("2bac")) : l.levels.includes("1bac");
-      return l.levels.includes("2bac") && l.tracks.some((t) => tracks.includes(t));
-    });
-  }
-  return ALL_LESSONS.filter(
-    (l) =>
-      !(profile.level === "1bac" && OFF_PROGRAMME_1BAC.has(l.slug)) &&
-      (!lettresSubjects || lettresSubjects.includes(l.subject)) &&
-      l.levels.includes(profile.level) &&
-      l.tracks.some((t) => tracks.includes(t))
-  );
+  return ALL_LESSONS.filter((l) => lessonAllowedForProfile(l, profile));
 }
 
 export function lessonsBySubject(profile: Profile | null): Record<string, Lesson[]> {

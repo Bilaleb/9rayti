@@ -17,6 +17,7 @@ import {
   findLesson,
   isArabicSubject,
   isEnglishSubject,
+  lessonAllowedForProfile,
   lessonsFor,
   pickFor,
 } from "@/lib/content";
@@ -73,7 +74,7 @@ export default function FlashcardsPage() {
   const lessonTitle = useMemo(() => {
     if (!lessonFilter) return null;
     const lesson = findLesson(lessonFilter);
-    return lesson
+    return lesson && lessonAllowedForProfile(lesson, state.profile)
       ? pickFor(lesson.subject, lesson.title, contentLangFor(state.lang, state.profile), state.profile?.track)
       : null;
   }, [lessonFilter, state.lang, state.profile]);

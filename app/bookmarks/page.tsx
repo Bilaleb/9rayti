@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { ALL_LESSONS } from "@/lib/content";
+import { ALL_LESSONS, lessonAllowedForProfile } from "@/lib/content";
 import { contentLangFor, pickFor } from "@/lib/content/subjects";
 import { getBookmarks, toggleBookmark, getNote, setNote } from "@/lib/bookmarks";
 import { getAiNotes, clearAiNotes, type AiNote } from "@/lib/aiNotes";
@@ -30,7 +30,10 @@ export default function BookmarksPage() {
     return () => window.removeEventListener("storage", onStorage);
   }, []);
 
-  const lessons = slugs.map((slug) => ALL_LESSONS.find((l) => l.slug === slug)).filter(Boolean) as typeof ALL_LESSONS;
+  const lessons = slugs
+    .map((slug) => ALL_LESSONS.find((l) => l.slug === slug))
+    .filter((lesson): lesson is NonNullable<typeof lesson> => !!lesson)
+    .filter((lesson) => lessonAllowedForProfile(lesson, state.profile));
 
   return (
     <div className="fade-up space-y-4">
