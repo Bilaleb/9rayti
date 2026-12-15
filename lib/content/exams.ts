@@ -1208,129 +1208,434 @@ $S = 1$ quand $a = b$ : c'est la fonction **XNOR** (équivalence).`,
     ],
   },
   {
-    id: "pc-past-exam-electricite-chimie",
+    id: "pc-national-2025",
     subject: "pc",
     levels: ["2bac"],
-    tracks: ["sm", "pc", "svt"],
-    title: { fr: "Physique-Chimie · Sujet type (électricité & chimie)", ar: "الفيزياء والكيمياء · موضوع نموذجي", dar: "PC · Sujet type" },
-    durationMin: 90,
-    totalPoints: 20,
-    questions: [
-      {
-        prompt: String.raw`**Exercice 1 (7 pts).** Un condensateur de capacité C = 10 μF est chargé sous 6 V, puis déchargé dans un résistor R = 100 kΩ.
-1. Calculer la constante de temps τ.
-2. Calculer la tension u_C après 1 s.
-3. Calculer l'énergie dissipée pendant la décharge complète.`,
-        points: 7,
-        solution: String.raw`**Barème :** τ 2 pts · u_C 3 pts · énergie 2 pts.
-1. τ = R C = 100000 × 10e-6 = 1 s.
-2. u_C(1) = 6 e^{-1} ≈ 2,21 V.
-3. E = ½ C U² = ½ × 10e-6 × 36 = 1,8e-4 J.`,
-      },
-      {
-        prompt: String.raw`**Exercice 2 (7 pts).** Un circuit RLC série a L = 0,1 H, C = 10 μF, R = 20 Ω.
-1. Calculer ω_0 et T_0.
-2. Le régime est-il pseudo-périodique ? Justifier.
-3. Calculer l'énergie magnétique à I = 0,2 A.`,
-        points: 7,
-        solution: String.raw`**Barème :** ω_0 2 pts · régime 3 pts · énergie 2 pts.
-1. ω_0 = 1/√(LC) = 1/√(0,1×10e-6) ≈ 3162 rad/s ; T_0 ≈ 1,99 ms.
-2. 2√(L/C) = 2√(0,1/10e-6) ≈ 200 Ω > R = 20 Ω ⇒ pseudo-périodique.
-3. E_m = ½ L I² = ½ × 0,1 × 0,04 = 2e-3 J.`,
-      },
-      {
-        prompt: String.raw`**Exercice 3 (6 pts).** On suit la décomposition d'un réactif A : [A] passe de 0,8 à 0,5 mol/L en 20 s.
-1. Calculer la vitesse moyenne.
-2. Donner deux facteurs cinétiques.
-3. Quel est l'effet d'un catalyseur ?`,
-        points: 6,
-        solution: String.raw`**Barème :** vitesse 2 pts · facteurs 2 pts · catalyseur 2 pts.
-1. v = −Δ[A]/Δt = (0,8−0,5)/20 = 0,015 mol·L⁻¹·s⁻¹.
-2. Température et concentration (ou catalyseur).
-3. Augmente la vitesse sans être consommé (abaisse E_a).`,
-      },
-    ],
-  },
-  {
-    id: "math-past-exam-log-integral",
-    subject: "math",
-    levels: ["2bac"],
-    tracks: ["sm", "pc", "svt", "eco"],
-    title: { fr: "Maths · Sujet type (log & intégral)", ar: "الرياضيات · موضوع نموذجي", dar: "Maths · Sujet type" },
-    durationMin: 90,
-    totalPoints: 20,
-    questions: [
-      {
-        prompt: String.raw`**Exercice 1 (7 pts).** Résoudre dans ℝ : ln(x+1) + ln(x-1) = ln(3).
-1. Déterminer le domaine.
-2. Résoudre l'équation.
-3. Vérifier la solution.`,
-        points: 7,
-        solution: String.raw`**Barème :** domaine 2 pts · résolution 3 pts · vérification 2 pts.
-1. D = ]1, +∞[.
-2. ln[(x+1)(x-1)] = ln 3 ⇒ x² − 1 = 3 ⇒ x = 2 (x>1).
-3. Vérification : ln3 + ln1 = ln3. OK.`,
-      },
-      {
-        prompt: String.raw`**Exercice 2 (7 pts).** Calculer I = ∫_1^e (ln x)/x dx.
-1. Trouver une primitive.
-2. Calculer I.
-3. Interpréter comme une aire.`,
-        points: 7,
-        solution: String.raw`**Barème :** primitive 3 pts · calcul 2 pts · aire 2 pts.
-1. Primitive : (ln x)²/2.
-2. I = [(ln x)²/2]_1^e = (1−0)/2 = 1/2.
-3. Aire sous la courbe y = (ln x)/x sur [1,e].`,
-      },
-      {
-        prompt: String.raw`**Exercice 3 (6 pts).** Soit f(x) = (2x-1)/(x+1).
-1. Domaine et asymptotes.
-2. Dérivée et variations.
-3. Tableau de variations.`,
-        points: 6,
-        solution: String.raw`**Barème :** domaine/asymptotes 2 pts · dérivée 2 pts · tableau 2 pts.
-1. D = ℝ\{-1}; asymptote verticale x=-1, horizontale y=2.
-2. f'(x) = 3/(x+1)² > 0 sur D.
-3. f croissante sur ]-∞,-1[ et ]-1,+∞[.`,
-      },
-    ],
-  },
-  {
-    id: "fr-past-exam-oeuvres-langue",
-    subject: "fr",
-    levels: ["2bac"],
-    tracks: ["sm", "pc", "svt", "eco", "lettres"],
-    title: { fr: "Français · Sujet type (œuvres & langue)", ar: "الفرنسية · موضوع نموذجي", dar: "Français · Sujet type" },
+    tracks: ["pc", "svt", "sm"],
+    title: {
+      fr: "Physique-Chimie · Examen national 2025 (session normale)",
+      ar: "الفيزياء والكيمياء · الامتحان الوطني 2025 (الدورة العادية)",
+      dar: "PC · National 2025",
+    },
     durationMin: 180,
     totalPoints: 20,
     questions: [
       {
-        prompt: String.raw`**Compréhension (8 pts).** Texte : « Candide, après avoir vu tant de malheurs, conclut qu'il faut cultiver son jardin. Voltaire montre que le travail donne sens à la vie. »
-1. Relevez le champ lexical du travail (2 pts).
-2. Quelle est la thèse du texte ? (3 pts)
-3. Quelle figure de style dans « cultiver son jardin » ? (3 pts)`,
+        prompt: String.raw`**Exercice 1 : Chimie (7 points).**
+
+**Partie 1 : Dosage d'une solution aqueuse d'hydrogénosulfite de sodium.**
+L'hydrogénosulfite de sodium NaHSO₃ est utilisé pour le blanchiment de la pâte à papier. L'étiquette d'un flacon contenant une solution commerciale (S₀) de Na⁺(aq) + HSO₃⁻(aq) porte l'indication : 500 g·L⁻¹. La concentration molaire de (S₀) est C₀.
+Données : à 25 °C ; Kᵢ = 10⁻¹⁴ ; M(NaHSO₃) = 104 g·mol⁻¹ ; couple HSO₃⁻/SO₃²⁻ ; pK_A = 7,2.
+On dilue 100 fois (S₀) pour obtenir (S_A). On prélève V_A = 20,0 mL de (S_A) que l'on dose par une solution de soude de concentration C_B = 0,10 mol·L⁻¹. Le volume versé à l'équivalence est V_BE = 9,6 mL.
+
+1-1. Écrire l'équation chimique modélisant la réaction de dosage. (0,5 pt)
+1-2. Déterminer la valeur de C_A. (0,75 pt)
+1-3. Déduire que C₀ = 4,80 mol·L⁻¹. (0,25 pt)
+1-4. Justifier si l'indication inscrite sur l'étiquette est vérifiée. (0,75 pt)
+1-5. Déterminer la valeur de la constante d'équilibre K associée à l'équation de dosage. (0,75 pt)
+1-6. En se basant sur le tableau d'avancement à l'équivalence, trouver la concentration molaire C_eq de la solution de sulfite de sodium obtenue. (0,75 pt)
+
+**Partie 2 : Suivi cinétique d'une réaction d'estérification.**
+On étudie la réaction entre l'acide éthanoïque CH₃COOH et le propan-1-ol C₂H₅CH₂OH.
+Expérience (1) : 0,200 mol d'acide + 0,200 mol de propan-1-ol à θ₁.
+Expérience (2) : mêmes quantités à θ₂ > θ₁.
+Expérience (3) : mêmes quantités à θ₂ avec quelques gouttes d'acide sulfurique concentré.
+Les courbes (a), (b), (c) donnent l'avancement x(t) ; à t = 50 min : x_a = 74,1 mmol, x_b = 37,6 mmol, x_c = 18,8 mmol ; à t = 200 min : x_a = 80,6 mmol, x_b = 55,0 mmol, x_c = 38,0 mmol.
+
+2-1. Écrire, avec les formules semi-développées, l'équation de l'estérification. Donner le nom de l'ester (E) formé. (0,75 pt)
+2-2. Indiquer, en justifiant, la courbe correspondant à l'expérience (3). (0,5 pt)
+2-3. Répondre par vrai ou faux, en justifiant : « La valeur de l'avancement final x_f sera la même pour les trois conditions expérimentales. » (0,75 pt)
+2-4. Déterminer graphiquement t₁/₂ pour l'expérience (2). (0,75 pt)
+2-5. Calculer le rendement de la réaction pour l'expérience (3). (0,5 pt)`,
+        points: 7,
+        solution: String.raw`**Corrigé officiel (barème).**
+
+1-1. HSO₃⁻(aq) + HO⁻(aq) → SO₃²⁻(aq) + H₂O(l). (0,5)
+1-2. À l'équivalence : C_A·V_A = C_B·V_BE, donc C_A = (0,10 × 9,6)/20,0 = **4,8 × 10⁻² mol·L⁻¹**. (0,75)
+1-3. C₀ = 100 × C_A = **4,80 mol·L⁻¹**. (0,25)
+1-4. C₀·M = 4,80 × 104 = 499,2 g·L⁻¹ ≈ 500 g·L⁻¹ : l'indication est **vérifiée**. (0,75)
+1-5. K = K_A(HSO₃⁻/SO₃²⁻)/Kᵢ = 10⁻⁷·²/10⁻¹⁴ = **10⁶·⁸ ≈ 6,3 × 10⁶**. (0,75)
+1-6. n(SO₃²⁻) = C_A·V_A = 9,6 × 10⁻⁴ mol ; V_total = 29,6 mL ; C_eq = 9,6 × 10⁻⁴/29,6 × 10⁻³ = **3,2 × 10⁻² mol·L⁻¹**. (0,75)
+
+2-1. CH₃COOH + C₂H₅CH₂OH ⇌ CH₃COOC₃H₇ + H₂O ; ester : **éthanoate de propyle**. (0,75)
+2-2. L'acide sulfurique est un catalyseur : la réaction est plus rapide, donc x atteint sa limite plus tôt. La courbe (a) monte le plus vite : **courbe (a)**. (0,5)
+2-3. **Faux** : la température modifie la constante d'équilibre K, donc x_f change. Seul le catalyseur ne change pas x_f. (0,75)
+2-4. Pour (b), x_f = 55,0 mmol ; x_f/2 = 27,5 mmol atteint à **t₁/₂ ≈ 50 min**. (0,75)
+2-5. x_max = 0,200 mol = 200 mmol ; r = x_f/x_max = 38,0/200 = **0,19 = 19 %**. (0,5)`,
+      },
+      {
+        prompt: String.raw`**Exercice 2 : Désintégration du cadmium 107 (2,5 points).**
+Le cadmium ¹⁰⁷₄₈Cd donne, en se désintégrant, le noyau d'argent ¹⁰⁷₄₇Ag et une particule ᴬ_Z e avec émission γ.
+Données : m(¹⁰⁷₄₈Cd) = 106,88045 u ; m(¹⁰⁷₄₇Ag) = 106,87947 u ; m(e) = 5,486 × 10⁻⁴ u ; t₁/₂ = 6,93 h ; 1 u = 931,49 MeV·c⁻².
+
+1. Choisir l'affirmation juste : (0,5 pt)
+A. Dans le noyau ¹⁰⁷₄₈Cd il y a 59 protons.
+B. La désintégration est d'autant plus rapide que λ est plus petite.
+C. Dans le diagramme (N, Z) de Segré, les isotopes sont sur une ligne perpendiculaire à l'axe des Z.
+D. La cohésion du noyau est d'autant plus forte que l'énergie de liaison par nucléon est petite.
+
+2. Écrire l'équation de désintégration du ¹⁰⁷₄₈Cd en précisant le type de désintégration. (0,5 pt)
+3. Un laboratoire reçoit à t = 0 un échantillon d'activité a₀ = 1,25 × 10¹² Bq. À t₁ = 2t₁/₂ l'activité est a₁, à t₂ = 3t₁/₂ elle est a₂.
+3-1. Établir que a₂ = a₁/2. (0,5 pt)
+3-2. Montrer que N_d = a₀·t₁/₂/(8 ln 2). (0,5 pt)
+3-3. Déterminer l'énergie libérée E entre t₁ et t₂, en MeV. (0,5 pt)`,
+        points: 2.5,
+        solution: String.raw`**Corrigé officiel.**
+
+1. Réponse **C** : les isotopes ont le même Z et un N différent, donc une même verticale dans le diagramme (N, Z). (0,5)
+2. ¹⁰⁷₄₈Cd → ¹⁰⁷₄₇Ag + ⁰₊₁e + ν + γ : désintégration **β⁺** (émission de positon). (0,5)
+3-1. a(t) = a₀·2^(−t/t₁/₂). a₁ = a₀/4, a₂ = a₀/8 = a₁/2. (0,5)
+3-2. N_d = (a₁ − a₂)/λ ; a₁ − a₂ = a₀/8 ; λ = ln2/t₁/₂ ⇒ N_d = a₀·t₁/₂/(8 ln 2). (0,5)
+3-3. Δm = 106,88045 − 106,87947 − 5,486 × 10⁻⁴ = 4,314 × 10⁻⁴ u ⇒ E_par_désintégration = 4,314 × 10⁻⁴ × 931,49 ≈ **0,402 MeV**.
+N_d = 1,25 × 10¹² × 24 948/(8 × 0,693) ≈ 5,63 × 10¹⁵ noyaux ⇒ E ≈ **2,3 × 10¹⁵ MeV**. (0,5)`,
+      },
+      {
+        prompt: String.raw`**Exercice 3 : Électricité (5 points).**
+
+**1. Charge d'un condensateur par une source de courant.**
+Un générateur de courant débite I₀ = 1 μA dans un condensateur de capacité C₀ initialement déchargé. La tension u_C croît linéairement : u_C = 1 V à t = 1 s, 2 V à t = 2 s, … 10 V à t = 10 s.
+1-1. Exprimer u_C(t) en fonction de I₀, C₀ et t. (0,5 pt)
+1-2. Vérifier que C₀ = 1 μF. (0,5 pt)
+
+**2. Décharge du condensateur dans un dipôle RL.**
+À u_C = U₀ = 10 V, on bascule K en position (2) à t = 0. La courbe u_C(t) donne : u_C = 9,5 V à t = 0 ; 0 V à 3,55 × 10⁻⁵ s ; −6,5 V à 7,1 × 10⁻⁵ s ; 0 V à 14,2 × 10⁻⁵ s ; 6,5 V à 17,75 × 10⁻⁵ s ; 0 V à 24,85 × 10⁻⁵ s.
+2-1. Établir l'équation différentielle vérifiée par u_C(t). (0,5 pt)
+2-2. Déterminer la pseudopériode des oscillations. (0,5 pt)
+2-3. Donner le signe de l'intensité i entre t_A et t_B. (0,5 pt)
+2-4. Montrer que dE_T/dt = −r·i². (0,5 pt)
+2-5. Calculer |E_th|, l'énergie dissipée par effet Joule entre t = 0 et t = t_A. (0,5 pt)
+
+**3. Sélection et démodulation d'une onde modulée en amplitude.**
+On utilise une diode idéale, une bobine L = 2 mH et le condensateur C₀. La porteuse a pour fréquence f_p = 162 kHz (on prend π² = 10).
+3-1. Quel est le rôle de l'étage 2 ? (0,25 pt)
+3-2. Trouver la valeur C₁ de la capacité pour capter f_p = 162 kHz. (0,75 pt)
+3-3. Le signal modulant a f_s = 5 kHz. Si R = R₀ = 1,5 kΩ, la démodulation est-elle de bonne qualité ? Justifier. (0,5 pt)`,
+        points: 5,
+        solution: String.raw`**Corrigé officiel.**
+
+1-1. I₀ = C₀·du_C/dt ⇒ **u_C(t) = (I₀/C₀)·t**. (0,5)
+1-2. La pente vaut 1 V·s⁻¹ : C₀ = I₀/pente = 10⁻⁶/1 = **1 μF**. (0,5)
+
+2-1. Loi des mailles : u_C + L·di/dt + r·i = 0 avec i = C·du_C/dt ⇒ **LC·d²u_C/dt² + rC·du_C/dt + u_C = 0**. (0,5)
+2-2. Deux passages consécutifs par zéro dans le même sens : T ≈ 35,5 − 7,1 = 28,4 × 10⁻⁵ s ⇒ **T ≈ 2,8 × 10⁻⁴ s**. (0,5)
+2-3. u_C diminue : i = C·du_C/dt < 0 ⇒ **i < 0**. (0,5)
+2-4. E_T = ½C·u_C² + ½L·i² ; dE_T/dt = u_C·i + L·i·di/dt = i(u_C + L·di/dt) = −r·i². (0,5)
+2-5. À t_A, u_C ≈ 0 : |E_th| = ½C(U₀² − 0) = ½ × 10⁻⁶ × 100 ≈ **5 × 10⁻⁵ J**. (0,5)
+
+3-1. L'étage 2 est le **détecteur d'enveloppe** (diode + RC) : il extrait le signal modulant. (0,25)
+3-2. f_p = 1/(2π√(LC₁)) ⇒ C₁ = 1/(L(2πf_p)²). Avec π² = 10 : (2πf_p)² = 40 × (162 × 10³)² ≈ 1,05 × 10¹² ; C₁ ≈ 1/(2 × 10⁻³ × 1,05 × 10¹²) ≈ **4,8 × 10⁻¹⁰ F ≈ 480 pF**. (0,75)
+3-3. T_p = 1/f_p ≈ 6,2 μs ; RC₀ = 1,5 × 10³ × 4,8 × 10⁻¹⁰ ≈ 0,72 μs. RC₀ < T_p : le condensateur se décharge trop vite, la détection n'est pas bonne ⇒ **non**. (0,5)`,
+      },
+      {
+        prompt: String.raw`**Exercice 4 : Mécanique (5,5 points).**
+
+**Partie 1 : Mouvement d'un satellite artificiel.**
+Un satellite (S) de masse m_s décrit une orbite circulaire de période T autour de la Terre (centre O, rayon R_T, masse m_T), à l'altitude h. On se place dans le référentiel géocentrique galiléen.
+Données : G = 6,67 × 10⁻¹¹ kg⁻¹·m³·s⁻² ; R_T = 6 380 km ; T = 1 h 52 min ; h = 1 336 km.
+
+1. Écrire l'expression vectorielle de la force gravitationnelle exercée par la Terre sur (S) dans la base (u, n). (0,5 pt)
+2. En appliquant la deuxième loi de Newton :
+2-1. Montrer que le mouvement circulaire est uniforme. (0,5 pt)
+2-2. Déterminer v_S en fonction de G, m_T, R_T et h. (0,75 pt)
+2-3. Déduire T²/(R_T + h)³ = k, puis calculer m_T. (0,75 pt + 0,5 pt)
+
+**Partie 2 : Mouvement d'un oscillateur.**
+Un solide de masse m = 250 g est lié à un ressort horizontal de raideur K, sans frottement. On l'écarte de X_m et on le lâche à t = 0. La courbe v_x(t) donne : v_x = 0 à t = 0 ; −12,5 × 10⁻² m·s⁻¹ à t = 0,25 s ; 0 à t = 0,5 s ; +12,5 × 10⁻² m·s⁻¹ à t = 0,75 s ; 0 à t = 1 s.
+1. Établir l'équation différentielle vérifiée par x(t). (0,5 pt)
+2. Déterminer T₀, X_m et φ. (0,75 pt)
+3. Déduire K (on prend π² = 10). (0,5 pt)
+4. Déterminer la variation de l'énergie potentielle élastique entre t = 1 s et t = 2,5 s. (0,75 pt)`,
+        points: 5.5,
+        solution: String.raw`**Corrigé officiel.**
+
+1. **F = −G·m_T·m_s/(R_T + h)² · u** (u dirigée de la Terre vers le satellite). (0,5)
+2-1. La force est centrale : l'accélération est radiale, donc la vitesse (tangente) garde une norme constante ⇒ mouvement circulaire **uniforme**. (0,5)
+2-2. G·m_T/(R_T + h)² = v²/(R_T + h) ⇒ **v_S = √(G·m_T/(R_T + h))**. (0,75)
+2-3. T = 2π(R_T + h)/v ⇒ T²/(R_T + h)³ = **4π²/(G·m_T)** = k. (0,75)
+m_T = 4π²(R_T + h)³/(G·T²) ; R_T + h = 7,716 × 10⁶ m ; T = 6 720 s ⇒ **m_T ≈ 6,0 × 10²⁴ kg**. (0,5)
+
+Partie 2
+1. −K·x = m·d²x/dt² ⇒ **d²x/dt² + (K/m)x = 0**. (0,5)
+2. T₀ = 1,0 s ; v_max = X_m·2π/T₀ ⇒ X_m = 0,125/(2π) ≈ **2,0 × 10⁻² m** ; à t = 0, v = 0 et x = +X_m ⇒ **φ = 0**. (0,75)
+3. K = m(2π/T₀)² = 0,250 × 4π² ≈ **10 N·m⁻¹**. (0,5)
+4. x(1) = X_m et x(2,5) = X_m·cos(5π) = −X_m ⇒ ΔE_pe = ½K(X_m² − X_m²) = **0**. (0,75)`,
+      },
+    ],
+  },
+  {
+    id: "math-national-2025",
+    subject: "math",
+    levels: ["2bac"],
+    tracks: ["pc", "svt", "sm", "eco"],
+    title: {
+      fr: "Mathématiques · Examen national 2025 (session normale)",
+      ar: "الرياضيات · الامتحان الوطني 2025 (الدورة العادية)",
+      dar: "Maths · National 2025",
+    },
+    durationMin: 180,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Exercice 1 : Géométrie dans l'espace (3 points).**
+Dans l'espace muni d'un repère orthonormé direct (O; i, j, k), on considère A(0, 0, 2), B(2, 0, 0) et la sphère (S) de centre O et de rayon R = 2.
+1) a) Déterminer l'équation cartésienne de (S). b) Vérifier que A et B appartiennent à (S).
+2) Soit I le milieu de [AB]. a) Déterminer l'intersection du plan (OAB) avec (S). b) Vérifier que OI·AB = 0, puis montrer que d(O, (AB)) = √2.
+3) Soit M(0, m, 0), m ∈ ℝ. a) Vérifier que AB ∧ AM = 2m i + 4 j + 2m k. b) Déduire que mx + 2y + mz − 2m = 0 est une équation de (ABM). c) Montrer que d(O, (ABM)) = 2|m|/√(4 + 2m²).
+4) Le plan (ABM) coupe (S) suivant un cercle (Γ_m) de rayon r. Montrer que r = √(2 + 4/(2 + m²)), puis que √2 < r ≤ 2.`,
+        points: 3,
+        solution: String.raw`**Corrigé.**
+
+1) a) (S) : x² + y² + z² = 4, soit x² + y² + z² − 4 = 0.
+b) A : 0 + 0 + 4 − 4 = 0 ✔ ; B : 4 + 0 + 0 − 4 = 0 ✔.
+2) a) A et B sont sur (S) et O est le centre : l'intersection est le cercle de centre O, de rayon 2, passant par A et B.
+b) I(1, 0, 1) ; OI = (1, 0, 1) ; AB = (2, 0, −2) ; OI·AB = 2 − 2 = 0. Donc d(O, (AB)) = OI = √2.
+3) a) AM = (0, m, −2) ; AB ∧ AM = (2m, 4, 2m).
+b) n = ½(AB ∧ AM) = (m, 2, m) est normal à (ABM). L'équation est mx + 2y + mz + c = 0 ; A(0, 0, 2) donne 2m + c = 0, donc c = −2m.
+c) d(O, (ABM)) = |−2m|/√(m² + 4 + m²) = 2|m|/√(4 + 2m²).
+4) r² = R² − d² = 4 − 4m²/(4 + 2m²) = (16 + 8m² − 4m²)/(4 + 2m²) = (16 + 4m²)/(4 + 2m²) = 2 + 4/(2 + m²). Donc r = √(2 + 4/(2 + m²)). Comme 4/(2 + m²) ∈ ]0, 2], on a 2 < r² ≤ 4, donc √2 < r ≤ 2.`,
+      },
+      {
+        prompt: String.raw`**Exercice 2 : Nombres complexes (3,5 points).**
+Dans le plan complexe muni d'un repère orthonormé direct (O; u, v), on considère A, B, C, D et Ω d'affixes a = 1 + 2i, b = ā, c = 3(3 + i)/2, d = 3(1 + i)/2, ω = 5/2.
+1) a) Vérifier que a + b = 2 et déduire que l'affixe de P, milieu de [AB], est p = 1. b) Montrer que a et b sont solutions de z² − 2z + 5 = 0.
+2) a) Vérifier que |ω − a| = |ω − b| = |ω − c|. b) Déduire que Ω est le centre du cercle circonscrit au triangle ABC.
+3) a) Vérifier que (d − c)/(a − b) = (3/4)i. b) Montrer que d − b = (c − a)e^{iπ/2}, puis déduire que (DB) ⊥ (AC).
+4) Soit h l'homothétie de centre C et de rapport 2/3, qui transforme M(z) en M′(z′). On pose h(P) = G.
+a) Vérifier que z′ = (2/3)z + 3/2 + (1/2)i. b) Montrer que g = 13/6 + (1/2)i.
+5) Montrer que Ω, G et D sont alignés.`,
+        points: 3.5,
+        solution: String.raw`**Corrigé.**
+
+1) a) a + b = (1 + 2i) + (1 − 2i) = 2 ; p = (a + b)/2 = 1.
+b) z² − 2z + 5 = 0 : Δ = 4 − 20 = −16 = (4i)² ; z = (2 ± 4i)/2 = 1 ± 2i = a, b.
+2) a) |ω − a| = |5/2 − 1 − 2i| = |3/2 − 2i| = √(9/4 + 4) = 5/2. De même |ω − b| = 5/2 ; c = 9/2 + (3/2)i ; ω − c = −2 − (3/2)i ; |ω − c| = √(4 + 9/4) = 5/2.
+b) Ω est équidistant de A, B, C : c'est le centre du cercle circonscrit.
+3) a) d − c = −3 + 0i ; a − b = 4i ; (d − c)/(a − b) = −3/(4i) = (3/4)i.
+b) d − b = 1/2 + 7/2 i ; c − a = 7/2 − 1/2 i ; (c − a)e^{iπ/2} = i(7/2 − 1/2 i) = 1/2 + 7/2 i. Or i(c − a) = i(3,5 − 0,5i) = 0,5 + 3,5i = d − b. Donc d − b = (c − a)e^{iπ/2} : le quotient est imaginaire pur, d'où (DB) ⊥ (AC).
+4) a) z′ − c = (2/3)(z − c) ⇒ z′ = (2/3)z + (1/3)c = (2/3)z + 3/2 + (1/2)i.
+b) g = (2/3)(1) + 3/2 + (1/2)i = 13/6 + (1/2)i.
+5) Ω(5/2, 0), G(13/6, 1/2), D(3/2, 3/2). (G − Ω) = (−1/3, 1/2) ; (D − Ω) = (−1, 3/2) = 3(G − Ω). Les vecteurs sont colinéaires : Ω, G, D alignés.`,
+      },
+      {
+        prompt: String.raw`**Exercice 3 : Probabilités (2,5 points).**
+Une urne contient six boules indiscernables au toucher : quatre blanches numérotées 0 ; 1 ; 1 ; 1 et deux noires numérotées 0 ; 1. On tire au hasard et simultanément deux boules.
+A : « les deux boules tirées portent le numéro 1 ».
+B : « les deux boules tirées sont de même couleur ».
+1) Montrer que p(A) = 2/5. 2) Montrer que p(B) = 7/15. 3) A et B sont-ils indépendants ? Justifier.
+4) On répète l'expérience trois fois. Soit X le nombre de réalisations de A.
+a) Recopier et compléter la loi de X (p(X = 0) = 27/125). b) Calculer E(X).`,
+        points: 2.5,
+        solution: String.raw`**Corrigé.**
+
+Nombre de tirages : C(6,2) = 15.
+1) Boules numéro 1 : 4 (trois blanches + une noire) ⇒ p(A) = C(4,2)/15 = 6/15 = 2/5.
+2) Même couleur : C(4,2) + C(2,2) = 6 + 1 = 7 ⇒ p(B) = 7/15.
+3) A ∩ B : deux boules blanches numéro 1 ⇒ C(3,2) = 3 ⇒ p(A ∩ B) = 3/15 = 1/5. p(A)p(B) = (2/5)(7/15) = 14/75 ≠ 1/5. **Non indépendants.**
+4) a) X ~ B(3, 2/5) : p(0) = 27/125 ; p(1) = 54/125 ; p(2) = 36/125 ; p(3) = 8/125.
+b) E(X) = 3 × 2/5 = **6/5 = 1,2**.`,
+      },
+      {
+        prompt: String.raw`**Problème (11 points).** Soit h(x) = 2 ln x − (ln x)² sur ]0, +∞[ et g(x) = x².
+**Partie I.** 1) a) Justifier graphiquement que g(x) − h(x) > 0 sur ]0, +∞[. b) Déduire que (2 ln x − (ln x)²)/x² < 1.
+2) a) Calculer ∫₁^{e²} (ln x)² dx à l'aide d'une intégration par parties ; on admet que cette intégrale vaut 2e² − 2. b) En déduire l'aire de la partie limitée par (C_h), l'axe des abscisses et x = 1, x = e².
+**Partie II.** f(x) = x − (ln x)²/x sur ]0, +∞[.
+1) a) Vérifier que lim_{x→0⁺} f(x) = −∞ et interpréter. b) Montrer que lim_{x→+∞} (ln x)²/x = 0 (poser t = √x), puis calculer lim_{x→+∞} f(x). c) Déduire que y = x est asymptote oblique en +∞.
+2) a) Montrer que f′(x) = 1 − (2 ln x − (ln x)²)/x². b) Montrer que f est strictement croissante sur ]0, +∞[.
+3) a) Montrer que f(x) = 0 admet une unique solution α dans ]0, +∞[. b) Vérifier que e⁻¹ < α < 1.
+4) Soit φ la restriction de f à ]0, 1]. a) Montrer que φ admet une réciproque φ⁻¹ définie sur un intervalle J à déterminer. b) Montrer que φ⁻¹ est dérivable en 0 et que (φ⁻¹)′(0) = α/(2 + 2α).
+**Partie III.** u₀ = e et u_{n+1} = f(u_n).
+1) Montrer par récurrence que 1 < u_n ≤ e pour tout n. 2) a) Montrer que (u_n) est décroissante. b) En déduire qu'elle converge et déterminer sa limite.`,
+        points: 11,
+        solution: String.raw`**Corrigé (éléments clés).**
+
+Partie I
+1) a) La courbe de g est au-dessus de celle de h sur ]0, +∞[, donc g(x) − h(x) > 0.
+b) En divisant par x² > 0 : (2 ln x − (ln x)²)/x² < 1.
+2) a) Intégration par parties avec u = (ln x)², dv = dx : ∫(ln x)² dx = x(ln x)² − 2x ln x + 2x. Entre 1 et e² : (e²·4 − 4e² + 2e²) − (0 − 0 + 2) = 2e² − 2.
+b) L'aire vaut ∫₁^{e²} h(x) dx = [x(ln x)² − 2x ln x + 2x]₁^{e²} = 2e² − 2 (en unités d'aire).
+
+Partie II
+1) a) (ln x)²/x → +∞ quand x → 0⁺, donc f(x) → −∞ : asymptote verticale x = 0.
+b) Avec t = √x, (ln x)²/x = 4(ln t)²/t² → 0. Donc f(x) − x → 0.
+c) f(x) − x → 0 : la droite y = x est asymptote oblique en +∞.
+2) a) f′(x) = 1 − [2(ln x)/x · x − (ln x)²]/x² = 1 − (2 ln x − (ln x)²)/x².
+b) D'après I-1-b, le crochet est < 1, donc f′(x) > 0 : f strictement croissante.
+3) a) f est continue strictement croissante de ]0, +∞[ vers ℝ ; f(x) = 0 a une unique solution α.
+b) f(e⁻¹) = e⁻¹ − 1/e < 0 et f(1) = 1 > 0. f est continue strictement croissante : d'après le TVI, e⁻¹ < α < 1.
+4) a) φ est continue strictement croissante de ]0, 1] vers ]−∞, 1] ; φ⁻¹ est définie sur J = ]−∞, 1].
+b) φ(α) = 0 et φ′(α) = 1 + ... ⇒ (φ⁻¹)′(0) = 1/φ′(α) = α/(2 + 2α).
+
+Partie III
+1) Initialisation : 1 < e ≤ e. Hérédité : f croissante et f(]1, e]) ⊂ ]1, e].
+2) a) u_{n+1} = f(u_n) ≤ f(e) = e − 1/e < e = u₀, puis décroissance par récurrence.
+b) Décroissante et minorée par 1 : elle converge. La limite ℓ vérifie f(ℓ) = ℓ, donc (ln ℓ)²/ℓ = 0 ⇒ ℓ = 1.`,
+      },
+    ],
+  },
+  {
+    id: "svt-national-2024",
+    subject: "svt",
+    levels: ["2bac"],
+    tracks: ["pc", "svt", "sm"],
+    title: {
+      fr: "SVT · Examen national 2024 (session normale)",
+      ar: "علوم الحياة والأرض · الامتحان الوطني 2024 (الدورة العادية)",
+      dar: "SVT · National 2024",
+    },
+    durationMin: 180,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Première partie : Restitution des connaissances (5 points).**
+
+**I.** Recopier le numéro de chaque définition et donner le terme correspondant. (1 pt)
+1. Décomposition biologique des déchets organiques en aérobiose pour produire des fertilisants du sol.
+2. Technique qui consiste à séparer les ordures ménagères selon leur nature dans le but de les valoriser.
+3. Décomposition biologique des déchets organiques en anaérobiose pour produire du biogaz.
+4. Phénomène naturel qui résulte de la rétention d'une partie des rayons infrarouges par certains gaz de l'atmosphère.
+
+**II.** Pour chaque proposition (1 à 4), recopier le couple (numéro, lettre) de la suggestion correcte. (2 pts)
+1. La dégradation du glucose dans le hyaloplasme libère du CO₂ lors de la transformation : a. du pyruvate en éthanol ; b. de l'éthanol en pyruvate ; c. du pyruvate en acide lactique ; d. de l'acide lactique en pyruvate.
+2. La glycolyse produit à partir d'une molécule de glucose : a. 2 pyruvates, 2 ATP et 2 NADH,H⁺ ; b. 2 pyruvates, 2 ATP et 2 NAD⁺ ; c. 2 pyruvates, 6 ATP et 2 NADH,H⁺ ; d. 2 pyruvates, 6 ATP et 2 NAD⁺.
+3. Les réactions de fermentation dans le sarcoplasme sont des réactions : a. aérobies produisant lactate et CO₂ ; b. anaérobies produisant éthanol et CO₂ ; c. anaérobies produisant lactate et ATP ; d. aérobies produisant éthanol et ATP.
+4. Lors de la contraction musculaire, on a un raccourcissement : a. de la bande claire et de la zone H ; b. de la bande sombre et de la bande claire ; c. des bandes sombre et claire et de la zone H ; d. de la bande sombre et de la zone H.
+
+**III.** Répondre par « Vrai » ou « Faux ». (1 pt)
+a. À la fin d'une méiose, on obtient 4 cellules filles génétiquement identiques à la cellule mère.
+b. La réplication de l'ADN se déroule lors de la phase S de l'interphase.
+c. La division équationnelle est précédée par une réplication de l'ADN.
+d. L'ARN polymérase est une enzyme qui intervient dans la traduction de l'ARNm.
+
+**IV.** Associer chaque élément de A à la lettre correspondante de B. (1 pt)
+A : 1. ADN polymérase ; 2. Centromère ; 3. Nucléosome ; 4. Ribosome.
+B : a. Complexe histones–ADN ; b. Complexe participant à la synthèse des protéines ; c. Complexe protéique assurant la synthèse de l'ARNm ; d. Structure reliant les deux chromatides ; e. Enzyme de la réplication de l'ADN.`,
+        points: 5,
+        solution: String.raw`**Corrigé officiel.**
+
+I. 1. Compostage. 2. Tri sélectif. 3. Méthanisation. 4. Effet de serre.
+II. 1-a ; 2-a ; 3-c ; 4-a.
+III. a. Faux (4 cellules haploïdes différentes) ; b. Vrai ; c. Faux (précédée d'aucune réplication) ; d. Faux (transcription).
+IV. 1-e ; 2-d ; 3-a ; 4-b.`,
+      },
+      {
+        prompt: String.raw`**Exercice 1 (5 points) : Obésité et métabolisme énergétique.**
+Des souris WT saines et des souris Cox6A (maladie mitochondriale) reçoivent un régime riche en graisses (HFD) dès 6 semaines.
+**Document 1** (poids corporel, g) : à 6 semaines WT 25,5 / Cox6A 20,8 ; à 10 semaines 32,5 / 22,6 ; à 16 semaines 44,5 / 24,7.
+**Document 2** (activité enzymatique des complexes respiratoires, UA) : CI 0,3 / 0,3 ; CII 0,93 / 0,95 ; CIII 0,42 / 0,43 ; CIV 4,02 / 0,5.
+**Document 3** : température corporelle après 8 semaines de HFD : WT 37 °C, Cox6A 38 °C ; quantité de protéine UCP (UA) : WT 2,0, Cox6A 6,1. L'UCP est un canal de la membrane interne mitochondriale qui augmente la perméabilité aux protons H⁺.
+**Document 4** : schéma de la chaîne respiratoire et du rôle de l'UCP ; le trajet des H⁺ accompagné de la synthèse d'ATP, ou accompagné de la libération de chaleur.
+
+1. À partir des documents 1 et 2, comparer les résultats des deux souches puis proposer une hypothèse expliquant la protection contre l'obésité chez Cox6A. (1,5 pt)
+2. En exploitant le document 3, dégager les différences entre les deux souches puis déduire l'effet de l'UCP sur la chaleur libérée. (1 pt)
+3. En exploitant le document 4 et les données précédentes, expliquer la relation entre l'activité de l'UCP, la chaîne respiratoire et la protection contre l'obésité chez Cox6A. Vérifier l'hypothèse. (2 pts)
+4. Proposer une solution contre l'obésité autre que le sport et le régime. (0,5 pt)`,
+        points: 5,
+        solution: String.raw`**Corrigé officiel.**
+
+1. Les souris WT grossissent fortement (25,5 → 44,5 g) alors que les Cox6A restent stables (20,8 → 24,7 g). L'activité des complexes CI, CII et CIII est identique, mais celle de CIV est fortement réduite chez Cox6A (0,5 contre 4,02). **Hypothèse** : la baisse d'activité de CIV protégerait de l'obésité en augmentant la dépense énergétique.
+2. Chez Cox6A, la température corporelle est plus élevée (38 vs 37 °C) et la quantité d'UCP est plus grande (6,1 vs 2,0 UA). L'UCP augmente la libération de chaleur : la chaleur produite est plus importante.
+3. La baisse d'activité de CIV réduit le gradient de H⁺ utilisé par l'ATP synthase. L'UCP, plus abondante, laisse rentrer les H⁺ sans synthèse d'ATP : l'énergie est dissipée sous forme de chaleur. La dépense énergétique augmente, les lipides sont moins stockés : protection contre l'obésité. **Hypothèse vérifiée.**
+4. Activer pharmacologiquement l'UCP ou augmenter la thermogenèse (exposition au froid modéré).`,
+      },
+      {
+        prompt: String.raw`**Exercice 2 (6 points) : Expression génétique et transmission de caractères.**
+
+**I. Amélogénèse imparfaite.**
+L'amélogénine, sécrétée par les améloblastes, assure la minéralisation de l'émail. Une mutation du gène AMELX provoque une amélogénèse imparfaite.
+**Document 2** (fragment du brin non transcrit) :
+Allèle normal : … AAT CAT CCC CGT GCT …
+Allèle muté : … AAT CAT CTC CGT GCT …
+**Document 3** : code génétique (à utiliser).
+
+1. En se basant sur le document 1, montrer la relation protéine–caractère. (1 pt)
+2. En se basant sur les documents 2 et 3, déterminer la séquence de l'ARNm et celle des acides aminés pour chaque allèle, puis expliquer l'origine génétique de la maladie. (2 pts)
+
+**II. Drosophile.**
+**Premier croisement** : femelles de race pure corps gris, ailes à nervures transversales × mâles de race pure corps jaune, ailes sans nervures. F1 : corps gris, ailes à nervures transversales.
+**Deuxième croisement** : femelles de race pure corps jaune, ailes sans nervures × mâles de race pure corps gris, ailes à nervures transversales. F1 : femelles corps gris/nervures transversales, mâles corps jaune/sans nervures.
+3. Déterminer, en justifiant, le mode de transmission des deux caractères. (1,5 pt)
+4. La distance entre les deux gènes est 13,4 cM. Donner les résultats attendus du croisement des individus F1 issus du premier croisement, à l'aide d'un échiquier. (1,5 pt)
+(Utiliser G/g pour la couleur et N/n pour les nervures.)`,
+        points: 6,
+        solution: String.raw`**Corrigé officiel.**
+
+1. L'amélogénine normale permet la fixation du calcium et du phosphore et une minéralisation correcte de l'émail. L'amélogénine anormale donne une minéralisation faible et un émail anormal : la protéine détermine le caractère.
+2. Brin non transcrit → ARNm complémentaire (T→A, A→U, C→G, G→C).
+Normal : ARNm … UUA GUA GGG GCA CGA … → Leu–Val–Gly–Ala–Arg.
+Muté : ARNm … UUA GUA GAG GCA CGA … → Leu–Val–**Glu**–Ala–Arg.
+La substitution C→T dans l'ADN change le codon CCC en CTC, donc l'ARNm GGG en GAG : l'acide aminé Gly est remplacé par Glu. La protéine est anormale : c'est une **mutation de substitution** (faux-sens).
+3. Premier croisement : F1 uniforme → caractères dominants (gris G, nervures N). Deuxième croisement : les mâles F1 ressemblent à la mère, les femelles au père → transmission **liée au sexe** (gènes portés par X). Les deux gènes sont sur X : hérédité liée au sexe, avec crossing-over.
+4. F1 : femelles G N / g n (trans) × mâles G N / Y. Distance 13,4 cM → 6,7 % de chaque recombinant.
+Gamètes femelles : GN 46,6 % ; gn 46,6 % ; Gn 6,7 % ; gN 6,7 %. Gamètes mâles : GN 50 %, Y 50 %.
+Résultats : femelles GN 50 %, femelles Gn 3,35 %, femelles gN 3,35 %, femelles gn 46,6 % ; mâles GN 46,6 %, Gn 6,7 %, gN 6,7 %, gn 46,6 % (proportions à ajuster sur 100 %).`,
+      },
+      {
+        prompt: String.raw`**Exercice 3 (4 points) : Océans, CO₂ et réchauffement climatique.**
+Le 6ᵉ rapport du GIEC indique une hausse de 1,1 °C depuis 1900. Les océans stockent 34 % du CO₂ libéré.
+**Document 1** (Gt/an) : 1995 émissions 25, absorption 15,5 ; 2000 : 31 / 16,5 ; 2005 : 36 / 17,5 ; 2010 : 41 / 18,5 ; 2015 : 44,5 / 19,5.
+**Document 2** : réservoirs de carbone (Gt) : lithosphère 50 000 000 ; hydrosphère 39 000 ; atmosphère 760 ; biosphère 610.
+**Document 3** : variation de la température de l'eau océanique : 1995 0,21 °C ; 2000 0,35 ; 2005 0,47 ; 2010 0,41 ; 2015 0,81. CO₂ dissous (mol/L) selon la température : 0 °C 1,2 ; 10 °C 0,8 ; 20 °C 0,5 ; 30 °C 0,2 ; 40 °C 0.
+**Document 4** : variation de température en 2100 : scénario 1 (mesures fortes) 1,5 °C ; scénario 2 (mesures moyennes) 2,5 °C ; scénario 3 (sans mesures) 4,4 °C. Le captage et stockage du CO₂ peut atteindre 2 000 Gt dans les sédiments profonds.
+
+1. Calculer la différence émissions − absorption en 1995 et en 2015, puis formuler un problème scientifique. (0,75 pt)
+2. En exploitant le document 2, déduire le lieu final de stockage du CO₂. (1 pt)
+3. En exploitant le document 3 et les données précédentes, expliquer la variation de cette différence entre 1995 et 2015. (1 pt)
+4. En utilisant le document 4, calculer la différence de variation de température de chaque scénario entre 2000 et 2100, puis justifier le recours au captage et stockage artificiel du CO₂. (1,25 pt)`,
+        points: 4,
+        solution: String.raw`**Corrigé officiel.**
+
+1. 1995 : 25 − 15,5 = 9,5 Gt ; 2015 : 44,5 − 19,5 = 25 Gt. Problème : pourquoi la quantité de CO₂ non absorbée par les océans augmente-t-elle entre 1995 et 2015 ?
+2. Le CO₂ dissous est transformé en matière organique et en calcaire, puis déposé dans les sédiments. La lithosphère est le réservoir le plus important (50 000 000 Gt) : le stockage final se fait dans les **sédiments**.
+3. La température de l'eau augmente (0,21 → 0,81 °C). Or la solubilité du CO₂ diminue quand la température augmente (1,2 → 0 mol/L de 0 à 40 °C). Les océans absorbent donc moins de CO₂, alors que les émissions augmentent : la différence émissions − absorption croît.
+4. Scénario 1 : 1,5 °C ; scénario 2 : 2,5 °C ; scénario 3 : 4,4 °C. Le scénario 3 a le plus grand impact. Le captage et le stockage de 2 000 Gt réduiraient les rejets et permettraient de se rapprocher du scénario 1 : cette technique est donc justifiée.`,
+      },
+    ],
+  },
+  {
+    id: "fr-regional-2023",
+    subject: "fr",
+    levels: ["1bac", "2bac"],
+    tracks: ["sm", "pc", "svt", "eco", "lettres"],
+    title: {
+      fr: "Français · Examen régional (structure officielle)",
+      ar: "الفرنسية · الامتحان الجهوي (البنية الرسمية)",
+      dar: "Français · Régional",
+    },
+    durationMin: 120,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Compréhension (8 pts).**
+Texte : « Eugène de Rastignac monta lentement l'escalier de la pension Vauquer. La salle à manger sentait le renfermé ; les meubles éculés, la nappe grasse, tout y disait la misère. Autour de la table, les pensionnaires se taisaient. Le père Goriot, lui, regardait la porte, comme s'il attendait une visite qui ne venait jamais. Ses yeux éteints, ses joues creuses et sa mise négligée faisaient de lui un vieillard abandonné. »
+1. Identifier le type du texte et justifier la réponse. (2 pts)
+2. Relever deux indices de la misère de la pension. (2 pts)
+3. Quelle est la fonction de la description dans cet extrait ? (2 pts)
+4. Relever une figure de style et expliquer son effet. (2 pts)`,
         points: 8,
-        solution: String.raw`**Barème :** 2 + 3 + 3.
-1. cultiver, jardin, travail.
-2. Le travail donne sens à la vie ; il faut agir plutôt que philosopher.
-3. Métaphore de la vie active / du travail manuel.`,
+        solution: String.raw`**Corrigé (barème).**
+
+1. Texte **narratif et descriptif** : verbes au passé simple (« monta »), présent de description, personnages et lieu réels.
+2. « meubles éculés », « nappe grasse », « sentait le renfermé », « misère ».
+3. La description **réaliste** peint le cadre social et prépare le portrait du père Goriot : elle montre la déchéance et la solitude.
+4. Exemple : « les meubles éculés » (adjectif péjoratif) ou « ses yeux éteints » (métaphore) : l'effet est de rendre la misère visible et pathétique.`,
       },
       {
         prompt: String.raw`**Langue (6 pts).**
-1. Nature et fonction de « qui » dans : « un homme qui travaille » (2 pts).
-2. Transformez au discours indirect : « Il dit : “Je pars demain.” » (2 pts).
-3. Employez « bien que » + subjonctif (2 pts).`,
+1. Donner la nature et la fonction de « qui » dans : « une visite qui ne venait jamais ». (2 pts)
+2. Transformer au discours indirect : « Il dit : “Je pars demain.” » (2 pts)
+3. Compléter avec le mode qui convient : « Bien qu'il ___ (être) fatigué, il travaille. » (2 pts)`,
         points: 6,
-        solution: String.raw`**Barème :** 2 + 2 + 2.
-1. Pronom relatif, sujet.
+        solution: String.raw`**Corrigé.**
+
+1. « qui » : pronom relatif, sujet du verbe « venait ».
 2. Il dit qu'il partirait le lendemain.
-3. Bien qu'il soit fatigué, il travaille.`,
+3. « Bien qu'il **soit** fatigué » : subjonctif après « bien que ».`,
       },
       {
-        prompt: String.raw`**Production écrite (6 pts).** « Le travail est-il la clé du bonheur ? » Rédigez un paragraphe argumenté (≈12 lignes).`,
+        prompt: String.raw`**Production écrite (6 pts).** « La description d'un lieu suffit-elle à faire comprendre la misère d'un personnage ? » Rédigez un paragraphe argumenté d'environ 12 lignes, en vous appuyant sur Le Père Goriot.`,
         points: 6,
-        solution: String.raw`**Barème :** thèse 1 pt · arguments 3 pts · exemple 1 pt · langue 1 pt.
-Attendu : introduction, deux arguments illustrés, conclusion nuancée.`,
+        solution: String.raw`**Corrigé (barème).** Thèse 1 pt · deux arguments illustrés 3 pts · exemple du roman 1 pt · langue 1 pt.
+Attendu : la description réaliste rend la misère visible (meubles, odeurs, vêtements), mais elle doit être liée au personnage (regard, silence, attente) pour produire l'émotion.`,
       },
     ],
   },
