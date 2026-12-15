@@ -181,7 +181,7 @@ Le syndrome NARP (neuropathie, ataxie, rétinite pigmentaire) associe une acidos
 
 1.a. Chez le malade, la concentration du **pyruvate est plus élevée (0,12 contre 0,08 mmol·L⁻¹)** et celle du **lactate aussi (2,2 contre 1,0 mmol·L⁻¹)**. Le nombre de mitochondries et l'activité des enzymes de la glycolyse sont identiques, mais **l'activité mitochondriale est faible**.
 1.b. La glycolyse produit du pyruvate. Comme la respiration est bloquée, le pyruvate est mal oxydé par les mitochondries : il s'accumule, ce qui active la **fermentation lactique** et fait monter la concentration de **lactate**.
-2. Chez le malade, la consommation de O₂ et l'activité de l'ATP synthase sont **très faibles** (environ 10 fois moins) et le pourcentage d'ATP produit est faible : la chaîne respiratoire et la phosphorylation oxydative sont déficientes.
+2. Chez le malade, la consommation de O₂ (0,021 contre 0,179 UA) et l'activité de l'ATP synthase (0,030 contre 0,301 UA) sont **environ 8 à 10 fois plus faibles** et le pourcentage d'ATP produit est faible : la chaîne respiratoire et la phosphorylation oxydative sont déficientes.
 3. Le canal à H⁺ de l'ATP synthase est déformé : les H⁺ ne reviennent pas dans la matrice, l'ATP synthase ne fonctionne presque plus. La chaîne respiratoire ralentit (moins de O₂ consommé) et peu d'ATP est produit : les résultats du document 2 s'expliquent par cette **anomalie de l'ATP synthase**.
 4. La cellule malade produit peu d'ATP par respiration : elle compense par la **glycolyse et la fermentation lactique**, d'où l'accumulation de lactate (acidose). Le manque d'ATP provoque la **fatigue musculaire** et les atteintes nerveuses et rétiniennes.`,
       },

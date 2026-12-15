@@ -80,7 +80,7 @@ Données : m(¹³¹₅₃I) = 130,906125 u ; m(ᴬ_Z X) = 130,905082 u ; m(β⁻
 
 1. Écrire l'équation de désintégration et identifier X.
 2. Calculer l'énergie |ΔE| libérée par la désintégration d'un noyau, en MeV.
-3. On injecte une dose d'activité a₀ à t = 0 ; la courbe a(t) donne : 4,0·10⁶ Bq à t = 0 ; 2,0·10⁶ Bq à 8 j ; 1,0·10⁶ Bq à 16 j ; 4,5·10⁵ Bq à 24 j.
+3. On injecte une dose d'activité a₀ à t = 0 ; la courbe a(t) donne : 4,0·10⁶ Bq à t = 0 ; 1,9·10⁶ Bq à 8 j ; 1,0·10⁶ Bq à 14 j.
 3.1. Déterminer graphiquement la demi-vie t₁/₂.
 3.2. Calculer le nombre N₀ de noyaux à t = 0.
 3.3. Déterminer, en jours, l'instant t₁ où 95 % des noyaux se sont désintégrés.`,
@@ -112,14 +112,12 @@ Montage : générateur de f.é.m. E, condensateur de capacité C, bobine (L, r),
 Le condensateur (C = 50 µF) chargé se décharge dans la bobine (L, r) à t = 0.
 2.1.1. Montrer que d²uC/dt² + uC/(LC) = 0.
 2.1.2. Choisir, parmi (C₁), (C₂) et (C₃), la courbe de uC(t) quand r est négligeable. Justifier.
-2.1.a. Donner l'expression de T₀ en fonction de L et C.
-2.1.b. Montrer que L = 0,05 H (on prend π² = 10).
+2.1.3.a. Donner l'expression de T₀ en fonction de L et C.
+2.1.3.b. Montrer que L = 0,05 H (on prend π² = 10).
 
-**3. Modulation d'amplitude.**
-u(t) = A(1 + m·cos(2πf_s·t))·cos(2πf_p·t).
-3.1. Choisir la bonne proposition : A. f_s = 4 kHz ; B. f_p = 4 kHz ; C. f_s = 100 Hz ; D. f_p = 200 Hz.
-3.2. Répondre par vrai ou faux en justifiant : a. m = 0,4 ; b. la composante continue vaut U₀ = 2 V.
-3.3. Représenter l'allure du spectre de fréquences du signal modulé.`,
+**2.2. Deuxième cas : r n'est pas négligeable.** La figure 4 donne uC(t) et i(t).
+2.2.1. Écrire l'expression de l'énergie totale Et du circuit en fonction de C, uC(t), L et i(t).
+2.2.2. En exploitant la figure 4, trouver l'énergie ΔE dissipée dans le circuit entre t₀ = 0 et t₁ = 9 ms.`,
         points: 4.5,
         solution: String.raw`**Corrigé (barème).**
 
@@ -129,18 +127,16 @@ u(t) = A(1 + m·cos(2πf_s·t))·cos(2πf_p·t).
 1.2.3. À t = τ, uC = 0,63·E = 7,56 V : la lecture de (C₁) donne τ ≈ 50 ms ⇒ C = τ/R = 0,05/1000 = **50 µF**. (0,5)
 2.1.1. uC + L·di/dt = 0 avec i = C·duC/dt ⇒ **LC·d²uC/dt² + uC = 0**. (0,5)
 2.1.2. Si r est négligeable, les oscillations sont **sinusoïdales** : c'est la courbe **(C₁)** (amplitude constante, période 10 ms). (0,5)
-2.1.a. **T₀ = 2π√(LC)**. (0,25)
-2.1.b. T₀ = 10 ms ⇒ L = T₀²/(4π²C) = (10⁻²)²/(40 × 50·10⁻⁶) = **0,05 H**. (0,5)
-3.1. La réponse est **C** : la période de l'enveloppe vaut 10 ms, donc f_s = 100 Hz (f_p ≈ 1 kHz). (0,5)
-3.2.a. **Vrai** : m = (Umax − Umin)/(Umax + Umin) = 0,4. (0,5)
-3.2.b. **Vrai** : U₀ = (Umax + Umin)/2 = 2 V. (0,25)
-3.3. Le spectre comporte **trois raies** : f_p (amplitude U₀), et f_p − f_s, f_p + f_s (amplitude m·U₀/2). (0,5)`,
+2.1.3.a. **T₀ = 2π√(LC)**. (0,25)
+2.1.3.b. T₀ = 10 ms ⇒ L = T₀²/(4π²C) = (10⁻²)²/(40 × 50·10⁻⁶) = **0,05 H**. (0,5)
+2.2.1. **Et = ½C·uC²(t) + ½L·i²(t)**. (0,5)
+2.2.2. À t₀ = 0 : uC = 12 V et i = 0 ⇒ E₀ = ½ × 50·10⁻⁶ × 12² = 3,6·10⁻³ J. À t₁ = 9 ms (lecture de la figure 4) : uC ≈ 6 V et i ≈ 140 mA ⇒ E₁ = ½ × 50·10⁻⁶ × 6² + ½ × 0,05 × 0,14² ≈ 1,39·10⁻³ J. **ΔE = |E₁ − E₀| ≈ 2,21·10⁻³ J**, dissipée par effet Joule dans r. (0,75)`,
       },
       {
         prompt: String.raw`**Exercice 4 (5 points).** Les deux parties sont indépendantes.
 
 **Partie 1 : Chute d'une bille dans de l'huile de ricin.**
-Une bille d'acier de masse m = 10 g et de masse volumique ρa = 7,8 g·cm⁻³ est lâchée sans vitesse dans l'huile de ricin (masse volumique ρr, g = 10 m·s⁻²). Forces : poids, poussée d'Archimède Fa = ρr·V·g, frottement fluide F = −k·v. La courbe v(t) donne v = 0,88 m·s⁻¹ à partir de 0,2 s.
+Une bille d'acier de masse m = 10 g et de masse volumique ρa = 7,8 g·cm⁻³ est lâchée sans vitesse dans l'huile de ricin (masse volumique ρr, g = 10 m·s⁻²). Forces : poids, poussée d'Archimède Fa = ρr·V·g, frottement fluide F = −k·v. La courbe v(t) tend vers la vitesse limite 0,88 m·s⁻¹.
 1. La courbe présente deux zones : attribuer à chacune son régime.
 2. Montrer que dv/dt + (1/τ)v = g(1 − ρr/ρa), avec τ = m/k.
 3.1. Déterminer graphiquement τ puis k.
@@ -157,7 +153,7 @@ Données : MT = 5,97·10²⁴ kg ; RT = 6380 km ; G = 6,67·10⁻¹¹ N·m²·kg
         points: 5,
         solution: String.raw`**Corrigé (barème).**
 
-1. Zone 1 (t < 0,2 s) : **régime transitoire** ; zone 2 : **régime permanent** (v constante). (0,5)
+1. Première zone : **régime transitoire** (la vitesse augmente) ; deuxième zone : **régime permanent** (v = Vℓ constante). (0,5)
 2. 2ᵉ loi de Newton : m·dv/dt = m·g − ρr·V·g − k·v. Avec m = ρa·V : dv/dt = g(1 − ρr/ρa) − (k/m)v ⇒ **dv/dt + (1/τ)v = g(1 − ρr/ρa)**, τ = m/k. (0,75)
 3.1. La tangente à l'origine coupe l'asymptote v = Vℓ à t = τ : **τ ≈ 0,10 s** ⇒ k = m/τ = 10·10⁻³/0,10 = **0,10 kg·s⁻¹**. (0,5)
 3.2. **Vℓ = 0,88 m·s⁻¹**. (0,25)
@@ -436,8 +432,8 @@ E = 6 V ; bobine (L, r) ; R = R₁ ; K fermé à t = 0. La figure 4 donne di/dt 
 1.3. À t₁, uC ≈ 0 et |i| est maximale : l'énergie est surtout **dans la bobine**. À t₂, i ≈ 0 et uC est maximale : elle est surtout **dans le condensateur**. (0,5)
 1.4. E = ½C·uC²(0) − ½C·uC²(t₂), avec les relevés de la figure 2 (uC(0) et uC(t₂)) ⇒ **Ejt = 1,83·10⁻⁹ J**. (0,75)
 2.1. E = (R₁ + r)i + L·di/dt ⇒ **di/dt = −((R₁ + r)/L)i + E/L**. (0,5)
-2.2.1. La droite di/dt = f(i) a pour ordonnée à l'origine E/L = 3000 s⁻¹·A... soit |pente| = (R₁+r)/L ; avec l'ordonnée à l'origine 3000 A·s⁻² on obtient L = 6/3000 = **2 mH**. (0,5)
-2.2.2. τ = L/(R₁ + r) : la pente de la droite di/dt = f(i) donne (R₁ + r) = 3000 Ω ⇒ τ = 2·10⁻³/3000 ≈ **2 µs**. (0,5)`,
+2.2.1. La droite di/dt = f(i) a pour ordonnée à l'origine E/L = 3000 A·s⁻¹ et pour pente −(R₁ + r)/L. E/L = 3000 ⇒ L = 6/3000 = **2 mH**. (0,5)
+2.2.2. La pente vaut −(R₁ + r)/L = −5·10⁵ s⁻¹ ⇒ R₁ + r = 5·10⁵ × 2·10⁻³ = 1000 Ω ⇒ τ = L/(R₁ + r) = 2·10⁻³/1000 = **2 µs**. (0,5)`,
       },
       {
         prompt: String.raw`**Exercice 5 (5 points).** Mécanique. Les deux parties sont indépendantes.
