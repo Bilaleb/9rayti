@@ -852,7 +852,15 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
   "histgeo-lesson-7": {
     videos: [
       {
-        title: "المجال المغربي — الموارد الطبيعية والبشرية",
+        title: "مفهوم التنمية: تعدد المقاربات والتقسيمات الكبرى للعالم — الأولى باك",
+        titleAr: "مفهوم التنمية: تعدد المقاربات والتقسيمات الكبرى للعالم — الأولى باك",
+        channel: "Sohaib Lmouleh صهيب لمولح",
+        youtubeId: "7jYBWrsM5JY",
+        lang: "ar",
+      },
+      {
+        title: "المجال المغربي: الموارد الطبيعية والبشرية — جغرافيا الأولى باك",
+        titleAr: "المجال المغربي: الموارد الطبيعية والبشرية — جغرافيا الأولى باك",
         channel: "Driss DOTCOM",
         youtubeId: "ohmAmM27Im0",
         lang: "ar",
@@ -885,36 +893,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         title: "الولايات المتحدة الأمريكية: قوة اقتصادية عظمى",
         channel: "قناة تفوق",
         youtubeId: "8VVhnuuFKos",
-        lang: "ar",
-      },
-    ],
-  },
-  "histgeo-1bac-maroc-bina": {
-    videos: [
-      {
-        title: "المراحل الكبرى لبناء الدولة المغربية الحديثة",
-        channel: "Elkifani Abdelfatah",
-        youtubeId: "G0avNhkw1qY",
-        lang: "ar",
-      },
-    ],
-  },
-  "histgeo-1bac-monde-froide": {
-    videos: [
-      {
-        title: "نظام القطبية الثنائية والحرب الباردة",
-        channel: "PROF ADIL MOUAKITI",
-        youtubeId: "8PuyTItcNW8",
-        lang: "ar",
-      },
-    ],
-  },
-  "histgeo-1bac-decolonisation": {
-    videos: [
-      {
-        title: "تصفية الاستعمار وبروز العالم الثالث",
-        channel: "HousOuben",
-        youtubeId: "8hKmHuXVC10",
         lang: "ar",
       },
     ],
@@ -1449,16 +1427,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
-  "philo-1bac-autrui": {
-    videos: [
-      {
-        title: "تلخيص محور وجود الغير",
-        channel: "Jawad Sadiki",
-        youtubeId: "lhRHGewRNXk",
-        lang: "ar",
-      },
-    ],
-  },
   "philo-2bac-theorie-experience": {
     videos: [
       {
@@ -1689,46 +1657,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
-  "ar-lesson-1": {
-    videos: [
-      {
-        title: "أنواع الخطاب: الإشهاري والصحفي والسياسي",
-        channel: "قناة اللغة العربية — عبد الرحمان عزوزوط",
-        youtubeId: "Ul9nz_Cb2s8",
-        lang: "ar",
-      },
-    ],
-  },
-  "ar-lesson-2": {
-    videos: [
-      {
-        title: "قضايا معاصرة",
-        channel: "قناة اللغة العربية — عبد الرحمان عزوزوط",
-        youtubeId: "5lT_vdDh7wY",
-        lang: "ar",
-      },
-    ],
-  },
-  "ar-lesson-3": {
-    videos: [
-      {
-        title: "المفاهيم: الحداثة، التواصل، الإبداع",
-        channel: "قناة اللغة العربية — عبد الرحمان عزوزوط",
-        youtubeId: "iS3bCaFMPTM",
-        lang: "ar",
-      },
-    ],
-  },
-  "ar-lesson-4": {
-    videos: [
-      {
-        title: "القيم الإنسانية في الشعر العربي: التضامن، التسامح، الجمال",
-        channel: "قناة اللغة العربية — عبد الرحمان عزوزوط",
-        youtubeId: "-2k36czy270",
-        lang: "ar",
-      },
-    ],
-  },
   "ar-lesson-5": {
     videos: [
       {
@@ -1745,26 +1673,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         title: "الصور الشعرية: التشبيه، الاستعارة، المجاز المرسل، الكناية",
         channel: "عالم اللغة العربية",
         youtubeId: "HG3msAtsagY",
-        lang: "ar",
-      },
-    ],
-  },
-  "ar-lesson-7": {
-    videos: [
-      {
-        title: "الأمر والنهي والاستفهام والتمني — أسئلة من الامتحانات الجهوية",
-        channel: "abdelmajid ait abbou",
-        youtubeId: "byZMeMYBi1A",
-        lang: "ar",
-      },
-    ],
-  },
-  "ar-lesson-8": {
-    videos: [
-      {
-        title: "مهارة تحليل صورة وتوسيع فكرة — نماذج تطبيقية",
-        channel: "استاذة سناء",
-        youtubeId: "CNKftpCRpUg",
         lang: "ar",
       },
     ],
@@ -2049,16 +1957,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
-  "islamique-lesson-21": {
-    videos: [
-      {
-        title: "درس إمارة المؤمنين — الأسس والغايات",
-        channel: "Sohaib Lmouleh",
-        youtubeId: "1nEgMepcXIM",
-        lang: "ar",
-      },
-    ],
-  },
   "islamique-lesson-22": {
     videos: [
       {
@@ -2075,16 +1973,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         title: "مدخل الحكمة: الرحمة والرفق",
         channel: "الأستاذ أحمد نادي",
         youtubeId: "t8tUlk1FQl4",
-        lang: "ar",
-      },
-    ],
-  },
-  "islamique-lesson-24": {
-    videos: [
-      {
-        title: "الزكاة والتكافل ومحاربة الفقر",
-        channel: "مجتهد للنجاح",
-        youtubeId: "XAsnRYbxHKQ",
         lang: "ar",
       },
     ],
@@ -2182,9 +2070,10 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
   "si-analyse-fonctionnelle": {
     videos: [
       {
-        title: "Analyse fonctionnelle : FAST, SADT, chaînes d'énergie et d'information",
-        channel: "La Classe des Maths",
-        youtubeId: "xuzbc01okLc",
+        title: "Analyse fonctionnelle 2BAC SM-B : FAST et SADT",
+        titleAr: "التحليل الوظيفي الثانية باك علوم رياضية: FAST و SADT",
+        channel: "math-aero",
+        youtubeId: "9_FmkF5sYFs",
         lang: "fr",
       },
     ],
