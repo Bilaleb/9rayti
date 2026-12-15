@@ -7,6 +7,7 @@ import { useApp } from "@/lib/store";
 import { VAULT, VAULT_TOPICS } from "@/lib/content/vault";
 import { vaultCardsFor } from "@/lib/content";
 import {
+  contentLangFor,
   getSubject,
   isArabicSubject,
   isEnglishSubject,
@@ -128,12 +129,13 @@ export default function VaultPage() {
         {cards.map((card) => {
           const arabicOnly = isArabicSubject(card.topic);
           const englishOnly = isEnglishSubject(card.topic);
+          const contentLang = contentLangFor(state.lang, state.profile);
           const rules =
-            arabicOnly || englishOnly || state.lang === "fr"
+            arabicOnly || englishOnly || contentLang === "fr"
               ? card.rules
               : card.rulesAr ?? card.rules;
           const lesson = lessonForVault(card, state.profile);
-          const title = pickFor(card.topic, card.title, state.lang);
+          const title = pickFor(card.topic, card.title, contentLang, state.profile?.track);
           const context = `${title}. ${rules.slice(0, 4).join(" ")}`;
           return (
             <article
@@ -169,7 +171,7 @@ export default function VaultPage() {
                 </button>
               </div>
               <ul
-                dir={englishOnly ? "ltr" : arabicOnly || state.lang === "ar" ? "rtl" : undefined}
+                dir={englishOnly ? "ltr" : arabicOnly || contentLangFor(state.lang, state.profile) === "ar" ? "rtl" : undefined}
                 className="divide-y divide-slate-100 dark:divide-slate-700"
               >
                 {rules.map((rule, i) => (
@@ -210,7 +212,7 @@ export default function VaultPage() {
                 <ShareFicheButton
                   title={title}
                   rules={rules}
-                  rtl={arabicOnly || state.lang === "ar"}
+                  rtl={arabicOnly || contentLangFor(state.lang, state.profile) === "ar"}
                 />
                 <Link
                   href={reportHref({ from: "vault", title, subject: card.topic })}

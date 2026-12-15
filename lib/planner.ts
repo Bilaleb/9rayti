@@ -1,5 +1,5 @@
 import type { AppState, Profile, SubjectId } from "./types";
-import { lessonsFor } from "./content";
+import { contentLangFor, lessonsFor } from "./content";
 import { coefficientsForTrack } from "./content/curriculum";
 import {
   chatHref,
@@ -108,7 +108,7 @@ export function buildDailyPlan(
   const coef = coefficientBySubject(profile);
   const review = recommendedReview(state, profile);
   const weak = new Set(review.map((item) => item.lessonSlug));
-  const lang = state.lang;
+  const lang = contentLangFor(state.lang, profile);
 
   const ranked = lessons
     .filter((lesson) => !state.completed.includes(lesson.slug))

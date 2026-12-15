@@ -5,7 +5,14 @@ import { useMemo, useState } from "react";
 import { Search as SearchIcon } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { examsFor, lessonsFor, vaultCardsFor } from "@/lib/content";
-import { contentLangFor, pickFor } from "@/lib/content/subjects";
+import {
+  canUseArabicOption,
+  contentLangFor,
+  isArabicSubject,
+  isEnglishSubject,
+  isFrenchOnlySubject,
+  pickFor,
+} from "@/lib/content/subjects";
 
 type Result = { kind: string; id: string; title: string; href: string; snippet: string };
 
@@ -27,7 +34,13 @@ export default function SearchPage() {
     for (const e of examsFor(profile)) {
       const haystack = [e.title.fr, e.title.ar, ...e.questions.map((x) => x.prompt + " " + x.solution)].join(" ").toLowerCase();
       if (haystack.includes(term)) {
-        out.push({ kind: t("search.kindExam"), id: e.id, title: pickFor(e.subject, e.title, state.lang), href: `/exam/${e.id}`, snippet: (e.questions[0]?.prompt || "").slice(0, 90) });
+        const frenchOnlyExam = isFrenchOnlySubject(e.subject) || (e.tracks.length === 1 && e.tracks[0] === "sm");
+        const showArabic = !frenchOnlyExam && (contentLangFor(state.lang, profile) === "ar" && canUseArabicOption(profile?.track) || isArabicSubject(e.subject));
+        const title = showArabic
+          ? e.titleAr ?? (isEnglishSubject(e.subject) ? e.title.ar : pickFor(e.subject, e.title, "ar", profile?.track))
+          : pickFor(e.subject, e.title, "fr", profile?.track);
+        const snippet = showArabic ? (e.questions.find((x) => x.questionAr)?.questionAr || e.questions[0]?.prompt || "") : (e.questions[0]?.prompt || "");
+        out.push({ kind: t("search.kindExam"), id: e.id, title, href: `/exam/${e.id}`, snippet: snippet.slice(0, 90) });
       }
     }
     for (const v of vaultCardsFor(profile)) {
