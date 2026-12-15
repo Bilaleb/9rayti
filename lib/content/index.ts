@@ -259,16 +259,23 @@ export function vaultCardsFor(profile: Profile | null, topic?: string): VaultCar
 
 export function examsFor(profile: Profile | null): MockExam[] {
   if (!profile) return EXAMS;
-  // Bac Libre: 2ème Bac mocks plus the 1ère Bac History-Geography regional.
+  // Bac Libre: 2ème Bac mocks, the 1ère Bac History-Geography regional
+  // and every exam flagged as reserved for free candidates.
   if (profile.bacLibre) {
     return EXAMS.filter(
       (e) =>
         e.tracks.includes(profile.track) &&
-        (e.levels.includes("2bac") || e.subject === "histgeo")
+        (e.levels.includes("2bac") ||
+          e.subject === "histgeo" ||
+          e.bacLibreOnly === true ||
+          (e.subject === "fr" && e.levels.includes("1bac")))
     );
   }
   return EXAMS.filter(
-    (e) => e.levels.includes(profile.level) && e.tracks.includes(profile.track)
+    (e) =>
+      !e.bacLibreOnly &&
+      e.levels.includes(profile.level) &&
+      e.tracks.includes(profile.track)
   );
 }
 

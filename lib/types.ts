@@ -142,6 +142,8 @@ export type MockExam = {
   durationMin: number;
   totalPoints: number;
   questions: ExamQuestion[];
+  /** Épreuve réservée aux candidats libres (Bac Libre). */
+  bacLibreOnly?: boolean;
   /** Titre arabe de l'épreuve (خيار عربي). */
   titleAr?: string;
   /** Consignes officielles en arabe. */
