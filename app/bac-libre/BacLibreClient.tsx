@@ -3,9 +3,53 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, BookOpen, CheckCircle2, GraduationCap, Landmark, Timer } from "lucide-react";
-import { ALL_LESSONS, contentLangFor, pickFor, SUBJECTS } from "@/lib/content";
-import { TRACK_COEFFICIENTS, PROVINCE_NOTE } from "@/lib/content/curriculum";
+import { ALL_LESSONS, SUBJECTS, contentLangFor, pickFor } from "@/lib/content";
+import { TRACK_COEFFICIENTS, PROVINCE_NOTE, type CoeffRow } from "@/lib/content/curriculum";
+import type { Track } from "@/lib/types";
 import { useApp } from "@/lib/store";
+
+const FILIERE_ORDER: Track[] = ["sm", "pc", "svt", "eco", "lettres"];
+
+function coefficientsFor(track: Track) {
+  return TRACK_COEFFICIENTS.find((t) => t.track === track) ?? TRACK_COEFFICIENTS[0];
+}
+
+function RowLabel({ row }: { row: CoeffRow }) {
+  const { state } = useApp();
+  const showAr =
+    state.lang === "ar" ||
+    ((row.subject === "pc" || row.subject === "svt") && state.profile?.arabicOption);
+  return (
+    <>
+      {showAr ? row.label.ar : row.label.fr}
+      {row.note && <span className="ms-1 text-[10px] text-slate-400">({row.note})</span>}
+    </>
+  );
+}
+
+function CoeffRows({ rows }: { rows: CoeffRow[] }) {
+  const { t } = useApp();
+  return (
+    <table className="w-full text-[12px]">
+      <thead>
+        <tr className="border-b border-slate-200 dark:border-slate-700">
+          <th className="py-1.5 text-start font-bold text-slate-500">{t("bacLibre.subject")}</th>
+          <th className="py-1.5 text-end font-bold text-slate-500">{t("bacLibre.coeff")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r, i) => (
+          <tr key={i} className="border-b border-slate-100 dark:border-slate-800">
+            <td className="py-1.5 text-navy dark:text-slate-100">
+              <RowLabel row={r} />
+            </td>
+            <td className="py-1.5 text-end font-bold text-orange">{r.coeff}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
 
 function LessonList({
   subject,
@@ -66,6 +110,11 @@ export default function BacLibreClient() {
   const profile = state.profile;
   const signedIn = Boolean(profile);
 
+  // One shared filière: the top exam cards, the coefficients and the
+  // free preview all follow the tab picked here.
+  const [filiere, setFiliere] = useState<Track>(profile?.track ?? "pc");
+  const tc = coefficientsFor(filiere);
+
   const toggleBacLibre = () => {
     if (!profile) return;
     saveProfile({ ...profile, level: "2bac", bacLibre: !profile.bacLibre });
@@ -112,40 +161,55 @@ export default function BacLibreClient() {
         </div>
       </section>
 
-      <section className="grid gap-3 sm:grid-cols-2">
-        <div className="card p-4">
-          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-orange-dark">
-            <Landmark className="h-4 w-4" /> {t("bacLibre.regionalExam")}
-          </p>
-          <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-            {t("bacLibre.regionalSub")}
-          </p>
-          <ul className="mt-2 space-y-1.5 text-[12px] text-navy dark:text-slate-100">
-            <li>• {t("bacLibre.frItem")}</li>
-            <li>• {t("bacLibre.islamiqueItem")}</li>
-            <li>• {t("bacLibre.arItem")}</li>
-            <li>• {t("bacLibre.histgeoItem")}</li>
-            <li>• {t("bacLibre.tradItem")}</li>
-          </ul>
+      <section>
+        <div className="mb-3 flex flex-wrap gap-1.5">
+          {FILIERE_ORDER.map((id) => {
+            const item = TRACK_COEFFICIENTS.find((x) => x.track === id)!;
+            return (
+              <button
+                key={id}
+                onClick={() => setFiliere(id)}
+                className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+                  filiere === id
+                    ? "border-navy bg-navy text-white"
+                    : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
+                }`}
+              >
+                {state.lang === "ar" ? item.label.ar : item.label.fr}
+              </button>
+            );
+          })}
         </div>
-        <div className="card p-4">
-          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-orange-dark">
-            <Timer className="h-4 w-4" /> {t("bacLibre.nationalExam")}
-          </p>
-          <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-            {t("bacLibre.nationalSub")}
-          </p>
-          <ul className="mt-2 space-y-1.5 text-[12px] text-navy dark:text-slate-100">
-            <li>• {t("bacLibre.mathItem")}</li>
-            <li>• {t("bacLibre.pcItem")}</li>
-            <li>• {t("bacLibre.svtItem")}</li>
-            <li>• {t("bacLibre.philoItem")}</li>
-            <li>• {t("bacLibre.enItem")}</li>
-          </ul>
-        </div>
-      </section>
 
-      <CoefficientsSection />
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="card p-4">
+            <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-orange-dark">
+              <Landmark className="h-4 w-4" /> {t("bacLibre.regionalExam")}
+            </p>
+            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+              {t("bacLibre.regionalSub")}
+            </p>
+            <div className="mt-2">
+              <CoeffRows rows={tc.regional} />
+            </div>
+          </div>
+          <div className="card p-4">
+            <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-orange-dark">
+              <Timer className="h-4 w-4" /> {t("bacLibre.nationalExam")}
+            </p>
+            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+              {t("bacLibre.nationalSub")}
+            </p>
+            <div className="mt-2">
+              <CoeffRows rows={tc.national} />
+            </div>
+          </div>
+        </div>
+
+        <p className="mt-2 text-[10px] text-slate-400">
+          {t("bacLibre.coeffSource")}
+        </p>
+      </section>
 
       <ProvinceSection />
 
@@ -157,22 +221,13 @@ export default function BacLibreClient() {
           {t("bacLibre.previewSub")}
         </p>
         <div className="mt-3 space-y-4">
-          <div>
-            <p className="mb-1.5 text-[11px] font-bold text-orange-dark">{t("bacLibre.frItem")}</p>
-            <LessonList subject="fr" levels={["2bac"]} signedIn={signedIn} />
-          </div>
-          <div>
-            <p className="mb-1.5 text-[11px] font-bold text-orange-dark">التربية الإسلامية · 2ème Bac</p>
-            <LessonList subject="islamique" levels={["2bac"]} signedIn={signedIn} />
-          </div>
-          <div>
-            <p className="mb-1.5 text-[11px] font-bold text-orange-dark">العربية · 2ème Bac</p>
-            <LessonList subject="ar" levels={["2bac"]} signedIn={signedIn} />
-          </div>
-          <div>
-            <p className="mb-1.5 text-[11px] font-bold text-orange-dark">التاريخ والجغرافيا · 1ère Bac</p>
-            <LessonList subject="histgeo" levels={["1bac"]} signedIn={signedIn} />
-          </div>
+          {FILIERE_ORDER.includes(filiere) &&
+            previewSections(filiere, state.lang).map((sec) => (
+              <div key={sec.key}>
+                <p className="mb-1.5 text-[11px] font-bold text-orange-dark">{sec.heading}</p>
+                <LessonList subject={sec.subject} levels={sec.levels} signedIn={signedIn} />
+              </div>
+            ))}
         </div>
       </section>
 
@@ -188,68 +243,33 @@ export default function BacLibreClient() {
   );
 }
 
-function CoefficientsSection() {
-  const { state, t } = useApp();
-  const [track, setTrack] = useState(state.profile?.track ?? "pc");
-  const tc = TRACK_COEFFICIENTS.find((t) => t.track === track) ?? TRACK_COEFFICIENTS[0];
-
-  const renderRows = (rows: typeof tc.regional) => (
-    <table className="w-full text-[12px]">
-      <thead>
-        <tr className="border-b border-slate-200 dark:border-slate-700">
-          <th className="py-1.5 text-start font-bold text-slate-500">{t("bacLibre.subject")}</th>
-          <th className="py-1.5 text-end font-bold text-slate-500">{t("bacLibre.coeff")}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r, i) => (
-          <tr key={i} className="border-b border-slate-100 dark:border-slate-800">
-            <td className="py-1.5 text-navy dark:text-slate-100">
-              {(state.lang === "ar" || (r.subject === "pc" || r.subject === "svt") && state.profile?.arabicOption) ? r.label.ar : r.label.fr}
-              {r.note && <span className="ms-1 text-[10px] text-slate-400">({r.note})</span>}
-            </td>
-            <td className="py-1.5 text-end font-bold text-orange">{r.coeff}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-
-  return (
-    <section className="card p-4">
-      <p className="mb-2 text-xs font-bold uppercase tracking-wide text-orange-dark">
-        {t("bacLibre.coeffTitle")}
-      </p>
-      <div className="mb-3 flex flex-wrap gap-1.5">
-        {TRACK_COEFFICIENTS.map((t) => (
-          <button
-            key={t.track}
-            onClick={() => setTrack(t.track)}
-            className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
-              track === t.track
-                ? "border-navy bg-navy text-white"
-                : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
-            }`}
-          >
-            {state.lang === "ar" ? t.label.ar : t.label.fr}
-          </button>
-        ))}
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div>
-          <p className="mb-1 text-[11px] font-bold text-slate-500">{t("lessons.regional")}</p>
-          {renderRows(tc.regional)}
-        </div>
-        <div>
-          <p className="mb-1 text-[11px] font-bold text-slate-500">{t("lessons.national")}</p>
-          {renderRows(tc.national)}
-        </div>
-      </div>
-      <p className="mt-2 text-[10px] text-slate-400">
-        {t("bacLibre.coeffSource")}
-      </p>
-    </section>
-  );
+function previewSections(track: Track, lang: string) {
+  const ar = lang === "ar";
+  const em = " · 2ème Bac";
+  const hm = "· 1ère Bac";
+  if (track === "eco") {
+    return [
+      { key: "eco", subject: "eco", levels: ["2bac"], heading: ar ? `الاقتصاد العام · ${"2ème Bac"}` : `Économie générale${em}` },
+      { key: "gestion", subject: "gestion", levels: ["2bac"], heading: ar ? `المحاسبة والتدبير · ${"2ème Bac"}` : `Comptabilité & gestion${em}` },
+      { key: "fr", subject: "fr", levels: ["2bac"], heading: ar ? `الفرنسية · ${"2ème Bac"}` : `Français${em}` },
+      { key: "ar", subject: "ar", levels: ["2bac"], heading: ar ? `العربية · ${"2ème Bac"}` : `Arabe${em}` },
+    ];
+  }
+  if (track === "lettres") {
+    return [
+      { key: "ar", subject: "ar", levels: ["2bac"], heading: ar ? `الأدب العربي · ${"2ème Bac"}` : `Arabe & littérature${em}` },
+      { key: "philo", subject: "philo", levels: ["2bac"], heading: ar ? `الفلسفة · ${"2ème Bac"}` : `Philosophie${em}` },
+      { key: "histgeo", subject: "histgeo", levels: ["2bac"], heading: ar ? `التاريخ والجغرافيا · ${"2ème Bac"}` : `Histoire-Géographie${em}` },
+      { key: "fr", subject: "fr", levels: ["2bac"], heading: ar ? `الفرنسية · ${"2ème Bac"}` : `Français${em}` },
+    ];
+  }
+  // Sciences: PC / SVT / SM
+  return [
+    { key: "fr", subject: "fr", levels: ["2bac"], heading: ar ? `الفرنسية · ${"2ème Bac"}` : `Français · 2ème Bac` },
+    { key: "islamique", subject: "islamique", levels: ["2bac"], heading: ar ? `التربية الإسلامية · ${"2ème Bac"}` : `Éducation Islamique · 2ème Bac` },
+    { key: "ar", subject: "ar", levels: ["2bac"], heading: ar ? `العربية · ${"2ème Bac"}` : `Arabe · 2ème Bac` },
+    { key: "histgeo", subject: "histgeo", levels: ["1bac"], heading: ar ? `التاريخ والجغرافيا · ${"1ère Bac"}` : `Histoire-Géographie · 1ère Bac` },
+  ];
 }
 
 function ProvinceSection() {
