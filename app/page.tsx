@@ -19,6 +19,7 @@ import {
   progressFor,
   pickFor,
   contentLangFor,
+  canUseArabicOption,
 } from "@/lib/content";
 import ProgressBar from "@/components/ProgressBar";
 import ExamCountdown from "@/components/ExamCountdown";
@@ -213,7 +214,16 @@ export default function HomePage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="truncate text-sm font-bold text-navy dark:text-slate-100">
-                      {pickFor(s.id, s.name, contentLangFor(state.lang, state.profile), state.profile?.track)}
+                      {pickFor(
+                        s.id,
+                        s.name,
+                        s.id === "math" || s.id === "pc" || s.id === "svt"
+                          ? state.profile?.arabicOption && canUseArabicOption(state.profile?.track)
+                            ? "ar"
+                            : "fr"
+                          : contentLangFor(state.lang, state.profile),
+                        state.profile?.track
+                      )}
                     </p>
                     <span className="shrink-0 text-[11px] font-semibold text-slate-400 dark:text-slate-500">
                       {done}/{list.length}

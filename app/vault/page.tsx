@@ -7,6 +7,7 @@ import { useApp } from "@/lib/store";
 import { VAULT, VAULT_TOPICS } from "@/lib/content/vault";
 import { vaultCardsFor } from "@/lib/content";
 import {
+  canUseArabicOption,
   contentLangFor,
   getSubject,
   isArabicSubject,
@@ -134,7 +135,17 @@ export default function VaultPage() {
                   : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
               )}
             >
-              {subject.emoji} {pickFor(subject.id, subject.name, contentLangFor(state.lang, state.profile), state.profile?.track)}
+              {subject.emoji}{" "}
+              {pickFor(
+                subject.id,
+                subject.name,
+                subject.id === "math" || subject.id === "pc" || subject.id === "svt"
+                  ? state.profile?.arabicOption && canUseArabicOption(state.profile?.track)
+                    ? "ar"
+                    : "fr"
+                  : contentLangFor(state.lang, state.profile),
+                state.profile?.track
+              )}
             </button>
           );
         })}
