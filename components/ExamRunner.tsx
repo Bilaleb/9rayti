@@ -152,6 +152,17 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
     } catch { /* ignore */ }
   }, [exam.id, started, remaining, paused, timeUp, revealed, marks, finished]);
 
+  // Must stay above the early returns below: hooks must run in the same
+  // order on every render, or React throws when `ready` flips to true.
+  const score = useMemo(
+    () =>
+      exam.questions.reduce(
+        (sum, q, i) => (marks[i] === "correct" ? sum + q.points : sum),
+        0
+      ),
+    [marks, exam.questions]
+  );
+
   const profile = state.profile;
   if (!ready) return null;
   const trackAllowed = _trackAllowed;
@@ -167,15 +178,6 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
       </div>
     );
   }
-
-  const score = useMemo(
-    () =>
-      exam.questions.reduce(
-        (sum, q, i) => (marks[i] === "correct" ? sum + q.points : sum),
-        0
-      ),
-    [marks, exam.questions]
-  );
 
   const best = state.exams[exam.id];
 
