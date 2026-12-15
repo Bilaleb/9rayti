@@ -10,6 +10,7 @@ const TRACK_NAMES: Record<string, string> = {
   // App track codes.
   sm: "Sciences Mathématiques (SM)",
   pc: "Sciences Physiques (PC)",
+  sciExp: "Sciences Expérimentales (1ère Bac)",
   svt: "Sciences de la Vie et de la Terre (SVT)",
   eco: "Sciences Économiques (SE) / Sciences de Gestion Comptable (SGC)",
   lettres: "Lettres et Sciences Humaines",

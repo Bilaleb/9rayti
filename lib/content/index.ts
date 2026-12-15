@@ -7,6 +7,7 @@ import type {
   VaultCard,
   MockExam,
 } from "../types";
+import { profileTracks } from "../types";
 import { LESSONS_2BAC } from "./lessons-2bac";
 import { LESSONS_1BAC } from "./lessons-1bac";
 import { LESSONS_EXTRA_1BAC } from "./lessons-extra-1bac";
@@ -210,17 +211,18 @@ for (const lesson of ALL_LESSONS) {
 
 export function lessonsFor(profile: Profile | null): Lesson[] {
   if (!profile) return ALL_LESSONS;
+  const tracks = profileTracks(profile);
   // Bac Libre: 2ème Bac subjects + the 1ère Bac History-Geography
   // curriculum (the only 1ère Bac subject in the regional exam).
   if (profile.bacLibre) {
     return ALL_LESSONS.filter((l) => {
       if (l.subject === "histgeo") return l.levels.includes("1bac");
-      return l.levels.includes("2bac") && l.tracks.includes(profile.track);
+      return l.levels.includes("2bac") && l.tracks.some((t) => tracks.includes(t));
     });
   }
   return ALL_LESSONS.filter(
     (l) =>
-      l.levels.includes(profile.level) && l.tracks.includes(profile.track)
+      l.levels.includes(profile.level) && l.tracks.some((t) => tracks.includes(t))
   );
 }
 
@@ -250,28 +252,30 @@ export function vaultCardsFor(profile: Profile | null, topic?: string): VaultCar
   const cards =
     !topic || topic === "all" ? VAULT : VAULT.filter((c) => c.topic === topic);
   if (!profile) return cards;
+  const tracks = profileTracks(profile);
   return cards.filter((c) => {
     // Bac Libre: 2ème Bac subjects plus the 1ère Bac History-Geography.
     if (profile.bacLibre) {
       if (c.topic === "histgeo" && c.levels) return c.levels.includes("1bac");
       if (c.levels && !c.levels.includes("2bac")) return false;
-      if (c.tracks && !c.tracks.includes(profile.track)) return false;
+      if (c.tracks && !c.tracks.some((t) => tracks.includes(t))) return false;
       return true;
     }
     if (c.levels && !c.levels.includes(profile.level)) return false;
-    if (c.tracks && !c.tracks.includes(profile.track)) return false;
+    if (c.tracks && !c.tracks.some((t) => tracks.includes(t))) return false;
     return true;
   });
 }
 
 export function examsFor(profile: Profile | null): MockExam[] {
   if (!profile) return EXAMS;
+  const tracks = profileTracks(profile);
   // Bac Libre: 2ème Bac mocks, the 1ère Bac History-Geography regional
   // and every exam flagged as reserved for free candidates.
   if (profile.bacLibre) {
     return EXAMS.filter(
       (e) =>
-        e.tracks.includes(profile.track) &&
+        e.tracks.some((t) => tracks.includes(t)) &&
         (e.levels.includes("2bac") ||
           e.subject === "histgeo" ||
           e.bacLibreOnly === true ||
@@ -282,7 +286,7 @@ export function examsFor(profile: Profile | null): MockExam[] {
     (e) =>
       !e.bacLibreOnly &&
       e.levels.includes(profile.level) &&
-      e.tracks.includes(profile.track)
+      e.tracks.some((t) => tracks.includes(t))
   );
 }
 

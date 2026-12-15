@@ -34,9 +34,9 @@ export function isFrenchOnlySubject(id: SubjectId): boolean {
   return SUBJECTS.find((s) => s.id === id)?.frenchOnly === true;
 }
 
-/** خيار عربي réservé aux Sciences Expérimentales (PC/SVT). */
+/** خيار عربي réservé aux Sciences Expérimentales (PC/SVT, et 1ère Bac Sciences Expérimentales). */
 export function canUseArabicOption(track?: string | null): boolean {
-  return track === "pc" || track === "svt";
+  return track === "pc" || track === "svt" || track === "sciExp";
 }
 
 /**

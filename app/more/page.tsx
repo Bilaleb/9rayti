@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { getSupabase } from "@/lib/supabase";
 import { useApp } from "@/lib/store";
-import { LANGS, LEVEL_CHOICES, TRACKS } from "@/lib/i18n";
+import { LANGS, LEVEL_CHOICES, TRACKS, trackForLevel, tracksForLevel } from "@/lib/i18n";
 import { canUseArabicOption } from "@/lib/content/subjects";
 import { cn } from "@/lib/utils";
 import ShareButton from "@/components/ShareButton";
@@ -122,6 +122,7 @@ export default function MorePage() {
                   ...profile,
                   level: l.id === "1bac" ? "1bac" : "2bac",
                   bacLibre: l.id === "baclibre",
+                  track: trackForLevel(l.id, profile.track),
                 });
               }}
               className={cn(
@@ -136,7 +137,7 @@ export default function MorePage() {
           ))}
         </div>
         <div className="flex flex-wrap gap-1.5">
-          {TRACKS.map((tr) => (
+          {tracksForLevel(levelChoice).map((tr) => (
             <button
               key={tr.id}
               onClick={() => setTrack(tr.id as Track)}

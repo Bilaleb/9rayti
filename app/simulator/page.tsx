@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Calculator, Target, TrendingUp } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { TRACKS } from "@/lib/i18n";
+import { TRACKS, trackForLevel, tracksForLevel } from "@/lib/i18n";
 import {
   coefficientsForTrack,
   type CoeffRow,
@@ -90,6 +90,7 @@ export default function SimulatorPage() {
   useEffect(() => {
     setRegional({});
     setNational({});
+    setTrack((cur) => trackForLevel(level, cur));
   }, [level, track]);
 
   const leverage = useMemo(() => leverageFor(level, track), [level, track]);
@@ -165,7 +166,7 @@ export default function SimulatorPage() {
             {t("sim.track")}
           </p>
           <div className="flex flex-wrap gap-1.5">
-            {TRACKS.map((item) => (
+            {tracksForLevel(level).map((item) => (
               <button
                 key={item.id}
                 onClick={() => setTrack(item.id)}

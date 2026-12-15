@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Check } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { LANGS, LEVEL_CHOICES, TRACKS } from "@/lib/i18n";
+import { LANGS, LEVEL_CHOICES, trackForLevel, tracksForLevel } from "@/lib/i18n";
 import { canUseArabicOption } from "@/lib/content/subjects";
 import type { Lang, LevelChoice, Track } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -71,7 +71,10 @@ export default function Onboarding() {
                 <button
                   key={l.id}
                   type="button"
-                  onClick={() => setLevel(l.id)}
+                  onClick={() => {
+                    setLevel(l.id);
+                    setTrack((cur) => trackForLevel(l.id, cur));
+                  }}
                   className={cn(
                     "flex w-full items-center justify-between rounded-xl border px-3.5 py-3 text-start text-sm font-semibold transition",
                     level === l.id
@@ -91,7 +94,7 @@ export default function Onboarding() {
               {t("onboarding.track")}
             </p>
             <div className="grid grid-cols-2 gap-2">
-              {TRACKS.map((tr) => (
+              {tracksForLevel(level).map((tr) => (
                 <button
                   key={tr.id}
                   type="button"

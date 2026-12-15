@@ -1,7 +1,7 @@
 export type Lang = "fr" | "ar";
 export type Level = "1bac" | "2bac";
 export type LevelChoice = Level | "baclibre";
-export type Track = "sm" | "pc" | "svt" | "eco" | "lettres";
+export type Track = "sm" | "pc" | "svt" | "sciExp" | "eco" | "lettres";
 export type SubjectId =
   | "math"
   | "pc"
@@ -19,9 +19,25 @@ export type SubjectId =
 
 export type Localized = { fr: string; ar: string; dar?: string };
 
-/** خيار عربي (BIOF) ne concerne que les Sciences Expérimentales (PC/SVT). */
+/** خيار عربي (BIOF) ne concerne que les Sciences Expérimentales (PC/SVT, et Sciences Expérimentales en 1ère Bac). */
 export function canUseArabicOption(track?: Track | null): boolean {
-  return track === "pc" || track === "svt";
+  return track === "pc" || track === "svt" || track === "sciExp";
+}
+
+/** Filière affichée en 1ère Bac : PC et SVT fusionnent en Sciences Expérimentales. */
+export function isSciencesExperimentales(track?: Track | null): boolean {
+  return track === "sciExp";
+}
+
+/** Tracks de contenu compatibles avec le profil (en 1ère Bac, sciExp couvre pc et svt). */
+export function profileTracks(
+  profile?: { level?: Level; bacLibre?: boolean; track?: Track | null } | null
+): Track[] {
+  if (!profile?.track) return [];
+  if (profile.level === "1bac" && !profile.bacLibre && profile.track === "sciExp") {
+    return ["pc", "svt"];
+  }
+  return [profile.track];
 }
 
 export type Profile = {

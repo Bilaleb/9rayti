@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { CheckCircle2, ChevronRight, Clock } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { SUBJECTS, contentLangFor, lessonsFor, pickFor } from "@/lib/content";
-import { LEVEL_CHOICES, TRACKS } from "@/lib/i18n";
+import { LEVEL_CHOICES, TRACKS, trackForLevel } from "@/lib/i18n";
 import { coefficientForSubject, coefficientsForTrack, EXAM_SPLIT, moduleLabel } from "@/lib/content/curriculum";
 import { cn } from "@/lib/utils";
 
@@ -57,7 +57,7 @@ function LessonsContent() {
               : t("lessons.national")}
         </span>
         <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1">
-          {TRACKS.find((tr) => tr.id === track)?.label[state.lang] ?? track}
+          {TRACKS.find((tr) => tr.id === trackForLevel(profile?.bacLibre ? "baclibre" : profile?.level, track))?.label[state.lang] ?? track}
         </span>
         {selectedSubject && coeff !== undefined && (
           <span className="rounded-full bg-orange-soft dark:bg-orange-950/40 px-2.5 py-1 text-orange-dark">

@@ -27,9 +27,30 @@ export const TRACKS: { id: Track; label: Localized; emoji: string }[] = [
   { id: "sm", label: { fr: "Sciences Maths (SM-A / SM-B)", ar: "علوم رياضية", dar: "Sciences Maths (SM-A / SM-B)" }, emoji: "📐" },
   { id: "pc", label: { fr: "Sciences Physiques", ar: "علوم فيزيائية", dar: "Sciences Physiques" }, emoji: "⚛️" },
   { id: "svt", label: { fr: "SVT", ar: "علوم الحياة والأرض", dar: "SVT" }, emoji: "🧬" },
+  { id: "sciExp", label: { fr: "Sciences Expérimentales", ar: "العلوم التجريبية", dar: "Sciences Expérimentales" }, emoji: "🔬" },
   { id: "eco", label: { fr: "Économie (SE) / Gestion (SGC)", ar: "علوم اقتصادية وتدبيرية", dar: "Économie (SE) / Gestion (SGC)" }, emoji: "📊" },
   { id: "lettres", label: { fr: "Lettres", ar: "الآداب", dar: "Lettres" }, emoji: "📚" },
 ];
+
+/** Pills for a level: in 1ère Bac, PC+SVT merge into Sciences Expérimentales. */
+const TRACKS_1BAC: Track[] = ["sm", "sciExp", "eco", "lettres"];
+const TRACKS_2BAC: Track[] = ["sm", "pc", "svt", "eco", "lettres"];
+
+export function tracksForLevel(levelChoice: Level | "baclibre" | string | null | undefined) {
+  const ids = levelChoice === "1bac" ? TRACKS_1BAC : TRACKS_2BAC;
+  return TRACKS.filter((tr) => ids.includes(tr.id));
+}
+
+/** Track to use when the level changes (1ère Bac merges, 2ème Bac splits to PC). */
+export function trackForLevel(
+  levelChoice: Level | "baclibre" | string | null | undefined,
+  current?: Track | null
+): Track {
+  if (levelChoice === "1bac") {
+    return current === "pc" || current === "svt" || current === "sciExp" ? "sciExp" : (current ?? "sciExp");
+  }
+  return current === "sciExp" ? "pc" : (current ?? "pc");
+}
 
 const fr: Record<string, string> = {
   "app.name": "9rayti",

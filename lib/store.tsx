@@ -9,6 +9,18 @@ import {
   useState,
 } from "react";
 import { canUseArabicOption } from "./types";
+
+/** 1ère Bac : PC/SVT fusionnent en Sciences Expérimentales. 2ème Bac/Bac Libre : séparation. */
+function normalizeLevelTrack(profile: Profile): Profile {
+  if (profile.level === "1bac" && !profile.bacLibre) {
+    if (profile.track === "pc" || profile.track === "svt") {
+      return { ...profile, track: "sciExp" };
+    }
+  } else if (profile.track === "sciExp") {
+    return { ...profile, track: "pc" };
+  }
+  return profile;
+}
 import type { AppState, Lang, Level, Profile, Track } from "./types";
 import { translate } from "./i18n";
 import { localDayKey as todayKey } from "./utils";
@@ -252,9 +264,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [ready, state.lang]);
 
   const saveProfile = useCallback((profile: Profile) => {
+    const normalized = normalizeLevelTrack(profile);
     const clean: Profile = {
-      ...profile,
-      arabicOption: canUseArabicOption(profile.track) ? profile.arabicOption : false,
+      ...normalized,
+      arabicOption: canUseArabicOption(normalized.track) ? normalized.arabicOption : false,
     };
     setState((s) => ({ ...s, profile: { ...clean, onboarded: true } }));
   }, []);
@@ -272,9 +285,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setLevel = useCallback((level: Level) => {
-    setState((s) =>
-      s.profile ? { ...s, profile: { ...s.profile, level } } : s
-    );
+    setState((s) => {
+      if (!s.profile) return s;
+      const next = normalizeLevelTrack({ ...s.profile, level });
+      return {
+        ...s,
+        profile: {
+          ...next,
+          arabicOption: canUseArabicOption(next.track) ? next.arabicOption : false,
+        },
+      };
+    });
   }, []);
 
   const setTrack = useCallback((track: Track) => {

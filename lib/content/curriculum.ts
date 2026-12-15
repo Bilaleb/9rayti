@@ -113,7 +113,11 @@ export const TRACK_COEFFICIENTS: TrackCoefficients[] = [
 ];
 
 export function coefficientsForTrack(track: Track): TrackCoefficients | undefined {
-  return TRACK_COEFFICIENTS.find((t) => t.track === track);
+  const found = TRACK_COEFFICIENTS.find((t) => t.track === track);
+  if (found) return found;
+  // 1ère Bac Sciences Expérimentales uses the Sciences Physiques coefficients.
+  if (track === "sciExp") return TRACK_COEFFICIENTS.find((t) => t.track === "pc");
+  return undefined;
 }
 
 export function coefficientForSubject(
