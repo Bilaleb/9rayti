@@ -1608,7 +1608,7 @@ export const VAULT: VaultCard[] = [
       "الانقسام غير الاختزالي: خليتان متطابقتان $2n$",
       "الانقسام الاختزالي: أربع خلايا أحادية الصيغة $n$",
     ],
-    ["1bac"],
+    ["2bac"],
     SCIENCE_TRACKS
   ),
 
@@ -1629,7 +1629,7 @@ export const VAULT: VaultCard[] = [
       "الخلط داخل الصبغي: العبور الوراثي",
       "الإلقاح: يعيد الصيغة الثنائية",
     ],
-    ["1bac"],
+    ["2bac"],
     SCIENCE_TRACKS
   ),
   B(
@@ -1649,7 +1649,7 @@ export const VAULT: VaultCard[] = [
       "الحمل والنمو الجنيني",
       "تعاقب الأطوار عند النباتات",
     ],
-    ["1bac"],
+    ["2bac"],
     SCIENCE_TRACKS
   ),
 
@@ -2574,7 +2574,7 @@ export const VAULT: VaultCard[] = [
       "الطباق: الجمع بين المعنى وضده، والمفارقة اللفظية: تضاد داخل عبارة",
       "التكرار: إعادة لفظ في بداية الجمل",
     ],
-    undefined,
+    ["1bac", "2bac"],
     ALL_TRACKS
   ),
   B(
@@ -2596,7 +2596,7 @@ export const VAULT: VaultCard[] = [
       "التعارض: لكن، غير أن، في المقابل",
       "التوضيح: مثلاً، على وجه الخصوص",
     ],
-    undefined,
+    ["1bac", "2bac"],
     ALL_TRACKS
   ),
   B(
@@ -2616,7 +2616,7 @@ export const VAULT: VaultCard[] = [
       "الأنماط: الجدالي، التعليمي، الساخر",
       "التسليم: صحيح أن… لكن",
     ],
-    undefined,
+    ["1bac", "2bac"],
     ALL_TRACKS
   ),
   B(
@@ -2636,7 +2636,7 @@ export const VAULT: VaultCard[] = [
       "الخاتمة: حصيلة + انفتاح",
       "حلّل الأسلوب ولا تكتف بذكره",
     ],
-    undefined,
+    ["1bac", "2bac"],
     ALL_TRACKS
   ),
   B(
@@ -2656,7 +2656,7 @@ export const VAULT: VaultCard[] = [
       "كل فقرة = فكرة + حجة + مثال",
       "انتقال بين الأجزاء",
     ],
-    undefined,
+    ["1bac", "2bac"],
     ALL_TRACKS
   ),
   B(
@@ -2676,7 +2676,7 @@ export const VAULT: VaultCard[] = [
       "احترم ترتيب النص",
       "أشر إلى عدد الكلمات",
     ],
-    undefined,
+    ["1bac", "2bac"],
     ALL_TRACKS
   ),
   B(
@@ -2779,7 +2779,7 @@ export const VAULT: VaultCard[] = [
       "برّر كل جواب بشاهد بين مزدوجتين",
       "احترم عدد الأسطر المطلوب في كل سؤال",
     ],
-    undefined,
+    ["1bac"],
     ALL_TRACKS
   ),
   B(
@@ -2801,7 +2801,7 @@ export const VAULT: VaultCard[] = [
       "روابط إلزامية: أولا، بعد ذلك، أخيرا، غير أن، إذن",
       "سلم التنقيط: المضمون، التنظيم، اللغة",
     ],
-    undefined,
+    ["1bac"],
     ALL_TRACKS
   ),
   B(
@@ -2823,7 +2823,7 @@ export const VAULT: VaultCard[] = [
       "حدد الوظيفة النحوية قبل الجواب",
       "أعد قراءة الجملة كاملة بعد كل تحويل",
     ],
-    undefined,
+    ["1bac"],
     ALL_TRACKS
   ),
   B(
@@ -2919,7 +2919,7 @@ export const VAULT: VaultCard[] = [
       "أعد القراءة وتحقق من المطابقة والجنس والعدد",
       "احذر الكلمات المضللة: 'actuellement' تعني حالياً",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   B(
@@ -2943,7 +2943,7 @@ export const VAULT: VaultCard[] = [
       "« Malgré sa pauvreté, il garde l'espoir. » = رغم فقره، يحتفظ بالأمل.",
       "ترجم المعنى ثم أعد القراءة للتحقق من المطابقة والمستوى",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
 
@@ -3902,7 +3902,7 @@ export const VAULT: VaultCard[] = [
       "حفظ النسل: حماية الأسرة والنسب.",
       "حفظ المال: حماية الملكية والكسب الحلال.",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3915,7 +3915,7 @@ export const VAULT: VaultCard[] = [
       "التجديد: تجديد الفهم مع الحفاظ على الثوابت.",
       "الاجتهاد الجماعي في القضايا المعاصرة.",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3928,7 +3928,7 @@ export const VAULT: VaultCard[] = [
       "العقيدة أساس الطمأنينة والسلوك.",
       "تثمر المحبة والخشية والتوكل.",
     ],
-    undefined,
+    ["1bac", "2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3941,7 +3941,7 @@ export const VAULT: VaultCard[] = [
       "الأمانة: حفظ الحقوق والمسؤوليات.",
       "الصدق: مطابقة القول للواقع.",
     ],
-    undefined,
+    ["1bac", "2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3954,7 +3954,7 @@ export const VAULT: VaultCard[] = [
       "الاقتداء بالصحابة في العلم والعمل.",
       "غايته: تزكية النفس وإصلاح المجتمع.",
     ],
-    undefined,
+    ["1bac", "2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3967,7 +3967,7 @@ export const VAULT: VaultCard[] = [
       "الاستجابة للنبي في القول والعمل.",
       "ثمراتها: الطمأنينة والبركة.",
     ],
-    undefined,
+    ["1bac", "2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3980,7 +3980,7 @@ export const VAULT: VaultCard[] = [
       "الحكمة في الدعوة والخطاب.",
       "ثمراتها: حسن التدبير والصلاح.",
     ],
-    undefined,
+    ["1bac", "2bac"],
     ALL_TRACKS
   ),
   A(
@@ -4023,7 +4023,7 @@ export const VAULT: VaultCard[] = [
       "Use: focus on the action, not the doer.",
     ],
     [],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   B(
@@ -4038,7 +4038,7 @@ export const VAULT: VaultCard[] = [
       "Conclusion: to sum up, in conclusion.",
     ],
     [],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   B(
@@ -4053,7 +4053,7 @@ export const VAULT: VaultCard[] = [
       "Future: will / be going to.",
     ],
     [],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   B(
@@ -4068,7 +4068,7 @@ export const VAULT: VaultCard[] = [
       "Third: had + V3 + would have + V3.",
     ],
     [],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
 

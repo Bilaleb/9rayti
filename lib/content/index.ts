@@ -35,7 +35,7 @@ import { LESSONS_ISLAMIQUE_CHAPTERS } from "./lessons-islamique-chapters";
 import { LESSONS_ARABIC_CHAPTERS } from "./lessons-arabic-chapters";
 import { cleanArabicText, cleanArabicExam, cleanArabicVault, cleanArabicFlashcard } from "./arabic-cleanup";
 import { cleanScienceArabic } from "./arabic-science";
-import { FLASHCARDS } from "./flashcards";
+import { FLASHCARDS, type DeckCard } from "./flashcards";
 import { ARABIC_CHUNKS } from "./arabic-chunks";
 import "./arabic-chunks-extra";
 import { ARABIC_LESSON_OVERRIDES } from "./arabic-overrides";
@@ -110,6 +110,20 @@ const LESSON_POOL: Lesson[] = [
   ...LESSONS_ECO_GESTION,
   */
 ];
+
+// Off-programme at 1ère Bac: mitosis and meiosis/reproduction SVT lessons sit
+// outside the official 1BAC units, and Newton's laws are 2BAC PC. They stay
+// in the pool but are hidden from 1ère Bac profiles.
+const OFF_PROGRAMME_1BAC = new Set([
+  "svt-cellule",
+  "svt-reproduction",
+  "pc-force-equilibre",
+]);
+export function deckCardsFor(profile: Profile | null): DeckCard[] {
+  if (!profile) return FLASHCARDS;
+  if (profile.bacLibre) return FLASHCARDS.filter((f) => f.levels?.includes("2bac") ?? false);
+  return FLASHCARDS.filter((f) => f.levels?.includes(profile.level) ?? false);
+}
 
 const bySlug = new Map<string, Lesson>();
 for (const lesson of LESSON_POOL) bySlug.set(lesson.slug, lesson);
@@ -267,6 +281,7 @@ export function lessonsFor(profile: Profile | null): Lesson[] {
   }
   return ALL_LESSONS.filter(
     (l) =>
+      !(profile.level === "1bac" && OFF_PROGRAMME_1BAC.has(l.slug)) &&
       (!lettresSubjects || lettresSubjects.includes(l.subject)) &&
       l.levels.includes(profile.level) &&
       l.tracks.some((t) => tracks.includes(t))

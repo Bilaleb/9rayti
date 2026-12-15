@@ -13,6 +13,7 @@ import {
 import { useApp } from "@/lib/store";
 import {
   contentLangFor,
+  deckCardsFor,
   findLesson,
   isArabicSubject,
   isEnglishSubject,
@@ -92,7 +93,7 @@ export default function FlashcardsPage() {
     if (!lessonFilter) {
       if (!customOnly) {
         const subjects = new Set(lessons.map((l) => l.subject));
-        for (const f of FLASHCARDS) {
+        for (const f of deckCardsFor(state.profile)) {
           if (state.profile && !subjects.has(f.subject)) continue;
           out.push({
             id: `deck:${f.id}`,

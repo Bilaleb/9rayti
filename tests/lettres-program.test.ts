@@ -194,10 +194,101 @@ test("1ère Bac vault: no Bac Libre cards, no untagged cards, lettres stays stri
 test("1ère Bac vault keeps core regional cards for sciences and éco", () => {
   const sci: Profile = { level: "1bac", track: "sciExp", name: "t", onboarded: true };
   const sciTopics = new Set(vaultCardsFor(sci).map((c) => c.topic));
-  for (const s of ["fr", "histgeo", "islamique", "math", "pc", "svt"]) assert.equal(sciTopics.has(s), true);
+  for (const s of ["fr", "histgeo", "islamique", "math", "pc", "svt"] as const) assert.equal(sciTopics.has(s), true);
   const eco: Profile = { level: "1bac", track: "eco", name: "t", onboarded: true };
   const ecoTopics = new Set(vaultCardsFor(eco).map((c) => c.topic));
-  for (const s of ["fr", "histgeo", "islamique", "math", "eco", "gestion"]) assert.equal(ecoTopics.has(s), true);
+  for (const s of ["fr", "histgeo", "islamique", "math", "eco", "gestion"] as const) assert.equal(ecoTopics.has(s), true);
   assert.equal(ecoTopics.has("pc"), false);
   assert.equal(sciTopics.has("eco"), false);
+});
+
+test("1ère Bac: off-programme lessons hidden, stats kept, no SVT genetics vault", () => {
+  const hidden = ["svt-cellule", "svt-reproduction", "pc-force-equilibre"];
+  const all1bac: Profile[] = [
+    { level: "1bac", track: "sciExp", name: "t", onboarded: true },
+    { level: "1bac", track: "sm", name: "t", onboarded: true },
+    { level: "1bac", track: "eco", name: "t", onboarded: true },
+    { level: "1bac", track: "lettres", name: "t", onboarded: true },
+  ];
+  for (const p of all1bac) {
+    const slugs = new Set(lessonsFor(p).map((l) => l.slug));
+    for (const s of hidden) assert.equal(slugs.has(s), false, `${s} visible for ${p.track}`);
+    if (p.track === "eco" || p.track === "lettres") {
+      assert.equal(slugs.has("math-statistiques"), true, `math-statistiques missing for ${p.track}`);
+    }
+  }
+  const sci: Profile = { level: "1bac", track: "sciExp", name: "t", onboarded: true };
+  const sciSlugs = new Set(lessonsFor(sci).map((l) => l.slug));
+  for (const s of ["svt-cc-geologie-externe", "svt-cc-matiere-organique", "svt-cc-communications"]) {
+    assert.equal(sciSlugs.has(s), true, `missing official SVT unit ${s}`);
+  }
+  const vaultIds = new Set(vaultCardsFor(sci).map((c) => c.id));
+  for (const id of ["svt-1bac-genetique", "svt-1bac-meiose", "svt-1bac-cycle-developpement"]) {
+    assert.equal(vaultIds.has(id), false, `off-programme ${id} in 1BAC vault`);
+  }
+  for (const id of ["svt-1bac-ecologie", "svt-1bac-production", "svt-1bac-hormones"]) {
+    assert.equal(vaultIds.has(id), true, `missing ${id}`);
+  }
+  // PC optics/circuits/images are in the official 1BAC PC programme.
+  for (const id of ["pc-1bac-optique", "pc-1bac-circuits", "pc-1bac-images"]) {
+    assert.equal(vaultIds.has(id), true, `missing official ${id}`);
+  }
+});
+
+test("vault French method cards restored with programme levels", () => {
+  const lettres1P: Profile = { level: "1bac", track: "lettres", name: "t", onboarded: true };
+  const fr1 = new Set(vaultCardsFor(lettres1P).map((c) => c.id));
+  for (const id of ["fr-regional-comprehension", "fr-regional-production", "fr-regional-langue", "fr-figures", "fr-connecteurs", "fr-argumentation"]) {
+    assert.equal(fr1.has(id), true, `missing ${id} for Lettres 1BAC`);
+  }
+  for (const id of ["fr-traduction-methode", "fr-traduction-pratique"]) {
+    assert.equal(fr1.has(id), false, `${id} must stay hidden at 1BAC`);
+  }
+  const lettres2P: Profile = { level: "2bac", track: "lettres", name: "t", onboarded: true };
+  const fr2 = new Set(vaultCardsFor(lettres2P).map((c) => c.id));
+  for (const id of ["fr-commentaire", "fr-dissertation", "fr-resume", "fr-traduction-methode"]) {
+    assert.equal(fr2.has(id), false, `${id} must stay hidden for Lettres 2BAC`);
+  }
+  const sci2: Profile = { level: "2bac", track: "pc", name: "t", onboarded: true };
+  const sciFr = new Set(vaultCardsFor(sci2).map((c) => c.id));
+  for (const id of ["fr-commentaire", "fr-dissertation", "fr-resume"]) {
+    assert.equal(sciFr.has(id), true, `missing ${id} for 2BAC sciences`);
+  }
+  const sci1: Profile = { level: "1bac", track: "sciExp", name: "t", onboarded: true };
+  const sci1Fr = new Set(vaultCardsFor(sci1).map((c) => c.id));
+  for (const id of ["fr-figures", "fr-connecteurs", "fr-argumentation", "fr-regional-comprehension"]) {
+    assert.equal(sci1Fr.has(id), true, `missing ${id} for 1BAC sciences`);
+  }
+});
+
+test("flashcards deck is restricted by level", async () => {
+  const { deckCardsFor, FLASHCARDS } = await import("../lib/content/index");
+  const eco1: Profile = { level: "1bac", track: "eco", name: "t", onboarded: true };
+  const ecoDeck = deckCardsFor(eco1).map((f) => f.id);
+  assert.equal(ecoDeck.includes("eco-croissance"), false);
+  assert.equal(ecoDeck.includes("eco-politique-budgetaire"), false);
+  assert.equal(ecoDeck.includes("eco-politique-monetaire"), false);
+  assert.equal(ecoDeck.includes("gestion-seuil"), false);
+  assert.equal(ecoDeck.includes("gestion-amortissement"), false);
+  assert.equal(ecoDeck.includes("gestion-organisation"), false);
+  assert.equal(ecoDeck.includes("gestion-droit"), false);
+  assert.equal(ecoDeck.includes("eco-pib"), true);
+  assert.equal(ecoDeck.includes("gestion-bilan"), true);
+  assert.equal(ecoDeck.includes("islamique-yasin"), false);
+  const sci1: Profile = { level: "1bac", track: "sciExp", name: "t", onboarded: true };
+  const sciDeck = deckCardsFor(sci1).map((f) => f.id);
+  assert.equal(sciDeck.includes("islamique-yasin"), false);
+  assert.equal(sciDeck.includes("fr-baclibre-oeuvres"), false);
+  assert.equal(sciDeck.includes("fr-baclibre-traduction"), false);
+  assert.equal(sciDeck.includes("fr-traduction-methode"), false);
+  assert.equal(sciDeck.includes("math-integrale"), false);
+  assert.equal(sciDeck.includes("si-analyse"), false);
+  assert.equal(sciDeck.includes("fr-boite-merveilles"), true);
+  const pc2: Profile = { level: "2bac", track: "pc", name: "t", onboarded: true };
+  const pcDeck = deckCardsFor(pc2).map((f) => f.id);
+  assert.equal(pcDeck.includes("math-integrale"), true);
+  assert.equal(pcDeck.includes("islamique-yasin"), true);
+  assert.equal(pcDeck.includes("fr-baclibre-oeuvres"), true);
+  // No deck card is left untagged except the null-profile fallback list.
+  assert.equal(FLASHCARDS.every((f) => Array.isArray(f.levels) && f.levels.length > 0), true);
 });

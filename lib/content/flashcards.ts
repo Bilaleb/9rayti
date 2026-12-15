@@ -3,6 +3,8 @@ import type { Localized, SubjectId } from "../types";
 export type DeckCard = {
   id: string;
   subject: SubjectId;
+  /** School levels that use this card. Missing means 2ème Bac in the deck getter. */
+  levels?: ("1bac" | "2bac")[];
   q: Localized;
   answer: Localized;
   explain: Localized;
@@ -15,6 +17,7 @@ const EN = (text: string): Localized => ({ fr: text, ar: text });
 export const FLASHCARDS: DeckCard[] = [
   {
     id: "islamique-yasin",
+    levels: ["2bac"],
     subject: "islamique",
     q: AR("لماذا تُسمى سورة يس قلب القرآن؟"),
     answer: AR("لأنها تجمع أصول العقيدة: التوحيد والبعث والحساب."),
@@ -22,6 +25,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "islamique-maqasid",
+    levels: ["1bac", "2bac"],
     subject: "islamique",
     q: AR("ما هي الضروريات الخمس في مقاصد الشريعة؟"),
     answer: AR("الدين، النفس، العقل، النسل، المال."),
@@ -29,6 +33,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "si-analyse",
+    levels: ["2bac"],
     subject: "si",
     q: L("Que décrit le diagramme pieuvre ?", "ماذا يصف مخطط الأخطبوط؟"),
     answer: L("Les fonctions du système et leurs liens.", "وظائف النظام والعلاقات بينها."),
@@ -36,6 +41,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "si-pid",
+    levels: ["2bac"],
     subject: "si",
     q: L("Que signifie PID ?", "ماذا يعني PID؟"),
     answer: L("Proportionnel, Intégral, Dérivé.", "تناسبي، تكاملي، اشتقاقي."),
@@ -43,6 +49,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "eco-offre",
+    levels: ["1bac", "2bac"],
     subject: "eco",
     q: L("Si l'offre augmente, que fait le prix ?", "إذا زاد العرض، ماذا يحدث للسعر؟"),
     answer: L("Le prix baisse.", "ينخفض السعر."),
@@ -50,6 +57,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "eco-pib",
+    levels: ["1bac", "2bac"],
     subject: "eco",
     q: L("Que mesure le PIB ?", "ماذا يقيس الناتج الداخلي الخام؟"),
     answer: L("La richesse produite dans un pays.", "الثروة المنتجة في بلد ما."),
@@ -57,6 +65,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "gestion-bilan",
+    levels: ["1bac", "2bac"],
     subject: "gestion",
     q: L("Quelle est l'égalité du bilan ?", "ما هي معادلة الميزانية؟"),
     answer: L("Actif = Passif.", "الأصول = الخصوم."),
@@ -64,6 +73,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "gestion-resultat",
+    levels: ["1bac", "2bac"],
     subject: "gestion",
     q: L("Comment calculer le résultat ?", "كيف نحسب النتيجة؟"),
     answer: L("Produits - Charges.", "الإيرادات - المصاريف."),
@@ -71,6 +81,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "histgeo-guerre-froide",
+    levels: ["2bac"],
     subject: "histgeo",
     q: AR("متى سقط جدار برلين؟"),
     answer: AR("سنة 1989."),
@@ -78,6 +89,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "histgeo-mondialisation",
+    levels: ["2bac"],
     subject: "histgeo",
     q: AR("ما هي العولمة؟"),
     answer: AR("تدفق السلع والخدمات ورؤوس الأموال بين الدول."),
@@ -85,6 +97,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "en-passive",
+    levels: ["2bac"],
     subject: "en",
     q: EN("How do you form the passive voice?"),
     answer: EN("Be + past participle."),
@@ -92,6 +105,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "en-linking",
+    levels: ["2bac"],
     subject: "en",
     q: EN("Which word shows contrast?"),
     answer: EN("However."),
@@ -99,6 +113,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "fr-baclibre-oeuvres",
+    levels: ["2bac"],
     subject: "fr",
     q: L("Qui a écrit Candide ?", "من كتب كانديد؟"),
     answer: L("Voltaire.", "فولتير."),
@@ -106,6 +121,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "fr-baclibre-traduction",
+    levels: ["2bac"],
     subject: "fr",
     q: L("Comment traduire « cellule » en arabe ?", "كيف نترجم « cellule » إلى العربية؟"),
     answer: L("خلية.", "خلية."),
@@ -113,6 +129,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "eco-croissance",
+    levels: ["2bac"],
     subject: "eco",
     q: L("Qu'est-ce que la croissance extensive ?", "ما هي النمو الممتد؟"),
     answer: L("L'ajout de facteurs de production.", "إضافة عوامل الإنتاج."),
@@ -120,6 +137,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "eco-politique-budgetaire",
+    levels: ["2bac"],
     subject: "eco",
     q: L("La relance budgétaire consiste à :", "الإنعاش المالي يعني:"),
     answer: L("Augmenter les dépenses ou baisser les impôts.", "زيادة النفقات أو تخفيض الضرائب."),
@@ -127,6 +145,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "eco-politique-monetaire",
+    levels: ["2bac"],
     subject: "eco",
     q: L("Qui mène la politique monétaire au Maroc ?", "من يقود السياسة النقدية في المغرب؟"),
     answer: L("Bank Al-Maghrib.", "بنك المغرب."),
@@ -134,6 +153,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "eco-statistiques",
+    levels: ["1bac", "2bac"],
     subject: "eco",
     q: L("Comment calcule-t-on la moyenne ?", "كيف نحسب المتوسط؟"),
     answer: L("$\\bar x = \\sum n_i x_i / N$.", "$\\bar x = \\sum n_i x_i / N$."),
@@ -141,6 +161,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "eco-indice",
+    levels: ["1bac", "2bac"],
     subject: "eco",
     q: L("Deux hausses successives de 10 % donnent :", "ارتفاعان متتاليان بـ 10% يساويان:"),
     answer: L("+21 %.", "+21 %."),
@@ -148,6 +169,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "gestion-organisation",
+    levels: ["2bac"],
     subject: "gestion",
     q: L("La structure divisionnaire est organisée par :", "الهيكل التقسيمي ينظم حسب:"),
     answer: L("Produit, région ou client.", "المنتج أو الجهة أو الزبون."),
@@ -155,6 +177,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "gestion-droit",
+    levels: ["2bac"],
     subject: "gestion",
     q: L("Citez une condition de validité du contrat.", "اذكر شرطاً لصحة العقد."),
     answer: L("Le consentement libre.", "الرضا الحر."),
@@ -162,6 +185,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "gestion-seuil",
+    levels: ["2bac"],
     subject: "gestion",
     q: L("Formule du seuil de rentabilité :", "صيغة عتبة الربحية:"),
     answer: L("Charges fixes / taux de marge sur coût variable.", "المصاريف الثابتة ÷ معدل الهامش على التكلفة المتغيرة."),
@@ -169,6 +193,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "gestion-amortissement",
+    levels: ["2bac"],
     subject: "gestion",
     q: L("Taux linéaire sur 5 ans :", "المعدل الخطي على 5 سنوات:"),
     answer: L("20 %.", "20 %."),
@@ -176,6 +201,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "fr-comprehension",
+    levels: ["1bac", "2bac"],
     subject: "fr",
     q: L("Avant de répondre à une question de compréhension :", "قبل الإجابة عن سؤال فهم:"),
     answer: L("Relire le passage concerné.", "أعد قراءة المقطع المعني."),
@@ -183,6 +209,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "fr-production",
+    levels: ["1bac", "2bac"],
     subject: "fr",
     q: L("Plan type de la production écrite régionale :", "خطة الإنتاج الكتابي الجهوي:"),
     answer: L("Introduction, développement, conclusion.", "مقدمة، عرض، خاتمة."),
@@ -190,6 +217,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "fr-antigone",
+    levels: ["1bac", "2bac"],
     subject: "fr",
     q: L("Qui a écrit Antigone ?", "من كتب أنتيغون؟"),
     answer: L("Jean Anouilh.", "جان أنويه."),
@@ -197,6 +225,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "fr-boite-merveilles",
+    levels: ["1bac", "2bac"],
     subject: "fr",
     q: L("Auteur de La Boîte à merveilles :", "كاتب صندوق العجائب:"),
     answer: L("Ahmed Sefrioui.", "أحمد السفريوي."),
@@ -204,6 +233,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "fr-dernier-jour",
+    levels: ["1bac", "2bac"],
     subject: "fr",
     q: L("Le Dernier Jour d'un condamné est :", "آخر يوم لمحكوم عليه بالإعدام هي:"),
     answer: L("Un plaidoyer contre la peine de mort.", "دفاع ضد عقوبة الإعدام."),
@@ -211,6 +241,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "fr-traduction-methode",
+    levels: ["2bac"],
     subject: "fr",
     q: L("Thème vs version :", "الترجمة إلى العربية مقابل إلى الفرنسية:"),
     answer: L("Thème = français vers arabe ; version = arabe vers français.", "الترجمة إلى العربية: من الفرنسية؛ وإلى الفرنسية: من العربية."),
@@ -218,6 +249,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "si-rendement",
+    levels: ["2bac"],
     subject: "si",
     q: L("Rendement global d'une chaîne :", "المردودية الإجمالية لسلسلة:"),
     answer: L("Produit des rendements de chaque fonction.", "جداء مردوديات كل وظيفة."),
@@ -225,6 +257,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "si-logique",
+    levels: ["2bac"],
     subject: "si",
     q: L("La fonction $S = a \\cdot b + \\bar a \\cdot \\bar b$ est :", "الدالة $S = a \\cdot b + \\bar a \\cdot \\bar b$ هي:"),
     answer: L("XNOR (équivalence).", "XNOR (التكافؤ)."),
@@ -232,6 +265,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "math-derivee-produit",
+    levels: ["1bac", "2bac"],
     subject: "math",
     q: L("$(uv)' = $ ?", "$(uv)' = $ ؟"),
     answer: L("$u'v + uv'$.", "$u'v + uv'$."),
@@ -239,6 +273,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "math-integrale",
+    levels: ["2bac"],
     subject: "math",
     q: L("$\\int_a^b f(x)\\,dx = $ ?", "$\\int_a^b f(x)\\,dx = $ ؟"),
     answer: L("$F(b) - F(a)$.", "$F(b) - F(a)$."),
@@ -246,6 +281,7 @@ export const FLASHCARDS: DeckCard[] = [
   },
   {
     id: "pc-ohm",
+    levels: ["1bac", "2bac"],
     subject: "pc",
     q: L("Loi d'Ohm :", "قانون أوم:"),
     answer: L("$U = R \\cdot I$.", "$U = R \\cdot I$."),
