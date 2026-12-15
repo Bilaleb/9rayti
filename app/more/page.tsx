@@ -177,7 +177,6 @@ export default function MorePage() {
         {canUseArabicOption(profile?.track) && (
         <button
           type="button"
-          dir="auto"
           onClick={() => {
             if (!profile) return;
             saveProfile({ ...profile, arabicOption: !profile.arabicOption });
@@ -189,7 +188,12 @@ export default function MorePage() {
               : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
           )}
         >
-          <span>{t("profile.arabicOption")}</span>
+          <span className="text-start">
+            <span className="block">{t("profile.arabicOption")}</span>
+            <span className="block text-[10.5px] font-semibold opacity-80">
+              {profile?.arabicOption ? t("profile.arabicOptionOn") : t("profile.arabicOptionOff")}
+            </span>
+          </span>
           {profile?.arabicOption && <Check className="h-4 w-4 text-orange" />}
         </button>
         )}

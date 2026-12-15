@@ -117,7 +117,6 @@ export default function Onboarding() {
             </p>
             <button
               type="button"
-              dir="auto"
               onClick={() => setArabicOption((v) => !v)}
               className={cn(
                 "flex w-full items-center justify-between rounded-xl border px-3.5 py-3 text-start text-xs font-bold transition",
@@ -126,7 +125,12 @@ export default function Onboarding() {
                   : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300"
               )}
             >
-              <span>{t("profile.arabicOption")}</span>
+              <span>
+                <span className="block">{t("profile.arabicOption")}</span>
+                <span className="block text-[10.5px] font-semibold opacity-80">
+                  {arabicOption ? t("profile.arabicOptionOn") : t("profile.arabicOptionOff")}
+                </span>
+              </span>
               {arabicOption && <Check className="h-4 w-4 text-orange" />}
             </button>
           </div>
