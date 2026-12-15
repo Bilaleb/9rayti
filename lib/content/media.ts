@@ -1657,36 +1657,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
-  "ar-lesson-5": {
-    videos: [
-      {
-        title: "ملخصات الدروس اللغوية للثانية باك علوم",
-        channel: "abdelmajid ait abbou",
-        youtubeId: "aou6cWgf1k8",
-        lang: "ar",
-      },
-    ],
-  },
-  "ar-lesson-6": {
-    videos: [
-      {
-        title: "الصور الشعرية: التشبيه، الاستعارة، المجاز المرسل، الكناية",
-        channel: "عالم اللغة العربية",
-        youtubeId: "HG3msAtsagY",
-        lang: "ar",
-      },
-    ],
-  },
-  "ar-lesson-9": {
-    videos: [
-      {
-        title: "مهارة المقارنة والاستنتاج بين نصين",
-        channel: "الأستاذة خديجة عزيزي",
-        youtubeId: "6wKezJ16HA4",
-        lang: "ar",
-      },
-    ],
-  },
   "lsh-adab-ihya-namudaj": {
     videos: [
       {
