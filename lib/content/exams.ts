@@ -1,4 +1,7 @@
 import type { MockExam } from "../types";
+import { PC_NATIONAL_EXAMS } from "./exams-pc";
+import { SVT_NATIONAL_EXAMS } from "./exams-svt";
+import { MATH_NATIONAL_EXAMS } from "./exams-math";
 
 export const EXAMS: MockExam[] = [
   {
@@ -333,58 +336,7 @@ Le stimulus étire le muscle → activation du fuseau neuromusculaire (récepteu
 > الكلمات المتوقعة: تهيئة، تفاوتات، جهوية، توازن.`,
       },
     ],
-  },
-  {
-    id: "fr-national-2bac",
-    subject: "fr",
-    levels: ["2bac"],
-    tracks: ["sm", "pc", "svt", "eco", "lettres"],
-    title: {
-      fr: "Français · Épreuve nationale (étude de texte)",
-      ar: "الفرنسية · الامتحان الوطني (دراسة نص)",
-      dar: "Français · Examen national",
-    },
-    durationMin: 180,
-    totalPoints: 20,
-    questions: [
-      {
-        prompt: String.raw`**Compréhension (8 pts).** Lisez le texte :
-
-« Le vieux couple habitait une maison de terre au bord de l'oued. Chaque matin, l'homme sortait avant le soleil pour travailler son champ. La femme préparait le thé et regardait l'eau passer. Ils ne possédaient presque rien, mais ils ne se plaignaient jamais. Le village entier venait chercher conseil chez eux. »
-
-1. Relevez le champ lexical de la simplicité (2 pts).
-2. Quelle est la figure de style dans « regardait l'eau passer » ? (2 pts)
-3. Dégagez la thèse du texte (4 pts).`,
-        points: 8,
-        solution: String.raw`**Barème :** champ lexical 2 pts · figure 2 pts · thèse 4 pts.
-
-1. « presque rien », « maison de terre », « ne se plaignaient jamais ».
-2. Métaphore / image de la vie qui passe.
-3. La richesse morale et la sagesse valent plus que la richesse matérielle.`,
-      },
-      {
-        prompt: String.raw`**Langue (6 pts).**
-
-1. Donnez la nature et la fonction de « qui » dans : « une maison qui domine l'oued » (2 pts).
-2. Transformez au discours indirect : « Il déclara : “Je reviendrai demain.” » (2 pts).
-3. Employez « bien que » dans une phrase au subjonctif (2 pts).`,
-        points: 6,
-        solution: String.raw`**Barème :** 2 pts par question.
-
-1. Pronom relatif, sujet du verbe « domine ».
-2. Il déclara qu'il reviendrait le lendemain.
-3. Bien qu'il soit fatigué, il continue à travailler.`,
-      },
-      {
-        prompt: String.raw`**Production écrite (6 pts).** « La lecture est-elle encore utile à l'heure du numérique ? » Rédigez un paragraphe argumenté d'environ 12 lignes.`,
-        points: 6,
-        solution: String.raw`**Barème :** thèse 1 pt · deux arguments 3 pts · exemples 1 pt · langue 1 pt.
-
-Attendu : introduction de la thèse, deux arguments illustrés (accès au savoir, concentration, esprit critique), conclusion nuancée.`,
-      },
-    ],
-  },
-  {
+  },  {
     id: "ar-national-2bac",
     subject: "ar",
     levels: ["2bac"],
@@ -564,56 +516,7 @@ La croissance est l'augmentation durable de la production (PIB). Le développeme
 La croissance peut être capitalistique (machines) et ne pas créer d'emplois ; la population active peut augmenter plus vite que les emplois ; le secteur informel peut absorber la main-d'œuvre.`,
       },
     ],
-  },
-  {
-    id: "fr-regional-1bac",
-    subject: "fr",
-    levels: ["1bac"],
-    tracks: ["sm", "pc", "svt", "eco", "lettres"],
-    title: {
-      fr: "Français · Régional 1ère Bac",
-      ar: "الفرنسية · الجهوي الأولى باك",
-      dar: "Français · Régional 1ère Bac",
-    },
-    durationMin: 120,
-    totalPoints: 20,
-    questions: [
-      {
-        prompt: String.raw`**Compréhension (10 pts).** Lisez le texte :
-
-« La ville moderne grandit vite. Les immeubles remplacent les jardins, et les voitures occupent les rues. Pourtant, les habitants cherchent encore un coin de nature pour respirer. Un parc n'est pas un luxe : c'est un besoin. »
-
-1. Relevez le champ lexical de la ville (3 pts).
-2. Quelle opposition structure le texte ? (3 pts)
-3. Dégagez l'idée principale (4 pts).`,
-        points: 10,
-        solution: String.raw`**Barème :** 3 + 3 + 4.
-
-1. immeubles, rues, voitures, ville.
-2. Ville / nature.
-3. La nature en ville est une nécessité, pas un luxe.`,
-      },
-      {
-        prompt: String.raw`**Langue (5 pts).**
-
-1. Donnez la fonction de « qui » dans : « un parc qui respire » (2 pts).
-2. Mettez au pluriel : « un immeuble remplace un jardin » (2 pts).
-3. Donnez un synonyme de « luxe » (1 pt).`,
-        points: 5,
-        solution: String.raw`**Barème :** 2 + 2 + 1.
-
-1. Sujet du verbe « respire ».
-2. Des immeubles remplacent des jardins.
-3. Superflu, richesse inutile.`,
-      },
-      {
-        prompt: String.raw`**Production écrite (5 pts).** «Faut-il préserver la nature en ville ?» Répondez en une dizaine de lignes.`,
-        points: 5,
-        solution: String.raw`**Barème :** thèse 1 pt · arguments 2 pts · exemple 1 pt · langue 1 pt.`,
-      },
-    ],
-  },
-  {
+  },  {
     id: "pc-regional-1bac",
     subject: "pc",
     levels: ["1bac"],
@@ -1591,52 +1494,7 @@ Le 6ᵉ rapport du GIEC indique une hausse de 1,1 °C depuis 1900. Les océans s
       },
     ],
   },
-  {
-    id: "fr-regional-2023",
-    subject: "fr",
-    levels: ["1bac", "2bac"],
-    tracks: ["sm", "pc", "svt", "eco", "lettres"],
-    title: {
-      fr: "Français · Examen régional (structure officielle)",
-      ar: "الفرنسية · الامتحان الجهوي (البنية الرسمية)",
-      dar: "Français · Régional",
-    },
-    durationMin: 120,
-    totalPoints: 20,
-    questions: [
-      {
-        prompt: String.raw`**Compréhension (8 pts).**
-Texte : « Eugène de Rastignac monta lentement l'escalier de la pension Vauquer. La salle à manger sentait le renfermé ; les meubles éculés, la nappe grasse, tout y disait la misère. Autour de la table, les pensionnaires se taisaient. Le père Goriot, lui, regardait la porte, comme s'il attendait une visite qui ne venait jamais. Ses yeux éteints, ses joues creuses et sa mise négligée faisaient de lui un vieillard abandonné. »
-1. Identifier le type du texte et justifier la réponse. (2 pts)
-2. Relever deux indices de la misère de la pension. (2 pts)
-3. Quelle est la fonction de la description dans cet extrait ? (2 pts)
-4. Relever une figure de style et expliquer son effet. (2 pts)`,
-        points: 8,
-        solution: String.raw`**Corrigé (barème).**
-
-1. Texte **narratif et descriptif** : verbes au passé simple (« monta »), présent de description, personnages et lieu réels.
-2. « meubles éculés », « nappe grasse », « sentait le renfermé », « misère ».
-3. La description **réaliste** peint le cadre social et prépare le portrait du père Goriot : elle montre la déchéance et la solitude.
-4. Exemple : « les meubles éculés » (adjectif péjoratif) ou « ses yeux éteints » (métaphore) : l'effet est de rendre la misère visible et pathétique.`,
-      },
-      {
-        prompt: String.raw`**Langue (6 pts).**
-1. Donner la nature et la fonction de « qui » dans : « une visite qui ne venait jamais ». (2 pts)
-2. Transformer au discours indirect : « Il dit : “Je pars demain.” » (2 pts)
-3. Compléter avec le mode qui convient : « Bien qu'il ___ (être) fatigué, il travaille. » (2 pts)`,
-        points: 6,
-        solution: String.raw`**Corrigé.**
-
-1. « qui » : pronom relatif, sujet du verbe « venait ».
-2. Il dit qu'il partirait le lendemain.
-3. « Bien qu'il **soit** fatigué » : subjonctif après « bien que ».`,
-      },
-      {
-        prompt: String.raw`**Production écrite (6 pts).** « La description d'un lieu suffit-elle à faire comprendre la misère d'un personnage ? » Rédigez un paragraphe argumenté d'environ 12 lignes, en vous appuyant sur Le Père Goriot.`,
-        points: 6,
-        solution: String.raw`**Corrigé (barème).** Thèse 1 pt · deux arguments illustrés 3 pts · exemple du roman 1 pt · langue 1 pt.
-Attendu : la description réaliste rend la misère visible (meubles, odeurs, vêtements), mais elle doit être liée au personnage (regard, silence, attente) pour produire l'émotion.`,
-      },
-    ],
-  },
+  ...PC_NATIONAL_EXAMS,
+  ...SVT_NATIONAL_EXAMS,
+  ...MATH_NATIONAL_EXAMS,
 ];

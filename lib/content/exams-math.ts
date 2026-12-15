@@ -1,0 +1,375 @@
+import type { MockExam } from "../types";
+
+/**
+ * Épreuves nationales de mathématiques (2BAC sciences expérimentales, option française,
+ * session normale). Sujets officiels 2022, 2023 et 2024.
+ */
+export const MATH_NATIONAL_EXAMS: MockExam[] = [
+  {
+    id: "math-national-2022",
+    subject: "math",
+    levels: ["2bac"],
+    tracks: ["pc", "svt", "sm"],
+    title: {
+      fr: "Maths · Examen national 2022 (session normale)",
+      ar: "الرياضيات · الامتحان الوطني 2022 (الدورة العادية)",
+      dar: "Maths · National 2022",
+    },
+    durationMin: 180,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Exercice 1 (3 points) : Géométrie dans l'espace.**
+Repère orthonormé direct. A(0,1,1), B(1,2,0), C(−1,1,2).
+1) a) Montrer que $\overrightarrow{AB}\wedge\overrightarrow{AC}=\vec{i}+\vec{k}$.
+b) En déduire que $x+z-1=0$ est une équation cartésienne du plan (ABC).
+2) Soit (S) la sphère de centre Ω(1,1,2) et de rayon $R=\sqrt{2}$. Déterminer une équation de (S).
+3) Montrer que le plan (ABC) est tangent à (S) au point A.
+4) Soit (Δ) la droite passant par C et perpendiculaire à (ABC).
+a) Donner une représentation paramétrique de (Δ).
+b) Montrer que (Δ) est tangente à (S) en un point D dont on déterminera les coordonnées.
+c) Calculer $\overrightarrow{AC}\cdot(\vec{i}+\vec{k})$, puis en déduire $d(A,(\Delta))$.`,
+        points: 3,
+        solution: String.raw`**Corrigé (barème : 0,75 + 1 + 0,75 + 0,5).**
+
+1) a) $\overrightarrow{AB}(1,1,-1)$ et $\overrightarrow{AC}(-1,0,1)$ : $\overrightarrow{AB}\wedge\overrightarrow{AC}=(1,0,1)=\vec{i}+\vec{k}$.
+b) $\vec{i}+\vec{k}$ est normal à (ABC) : $x+z+d=0$ ; A ∈ (ABC) donne $0+1+d=0$ donc $d=-1$ : **(ABC) : x + z − 1 = 0**.
+2) **(S) : (x−1)² + (y−1)² + (z−2)² = 2**.
+3) $d(\Omega,(ABC))=\dfrac{|1+2-1|}{\sqrt2}=\sqrt2=R$ et A ∈ (ABC) ∩ (S) : le plan est **tangent en A**.
+4) a) Vecteur directeur $\vec{i}+\vec{k}$ : **x = −1 + t, y = 1, z = 2 + t** (t ∈ ℝ).
+b) En reportant dans (S) : $(t-2)^2+t^2-2=0$ ⇒ $2(t-1)^2=0$ ⇒ $t=1$ : point de contact **D(0,1,3)**, donc (Δ) est tangente à (S) en D.
+c) $\overrightarrow{AC}\cdot(\vec{i}+\vec{k})=(-1)(1)+0+1(1)=0$ ⇒ $\overrightarrow{AC}\perp(\Delta)$ et $C\in(\Delta)$ : **d(A,(Δ)) = AC = √2**.`,
+      },
+      {
+        prompt: String.raw`**Exercice 2 (3 points) : Nombres complexes.**
+Plan complexe muni d'un repère orthonormé. $a=-1-i\sqrt3$, $b=-1+i\sqrt3$, et t la translation de vecteur $\overrightarrow{OA}$.
+1. Prouver que l'affixe du point D, image de B par t, est $d=-2$.
+2. R est la rotation de centre D et d'angle $\frac{2\pi}{3}$. Montrer que l'affixe du point C, image de B par R, est $c=-4$.
+3. a. Écrire $\dfrac{b-c}{a-c}$ sous forme trigonométrique.
+b. En déduire que $\left(\dfrac{b-c}{a-c}\right)^2=\dfrac{c-d}{b-d}$.
+4. (Γ) est le cercle de centre D et de rayon 2, (Γ′) le cercle de centre O et de rayon 4, M d'affixe z appartient aux deux cercles.
+a. Vérifier que $|z+2|=2$. b. Prouver que $z+\bar z=-8$. c. En déduire que les deux cercles se coupent en un point unique.`,
+        points: 3,
+        solution: String.raw`**Corrigé (barème : 0,5 + 0,5 + 1 + 1).**
+
+1. $t(B)=D \iff d-b=a \iff d=2a=-2$ : **d = −2**.
+2. $c-d=e^{i2\pi/3}(b-d)$ ; $b-d=1+i\sqrt3=2e^{i\pi/3}$ ⇒ $c-d=2e^{i\pi}=-2$ ⇒ **c = −4**.
+3. a. $b-c=3+i\sqrt3$ et $a-c=3-i\sqrt3$ sont conjugués ⇒ $\left|\dfrac{b-c}{a-c}\right|=1$ et $\arg=2\times\frac{\pi}{6}$ : $\dfrac{b-c}{a-c}=e^{i\pi/3}$.
+b. $\left(e^{i\pi/3}\right)^2=e^{2i\pi/3}$ ; $\dfrac{c-d}{b-d}=\dfrac{-2}{2e^{i\pi/3}}=-e^{-i\pi/3}=e^{i2\pi/3}$ : l'égalité est vérifiée.
+4. a. M ∈ (Γ) : $|z-(-2)|=2$ ⇒ **|z+2| = 2**.
+b. $|z+2|^2=4$ ⇒ $zz̄+2(z+z̄)+4=4$ ; comme $|z|=4$, $zz̄=16$ ⇒ $z+z̄=-8$.
+c. $z+z̄=-8$ avec $|z|=4$ impose $z=-4$ : les cercles sont **tangents en z = −4**.`,
+      },
+      {
+        prompt: String.raw`**Exercice 3 (3 points) : Probabilités.**
+Une urne contient dix boules indiscernables : trois blanches, trois vertes et quatre rouges. On tire au hasard **simultanément** trois boules.
+1. Montrer que $p(A)=\dfrac16$, où A est « n'obtenir aucune boule rouge ».
+2. Calculer $p(B)$, où B est « obtenir trois boules blanches ou trois boules vertes ».
+3. Montrer que $p(C)=\dfrac12$, où C est « obtenir exactement une boule rouge ».
+4. Calculer $p(D)$, où D est « obtenir au moins deux boules rouges ».`,
+        points: 3,
+        solution: String.raw`**Corrigé (barème : 0,75 par question).** Nombre de tirages : $\binom{10}{3}=120$.
+
+1. Aucune rouge ⇒ 3 boules parmi les 6 non rouges : $p(A)=\dfrac{\binom63}{120}=\dfrac{20}{120}=\dfrac16$.
+2. $p(B)=\dfrac{\binom33+\binom33}{120}=\dfrac{2}{120}=\dfrac{1}{60}$.
+3. Une rouge et deux non rouges : $p(C)=\dfrac{4\times\binom62}{120}=\dfrac{4\times15}{120}=\dfrac12$.
+4. $p(D)=\dfrac{\binom42\times6+\binom43}{120}=\dfrac{36+4}{120}=\dfrac13$.`,
+      },
+      {
+        prompt: String.raw`**Exercice 4 (2 points) : Calcul intégral.**
+$h(x)=(x+1)e^x$ sur ℝ.
+1. a. Vérifier que $x\mapsto xe^x$ est une primitive de $h$ sur ℝ, puis calculer $I=\int_{-1}^{0} h(x)\,dx$.
+b. À l'aide d'une intégration par parties, calculer $J=\int_{-1}^{0}(x+1)^2e^x\,dx$.`,
+        points: 2,
+        solution: String.raw`**Corrigé (barème : 1 + 1).**
+
+1. a. $(xe^x)'=e^x+xe^x=(x+1)e^x$ : c'est bien une primitive. $I=[xe^x]_{-1}^{0}=0-(-1)e^{-1}=\dfrac1e$.
+b. $u=(x+1)^2$, $v'=e^x$ : $J=\left[(x+1)^2e^x\right]_{-1}^{0}-2\int_{-1}^{0}(x+1)e^x dx = 1-2I = 1-\dfrac{2}{e}$ (≈ 0,264).`,
+      },
+      {
+        prompt: String.raw`**Problème (9 points).**
+$f(x)=x\left(e^{x/2}-1\right)^2$ sur ℝ, courbe (C) dans un repère orthonormé (unité 1 cm).
+1. Calculer $\lim_{x\to+\infty}f(x)$ et $\lim_{x\to-\infty}f(x)$.
+2. Calculer $\lim_{x\to+\infty}\dfrac{f(x)}{x}$ et interpréter.
+3. a. Montrer que la droite (Δ) : y = x est asymptote à (C) en −∞.
+b. Étudier le signe de $f(x)-x$ et en déduire la position relative de (C) et (Δ).
+4. a. Montrer que $f'(x)=\left(e^{x/2}-1\right)^2+xe^{x/2}\left(e^{x/2}-1\right)$.
+b. Vérifier que $x\left(e^{x/2}-1\right)\ge0$ puis en déduire le signe de f′.
+c. Dresser le tableau de variations de f.
+5. a. Montrer que $f''(x)=\frac12e^{x/2}g(x)$ avec $g(x)=(2x+4)e^{x/2}-x-4$.
+b. À partir de la courbe de g, déterminer le signe de g (g s'annule en α ≈ −4,5 et en 0).
+c. Étudier la concavité de (C) et donner les abscisses des points d'inflexion.
+7. a. Montrer que f admet une fonction réciproque $f^{-1}$ définie sur ℝ.
+b. Calculer $(f^{-1})'(\ln4)$.
+8. $u_0=1$ et $u_{n+1}=f(u_n)$.
+a. Montrer par récurrence que $0<u_n<\ln4$. b. Montrer que $(u_n)$ est décroissante. c. En déduire qu'elle converge et calculer sa limite.`,
+        points: 9,
+        solution: String.raw`**Corrigé (barème).**
+
+1. En +∞ : $f\to+\infty$. En −∞ : $(e^{x/2}-1)^2\to1$ et $x\to-\infty$ ⇒ **f → −∞**.
+2. $\dfrac{f(x)}{x}=\left(e^{x/2}-1\right)^2\to+\infty$ : **branche parabolique** de direction (Oy).
+3. a. $f(x)-x=x\left[\left(e^{x/2}-1\right)^2-1\right]=x\,e^{x/2}\left(e^{x/2}-2\right)\to0$ en −∞ : **(Δ) est asymptote en −∞**.
+b. $f(x)-x$ a le signe de $e^{x/2}-2$ (car x et $e^{x/2}$ sont > 0) : **négatif sur ]0, 2ln2[**, **positif sur ]2ln2, +∞[**. (C) est sous (Δ) sur ]0,2ln2[ et au-dessus ailleurs.
+4. a. Dérivation d'un produit : $f'(x)=\left(e^{x/2}-1\right)^2+x\cdot2\left(e^{x/2}-1\right)\cdot\frac12e^{x/2}$.
+b. $e^{x/2}-1$ a le signe de x, donc le produit $x\left(e^{x/2}-1\right)\ge0$ et $e^{x/2}-1\ge-1$ : **f′(x) ≥ 0**, f est **strictement croissante** sur ℝ.
+5. a. $f''(x)=e^{x/2}\left(e^{x/2}-1\right)+\ldots=\frac12e^{x/2}\left[(2x+4)e^{x/2}-x-4\right]$ (calcul développé).
+b. La courbe de g donne : **g ≥ 0 sur ]−∞, α]**, **g ≤ 0 sur [α, 0]** et **g ≥ 0 sur [0, +∞[**.
+c. $f''$ a le signe de g : (C) est **convexe sur ]−∞, α] et sur [0, +∞[**, **concave sur [α, 0]**. Il y a **deux points d'inflexion**, d'abscisses **α ≈ −4,5 et 0**.
+7. a. f est continue et strictement croissante de ℝ vers ℝ : c'est une bijection, **$f^{-1}$ est définie sur ℝ**.
+b. $f(\ln4)=\ln4(2-1)^2=\ln4$ donc $(f^{-1})'(\ln4)=\dfrac{1}{f'(\ln4)}=\dfrac{1}{1+2\ln4}$.
+8. a. $f(0)=0$ et $f(\ln4)=\ln4$ ; f croissante : si $0<u_n<\ln4$ alors $0<u_{n+1}<\ln4$.
+b. Sur ]0, ln4[, $e^{x/2}<2$ donc $f(x)-x<0$ : $u_{n+1}<u_n$, la suite **décroît**.
+c. Décroissante et minorée par 0 : elle converge. La limite ℓ vérifie $f(\ell)=\ell$ ⇒ $\ell\,e^{\ell/2}\left(e^{\ell/2}-2\right)=0$ ⇒ **ℓ = 0**.`,
+      },
+    ],
+  },
+  {
+    id: "math-national-2023",
+    subject: "math",
+    levels: ["2bac"],
+    tracks: ["pc", "svt", "sm"],
+    title: {
+      fr: "Maths · Examen national 2023 (session normale)",
+      ar: "الرياضيات · الامتحان الوطني 2023 (الدورة العادية)",
+      dar: "Maths · National 2023",
+    },
+    durationMin: 180,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Exercice 1 (3 points) : Géométrie dans l'espace.**
+A(0,1,4), B(2,1,2), C(2,5,0) et Ω(3,4,4).
+1) a) Montrer que $\overrightarrow{AB}\wedge\overrightarrow{AC}=4(2\vec{i}+\vec{j}+2\vec{k})$.
+b) En déduire l'aire du triangle ABC et la distance $d(B,(AC))$.
+2) D est le milieu de [AC]. a) Vérifier que $\overrightarrow{D\Omega}=\frac14\left(\overrightarrow{AB}\wedge\overrightarrow{AC}\right)$. b) En déduire que $d(\Omega,(ABC))=3$.
+3) (S) : $x^2+y^2+z^2-6x-8y-8z+32=0$.
+a) Déterminer le centre et le rayon de (S).
+b) Montrer que (ABC) est tangent à (S) en un point à déterminer.
+4) (Q₁) et (Q₂) sont deux plans parallèles à (ABC) qui coupent (S) suivant un cercle de rayon $\sqrt5$. Donner une équation cartésienne de chacun.`,
+        points: 3,
+        solution: String.raw`**Corrigé (barème).**
+
+1) a) $\overrightarrow{AB}(2,0,-2)$, $\overrightarrow{AC}(2,4,-4)$ ; le produit vectoriel vaut $(8,4,8)=4(2\vec{i}+\vec{j}+2\vec{k})$.
+b) $S_{ABC}=\frac12\|(8,4,8)\|=\frac12\times12=6$ u.a. ; $d(B,(AC))=\dfrac{\|(8,4,8)\|}{\|(2,4,-4)\|}=\dfrac{12}{6}=2$.
+2) a) D(1,3,2) ⇒ $\overrightarrow{D\Omega}(2,1,2)=\frac14(8,4,8)$.
+b) $\overrightarrow{D\Omega}$ est colinéaire au vecteur normal de (ABC) et D ∈ (ABC) ⇒ $d(\Omega,(ABC))=D\Omega=\frac14\times12=3$.
+3) a) $(x-3)^2+(y-4)^2+(z-4)^2=9$ : centre **Ω(3,4,4)**, rayon **r = 3**.
+b) $d(\Omega,(ABC))=3=r$ et D ∈ (ABC) ∩ (S) : le plan est **tangent en D(1,3,2)**.
+4) Rayon du cercle $\sqrt5$ ⇒ $d(\Omega,(Q))=2$ : $\dfrac{|6+4+8+d|}{3}=2$ ⇒ $|18+d|=6$ ⇒ d = −12 ou d = −24 : **(Q₁) : 2x+y+2z−12=0** et **(Q₂) : 2x+y+2z−24=0**.`,
+      },
+      {
+        prompt: String.raw`**Exercice 2 (3 points) : Nombres complexes.**
+$a=\sqrt2+i\sqrt2$ ; $b=1+\sqrt2+i$ ; $c=\bar b$ ; $d=2i$.
+1) Écrire a sous forme trigonométrique.
+2) a) Vérifier que $b-d=\bar b$. b) Montrer que $(\sqrt2+1)(b-a)=b-d$ et en déduire que A, B et D sont alignés.
+3) a) Vérifier que $ac=2b$. b) En déduire que $2\arg(b)\equiv\frac{\pi}{4}\,[2\pi]$.
+4) R est la rotation de centre O et d'angle $\frac{\pi}{4}$.
+a) Montrer que $z'=\frac12az$. b) En déduire que R(C)=B et R(A)=D.
+c) Montrer que $\dfrac{b-a}{c-a}=\left(\dfrac{\sqrt2-1}{2}\right)a$, puis donner une mesure de $(\overrightarrow{AC},\overrightarrow{AB})$.`,
+        points: 3,
+        solution: String.raw`**Corrigé (barème).**
+
+1) $|a|=2$ ⇒ $a=2\left(\cos\frac{\pi}{4}+i\sin\frac{\pi}{4}\right)=2e^{i\pi/4}$.
+2) a) $b-d=1+\sqrt2+i-2i=1+\sqrt2-i=\bar b$.
+b) En développant, $(\sqrt2+1)(b-a)=1+\sqrt2-i=\bar b=b-d$ ⇒ $\dfrac{b-a}{b-d}=\dfrac{1}{\sqrt2+1}\in\mathbb{R}$ : **A, B, D alignés**.
+3) a) $ac=(\sqrt2+i\sqrt2)(1+\sqrt2-i)=2\sqrt2+2+2i=2b$.
+b) En prenant les arguments : $\frac{\pi}{4}-\arg(b)\equiv\arg(b)$ ⇒ $2\arg(b)\equiv\frac{\pi}{4}\,[2\pi]$.
+4) a) $z'=e^{i\pi/4}z$ et $e^{i\pi/4}=\frac12a$ ⇒ $z'=\frac12az$.
+b) $\frac12ac=b$ ⇒ R(C)=B ; $\frac12a^2=\frac12(4i)=2i=d$ ⇒ R(A)=D.
+c) $(\sqrt2+1)(b-a)=\frac12a(c-a)$ ⇒ $\dfrac{b-a}{c-a}=\dfrac{\sqrt2-1}{2}a$ ; $\dfrac{\sqrt2-1}{2}>0$ donc $(\overrightarrow{AC},\overrightarrow{AB})\equiv\arg(a)\equiv\frac{\pi}{4}\,[2\pi]$.`,
+      },
+      {
+        prompt: String.raw`**Exercice 3 (3 points) : Probabilités.**
+Urne U₁ : boules 0 ; 0 ; 1 ; 1 ; 1 ; 2. Urne U₂ : boules 1 ; 1 ; 1 ; 2 ; 2. On tire une boule de U₁ (nombre a), on la met dans U₂, puis on tire une boule de U₂ (nombre b).
+A : « la boule tirée de U₁ porte le nombre 1 » ; B : « le produit ab est égal à 2 ».
+1) a) Calculer $p(A)$. b) Montrer que $p(B)=\frac14$.
+2) Calculer $p(A/B)$.
+3) X est la variable aléatoire égale au produit ab.
+a) Montrer que $p(X=0)=\frac13$. b) Donner la loi de probabilité de X.
+c) M : « ab est pair non nul » et N : « ab = 1 ». Montrer que M et N sont équiprobables.`,
+        points: 3,
+        solution: String.raw`**Corrigé (barème).**
+
+1) a) Trois boules portent 1 sur six : $p(A)=\frac36=\frac12$.
+b) $ab=2$ pour (a,b) = (1,2) ou (2,1) : $p(B)=\frac36\times\frac26+\frac16\times\frac36=\frac{6}{36}+\frac{3}{36}=\frac14$.
+2) $A\cap B$ = « a = 1 puis b = 2 » : $p(A\cap B)=\frac36\times\frac26=\frac16$ ⇒ $p(A/B)=\dfrac{1/6}{1/4}=\frac23$.
+3) a) $X=0$ quand a = 0, soit $\frac26=\frac13$ des cas.
+b) $X\in\{0;1;2;4\}$ : $p(X=0)=\frac13$ ; $p(X=1)=\frac36\times\frac46=\frac13$ ; $p(X=2)=\frac14$ ; $p(X=4)=\frac16\times\frac36=\frac{1}{12}$.
+c) $p(M)=p(X=2)+p(X=4)=\frac14+\frac1{12}=\frac13=p(X=1)=p(N)$ : les deux événements sont **équiprobables**.`,
+      },
+      {
+        prompt: String.raw`**Problème (11 points).**
+$f(x)=2-\dfrac{2}{x}+(1-\ln x)^2$ sur ]0, +∞[, courbe (C).
+1) a) Vérifier que $f(x)=\dfrac{3x-2-2x\ln x+x(\ln x)^2}{x}$.
+b) Montrer que $\lim_{x\to0^+}x(\ln x)^2=0$ et $\lim_{x\to+\infty}\dfrac{(\ln x)^2}{x}=0$.
+c) En déduire $\lim_{x\to0^+}f(x)$ et interpréter.
+d) Calculer $\lim_{x\to+\infty}f(x)$ et déterminer la branche infinie en +∞.
+2) Montrer que $f'(x)=\dfrac{2(1-x+x\ln x)}{x^2}$.
+3) a) Prouver que f est strictement croissante sur ]0, +∞[ puis dresser son tableau de variations.
+b) Donner le tableau de signe de f″.
+c) En déduire la concavité de (C) et les abscisses des points d'inflexion.
+4) $g:x\mapsto f(x)-x$ s'annule en α (α ≈ 0,3) et en 1 ; (Δ) : y = x.
+a) Déterminer le signe de g sur ]0, +∞[. b) En déduire la position de (Δ) par rapport à (C).
+6) a) Vérifier que $x\mapsto2x-x\ln x$ est une primitive de $x\mapsto1-\ln x$.
+b) Par intégration par parties, montrer que $\int_\alpha^1(1-\ln x)^2dx=5(1-\alpha)+\alpha(4-\ln\alpha)\ln\alpha$.
+c) En déduire l'aire du domaine limité par (C), l'axe des abscisses et les droites x = α et x = 1.
+7) $u_0\in\,]\alpha,1[$ et $u_{n+1}=f(u_n)$.
+a) Montrer par récurrence que $\alpha<u_n<1$. b) Montrer que $(u_n)$ est croissante. c) En déduire qu'elle converge et calculer sa limite.`,
+        points: 11,
+        solution: String.raw`**Corrigé (barème).**
+
+1) a) En réduisant au même dénominateur : $2-\frac2x+(\ln x-1)^2=\frac{2x-2+x(\ln x)^2-2x\ln x+x}{x}$.
+b) En posant $X=\sqrt x$ : $x(\ln x)^2=(2X\ln X)^2\to0$ ; de même $\frac{(\ln x)^2}{x}=\left(\frac{2\ln X}{X}\right)^2\to0$.
+c) $f\to\frac{-2}{0^+}=-\infty$ : la droite **x = 0 est asymptote verticale**.
+d) $f\to+\infty$ et $\frac{f(x)}{x}\to0$ : **branche parabolique** de direction (Ox).
+2) $f'(x)=\frac{2}{x^2}+\frac{2(\ln x-1)}{x}=\frac{2(1-x+x\ln x)}{x^2}$.
+3) a) Le tableau fourni montre $1-x+x\ln x\ge0$ (minimum nul en β) : **f strictement croissante** sur ]0, +∞[.
+b) f″ s'annule en 1 et β en changeant de signe : **f″ > 0 sur [1, β[, f″ < 0 ailleurs**.
+c) (C) est **convexe** sur [1, β[ et **concave** ailleurs ; points d'inflexion d'abscisses **1 et β**.
+4) a) $g\ge0$ sur [α, 1] et $g<0$ sur ]0, α[ ∪ ]1, +∞[.
+b) (Δ) est **au-dessous** de (C) sur [α,1] et **au-dessus** ailleurs.
+6) a) $(2x-x\ln x)'=2-(\ln x+1)=1-\ln x$.
+b) IPP avec $u=(1-\ln x)^2$ et $v'=1$ : $\int_\alpha^1(1-\ln x)^2dx=1-\alpha(1-\ln\alpha)^2+2\int_\alpha^1(1-\ln x)dx=5(1-\alpha)+\alpha(4-\ln\alpha)\ln\alpha$.
+c) $A=\int_\alpha^1 f(x)dx\times1\text{ cm}^2=(7-7\alpha+2\ln\alpha)+\alpha(4-\ln\alpha)\ln\alpha$ cm².
+7) a) f croissante et $f(]\alpha,1[)\subset\,]\alpha,1[$ : la propriété se transmet.
+b) Sur ]α,1[, $f(x)\ge x$ donc $u_{n+1}\ge u_n$ : la suite est **croissante**.
+c) Croissante et majorée par 1 : elle converge vers la solution de $f(x)=x$ dans [α,1], c'est-à-dire **1**.`,
+      },
+    ],
+  },
+  {
+    id: "math-national-2024",
+    subject: "math",
+    levels: ["2bac"],
+    tracks: ["pc", "svt", "sm"],
+    title: {
+      fr: "Maths · Examen national 2024 (session normale)",
+      ar: "الرياضيات · الامتحان الوطني 2024 (الدورة العادية)",
+      dar: "Maths · National 2024",
+    },
+    durationMin: 180,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Exercice 1 (3 points) : Suite numérique.**
+$u_0=4$ et $u_{n+1}=\dfrac{4u_n-2}{1+u_n}$.
+1) a) Vérifier que $u_{n+1}=4-\dfrac{6}{1+u_n}$.
+b) Montrer par récurrence que $2\le u_n\le4$.
+2) a) Montrer que $u_{n+1}-u_n=\dfrac{(u_n-1)(2-u_n)}{1+u_n}$.
+b) Montrer que $(u_n)$ est décroissante et en déduire qu'elle converge.
+3) $v_n=\dfrac{2-u_n}{1-u_n}$.
+a) Montrer que $(v_n)$ est géométrique de raison $\frac23$.
+b) Montrer que $u_n=1+\dfrac{1}{1-(2/3)^{n+1}}$.
+c) Calculer la limite de $(u_n)$.`,
+        points: 3,
+        solution: String.raw`**Corrigé (barème).**
+
+1) a) $4-\dfrac{6}{1+u}=\dfrac{4+4u-6}{1+u}=\dfrac{4u-2}{1+u}$.
+b) Si $2\le u_n\le4$, alors $3\le1+u_n\le5$ et $1,2\le\dfrac{6}{1+u_n}\le2$, donc $2\le u_{n+1}\le2,8$ : la propriété est héréditaire.
+2) a) $u_{n+1}-u_n=\dfrac{4u-2-u-u^2}{1+u}=\dfrac{-(u-1)(u-2)}{1+u}=\dfrac{(u-1)(2-u)}{1+u}$.
+b) Sur [2,4], $u-1>0$ et $2-u\le0$ : $u_{n+1}-u_n\le0$, la suite **décroît** ; minorée par 2, elle **converge**.
+3) a) $v_{n+1}=\dfrac{2-u_{n+1}}{1-u_{n+1}}=\dfrac23\cdot\dfrac{2-u_n}{1-u_n}=\dfrac23v_n$.
+b) $v_n=v_0\left(\frac23\right)^n=\dfrac{1}{2-(2/3)^n}$... en inversant : $u_n=1+\dfrac{1}{1-(2/3)^{n+1}}$.
+c) $\left(\frac23\right)^{n+1}\to0$ ⇒ **lim u_n = 2**.`,
+      },
+      {
+        prompt: String.raw`**Exercice 2 (3 points) : Géométrie dans l'espace.**
+A(−1,0,−1), B(1,2,−1) ; (P) passe par A et a pour vecteur normal $\vec{n}(2,-2,1)$ ; (S) est la sphère de centre Ω(2,−1,0) et de rayon 5.
+1) Montrer que $2x-2y+z+3=0$ est une équation de (P).
+2) Donner une équation cartésienne de (S).
+3) a) Vérifier que $d(\Omega,(P))=3$. b) En déduire que (P) coupe (S) suivant un cercle (Γ) dont on donnera le rayon.
+4) a) Donner une représentation paramétrique de la droite (Δ) passant par Ω et perpendiculaire à (P).
+b) Montrer que H(0,1,−1) est le centre du cercle (Γ).
+c) Montrer que (Δ) est la médiatrice du segment [AB].`,
+        points: 3,
+        solution: String.raw`**Corrigé (barème).**
+
+1) $2x-2y+z+d=0$ ; A ∈ (P) ⇒ $-2+0-1+d=0$ ⇒ $d=3$.
+2) **(S) : (x−2)² + (y+1)² + z² = 25**.
+3) a) $d=\dfrac{|4+2+0+3|}{\sqrt{4+4+1}}=\dfrac93=3$.
+b) $r=\sqrt{25-9}=4$ : (P) coupe (S) suivant un cercle de **rayon 4**.
+4) a) **(Δ) : x = 2 + 2t, y = −1 − 2t, z = t**.
+b) En reportant dans (P) : $9+9t=0$ ⇒ $t=-1$ ⇒ **H(0,1,−1)**, qui est bien le centre de (Γ).
+c) H est le milieu de [AB] et $\overrightarrow{AB}(2,2,0)$ est perpendiculaire au vecteur directeur (2,−2,1) de (Δ) : (Δ) est la **médiatrice** de [AB].`,
+      },
+      {
+        prompt: String.raw`**Exercice 3 (4 points) : Nombres complexes.**
+$a=\sqrt3(1-i)$ et $b=2+\sqrt3+i$.
+1) Vérifier que $|a|=\sqrt6$ et que $\arg(a)\equiv-\frac{\pi}{4}\,[2\pi]$.
+2) a) Montrer que $\dfrac{b}{a}=\dfrac{3+\sqrt3}{6}+i\dfrac{1+\sqrt3}{2}$, puis vérifier que $\dfrac{b}{a}=\dfrac{3+\sqrt3}{3}e^{i\pi/3}$.
+b) En déduire une forme trigonométrique de b et vérifier que $b^{24}$ est réel.
+3) R est la rotation de centre O et d'angle $\frac{\pi}{6}$. On pose R(B)=B′, R(A)=A′ et R(A′)=A″.
+a) Vérifier que $z'=\frac12(\sqrt3+i)z$ et que $\arg(a')\equiv-\frac{\pi}{12}\,[2\pi]$.
+b) Montrer que $a''=\sqrt6e^{i\pi/12}$ et en déduire que O, A″ et B sont alignés.
+c) Montrer que $b'=\left(\dfrac{3+\sqrt3}{3}\right)\bar a$.
+d) En déduire que le triangle OAB′ est rectangle en O.`,
+        points: 4,
+        solution: String.raw`**Corrigé (barème).**
+
+1) $|a|=\sqrt3\cdot\sqrt2=\sqrt6$ ; $\arg(a)=0+\left(-\frac{\pi}{4}\right)$.
+2) a) En multipliant par le conjugué de a : $\dfrac{b}{a}=\dfrac{(2+\sqrt3+i)(1+i)}{2\sqrt3}=\dfrac{3+\sqrt3}{6}+i\dfrac{1+\sqrt3}{2}$ ; le module vaut $\dfrac{3+\sqrt3}{3}$ et l'argument $\frac{\pi}{3}$, ce qui donne l'écriture demandée.
+b) $b=\dfrac{3+\sqrt3}{3}\sqrt6e^{i(\pi/3-\pi/4)}=\dfrac{3+\sqrt3}{3}\sqrt6e^{i\pi/12}$ ; $b^{24}$ a pour argument $24\times\frac{\pi}{12}=2\pi$ : c'est un **réel positif**.
+3) a) $z'=e^{i\pi/6}z=\frac12(\sqrt3+i)z$ ; $\arg(a')=-\frac{\pi}{4}+\frac{\pi}{6}=-\frac{\pi}{12}$.
+b) $a''=e^{i\pi/6}a'=\sqrt6e^{i\pi/12}$ ; $\arg(b)=\frac{\pi}{12}=\arg(a'')$ ⇒ **O, A″ et B alignés**.
+c) $b'=e^{i\pi/6}b=\dfrac{3+\sqrt3}{3}\sqrt6e^{i(\pi/12+\pi/6)}=\dfrac{3+\sqrt3}{3}\sqrt6e^{i\pi/4}=\dfrac{3+\sqrt3}{3}\bar a$.
+d) $\arg\left(\dfrac{b'}{a}\right)=\frac{\pi}{4}-\left(-\frac{\pi}{4}\right)=\frac{\pi}{2}$ ⇒ le triangle OAB′ est **rectangle en O**.`,
+      },
+      {
+        prompt: String.raw`**Exercice 4 (2 points) : Probabilités.**
+Une urne contient sept boules indiscernables : quatre portent le numéro 1, deux le numéro 2 et une le numéro 3. On tire simultanément deux boules.
+1) Montrer que $p(A)=\frac13$, où A est « les deux boules portent le même numéro ».
+2) Montrer que $p(B)=\frac{5}{21}$, où B est « la somme des numéros est 4 ».
+3) Calculer $p(A\cap B)$.
+4) A et B sont-ils indépendants ? Justifier.`,
+        points: 2,
+        solution: String.raw`**Corrigé (barème).**
+
+1) $\binom72=21$ tirages ; $p(A)=\dfrac{\binom42+\binom22}{21}=\dfrac{6+1}{21}=\dfrac13$.
+2) Somme 4 : (1,3) donne 4 tirages et (2,2) en donne 1 ⇒ $p(B)=\dfrac{5}{21}$.
+3) $A\cap B$ = « les deux boules portent 2 » ⇒ $p(A\cap B)=\dfrac{1}{21}$.
+4) $p(A)p(B)=\dfrac13\times\dfrac{5}{21}=\dfrac{5}{63}$ et $p(A\cap B)=\dfrac{3}{63}$ : **A et B ne sont pas indépendants**.`,
+      },
+      {
+        prompt: String.raw`**Problème (8 points).**
+**Partie I.** $u(x)=e^x$ et $v(x)=x$.
+1) Tracer les courbes de u et v dans un même repère.
+2) Justifier graphiquement que $e^x-x>0$ pour tout x.
+3) Calculer l'aire du domaine limité par les courbes de u et v et les droites x = 0 et x = 1.
+
+**Partie II.** $f(x)=x+1-\ln(e^x-x)$.
+1) a) Vérifier que f est définie sur ℝ.
+b) Montrer que $f(x)=1-\ln(1-xe^{-x})$.
+c) En déduire $\lim_{x\to+\infty}f(x)=1$ et interpréter.
+2) a) Calculer $\lim_{x\to-\infty}f(x)$.
+b) Vérifier que, pour $x<0$, $f(x)=x+1-\ln(-x)-\ln\left(1-\frac{1}{xe^{-x}}\right)$.
+c) Calculer $\lim_{x\to-\infty}\dfrac{f(x)}{x}$ et en déduire la branche parabolique de direction y = x.
+3) a) Montrer que $f'(x)=\dfrac{1-x}{e^x-x}$.
+b) Étudier le signe de f′ et dresser le tableau de variations de f.
+c) Montrer que $f(x)=0$ admet une solution unique dans ]−1, 0[.
+4) a) Justifier graphiquement que $f(x)=x$ admet deux solutions α et β.
+b) Montrer que $e^\alpha-e^\beta=\alpha-\beta$.
+5) g est la restriction de f à $I=\,]-\infty,1]$.
+a) Montrer que g admet une réciproque $g^{-1}$ définie sur un intervalle J à déterminer.
+b) Vérifier que $g^{-1}$ est dérivable en 1 et calculer $(g^{-1})'(1)$.`,
+        points: 8,
+        solution: String.raw`**Corrigé (barème).**
+
+**Partie I.** 2) La courbe de $e^x$ est toujours au-dessus de la droite $y=x$ : $e^x-x>0$. 3) $A=\int_0^1(e^x-x)dx=e-1-\frac12=e-1,5\approx1,22$ u.a.
+**Partie II.**
+1) a) $e^x-x>0$ pour tout x : f est définie sur ℝ.
+b) $e^x-x=e^x(1-xe^{-x})$ ⇒ $f=x+1-x-\ln(1-xe^{-x})=1-\ln(1-xe^{-x})$.
+c) $xe^{-x}\to0$ ⇒ $f\to1$ : la droite **y = 1 est asymptote** en +∞.
+2) a) $e^x\to0$ et $e^x-x\sim-x$ ⇒ $\ln(-x)\to+\infty$ : **f → −∞**.
+b) Pour x < 0, $e^x-x=-x\left(1-\frac{e^{-x}}{-x}\right)$... on obtient l'écriture demandée.
+c) $\dfrac{f(x)}{x}\to1$ : **branche parabolique** de direction y = x en −∞.
+3) a) $f'(x)=1-\dfrac{e^x-1}{e^x-x}=\dfrac{e^x-x-e^x+1}{e^x-x}=\dfrac{1-x}{e^x-x}$.
+b) $f'>0$ sur ]−∞,1[, $f'<0$ sur ]1,+∞[ : f est **croissante puis décroissante**, maximum $f(1)=2-\ln(e-1)\approx0,55$.
+c) $f(-1)=-\ln(e^{-1}+1)<0$ et $f(0)=1>0$ : f continue strictement croissante sur ]−1,0[ ⇒ **une seule solution**.
+4) a) La courbe de f coupe la droite y = x en deux points : deux solutions α et β.
+b) $f(\alpha)=\alpha$ ⇒ $\ln(e^\alpha-\alpha)=1$ ⇒ $e^\alpha=\alpha+e$ ; de même $e^\beta=\beta+e$ ⇒ $e^\alpha-e^\beta=\alpha-\beta$.
+5) a) g est continue strictement croissante sur I, donc bijective de I vers $J=\,]-\infty,2-\ln(e-1)]$.
+b) $g(0)=1$ donc $g^{-1}(1)=0$ ; $g'(0)=\dfrac{1}{1}=1$ ⇒ **$(g^{-1})'(1)=1$**.`,
+      },
+    ],
+  },
+];

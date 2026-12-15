@@ -1,0 +1,468 @@
+import type { MockExam } from "../types";
+
+/**
+ * Épreuves nationales de physique-chimie (filière Sciences Physiques, session normale).
+ * Sujets officiels 2022, 2023 et 2024. Les corrigés donnent les résultats et le barème ;
+ * les grandeurs lues sur les figures sont indiquées comme telles.
+ */
+export const PC_NATIONAL_EXAMS: MockExam[] = [
+  {
+    id: "pc-national-2022",
+    subject: "pc",
+    levels: ["2bac"],
+    tracks: ["pc", "svt", "sm"],
+    title: {
+      fr: "Physique-Chimie · Examen national 2022 (session normale)",
+      ar: "الفيزياء والكيمياء · الامتحان الوطني 2022 (الدورة العادية)",
+      dar: "PC · National 2022",
+    },
+    durationMin: 180,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Exercice 1 : Chimie (7 points).**
+
+**Partie 1 : Chromage d'une plaque d'acier par électrolyse.**
+On plonge une plaque d'acier dans une solution de chlorure de chrome (III) Cr³⁺ + 3Cl⁻ et on la relie à un pôle d'un générateur. L'autre pôle est relié à une électrode de graphite. On ferme K : I = 2 A circule. On observe un dégagement de O₂ au graphite et un dépôt de chrome sur la plaque.
+Données : couples Cr³⁺/Cr et O₂/H₂O ; 1F = 96500 C·mol⁻¹ ; M(Cr) = 52 g·mol⁻¹.
+
+1. Identifier l'électrode qui joue le rôle de cathode. Justifier.
+2. Choisir la proposition juste.
+2.1. Réaction à l'électrode de graphite : A. 2H₂O = O₂ + 4H⁺ + 4e⁻ ; B. Cr³⁺ + 3e⁻ = Cr ; C. 2O²⁻ = O₂ + 4e⁻ ; D. 2H₂O = O₂ + 2H₂.
+2.2. Réaction à la plaque d'acier : A. 2H₂O = O₂ + 4H⁺ + 4e⁻ ; B. Cr³⁺ + 3e⁻ = Cr ; C. Cr²⁺ + 2e⁻ = Cr ; D. 2H₂O = O₂ + 2H₂.
+3. L'électrolyse dure Δt = 2 h. Déterminer la masse de chrome déposée.
+
+**Partie 2 : Solution aqueuse d'acide propanoïque C₂H₅–COOH.**
+On prépare une solution Sa de concentration Ca = 5·10⁻² mol·L⁻¹ ; pH = 3,1.
+1.1. Écrire l'équation de la réaction de l'acide propanoïque avec l'eau.
+1.2. Calculer le taux d'avancement final τ. Conclure.
+1.3. Exprimer puis calculer le quotient de réaction à l'équilibre Qr,éq.
+1.4. En déduire le pKa du couple C₂H₅COOH/C₂H₅COO⁻.
+2. On dose Va = 20,0 mL de Sa par une solution de soude Sb de concentration Cb = 5·10⁻² mol·L⁻¹ (dosage pH-métrique).
+2.1. Écrire l'équation de la réaction de dosage.
+2.2. Déterminer graphiquement le volume équivalent VbE.
+2.3. Vérifier la valeur de Ca.
+2.4. Sa a été préparée en diluant 10 fois une solution S₀. Déterminer la masse d'acide propanoïque pur dissous dans 1 L de S₀ (M = 74 g·mol⁻¹).
+2.5. Pour Vb = 5 mL, déterminer le pourcentage de la forme acide dans le mélange.`,
+        points: 7,
+        solution: String.raw`**Corrigé (barème : 4 pts partie 1 · 3 pts partie 2).**
+
+1. La cathode est l'électrode où se produit la **réduction** : c'est la **plaque d'acier** (dépôt de chrome). Le graphite est l'anode (oxydation de l'eau). (0,5)
+2.1. **A** : 2H₂O = O₂ + 4H⁺ + 4e⁻. (0,5)
+2.2. **B** : Cr³⁺ + 3e⁻ = Cr. (0,5)
+3. Q = I·Δt = 2 × 7200 = 14 400 C ; n(e⁻) = 14 400/96 500 = 0,149 mol ; n(Cr) = 0,149/3 = 4,97·10⁻² mol ; m = 4,97·10⁻² × 52 ≈ **2,59 g**. (0,75)
+
+1.1. C₂H₅COOH + H₂O ⇌ C₂H₅COO⁻ + H₃O⁺. (0,5)
+1.2. [H₃O⁺] = 10⁻³·¹ = 7,9·10⁻⁴ mol·L⁻¹ ; τ = 7,9·10⁻⁴/5·10⁻² = **1,6 %** : l'acide est **faiblement dissocié**. (0,75)
+1.3. Qr,éq = [H₃O⁺]²/(Ca − [H₃O⁺]) = (7,9·10⁻⁴)²/(4,92·10⁻²) ≈ **1,3·10⁻⁵**. (0,75)
+1.4. pKa = −log Qr,éq ≈ **4,9**. (0,5)
+2.1. C₂H₅COOH + HO⁻ → C₂H₅COO⁻ + H₂O. (0,5)
+2.2. La courbe dpH/dVb passe par un maximum : **VbE = 20 mL** (à lire sur la figure 2). (0,25)
+2.3. À l'équivalence Ca·Va = Cb·VbE ⇒ Ca = 5·10⁻² × 20/20 = **5·10⁻² mol·L⁻¹** : valeur vérifiée. (0,5)
+2.4. C₀ = 10 × Ca = 0,5 mol·L⁻¹ ⇒ m = 0,5 × 74 = **37 g** dans 1 L. (0,5)
+2.5. Pour Vb = 5 mL, pH = 4,4 : pH = pKa + log([base]/[acide]) ⇒ [acide]/([acide]+[base]) = 1/(1+10^(pH−pKa)) = 1/(1+10⁻⁰·⁵) ≈ **76 %** d'acide. (0,5)`,
+      },
+      {
+        prompt: String.raw`**Exercice 2 (3,5 points).**
+
+**Partie 1 : Célérité des ondes sonores dans l'air.**
+Un émetteur E et un récepteur R d'ondes sonores sont distants de L = 85 cm. Un système d'acquisition visualise le signal émis (a) et le signal reçu (b).
+
+1. Répondre par vrai ou faux.
+1.1. L'onde sonore est une onde transversale.
+1.2. L'onde sonore ne se propage pas dans le vide.
+2. Déterminer la durée Δt mise par le signal pour arriver au récepteur.
+3. Calculer la célérité v des ondes sonores dans l'air.
+
+**Partie 2 : Désintégration de l'iode 131.**
+L'iode ¹³¹₅₃I est radioactif β⁻ ; il donne un noyau ᴬ_Z X.
+Données : m(¹³¹₅₃I) = 130,906125 u ; m(ᴬ_Z X) = 130,905082 u ; m(β⁻) = 5,48580·10⁻⁴ u ; 1 u = 931,5 MeV·c⁻².
+
+1. Écrire l'équation de désintégration et identifier X.
+2. Calculer l'énergie |ΔE| libérée par la désintégration d'un noyau, en MeV.
+3. On injecte une dose d'activité a₀ à t = 0 ; la courbe a(t) donne : 4,0·10⁶ Bq à t = 0 ; 2,0·10⁶ Bq à 8 j ; 1,0·10⁶ Bq à 16 j ; 4,5·10⁵ Bq à 24 j.
+3.1. Déterminer graphiquement la demi-vie t₁/₂.
+3.2. Calculer le nombre N₀ de noyaux à t = 0.
+3.3. Déterminer, en jours, l'instant t₁ où 95 % des noyaux se sont désintégrés.`,
+        points: 3.5,
+        solution: String.raw`**Corrigé (barème).**
+
+1.1. **Faux** : l'onde sonore est **longitudinale** (compression–dilatation de l'air). (0,25)
+1.2. **Vrai** : une onde mécanique a besoin d'un milieu matériel. (0,25)
+2. Le décalage entre les signaux (a) et (b) donne **Δt ≈ 2,5 ms**. (0,25)
+3. v = L/Δt = 0,85/2,5·10⁻³ ≈ **340 m·s⁻¹**. (0,5)
+
+1. ¹³¹₅₃I → ¹³¹₅₄Xe + ⁰₋₁e : le noyau X est le **xénon 131**. (0,25)
+2. Δm = m(Xe) + m(e⁻) − m(I) = 130,905082 + 5,4858·10⁻⁴ − 130,906125 = −4,944·10⁻⁴ u ⇒ |ΔE| = 4,944·10⁻⁴ × 931,5 ≈ **0,46 MeV**. (0,5)
+3.1. L'activité est divisée par 2 en 8 jours : **t₁/₂ = 8 jours**. (0,25)
+3.2. λ = ln2/t₁/₂ = 0,693/(8 × 86 400) = 1,00·10⁻⁶ s⁻¹ ; N₀ = a₀/λ = 4,0·10⁶/1,00·10⁻⁶ ≈ **3,99·10¹² noyaux**. (0,5)
+3.3. N = 0,05 N₀ ⇒ t₁ = t₁/₂·log₂(20) = 8 × 4,32 ≈ **34,6 jours**. (0,5)`,
+      },
+      {
+        prompt: String.raw`**Exercice 3 (4,5 points).**
+
+**1. Réponse d'un dipôle RC à un échelon de tension.**
+Montage : générateur de f.é.m. E, condensateur de capacité C, bobine (L, r), conducteur ohmique R, interrupteur à deux positions. À t = 0, K en position (1). Les courbes (C₁) et (C₂) donnent uC(t) et i(t) ; (T) est la tangente à (C₁) en t = 0. On lit uC(∞) = 12 V, i(0) = 12 mA.
+1.1. Montrer que duC/dt + uC/(RC) = E/(RC).
+1.2.1. Établir l'expression de i(t) en fonction de E, R, C et t.
+1.2.2. Déterminer la valeur de R.
+1.2.3. Montrer que C = 50 µF.
+
+**2. Oscillations libres dans un circuit RLC série.**
+Le condensateur (C = 50 µF) chargé se décharge dans la bobine (L, r) à t = 0.
+2.1.1. Montrer que d²uC/dt² + uC/(LC) = 0.
+2.1.2. Choisir, parmi (C₁), (C₂) et (C₃), la courbe de uC(t) quand r est négligeable. Justifier.
+2.1.a. Donner l'expression de T₀ en fonction de L et C.
+2.1.b. Montrer que L = 0,05 H (on prend π² = 10).
+
+**3. Modulation d'amplitude.**
+u(t) = A(1 + m·cos(2πf_s·t))·cos(2πf_p·t).
+3.1. Choisir la bonne proposition : A. f_s = 4 kHz ; B. f_p = 4 kHz ; C. f_s = 100 Hz ; D. f_p = 200 Hz.
+3.2. Répondre par vrai ou faux en justifiant : a. m = 0,4 ; b. la composante continue vaut U₀ = 2 V.
+3.3. Représenter l'allure du spectre de fréquences du signal modulé.`,
+        points: 4.5,
+        solution: String.raw`**Corrigé (barème).**
+
+1.1. Loi des mailles : E = uR + uC = R·i + uC avec i = C·duC/dt ⇒ **RC·duC/dt + uC = E**, soit duC/dt + uC/(RC) = E/(RC). (0,25)
+1.2.1. uC(t) = E(1 − e^(−t/RC)) ⇒ i(t) = C·duC/dt = **(E/R)·e^(−t/RC)**. (0,5)
+1.2.2. À t = 0 : i(0) = E/R = 12 mA ⇒ R = 12/0,012 = **1,0 kΩ**. (0,5)
+1.2.3. À t = τ, uC = 0,63·E = 7,56 V : la lecture de (C₁) donne τ ≈ 50 ms ⇒ C = τ/R = 0,05/1000 = **50 µF**. (0,5)
+2.1.1. uC + L·di/dt = 0 avec i = C·duC/dt ⇒ **LC·d²uC/dt² + uC = 0**. (0,5)
+2.1.2. Si r est négligeable, les oscillations sont **sinusoïdales** : c'est la courbe **(C₁)** (amplitude constante, période 10 ms). (0,5)
+2.1.a. **T₀ = 2π√(LC)**. (0,25)
+2.1.b. T₀ = 10 ms ⇒ L = T₀²/(4π²C) = (10⁻²)²/(40 × 50·10⁻⁶) = **0,05 H**. (0,5)
+3.1. La réponse est **C** : la période de l'enveloppe vaut 10 ms, donc f_s = 100 Hz (f_p ≈ 1 kHz). (0,5)
+3.2.a. **Vrai** : m = (Umax − Umin)/(Umax + Umin) = 0,4. (0,5)
+3.2.b. **Vrai** : U₀ = (Umax + Umin)/2 = 2 V. (0,25)
+3.3. Le spectre comporte **trois raies** : f_p (amplitude U₀), et f_p − f_s, f_p + f_s (amplitude m·U₀/2). (0,5)`,
+      },
+      {
+        prompt: String.raw`**Exercice 4 (5 points).** Les deux parties sont indépendantes.
+
+**Partie 1 : Chute d'une bille dans de l'huile de ricin.**
+Une bille d'acier de masse m = 10 g et de masse volumique ρa = 7,8 g·cm⁻³ est lâchée sans vitesse dans l'huile de ricin (masse volumique ρr, g = 10 m·s⁻²). Forces : poids, poussée d'Archimède Fa = ρr·V·g, frottement fluide F = −k·v. La courbe v(t) donne v = 0,88 m·s⁻¹ à partir de 0,2 s.
+1. La courbe présente deux zones : attribuer à chacune son régime.
+2. Montrer que dv/dt + (1/τ)v = g(1 − ρr/ρa), avec τ = m/k.
+3.1. Déterminer graphiquement τ puis k.
+3.2. Donner la vitesse limite Vℓ.
+4. Exprimer ρr en fonction de τ, g, ρa et Vℓ, puis calculer sa valeur.
+
+**Partie 2 : Mouvement d'un satellite artificiel.**
+Satellite S de masse ms en orbite circulaire de rayon r = RT + h₁, h₁ = 1000 km.
+Données : MT = 5,97·10²⁴ kg ; RT = 6380 km ; G = 6,67·10⁻¹¹ N·m²·kg⁻².
+1.1. Choisir l'expression juste de la force gravitationnelle : A. G·MT·ms/h₁² ; B. G·MT·ms/(RT+h₁)² ; C. G·MT·ms/RT² ; D. G·(MT·ms)²/(RT+h₁)².
+1.2. Montrer que v = √(G·MT/(RT+h₁)).
+1.3. Vérifier que T₁ ≈ 1,75 h.
+2. Sur une autre orbite de période T₂ = 24 h, déterminer l'altitude h₂ (3ᵉ loi de Kepler).`,
+        points: 5,
+        solution: String.raw`**Corrigé (barème).**
+
+1. Zone 1 (t < 0,2 s) : **régime transitoire** ; zone 2 : **régime permanent** (v constante). (0,5)
+2. 2ᵉ loi de Newton : m·dv/dt = m·g − ρr·V·g − k·v. Avec m = ρa·V : dv/dt = g(1 − ρr/ρa) − (k/m)v ⇒ **dv/dt + (1/τ)v = g(1 − ρr/ρa)**, τ = m/k. (0,75)
+3.1. La tangente à l'origine coupe l'asymptote v = Vℓ à t = τ : **τ ≈ 0,10 s** ⇒ k = m/τ = 10·10⁻³/0,10 = **0,10 kg·s⁻¹**. (0,5)
+3.2. **Vℓ = 0,88 m·s⁻¹**. (0,25)
+4. En régime permanent : Vℓ/τ = g(1 − ρr/ρa) ⇒ **ρr = ρa(1 − Vℓ/(g·τ))** = 7,8(1 − 0,88/1,0) ≈ **0,94 g·cm⁻³**. (0,75)
+1.1. **B**. (0,25)
+1.2. m·v²/r = G·MT·ms/r² ⇒ **v = √(G·MT/(RT+h₁))**. (0,5)
+1.3. r = 7,38·10⁶ m ⇒ v = √(3,98·10¹⁴/7,38·10⁶) ≈ 7,35·10³ m·s⁻¹ ; T₁ = 2πr/v ≈ 6,3·10³ s ≈ **1,75 h**. (0,5)
+2. T²/r³ = 4π²/(G·MT) ⇒ r₂ = (G·MT·T₂²/4π²)^(1/3) ≈ 4,22·10⁷ m ⇒ **h₂ ≈ 3,6·10⁴ km**. (0,75)`,
+      },
+    ],
+  },
+  {
+    id: "pc-national-2023",
+    subject: "pc",
+    levels: ["2bac"],
+    tracks: ["pc", "svt", "sm"],
+    title: {
+      fr: "Physique-Chimie · Examen national 2023 (session normale)",
+      ar: "الفيزياء والكيمياء · الامتحان الوطني 2023 (الدورة العادية)",
+      dar: "PC · National 2023",
+    },
+    durationMin: 180,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Exercice 1 : Chimie (7 points).** Réactions de l'acide éthanoïque.
+
+**1. Solution aqueuse d'acide éthanoïque.**
+Solution Sa de concentration Ca = 5·10⁻² mol·L⁻¹ ; pH = 3,05.
+1.1. Écrire l'équation de la réaction avec l'eau.
+1.2. En s'aidant du tableau d'avancement, montrer que α(CH₃COOH) = 1 − τ, puis calculer α.
+1.3. Montrer que pKa1(CH₃COOH/CH₃COO⁻) = 4,79.
+
+**2. Réaction avec l'ion méthanoate.**
+On mélange V₁ de Sa avec V₂ = V₁ de méthanoate de sodium Na⁺ + HCOO⁻ de concentration Ca.
+2.1. Écrire l'équation de la réaction.
+2.2. Exprimer Qr,éq en fonction de Ka1 et Ka2, puis calculer sa valeur (pKa2 = 3,75).
+2.3. Exprimer le pH du mélange en fonction de pKa1 et pKa2, puis calculer sa valeur.
+
+**3. Estérification avec le méthanol.**
+Deux mélanges équimolaires : n₀(CH₃COOH) = n₀(CH₃OH) = 0,9 mol. Les courbes C₁ et C₂ donnent n_a(t) ; l'une correspond à un mélange avec catalyseur.
+3.1. Écrire l'équation avec les formules semi-développées.
+3.2. Indiquer, en justifiant, la courbe du mélange avec catalyseur.
+3.3. Déterminer la composition du mélange à l'équilibre.
+3.4. Trouver t₁/₂ pour la courbe C₂.
+3.5. Calculer le rendement de la transformation.
+3.6. À l'équilibre on ajoute 0,1 mol d'acide éthanoïque (K = 4). Trouver la nouvelle valeur du rendement.`,
+        points: 7,
+        solution: String.raw`**Corrigé (barème).**
+
+1.1. CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺. (0,5)
+1.2. Le tableau d'avancement donne n(CH₃COOH)éq = C·V(1 − τ) et la somme des deux formes vaut C·V, donc **α = 1 − τ**. [H₃O⁺] = 10⁻³·⁰⁵ = 8,9·10⁻⁴ mol·L⁻¹ ; τ = 8,9·10⁻⁴/5·10⁻² = 1,78·10⁻² ⇒ **α = 0,982**. (0,75)
+1.3. Ka1 = [H₃O⁺]²/(Ca − [H₃O⁺]) = (8,9·10⁻⁴)²/4,91·10⁻² = 1,6·10⁻⁵ ⇒ **pKa1 = 4,79**. (0,5)
+2.1. CH₃COOH + HCOO⁻ ⇌ CH₃COO⁻ + HCOOH. (0,75)
+2.2. Qr,éq = Ka1/Ka2 = 10⁻⁴·⁷⁹/10⁻³·⁷⁵ = 10⁻¹·⁰⁴ ≈ **9,1·10⁻²**. (0,75)
+2.3. pH = ½(pKa1 + pKa2) = ½(4,79 + 3,75) ≈ **4,27**. (0,5)
+3.1. CH₃COOH + CH₃OH ⇌ CH₃COOCH₃ + H₂O : **éthanoate de méthyle**. (0,5)
+3.2. Le catalyseur accélère la réaction sans changer l'état final : la courbe qui descend le plus vite vers la même limite est **C₁**. (0,5)
+3.3. À l'équilibre, la lecture donne n_a,éq = 0,30 mol ⇒ x_f = 0,60 mol ; mélange : **0,30 mol d'acide, 0,30 mol de méthanol, 0,60 mol d'ester et 0,60 mol d'eau**. (0,5)
+3.4. À t₁/₂, x = x_f/2 = 0,30 mol, donc n_a = 0,90 − 0,30 = 0,60 mol : la lecture donne **t₁/₂ ≈ 3,5 h**. (0,5)
+3.5. r = x_f/n₀ = 0,60/0,90 = **0,67 soit 67 %**. (0,75)
+3.6. Avec K = 4 et 0,1 mol d'acide ajoutée : K = (0,6 + x)²/[(0,4 − x)(0,3 − x)] = 4 ⇒ 3x² − 4x + 0,12 = 0 ⇒ x ≈ 0,03 mol (l'autre racine 1,3 mol est exclue). r' = (0,6 + 0,03)/(0,6 + 0,3) ≈ **0,70 soit 70 %**. (0,5)`,
+      },
+      {
+        prompt: String.raw`**Exercice 2 (2,5 points).** Tritium.
+
+Données : M(³₁H) = 3 g·mol⁻¹ ; N_A = 6,02·10²³ mol⁻¹ ; t₁/₂ = 12,32 ans ; 1 an = 3,16·10⁷ s.
+Énergies de liaison : E(²₁H) = 2,366 MeV ; E(³₁H) = 8,475 MeV ; E(⁴₂He) = 28,296 MeV.
+
+**1. Désintégration du tritium.** Le tritium est émetteur β⁻ ; le noyau formé est un isotope de l'hélium.
+1.1. Choisir l'affirmation juste :
+A. ³₂He a un nombre de masse égal à 5.
+B. La radioactivité β⁻ est caractéristique des noyaux très lourds.
+C. Au bout de t = 2t₁/₂, les noyaux désintégrés représentent 25 % du nombre initial.
+D. La masse d'un noyau est égale à la somme des masses de ses nucléons.
+E. Lors d'une fission nucléaire, de la masse est convertie en énergie.
+1.2. Écrire l'équation de désintégration.
+1.3. Établir la relation entre t₁/₂ et λ.
+1.4. À t = 0, m₀ = 2 µg. Calculer l'activité a₁ à l'instant où 90 % des noyaux sont désintégrés.
+
+**2. Fusion deutérium + tritium → hélium 4 + neutron.**
+2.1. Répondre par vrai ou faux en justifiant : a. l'énergie à fournir pour dissocier un noyau de tritium au repos en ses nucléons est 8,475 MeV ; b. le tritium est plus stable que le deutérium.
+2.2. Calculer, en MeV, l'énergie libérée par la fusion d'un noyau de tritium et d'un noyau de deutérium.`,
+        points: 2.5,
+        solution: String.raw`**Corrigé (barème).**
+
+1.1. **E**. (A : le nombre de masse de ³₂He est 3 ; B : β⁻ concerne les noyaux riches en neutrons, même légers ; C : à 2t₁/₂, 75 % des noyaux sont désintégrés ; D : la masse d'un noyau est inférieure à la somme des masses des nucléons — défaut de masse.) (0,5)
+1.2. ³₁H → ³₂He + ⁰₋₁e. (0,25)
+1.3. N(t) = N₀·e^(−λt) et N(t₁/₂) = N₀/2 ⇒ e^(−λt₁/₂) = ½ ⇒ **t₁/₂ = ln2/λ**. (0,25)
+1.4. N₀ = (2·10⁻⁶/3) × 6,02·10²³ = 4,01·10¹⁷ ; λ = ln2/(12,32 × 3,16·10⁷) = 1,78·10⁻⁹ s⁻¹ ; à 90 % désintégrés N = 0,1 N₀ = 4,01·10¹⁶ ⇒ a₁ = λN ≈ **7,1·10⁷ Bq**. (0,5) (Le corrigé officiel imprime 7,15·10⁸ Bq : il omet le facteur 0,1 dans le calcul final.)
+2.1.a. **Vrai** : E(³₁H) = 8,475 MeV est l'énergie de liaison, donc l'énergie à fournir pour le dissocier. (0,25)
+2.1.b. **Vrai** : E/A = 8,475/3 = 2,83 MeV par nucléon pour ³₁H contre 2,366/2 = 1,18 MeV pour ²₁H : le tritium est plus stable. (0,25)
+2.2. E_lib = E(⁴₂He) − E(²₁H) − E(³₁H) = 28,296 − 2,366 − 8,475 = **17,455 MeV**. (0,5)`,
+      },
+      {
+        prompt: String.raw`**Exercice 3 (5 points).**
+
+**1. Réponse d'un dipôle RL à un échelon de tension.**
+E = 24 V ; R ; bobine (L, r ≈ 0) ; K fermé à t = 0. La courbe i(t) tend vers 48 mA ; la tangente (T) à l'origine coupe l'asymptote en t = 2 ms.
+1.1. Établir l'équation différentielle vérifiée par i(t).
+1.2.1. i(t) = A + B·e^(−t/τ) : déterminer A et B en fonction de E et R.
+1.2.2. Montrer que L = 1 H.
+1.3. Donner l'expression numérique de la tension uL(t) aux bornes de la bobine.
+
+**2. Circuit oscillant LC.** La bobine (L = 1 H) est associée à un condensateur C chargé par E₀.
+2.1. Établir l'équation différentielle vérifiée par uC(t).
+2.2.1. Trouver la valeur de C (on prend π² = 10, T₀ = 2 ms ; uC max = 10 V).
+2.2.2. Trouver l'énergie magnétique emmagasinée dans la bobine à t = 1,8 ms, instant où uC = 8 V.
+
+**3. Modulation d'amplitude.** u(t) = A(1 + m·cos(2πf_s·t))·cos(2πf_p·t).
+3.1. Choisir la bonne proposition : A. f_s = 4 kHz ; B. f_p = 4 kHz ; C. f_s = 100 Hz ; D. f_p = 200 Hz.
+3.2. Répondre par vrai ou faux en justifiant : a. m = 0,4 ; b. la composante continue vaut U₀ = 2 V.
+3.3. Représenter l'allure du spectre de fréquences du signal modulé.`,
+        points: 5,
+        solution: String.raw`**Corrigé (barème).**
+
+1.1. E = R·i + L·di/dt ⇒ **di/dt + (R/L)i = E/L**. (0,25)
+1.2.1. En régime permanent i = E/R ; à t = 0, i = 0 ⇒ **A = E/R et B = −E/R**. (0,5)
+1.2.2. i(∞) = I₀ = 48 mA ⇒ R = E/I₀ = 24/48·10⁻³ = 500 Ω ; la tangente atteint l'asymptote à t = τ = 2 ms ⇒ L = R·τ = 500 × 2·10⁻³ = **1 H**. (0,5)
+1.3. uL = L·di/dt = E·e^(−t/τ) ⇒ **uL(t) = 24·e^(−500t) V** (t en s). (0,5)
+2.1. uC + L·di/dt = 0 avec i = C·duC/dt ⇒ **d²uC/dt² + uC/(LC) = 0**. (0,25)
+2.2.1. T₀ = 2π√(LC) ⇒ C = T₀²/(4π²L) = (2·10⁻³)²/(40 × 1) = **10⁻⁷ F = 0,1 µF**. (0,5)
+2.2.2. Em(t) = ET − Ee(t) = ½C(uC max² − uC²) = ½ × 10⁻⁷ × (10² − 8²) = **1,8·10⁻⁶ J**. (0,75)
+3.1. **B** : T_s = 5 ms ⇒ f_s = 200 Hz et T_s = 20·T_p ⇒ f_p = 20 × 200 = **4 kHz**. (0,5)
+3.2.a. **Faux** : Umax = 6 V et Umin = 2 V ⇒ m = (6 − 2)/(6 + 2) = **0,5**. (0,5)
+3.2.b. **Faux** : U₀ = (Umax + Umin)/2 = (6 + 2)/2 = **4 V**. (0,25)
+3.3. Trois raies : f_p (amplitude U₀) et f_p ± f_s (amplitude m·U₀/2). (0,5)`,
+      },
+      {
+        prompt: String.raw`**Exercice 4 (5,5 points).** Les deux parties sont indépendantes.
+
+**Partie 1 : Chute d'une balle.**
+Balle (m = 80 g, g = 10 m·s⁻²) lancée verticalement vers le haut depuis O avec V₀ = 12 m·s⁻¹. Repère (O, k) vertical ascendant.
+1.1. En appliquant la 2ᵉ loi de Newton, déterminer les équations horaires vz(t) et z(t) en chute libre.
+1.2.1. Déterminer la hauteur maximale h atteinte.
+1.2.2. Déterminer la valeur algébrique vOZ de la vitesse au passage vers le bas par O.
+2. À partir du passage par O vers le bas (nouvelle origine des dates), la balle subit en plus un frottement F = −λ·v avec λ = 0,12 S.I.
+2.1. Montrer que dvz/dt + (1/τ)vz + g = 0.
+2.2. Déduire la norme de la vitesse limite.
+2.3. Par la méthode d'Euler, déterminer vz(ti) sachant que a(tᵢ₋₁) = −5 m·s⁻² et Δt = 66 ms.
+
+**Partie 2 : Mouvement d'une balançoire.**
+Pendule de masse m, tige de longueur ℓ = 2,4 m, moment d'inertie J_Δ = m·ℓ². On lâche sans vitesse avec θ₀ = 9°. g = 10 m·s⁻² ; cos θ ≈ 1 − θ²/2.
+1. Montrer que Epp = ½·m·g·ℓ·θ² pour les faibles amplitudes.
+2.1. Déterminer la vitesse angulaire maximale θ̇max.
+2.2. Établir l'équation différentielle du mouvement.
+3. Calculer la période propre du pendule.`,
+        points: 5.5,
+        solution: String.raw`**Corrigé (barème).**
+
+1.1. m·dvz/dt = −m·g ⇒ **vz(t) = −10t + 12** et **z(t) = −5t² + 12t** (SI). (0,75)
+1.2.1. vz = 0 à t = 1,2 s ⇒ h = z(1,2) = **7,2 m**. (0,5)
+1.2.2. vz = 0 à t = 1,2 s, retour en O à t = 2,4 s ⇒ **vOZ = −12 m·s⁻¹**. (0,5)
+2.1. m·dvz/dt = −m·g − λ·vz ⇒ **dvz/dt + (λ/m)vz + g = 0** avec τ = m/λ = 0,667 s. (0,5)
+2.2. En régime permanent : vz,lim = −g·τ = −10 × 0,667 ⇒ **|vlim| ≈ 6,7 m·s⁻¹**. (0,25)
+2.3. Équation : a + (λ/m)v + g = 0 ⇒ v(tᵢ₋₁) = −(m/λ)(a + g) = −(0,08/0,12)(5 + 10) = −10 m·s⁻¹ ; puis v(tᵢ) = v(tᵢ₋₁) + a·Δt ⇒ **vz(tᵢ) ≈ −9,67 m·s⁻¹**. (0,75)
+1. Epp = m·g·ℓ(1 − cos θ) ≈ m·g·ℓ·θ²/2 = **½m·g·ℓ·θ²**. (0,5)
+2.1. Conservation de Em : ½J_Δ·θ̇max² = ½m·g·ℓ·θ₀² ⇒ θ̇max = θ₀·√(g/ℓ) = 0,157 × √(10/2,4) ≈ **0,32 rad·s⁻¹**. (0,5)
+2.2. ½mℓ²θ̇² + ½mgℓθ² = cte ; dérivée : mℓ²θ̇θ̈ + mgℓθθ̇ = 0 ⇒ **θ̈ + (g/ℓ)θ = 0**. (0,75)
+3. T₀ = 2π√(ℓ/g) = 2π√(2,4/10) ≈ **3,08 s**. (0,5)`,
+      },
+    ],
+  },
+  {
+    id: "pc-national-2024",
+    subject: "pc",
+    levels: ["2bac"],
+    tracks: ["pc", "svt", "sm"],
+    title: {
+      fr: "Physique-Chimie · Examen national 2024 (session normale)",
+      ar: "الفيزياء والكيمياء · الامتحان الوطني 2024 (الدورة العادية)",
+      dar: "PC · National 2024",
+    },
+    durationMin: 180,
+    totalPoints: 20,
+    questions: [
+      {
+        prompt: String.raw`**Exercice 1 : Chimie (7 points).** La vitamine C (acide ascorbique C₆H₈O₆).
+
+**Partie 1 : Suivi temporel de la dégradation dans un jus d'orange.**
+Solution (S) de volume V = 200 mL exposée à l'air. La figure 1 donne x(t) ; (T) est la tangente au point d'abscisse t₁ = 60 h.
+1. Vrai ou faux (sans justification) : a. la concentration initiale des réactifs est un facteur cinétique ; b. l'évolution est toujours terminée au bout de 2 t₁/₂ ; c. plus les chocs efficaces sont nombreux, plus la réaction est rapide.
+2. Déterminer graphiquement t₁/₂.
+3. Déterminer la vitesse volumique de la réaction à t₁, en mmol·L⁻¹·h⁻¹.
+
+**Partie 2 : Dosage pH-métrique.**
+Un comprimé de 250 mg d'acide ascorbique a été laissé à l'air. On le dissout dans l'eau : solution Sa de volume V_Sa = 50,0 mL et de concentration CA. On dose VA = 15,0 mL de Sa par une solution de soude de concentration CB = 1,50·10⁻² mol·L⁻¹ ; seule la réaction acido-basique AH + HO⁻ est prise en compte. M(AH) = 176 g·mol⁻¹ ; Ke = 10⁻¹⁴.
+1. Écrire l'équation de la réaction de dosage.
+2. Déterminer graphiquement le volume équivalent VBE.
+3. Déterminer la valeur de CA.
+4. En déduire la masse m restante de vitamine C dans le comprimé.
+5.1. Établir l'expression du pKa du couple AH/A⁻ en fonction du pH et des concentrations à l'équilibre.
+5.2. Pour 0 < VB < VBE, montrer que [AH]éq/[A⁻]éq = (VBE − VB)/VB.
+5.3. Pour VB = 8,5 mL, en déduire la valeur du pKa.
+5.4. Déterminer la constante d'équilibre K de la réaction de dosage.`,
+        points: 7,
+        solution: String.raw`**Corrigé (barème).**
+
+1. a. **Vrai** ; b. **Faux** (l'état final n'est pas atteint en 2 t₁/₂, seul l'avancement est proche de 75 %) ; c. **Vrai**. (0,75)
+2. L'avancement atteint la moitié de sa valeur finale à **t₁/₂ = 24 h** (lecture de la figure 1). (0,5)
+3. v = (1/V)·dx/dt : la pente de (T) divisée par V donne **v(t₁) = 1,25·10⁻² mmol·L⁻¹·h⁻¹**. (1 pt)
+1. AH(aq) + HO⁻(aq) → A⁻(aq) + H₂O. (0,5)
+2. Le maximum de dpH/dVB donne **VBE = 25 mL** (lecture de la figure 2). (0,5)
+3. CA = CB·VBE/VA = 1,50·10⁻² × 25/15,0 = **2,5·10⁻² mol·L⁻¹**. (0,5)
+4. n = CA × V_Sa = 2,5·10⁻² × 0,050 = 1,25·10⁻³ mol ⇒ m = 1,25·10⁻³ × 176 ≈ **0,22 g = 220 mg** : environ 12 % de la vitamine C s'est dégradée. (0,75)
+5.1. Ka = [H₃O⁺][A⁻]/[AH] ⇒ **pKa = pH + log([AH]/[A⁻])**. (0,5)
+5.2. À l'équivalence nAH = CB·VBE. Pour VB versé : nAH = CB(VBE − VB) et nA⁻ = CB·VB ⇒ **[AH]/[A⁻] = (VBE − VB)/VB**. (0,75)
+5.3. VB = 8,5 mL ⇒ [AH]/[A⁻] = (25 − 8,5)/8,5 = 1,94 et pH ≈ 3,8 ⇒ pKa = 3,8 + log 1,94 ≈ **4,09**. (0,75)
+5.4. K = Ka/Ke = 10⁻⁴·⁰⁹/10⁻¹⁴ = **8,13·10⁹** : la réaction est totale. (0,5)`,
+      },
+      {
+        prompt: String.raw`**Exercice 2 (2,5 points).** Propagation d'un signal à la surface de l'eau.
+
+Un caillou jeté en O dans une cuve d'eau de profondeur h crée une onde circulaire.
+1. Choisir la proposition juste :
+A. Une onde progressive périodique est caractérisée par sa célérité.
+B. Un milieu est dispersif si la célérité de l'onde dépend de sa période T.
+C. Lors de la diffraction dans un même milieu, la célérité de l'onde est modifiée.
+D. Les ondes mécaniques progressives peuvent se propager dans le vide.
+2. Le tableau donne les rayons du front d'onde : à t = 0, r = 0 ; à t₁, r₁ = 14 cm ; à t₂ = t₁ + 1,5 s, r₂ = 56 cm.
+2.1. Déterminer la célérité v de l'onde.
+2.2. En déduire la valeur de t₂.
+3. On estime v = √(g·h) avec g = 9,8 m·s⁻².
+3.1. Vérifier l'homogénéité de cette relation par les équations aux dimensions.
+3.2. Calculer h.`,
+        points: 2.5,
+        solution: String.raw`**Corrigé (barème).**
+
+1. **B**. (0,5)
+2.1. v = (r₂ − r₁)/(t₂ − t₁) = (0,56 − 0,14)/1,5 = **0,28 m·s⁻¹**. (0,5)
+2.2. t₂ = r₂/v = 0,56/0,28 = **2,0 s** (donc t₁ = 0,5 s). (0,5)
+3.1. [g·h] = L·T⁻²·L = L²·T⁻² ⇒ √(g·h) a la dimension d'une vitesse : relation **homogène**. (0,5)
+3.2. h = v²/g = 0,28²/9,8 ≈ **8,0·10⁻³ m = 8 mm**. (0,5)`,
+      },
+      {
+        prompt: String.raw`**Exercice 3 (2 points).** Désintégration de l'iridium 192.
+
+L'iridium ¹⁹²₇₇Ir donne du platine ¹⁹²₇₈Pt et une particule chargée, avec émission γ. t₁/₂ = 74 jours = 6,3936·10⁶ s.
+1. Déterminer la composition du noyau d'iridium 192.
+2. Écrire l'équation de désintégration et préciser son type.
+3. À t = 0, on implante une source d'activité a₀ = 1,08·10⁻² Bq.
+3.1. Calculer N₀, le nombre de noyaux à t = 0.
+3.2. Déterminer le nombre Nd de noyaux désintégrés au bout de deux ans (Δt = 730 jours). Commenter.`,
+        points: 2,
+        solution: String.raw`**Corrigé (barème).**
+
+1. 77 protons et 192 − 77 = **115 neutrons**. (0,5)
+2. ¹⁹²₇₇Ir → ¹⁹²₇₈Pt + ⁰₋₁e + γ : désintégration **β⁻** (Z augmente de 1). (0,5)
+3.1. λ = ln2/t₁/₂ = 0,693/6,3936·10⁶ = 1,084·10⁻⁷ s⁻¹ ; N₀ = a₀/λ = 1,08·10⁻²/1,084·10⁻⁷ ≈ **9,96·10⁴ noyaux**. (0,5)
+3.2. Δt = 730 j ≈ 9,87 t₁/₂ ⇒ N = N₀·2⁻⁹·⁸⁷ ≈ 100 noyaux ; Nd = N₀ − N ≈ **9,95·10⁴ noyaux** : presque tous les noyaux sont désintégrés, la source n'est plus active. (0,5)`,
+      },
+      {
+        prompt: String.raw`**Exercice 4 (3,5 points).** Électricité.
+
+**1. Décharge d'un condensateur dans un dipôle RL.**
+C = 0,22 nF ; bobine (L, r) ; R = R₀ ; K fermé à t = 0. La figure 2 donne uC(t) : oscillations amorties.
+1.1. Expliquer, du point de vue énergétique, l'amortissement observé.
+1.2. Établir l'équation différentielle vérifiée par uC(t).
+1.3. Indiquer, en justifiant, dans quel dipôle est principalement emmagasinée l'énergie totale à t₁ puis à t₂.
+1.4. Calculer l'énergie dissipée par effet Joule entre t = 0 et t₂.
+
+**2. Réponse d'un dipôle RL à un échelon de tension.**
+E = 6 V ; bobine (L, r) ; R = R₁ ; K fermé à t = 0. La figure 4 donne di/dt en fonction de i.
+2.1. Montrer que di/dt = −((R₁ + r)/L)·i + E/L.
+2.2.1. Vérifier que L = 2 mH.
+2.2.2. Déterminer la constante de temps τ du circuit.`,
+        points: 3.5,
+        solution: String.raw`**Corrigé (barème).**
+
+1.1. À chaque oscillation, une partie de l'énergie du condensateur et de la bobine est **dissipée par effet Joule** dans r et R₀ : l'amplitude de uC diminue. (0,25)
+1.2. uC + L·di/dt + r·i = 0 avec i = C·duC/dt (et R₀ en série) ⇒ **LC·d²uC/dt² + (r + R₀)C·duC/dt + uC = 0**. (0,5)
+1.3. À t₁, uC ≈ 0 et |i| est maximale : l'énergie est surtout **dans la bobine**. À t₂, i ≈ 0 et uC est maximale : elle est surtout **dans le condensateur**. (0,5)
+1.4. E = ½C·uC²(0) − ½C·uC²(t₂), avec les relevés de la figure 2 (uC(0) et uC(t₂)) ⇒ **Ejt = 1,83·10⁻⁹ J**. (0,75)
+2.1. E = (R₁ + r)i + L·di/dt ⇒ **di/dt = −((R₁ + r)/L)i + E/L**. (0,5)
+2.2.1. La droite di/dt = f(i) a pour ordonnée à l'origine E/L = 3000 s⁻¹·A... soit |pente| = (R₁+r)/L ; avec l'ordonnée à l'origine 3000 A·s⁻² on obtient L = 6/3000 = **2 mH**. (0,5)
+2.2.2. τ = L/(R₁ + r) : la pente de la droite di/dt = f(i) donne (R₁ + r) = 3000 Ω ⇒ τ = 2·10⁻³/3000 ≈ **2 µs**. (0,5)`,
+      },
+      {
+        prompt: String.raw`**Exercice 5 (5 points).** Mécanique. Les deux parties sont indépendantes.
+
+**Partie 1 : Chute verticale d'une bille dans un liquide.**
+Bille (mB = 5,0 g, ρB = 5,526·10³ kg·m⁻³) lâchée sans vitesse à z = 0 dans un liquide (L) de masse volumique ρL. Frottement fluide f = −μ·v ; poussée d'Archimède FA = −ρL·VB·g ; g = 10 m·s⁻². La figure 2 donne vz(t) ; (T) est la tangente à l'origine.
+1. Montrer que dvz/dt + (1/τ)vz = g(1 − ρL/ρB).
+2.1. Déterminer la vitesse limite Vℓ.
+2.2. Déterminer τ.
+2.3. Déterminer l'accélération a₀ à t = 0.
+3. En déduire les valeurs de μ et de ρL.
+
+**Partie 2 : Mouvement d'un système mécanique.**
+Charge (C) de masse m = 100 kg sur un plan incliné (α = 45°), cylindre de rayon r = 10 cm et de moment d'inertie J_Δ = 2·10⁻² kg·m², câble inextensible. L'équation horaire du cylindre est θ(t) = 20t².
+1.1. Vérifier que l'accélération de G est aG = 4 m·s⁻².
+1.2. Déterminer la distance d parcourue pendant les 2 premières secondes.
+2. Montrer que aG = (M/r − m·g·sin α)/(J_Δ/r² + m) et calculer M.`,
+        points: 5,
+        solution: String.raw`**Corrigé (barème).**
+
+1. mB·dvz/dt = mB·g − ρL·VB·g − μ·vz ; avec mB = ρB·VB : **dvz/dt + (μ/mB)vz = g(1 − ρL/ρB)**, τ = mB/μ. (0,75)
+2.1. La courbe tend vers **Vℓ = 0,7 m·s⁻¹**. (0,25)
+2.2. La tangente à l'origine coupe l'asymptote à t = τ : **τ = 0,1 s**. (0,25)
+2.3. a₀ = pente de (T) à t = 0 : **a₀ = 7 m·s⁻²**. (0,5)
+3. μ = mB/τ = 5,0·10⁻³/0,1 = **5·10⁻² kg·s⁻¹** ; en régime permanent g(1 − ρL/ρB) = Vℓ/τ ⇒ ρL = ρB(1 − Vℓ/(gτ)) = 5,526·10³(1 − 0,7/1) ≈ **1,658·10³ kg·m⁻³**. (1 pt)
+1.1. θ = 20t² ⇒ θ̈ = 40 rad·s⁻² ; x = r·θ ⇒ aG = r·θ̈ = 0,10 × 40 = **4 m·s⁻²**. (0,5)
+1.2. d = ½·aG·t² = ½ × 4 × 4 = **8 m**. (0,75)
+2. Translation : T − m·g·sin α = m·aG ; rotation : M − T·r = J_Δ·(aG/r) ⇒ M = J_Δ·aG/r + r(T) ⇒ **aG = (M/r − m·g·sin α)/(J_Δ/r² + m)**. Avec aG = 4 : M = r[m·aG + m·g·sin α + J_Δ·aG/r²] = 0,10[400 + 707 + 8] ≈ **1,115·10² N·m**. (1 pt)`,
+      },
+    ],
+  },
+];
