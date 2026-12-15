@@ -21,11 +21,16 @@ export function isConfigured(): boolean {
   );
 }
 
+// Order matters: tried in sequence inside one shared 55s budget. The three
+// models verified live come first. gemini-flash-latest burned ~49s on a 503
+// ("high demand") in testing, so it goes last: if traffic reaches it, the
+// budget left is small, and a slow 503 there cannot starve the working ones.
+// An explicit GEMINI_MODEL env var still overrides this list entirely.
 const GEMINI_MODELS = [
   "gemini-3.5-flash-lite",
-  "gemini-flash-latest",
   "gemini-3.5-flash",
   "gemini-3.1-flash-lite",
+  "gemini-flash-latest",
 ];
 
 function geminiModels(): string[] {
@@ -380,6 +385,8 @@ async function* geminiStream({
 }: GenerateArgs): AsyncGenerator<string> {
   const key = (process.env.GEMINI_API_KEY || "").trim();
   const models = geminiModels();
+  // Same 55s budget as generate(): the chat route allows 60s (maxDuration).
+  const startedAt = Date.now();
 
   const contents = messages.map((m) => ({
     role: m.role === "assistant" ? "model" : "user",
@@ -393,9 +400,12 @@ async function* geminiStream({
 
   let lastError = new Error("Aucun modèle Gemini disponible");
   for (const model of models) {
+    // Do not start an attempt that cannot finish inside the route limit.
+    const budgetLeft = remainingBudget(startedAt);
+    if (budgetLeft < AI_MIN_ATTEMPT_MS) break;
     try {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 50000);
+      const timeout = setTimeout(() => controller.abort(), Math.max(budgetLeft, 1000));
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${key}`,
         {
@@ -428,6 +438,10 @@ async function* geminiStream({
       yield* readTextStream(res, geminiText);
       return;
     } catch (error) {
+      logProviderError(
+        "gemini-stream",
+        error instanceof Error ? error.message : String(error)
+      );
       lastError = error instanceof Error ? error : new Error(String(error));
     }
   }
@@ -516,6 +530,7 @@ export async function* streamGenerate(
   args: GenerateArgs
 ): AsyncGenerator<string> {
   if (!isConfigured()) throw new Error("unconfigured");
+  const startedAt = Date.now();
 
   const attempts: (() => AsyncGenerator<string>)[] = [];
   if (process.env.GEMINI_API_KEY) attempts.push(() => geminiStream(args));
@@ -524,6 +539,8 @@ export async function* streamGenerate(
 
   let lastError: Error | null = null;
   for (const attempt of attempts) {
+    // One slow provider must not starve the others or the 60s route limit.
+    if (remainingBudget(startedAt) < AI_MIN_ATTEMPT_MS) break;
     let sent = false;
     try {
       for await (const chunk of attempt()) {
@@ -537,10 +554,17 @@ export async function* streamGenerate(
     }
   }
 
+  // Nothing streamed yet: plain generate() gets its own fresh 55s budget
+  // (it is the last resort). If that also fails, surface only the safe text:
+  // provider errors are logged, never sent to the user.
   const full = await generate(args);
   if (full.ok) {
     yield full.text;
     return;
   }
-  throw lastError ?? new Error(full.message);
+  logProviderError(
+    "streamGenerate",
+    lastError ? lastError.message : full.message
+  );
+  throw new Error(full.message);  // full.message is already the safe AI_USER_ERROR text
 }
