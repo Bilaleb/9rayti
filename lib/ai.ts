@@ -435,8 +435,26 @@ async function* geminiStream({
         if ([400, 401, 403].includes(res.status)) throw lastError;
         continue;
       }
-      yield* readTextStream(res, geminiText);
-      return;
+      // Some models return HTTP 200 with an empty (or whitespace-only)
+      // stream. Do not stop there: hold back the first chunk until a model
+      // gives real text, then try the next model inside the same 55s budget.
+      let yielded = false;
+      const pending: string[] = [];
+      for await (const chunk of readTextStream(res, geminiText)) {
+        if (yielded) {
+          yield chunk;
+          continue;
+        }
+        pending.push(chunk);
+        if (!chunk.trim()) continue;
+        yielded = true;
+        for (const buffered of pending) yield buffered;
+        pending.length = 0;
+      }
+      if (yielded) return;
+      logProviderError("gemini-stream", `${model} empty stream`);
+      lastError = new Error("Gemini empty response");
+      continue;
     } catch (error) {
       logProviderError(
         "gemini-stream",
