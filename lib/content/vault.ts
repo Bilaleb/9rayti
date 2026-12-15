@@ -2959,7 +2959,7 @@ export const VAULT: VaultCard[] = [
       "«اعرف نفسك.» — سقراط",
       "«للقلب أسباب لا يعرفها العقل.» — باسكال",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -2973,7 +2973,7 @@ export const VAULT: VaultCard[] = [
       "الإرادة الحرة: القدرة على الاختيار بين الممكنات",
       "المسؤولية: تحمل نتائج الأفعال",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -2987,7 +2987,7 @@ export const VAULT: VaultCard[] = [
       "الغير: شرط لوجود الوعي بالذات",
       "الكرامة: ما يميز الشخص عن الشيء",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3001,7 +3001,7 @@ export const VAULT: VaultCard[] = [
       "الحرية شرط المسؤولية الأخلاقية",
       "الاختيار الحر يقتضي الوعي بالبدائل",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3015,7 +3015,7 @@ export const VAULT: VaultCard[] = [
       "الحقيقة نسبية في العلوم الإنسانية",
       "الخطأ والوهم يخالفان الحقيقة",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3029,7 +3029,7 @@ export const VAULT: VaultCard[] = [
       "الفرضية والتجربة أساس المنهج التجريبي",
       "العلوم الإنسانية تختلف عن العلوم الطبيعية",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3043,7 +3043,7 @@ export const VAULT: VaultCard[] = [
       "الفضيلة عند أرسطو: سلوك معتدل",
       "القيم: خير، حق، جمال",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3057,7 +3057,7 @@ export const VAULT: VaultCard[] = [
       "الذوق الفني: ذاتي وجماعي",
       "الفن يحرر الإنسان من المألوف",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3071,7 +3071,7 @@ export const VAULT: VaultCard[] = [
       "العدالة توزع الحقوق والواجبات",
       "الدولة: مؤسسة في خدمة المصلحة العامة",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3137,7 +3137,7 @@ export const VAULT: VaultCard[] = [
       "الخاتمة: حصيلة وموقف",
       "تحليل النص: الفكرة، الحجة، القيمة",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3152,7 +3152,7 @@ export const VAULT: VaultCard[] = [
       "احفظ الشواهد واربطها بالمفاهيم",
     ],
     ["1bac"],
-    ALL_TRACKS
+    SCIENCE_TRACKS
   ),
 
   // ------------------------------------------------------------------ Arabe
@@ -3167,7 +3167,7 @@ export const VAULT: VaultCard[] = [
       "الكناية: لفظ يُراد به لازم معناه",
       "الطباق: الجمع بين المعنى وضده",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3180,7 +3180,7 @@ export const VAULT: VaultCard[] = [
       "البحر الرمل: فاعلاتن فاعلاتن فاعلاتن",
       "القافية: آخر ساكنين مع ما قبلهما",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3193,7 +3193,7 @@ export const VAULT: VaultCard[] = [
       "الجار والمجرور: حرف جر + اسم مجرور",
       "الجملة الاسمية والجملة الفعلية",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3206,7 +3206,7 @@ export const VAULT: VaultCard[] = [
       "المؤنث والمذكر، المفرد والجمع",
       "الهمزة: قطع ووصل",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3219,7 +3219,7 @@ export const VAULT: VaultCard[] = [
       "مدرسة تكسير البنية: التجديد",
       "مدرسة الشعر الحديث: التفعيلة",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3232,7 +3232,7 @@ export const VAULT: VaultCard[] = [
       "المراقبة: التحقق من الفرضية",
       "الحجة والشاهد: أساس التحليل",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3245,7 +3245,7 @@ export const VAULT: VaultCard[] = [
       "الخاتمة: تلخيص وموقف",
       "الروابط: بالإضافة، لكن، لذلك",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3378,7 +3378,7 @@ export const VAULT: VaultCard[] = [
       "عام 1962: أزمة كوبا.",
       "عام 1989: سقوط جدار برلين.",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3391,7 +3391,7 @@ export const VAULT: VaultCard[] = [
       "المناطق الصناعية: الصين وجنوب شرق آسيا.",
       "التحديات: التفاوت والفقر والبيئة.",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3404,7 +3404,7 @@ export const VAULT: VaultCard[] = [
       "الجزائر: ثورة 1954 واستقلال 1962.",
       "المغرب وتونس: استقلال 1956.",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3417,7 +3417,7 @@ export const VAULT: VaultCard[] = [
       "دستور 2011: إصلاحات مؤسساتية.",
       "الجهوية الموسعة: تنمية محلية.",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3430,7 +3430,7 @@ export const VAULT: VaultCard[] = [
       "المناخ: متوسطي في الشمال وصحراوي في الجنوب.",
       "السكان: نمو حضري وتفاوت جهوي.",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3875,7 +3875,7 @@ export const VAULT: VaultCard[] = [
       "تدعو إلى التفكر في الكون وآيات الله.",
       "تُستنبط منها قيم الصبر واليقين والمسؤولية.",
     ],
-    undefined,
+    ["2bac"],
     ALL_TRACKS
   ),
   A(
@@ -3888,7 +3888,7 @@ export const VAULT: VaultCard[] = [
       "العفة والصبر عناصر أساسية.",
       "العفو عند المقدرة خلق رفيع.",
     ],
-    undefined,
+    ["1bac"],
     ALL_TRACKS
   ),
   A(

@@ -257,10 +257,11 @@ function previewSections(track: Track, lang: string) {
   }
   if (track === "lettres") {
     return [
-      { key: "ar", subject: "ar", levels: ["2bac"], heading: ar ? `الأدب العربي · ${"2ème Bac"}` : `Arabe & littérature${em}` },
+      { key: "ar", subject: "ar", levels: ["2bac"], heading: ar ? `اللغة العربية · ${"2ème Bac"}` : `Langue arabe${em}` },
       { key: "philo", subject: "philo", levels: ["2bac"], heading: ar ? `الفلسفة · ${"2ème Bac"}` : `Philosophie${em}` },
-      { key: "histgeo", subject: "histgeo", levels: ["2bac"], heading: ar ? `التاريخ والجغرافيا · ${"2ème Bac"}` : `Histoire-Géographie${em}` },
-      { key: "fr", subject: "fr", levels: ["2bac"], heading: ar ? `الفرنسية · ${"2ème Bac"}` : `Français${em}` },
+      { key: "histgeo2", subject: "histgeo", levels: ["2bac"], heading: ar ? `التاريخ والجغرافيا · ${"2ème Bac"}` : `Histoire-Géographie${em}` },
+      { key: "en", subject: "en", levels: ["2bac"], heading: ar ? `الإنجليزية · ${"2ème Bac"}` : `Anglais${em}` },
+      { key: "histgeo1", subject: "histgeo", levels: ["1bac"], heading: ar ? `التاريخ والجغرافيا · ${"1ère Bac"}` : `Histoire-Géographie · Régional 1ère Bac` },
     ];
   }
   // Sciences: PC / SVT / SM

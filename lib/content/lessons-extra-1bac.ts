@@ -373,7 +373,7 @@ Chez l'humain : $2n = 46$, donc $n = 23$ dans les gamètes.
     slug: "philo-intro",
     subject: "philo",
     levels: ["1bac"],
-    tracks: ["sm", "pc", "svt", "eco", "lettres"],
+    tracks: ["sm", "pc", "svt", "eco"],
     title: {
       fr: "ما هي الفلسفة؟",
       ar: "ما هي الفلسفة؟",

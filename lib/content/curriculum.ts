@@ -99,15 +99,15 @@ export const TRACK_COEFFICIENTS: TrackCoefficients[] = [
     label: { fr: "Lettres & Sciences Humaines", ar: "الآداب والعلوم الإنسانية" },
     regional: [
       { subject: "fr", label: { fr: "Français", ar: "الفرنسية" }, coeff: 4 },
-      { subject: "math", label: { fr: "Mathématiques", ar: "الرياضيات" }, coeff: 1 },
+      { subject: "histgeo", label: { fr: "Histoire-Géographie (1ère Bac)", ar: "التاريخ والجغرافيا (الأولى باك)" }, coeff: 3 },
       { subject: "islamique", label: { fr: "Éducation islamique", ar: "التربية الإسلامية" }, coeff: 2 },
-      { subject: "pe", label: { fr: "Éducation physique", ar: "التربية البدنية" }, coeff: 1, note: "Sous réserve de dispense" },
+      { subject: "math", label: { fr: "Mathématiques", ar: "الرياضيات" }, coeff: 1 },
     ],
     national: [
-      { subject: "ar", label: { fr: "Arabe et littérature", ar: "العربية والأدب" }, coeff: 4 },
-      { subject: "en", label: { fr: "Deuxième langue", ar: "اللغة الأجنبية الثانية" }, coeff: 4 },
-      { subject: "histgeo", label: { fr: "Histoire-Géographie", ar: "التاريخ والجغرافيا" }, coeff: 3 },
+      { subject: "ar", label: { fr: "Langue arabe", ar: "اللغة العربية" }, coeff: 4 },
       { subject: "philo", label: { fr: "Philosophie", ar: "الفلسفة" }, coeff: 3 },
+      { subject: "histgeo", label: { fr: "Histoire-Géographie (2ème Bac)", ar: "التاريخ والجغرافيا (الثانية باك)" }, coeff: 3 },
+      { subject: "en", label: { fr: "Anglais", ar: "اللغة الأجنبية الثانية" }, coeff: 4 },
     ],
   },
 ];
@@ -143,8 +143,8 @@ export const PROVINCE_NOTE = {
 
 export const EXAM_SPLIT = {
   regional: {
-    fr: "Examen Régional (1ère Bac pour l'Histoire-Géographie, 2ème Bac pour les autres matières régionales)",
-    ar: "الامتحان الجهوي (الأولى باك للتاريخ والجغرافيا، الثانية باك لبقية المواد الجهوية)",
+    fr: "Examen Régional (Programme 1ère Bac)",
+    ar: "الامتحان الجهوي (برنامج الأولى باكالوريا)",
   },
   national: {
     fr: "Examen National (2ème Bac)",
@@ -200,7 +200,6 @@ export const SUBJECT_MODULES: Record<string, string[]> = {
   islamique: [
     "Madakhil (مداخل)",
     "Sourate Youssef (سورة يوسف)",
-    "Sourate Yassine (سورة يس)",
     "Maqasid & Charia (مقاصد الشريعة)",
     "Ijtihad & Tajdid (الاجتهاد والتجديد)",
   ],

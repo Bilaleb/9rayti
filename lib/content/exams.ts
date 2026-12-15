@@ -644,7 +644,7 @@ La croissance peut être capitalistique (machines) et ne pas créer d'emplois ; 
     id: "ar-regional-1bac",
     subject: "ar",
     levels: ["1bac"],
-    tracks: ["sm", "pc", "svt", "eco", "lettres"],
+    tracks: ["sm", "pc", "svt", "eco"],
     title: {
       fr: "اللغة العربية · الجهوي الأولى باك",
       ar: "اللغة العربية · الجهوي الأولى باك",
