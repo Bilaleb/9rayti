@@ -24,13 +24,6 @@ const SUBJECT_IDS: SubjectId[] = [
 ];
 
 export async function POST(request: Request) {
-  if (Date.now() < new Date("2026-12-15T03:00:00Z").getTime()) {
-    return NextResponse.json(
-      { error: "maintenance", message: "9ray AI is under maintenance until December 15, 3:00 AM GMT." },
-      { status: 503 }
-    );
-  }
-
   if (!isConfigured()) {
     return NextResponse.json(
       {
@@ -46,7 +39,12 @@ export async function POST(request: Request) {
     messages?: ChatMessage[];
     lang?: string;
     subject?: string;
-    profile?: { level?: "1bac" | "2bac"; track?: string };
+    profile?: {
+      level?: "1bac" | "2bac";
+      track?: string;
+      bacLibre?: boolean;
+      arabicOption?: boolean;
+    };
     lessonTitle?: string;
     context?: string;
     weakTopics?: string[];
@@ -82,13 +80,14 @@ export async function POST(request: Request) {
       ? (body.subject as SubjectId)
       : undefined;
 
+  const arabicOption = body.profile?.arabicOption === true;
   const languageHint =
     subjectId && isArabicSubject(subjectId)
       ? "L'élève travaille une matière enseignée en arabe. Réponds en arabe standard simple."
       : subjectId && isEnglishSubject(subjectId)
         ? "Answer in English only."
-        : body.lang === "ar"
-          ? "L'élève a choisi l'arabe. Réponds en arabe standard simple."
+        : arabicOption || body.lang === "ar"
+          ? "L'élève a choisi l'arabe (خيار عربي). Réponds en arabe standard simple, même si la question mélange quelques mots en français."
           : body.lang === "dar"
             ? "Réponds en darija marocaine (lettres latines)."
             : "L'élève a choisi le français. Réponds en français.";

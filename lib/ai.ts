@@ -29,7 +29,7 @@ async function gemini({
   const key = (process.env.GEMINI_API_KEY || "").trim();
   const models = process.env.GEMINI_MODEL
     ? [process.env.GEMINI_MODEL]
-    : ["gemini-2.5-flash", "gemini-2.0-flash"];
+    : ["gemini-3.5-flash-lite", "gemini-flash-latest"];
 
   const contents = messages.map((m) => ({
     role: m.role === "assistant" ? "model" : "user",
@@ -333,7 +333,7 @@ async function* geminiStream({
   const key = (process.env.GEMINI_API_KEY || "").trim();
   const models = process.env.GEMINI_MODEL
     ? [process.env.GEMINI_MODEL]
-    : ["gemini-2.5-flash", "gemini-2.0-flash"];
+    : ["gemini-3.5-flash-lite", "gemini-flash-latest"];
 
   const contents = messages.map((m) => ({
     role: m.role === "assistant" ? "model" : "user",

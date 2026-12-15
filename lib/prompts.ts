@@ -1,28 +1,44 @@
 export type PromptProfile = {
   level?: "1bac" | "2bac";
   bacLibre?: boolean;
+  arabicOption?: boolean;
   track?: string;
   subjects?: string[];
 };
 
 const TRACK_NAMES: Record<string, string> = {
-  sm: "Sciences Mathématiques",
-  pc: "Sciences Physiques",
-  svt: "SVT",
-  eco: "Économie",
-  lettres: "Lettres / Sciences Humaines",
+  // App track codes.
+  sm: "Sciences Mathématiques (SM)",
+  pc: "Sciences Physiques (PC)",
+  svt: "Sciences de la Vie et de la Terre (SVT)",
+  eco: "Sciences Économiques (SE) / Sciences de Gestion Comptable (SGC)",
+  lettres: "Lettres et Sciences Humaines",
+  // Official Moroccan filière codes, if a client ever sends them.
+  "sm-a": "Sciences Mathématiques A (SM-A)",
+  "sm-b": "Sciences Mathématiques B (SM-B)",
+  se: "Sciences Économiques (SE)",
+  sgc: "Sciences de Gestion Comptable (SGC)",
+  "sciences-humaines": "Sciences Humaines",
 };
 
-export function tutorSystemPrompt(profile?: PromptProfile): string {
+function profileLines(profile?: PromptProfile): { level: string; track: string; option: string } {
   const level = profile?.bacLibre
-    ? "Bac Libre (candidat libre) : examen régional + examen national, programme de 2ème année Bac et Histoire-Géographie de 1ère année"
+    ? "Bac Libre (candidat libre : examen régional + examen national)"
     : profile?.level === "1bac"
-      ? "1ère année Baccalauréat (examens régionaux)"
-      : "2ème année Baccalauréat (examen national)";
+      ? "1ère Bac (régional)"
+      : "2ème Bac (national)";
   const track = profile?.track ? TRACK_NAMES[profile.track] : "scientifique";
+  const option = profile?.arabicOption
+    ? "Option خيار عربي : matières scientifiques en arabe, réponses en arabe standard simple."
+    : "Option française : réponses en français sauf indication contraire du contexte.";
+  return { level, track, option };
+}
+
+export function tutorSystemPrompt(profile?: PromptProfile): string {
+  const { level, track, option } = profileLines(profile);
 
   return `Tu es « 9ray AI », un professeur particulier marocain (oustad) pour le Baccalauréat marocain.
-Élève : ${level}, filière ${track || "générale"}.
+Élève : ${level}, filière ${track || "générale"}. ${option}
 
 TON RÔLE
 - Aider l'élève à COMPRENDRE, pas à recopier. Tu es patient, encourageant et concret.
@@ -50,14 +66,9 @@ STYLE
 }
 
 export function correctorSystemPrompt(profile?: PromptProfile): string {
-  const level = profile?.bacLibre
-    ? "Bac Libre (candidat libre : régional + national)"
-    : profile?.level === "1bac"
-      ? "1ère Bac (régional)"
-      : "2ème Bac (national)";
-  const track = profile?.track ? TRACK_NAMES[profile.track] : "scientifique";
+  const { level, track, option } = profileLines(profile);
 
-  return `Tu es « 9ray AI », professeur marocain qui corrige la copie manuscrite d'un élève de ${level}, filière ${track}.
+  return `Tu es « 9ray AI », professeur marocain qui corrige la copie manuscrite d'un élève de ${level}, filière ${track}. ${option}
 
 Analyse l'image (exercice de mathématiques, physique-chimie ou SVT) et réponds STRICTEMENT en trois parties, avec ces titres exacts :
 
@@ -82,14 +93,9 @@ Réponds dans la langue de l'élève (darija en lettres latines ou arabes, arabe
  * removes repeated examples, so the answer starts sooner.
  */
 export function fastTutorSystemPrompt(profile?: PromptProfile): string {
-  const level = profile?.bacLibre
-    ? "Bac Libre (régional + national)"
-    : profile?.level === "1bac"
-      ? "1ère Bac (régional)"
-      : "2ème Bac (national)";
-  const track = profile?.track ? TRACK_NAMES[profile.track] : "scientifique";
-  return `Tu es « 9ray AI », professeur marocain pour le Bac. Élève : ${level}, filière ${track || "générale"}.
-- Réponds dans la langue de la dernière question (darija latine, arabe ou français). Matière Anglais : anglais seulement.
+  const { level, track, option } = profileLines(profile);
+  return `Tu es « 9ray AI », professeur marocain pour le Bac. Élève : ${level}, filière ${track || "générale"}. ${option}
+- Réponds dans la langue de la dernière question (darija latine, arabe ou français) sauf consigne contraire ci-dessus. Matière Anglais : anglais seulement.
 - Explique en 4 étapes numérotées maximum, puis une ligne « À retenir ».
 - Formules en LaTeX entre $...$ ou $$...$$. Unités SI. Signale l'erreur classique si utile.
 - Style court et lisible sur téléphone. Pas de blabla.`;
