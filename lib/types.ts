@@ -148,6 +148,8 @@ export type MockExam = {
   titleAr?: string;
   /** Consignes officielles en arabe. */
   instructionsAr?: string;
+  /** Consignes officielles en français. */
+  instructionsFr?: string;
 };
 
 /** Version arabe complète d'un examen national. */

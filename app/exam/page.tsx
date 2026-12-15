@@ -37,10 +37,12 @@ export default function ExamPage() {
         {exams.map((exam) => {
           const subject = getSubject(exam.subject);
           const best = state.exams[exam.id];
-          const useArabic = !isEnglishSubject(exam.subject) && arabicContent;
-          const rtl = useArabic || isArabicSubject(exam.subject);
-          const title = useArabic
-            ? exam.titleAr ?? pickFor(exam.subject, exam.title, "ar")
+          const rtl = arabicContent || isArabicSubject(exam.subject);
+          const title = arabicContent
+            ? exam.titleAr ??
+              (isEnglishSubject(exam.subject)
+                ? exam.title.ar
+                : pickFor(exam.subject, exam.title, "ar"))
             : pickFor(exam.subject, exam.title, "fr");
           return (
             <Link

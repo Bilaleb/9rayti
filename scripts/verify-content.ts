@@ -44,7 +44,9 @@ for (const lesson of ALL_LESSONS) {
 // 2. Exams: sum to 20 points; Arabic-only no Latin.
 for (const exam of EXAMS) {
   const sum = exam.questions.reduce((a, q) => a + q.points, 0);
-  if (sum !== 20) fail(`Exam ${exam.id}: sums to ${sum}, expected 20`);
+  // English national papers follow the official 40-point grid.
+  const expected = exam.subject === "en" && exam.totalPoints === 40 ? 40 : 20;
+  if (sum !== expected) fail(`Exam ${exam.id}: sums to ${sum}, expected ${expected}`);
   if (sum !== exam.totalPoints) fail(`Exam ${exam.id}: totalPoints ${exam.totalPoints} != sum ${sum}`);
   if (ARABIC_SUBJECTS.has(exam.subject)) {
     const fields = [exam.title.fr, exam.title.ar, exam.title.dar || ''];

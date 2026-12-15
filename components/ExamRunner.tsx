@@ -21,7 +21,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { getSubject, isArabicSubject, isEnglishSubject, pickFor } from "@/lib/content";
+import { getSubject, isArabicSubject, pickFor } from "@/lib/content";
 import {
   chatHref,
   findLessonByText,
@@ -57,10 +57,9 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
   );
   const subject = getSubject(exam.subject);
   const arabicOnly = isArabicSubject(exam.subject);
-  const englishOnly = isEnglishSubject(exam.subject);
-  const arabicContent =
-    !englishOnly &&
-    (arabicOnly || state.lang === "ar" || !!state.profile?.arabicOption);
+  const uiArabic = state.lang === "ar" || !!state.profile?.arabicOption;
+  const arabicContent = arabicOnly || uiArabic;
+  const instructions = uiArabic ? exam.instructionsAr : exam.instructionsFr;
   const examTitle = arabicContent
     ? exam.titleAr ?? pickFor(exam.subject, exam.title, "ar")
     : pickFor(exam.subject, exam.title, "fr");
@@ -211,12 +210,12 @@ export default function ExamRunner({ exam }: { exam: MockExam }) {
             {syncBadge && <div className="mt-3">{syncBadge}</div>}
           </div>
           <div className="space-y-3 p-4">
-            {arabicContent && exam.instructionsAr && (
+            {instructions && (
               <div
-                dir="rtl"
+                dir={uiArabic ? "rtl" : "ltr"}
                 className="rounded-xl bg-slate-50 dark:bg-slate-900 p-3"
               >
-                <MathText breaks>{exam.instructionsAr}</MathText>
+                <MathText breaks>{instructions}</MathText>
               </div>
             )}
             <p className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
