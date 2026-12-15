@@ -113,6 +113,13 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
         .catch(() => {});
     }
   }, [lesson.slug, isOnline]);
+  // Must stay above the early returns below: hooks must run in the same
+  // order on every render, or React throws when `ready` flips to true.
+  useEffect(() => {
+    if (!_trackAllowed) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("quiz") === "1") setStep(lesson.chunks.length);
+  }, [lesson.slug, lesson.chunks.length]);
   const passed = quizResult ? quizResult.score >= passMark(quizResult.total) : false;
   const quizPct = quizResult
     ? Math.round((quizResult.score / Math.max(1, quizResult.total)) * 100)
@@ -160,11 +167,6 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
         ]
       : [];
 
-  useEffect(() => {
-    if (!_trackAllowed) return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("quiz") === "1") setStep(lesson.chunks.length);
-  }, [lesson.slug, lesson.chunks.length]);
   const isArabicScience =
     useArabicChunk && (["math", "pc", "svt"] as string[]).includes(lesson.subject);
   const showFicheBody =
