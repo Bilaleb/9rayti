@@ -21,6 +21,7 @@ import {
   lessonAllowedForProfile,
   lessonsFor,
   pickFor,
+  SUBJECTS,
 } from "@/lib/content";
 import { FLASHCARDS } from "@/lib/content/flashcards";
 import { loadCustomFlashcards, type CustomFlashcard } from "@/lib/customFlashcards";
@@ -57,12 +58,11 @@ export default function FlashcardsPage() {
   const [lessonFilter, setLessonFilter] = useState<string | null>(null);
   const [customOnly, setCustomOnly] = useState(false);
   const [custom, setCustom] = useState<CustomFlashcard[]>([]);
+  const [subjectFilter, setSubjectFilter] = useState<string>("all");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const slug = params.get("lesson");
-    // Honor the lesson filter only when that lesson belongs to the current
-    // profile (strict PC vs SVT filtering, incl. Bac Libre).
     if (slug && lessonsFor(state.profile).some((l) => l.slug === slug)) setLessonFilter(slug);
     setCustomOnly(params.get("custom") === "1");
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -70,6 +70,10 @@ export default function FlashcardsPage() {
 
   useEffect(() => {
     setCustom(loadCustomFlashcards());
+  }, []);
+
+  useEffect(() => {
+    setSrs(loadSrs());
   }, []);
 
   const lessonTitle = useMemo(() => {
@@ -84,7 +88,7 @@ export default function FlashcardsPage() {
       : null;
   }, [lessonFilter, state.lang, state.profile]);
 
-  const cards = useMemo<Card[]>(() => {
+  const allCards = useMemo<Card[]>(() => {
     const lessons = lessonsFor(state.profile);
     const out: Card[] = [];
     if (!customOnly) {
@@ -113,7 +117,6 @@ export default function FlashcardsPage() {
       }
       const ownSubjects = state.profile ? lessons.length ? new Set(lessons.map((l) => l.subject)) : null : null;
       for (const f of custom) {
-        // Keep the student's own cards only for subjects in their programme.
         if (ownSubjects && !ownSubjects.has(f.subject)) continue;
         out.push({
           id: `custom:${f.id}`,
@@ -128,12 +131,29 @@ export default function FlashcardsPage() {
     return out;
   }, [state.profile, state.lang, lessonFilter, customOnly, custom]);
 
-  useEffect(() => { setSrs(loadSrs()); }, []);
+  const cards = useMemo<Card[]>(() => {
+    if (subjectFilter === "all") return allCards;
+    return allCards.filter((c) => c.subject === subjectFilter);
+  }, [allCards, subjectFilter]);
 
   const dueCards = useMemo(() => {
-    const t = today();
-    return cards.filter((c) => { const s = srs[c.id]; return !s || s.due <= t; });
+    const now = today();
+    return cards.filter((c) => { const s = srs[c.id]; return !s || s.due <= now; });
   }, [cards, srs]);
+
+  const subjectPills = useMemo(() => {
+    const subjectIds = Array.from(new Set(allCards.map((c) => c.subject)));
+    const ordered = SUBJECTS.filter((s) => subjectIds.includes(s.id));
+    const now = today();
+    return [
+      { id: "all", label: t("flashcards.all") ?? "Toutes", due: dueCards.length + (subjectFilter === "all" ? 0 : 0) },
+      ...ordered.map((s) => ({
+        id: s.id,
+        label: pickFor(s.id, s.name, contentLangFor(state.lang, state.profile), state.profile?.track),
+        due: allCards.filter((c) => c.subject === s.id && (!srs[c.id] || srs[c.id].due <= now)).length,
+      })),
+    ];
+  }, [allCards, srs, state.lang, state.profile, subjectFilter]);
 
   const startSession = useCallback(() => {
     const shuffled = [...dueCards].sort(() => Math.random() - 0.5).slice(0, 20);
@@ -151,7 +171,7 @@ export default function FlashcardsPage() {
     setIdx(0);
     setRevealed(false);
     setPicked(null);
-  }, [lessonFilter, customOnly]);
+  }, [lessonFilter, customOnly, subjectFilter]);
 
   useEffect(() => {
     if (session.length === 0 && dueCards.length > 0) startSession();
@@ -163,7 +183,6 @@ export default function FlashcardsPage() {
     let ease = prev.ease;
     let reps = prev.reps;
 
-    // SM-2: quality 0 = À revoir, 2 = Difficile, 5 = Facile.
     if (quality < 3) {
       reps = 0;
       interval = 1;
@@ -233,7 +252,6 @@ export default function FlashcardsPage() {
   const options = useMemo(() => {
     if (!card) return [];
     const all = [...cards, ...session].filter((item) => item.id !== card.id);
-    // Prefer answers from the same subject: they look plausible on the card.
     const ordered = [
       ...all.filter((item) => item.subject === card.subject),
       ...all.filter((item) => item.subject !== card.subject),
@@ -259,6 +277,31 @@ export default function FlashcardsPage() {
     : undefined;
 
   const accuracy = answered ? Math.round((correct / answered) * 100) : 0;
+
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (!card) return;
+      if (mode === "choice") {
+        if (picked === null && /^[1-4]$/.test(e.key)) {
+          const i = Number(e.key) - 1;
+          if (options[i]) choose(options[i]);
+        } else if (picked !== null && (e.key === "Enter" || e.key === "ArrowRight")) {
+          advance();
+        }
+      } else {
+        if (!revealed && e.key === "Enter") {
+          setRevealed(true);
+        } else if (revealed) {
+          if (e.key === "1") rate(0);
+          else if (e.key === "2") rate(2);
+          else if (e.key === "3") rate(5);
+          else if (e.key === "Enter" || e.key === "ArrowRight") advance();
+        }
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [card, mode, picked, options, revealed, advance, rate]);
 
   return (
     <div className="fade-up space-y-4">
@@ -287,21 +330,35 @@ export default function FlashcardsPage() {
         </p>
       </header>
 
+      {!lessonFilter && (
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {subjectPills.map((pill) => (
+            <button
+              key={pill.id}
+              onClick={() => setSubjectFilter(pill.id)}
+              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-bold transition ${
+                subjectFilter === pill.id
+                  ? "bg-navy text-white dark:bg-slate-700"
+                  : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+              }`}
+            >
+              {pill.label} · {pill.due}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex rounded-full bg-slate-100 p-1 dark:bg-slate-800">
           <button
             onClick={() => { setMode("flip"); setPicked(null); }}
-            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${
-              mode === "flip" ? "bg-white text-navy shadow-sm dark:bg-slate-700 dark:text-white" : "text-slate-500"
-            }`}
+            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${mode === "flip" ? "bg-white text-navy shadow-sm dark:bg-slate-700 dark:text-white" : "text-slate-500"}`}
           >
             <Repeat className="h-3 w-3" /> {t("flashcards.modeFlip")}
           </button>
           <button
             onClick={() => { setMode("choice"); setRevealed(false); }}
-            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${
-              mode === "choice" ? "bg-white text-navy shadow-sm dark:bg-slate-700 dark:text-white" : "text-slate-500"
-            }`}
+            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${mode === "choice" ? "bg-white text-navy shadow-sm dark:bg-slate-700 dark:text-white" : "text-slate-500"}`}
           >
             <ListChecks className="h-3 w-3" /> {t("flashcards.modeChoice")}
           </button>
@@ -333,6 +390,12 @@ export default function FlashcardsPage() {
         </div>
       ) : (
         <div className="card p-5">
+          <div className="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+            <div
+              className="h-full rounded-full bg-orange transition-all"
+              style={{ width: `${((idx + 1) / session.length) * 100}%` }}
+            />
+          </div>
           <p className="mb-1 text-[10.5px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
             {idx + 1} / {session.length}
           </p>
@@ -382,9 +445,14 @@ export default function FlashcardsPage() {
                       <><XCircle className="h-4 w-4" /> {t("flashcards.wrong")} — {t("flashcards.rightAnswer")}: <MathText>{card.answer}</MathText></>
                     )}
                   </p>
-                  <p className="rounded-xl bg-slate-50 px-3 py-2 text-[11.5px] text-slate-600 dark:bg-slate-900 dark:text-slate-300">
-                    <MathText>{card.explain}</MathText>
-                  </p>
+                  <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 dark:border-amber-800 dark:bg-amber-950/30">
+                    <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                      {t("flashcards.retain")}
+                    </p>
+                    <div className="text-[11.5px] text-amber-900 dark:text-amber-100">
+                      <MathText>{card.explain}</MathText>
+                    </div>
+                  </div>
                   {picked !== options.indexOf(card.answer) && (
                     <Link href="/mistakes" className="inline-block text-[10.5px] font-bold text-orange">
                       {t("flashcards.sentToMistakes")} →
@@ -409,9 +477,14 @@ export default function FlashcardsPage() {
                 <p className="text-sm font-bold text-emerald-900 dark:text-emerald-200">
                   <MathText>{card.answer}</MathText>
                 </p>
-                <p className="mt-1 text-xs text-emerald-800 dark:text-emerald-200">
-                  <MathText>{card.explain}</MathText>
+              </div>
+              <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 dark:border-amber-800 dark:bg-amber-950/30">
+                <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                  {t("flashcards.retain")}
                 </p>
+                <div className="text-[11.5px] text-amber-900 dark:text-amber-100">
+                  <MathText>{card.explain}</MathText>
+                </div>
               </div>
               <div className="mt-4 grid grid-cols-3 gap-2">
                 <button onClick={() => rate(0)} className="rounded-xl bg-rose-500 px-2 py-2 text-xs font-bold text-white">{t("flashcards.again")}</button>

@@ -75,8 +75,12 @@ for (const card of VAULT) {
   }
 }
 
-// 4. Flashcards: Arabic-only no Latin.
+// 4. Flashcards: Arabic-only no Latin; every card has a conclusion in both languages.
 for (const card of (FLASHCARDS as any)) {
+  for (const k of ['q', 'answer', 'explain']) {
+    if (!card[k]?.fr?.trim()) fail(`Flashcard ${card.id}: empty ${k} (fr)`);
+    if (!card[k]?.ar?.trim()) fail(`Flashcard ${card.id}: empty ${k} (ar)`);
+  }
   if (ARABIC_SUBJECTS.has(card.subject)) {
     const fields: string[] = [];
     for (const k of ['q', 'answer', 'explain']) {
