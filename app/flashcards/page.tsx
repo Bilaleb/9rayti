@@ -141,12 +141,17 @@ export default function FlashcardsPage() {
     return cards.filter((c) => { const s = srs[c.id]; return !s || s.due <= now; });
   }, [cards, srs]);
 
+  const allDueCards = useMemo(() => {
+    const now = today();
+    return allCards.filter((c) => { const s = srs[c.id]; return !s || s.due <= now; });
+  }, [allCards, srs]);
+
   const subjectPills = useMemo(() => {
     const subjectIds = Array.from(new Set(allCards.map((c) => c.subject)));
     const ordered = SUBJECTS.filter((s) => subjectIds.includes(s.id));
     const now = today();
     return [
-      { id: "all", label: t("flashcards.all") ?? "Toutes", due: dueCards.length + (subjectFilter === "all" ? 0 : 0) },
+      { id: "all", label: t("flashcards.all") ?? "Toutes", due: allDueCards.length },
       ...ordered.map((s) => ({
         id: s.id,
         label: pickFor(s.id, s.name, contentLangFor(state.lang, state.profile), state.profile?.track),
