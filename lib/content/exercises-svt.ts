@@ -17,12 +17,12 @@ const specs: LessonExerciseSpec[] = [
 String.raw`La respiration cellulaire dégrade le glucose en présence de dioxygène.
 1. Écrire l'équation bilan de la respiration cellulaire.
 2. Comparer le rendement énergétique de la respiration et de la fermentation (nombre d'ATP produits par molécule de glucose).
-3. Sachant que la respiration d'une mole de glucose libère environ $2\,870\\ \\mathrm{kJ}$, calculer l'énergie libérée par la respiration de $0{,}18\\ \\mathrm{g}$ de glucose ($M=180\\ \\mathrm{g/mol}$).
+3. Sachant que la respiration d'une mole de glucose libère environ $2\,870\ \mathrm{kJ}$, calculer l'énergie libérée par la respiration de $0{,}18\ \mathrm{g}$ de glucose ($M=180\ \mathrm{g/mol}$).
 4. Expliquer pourquoi la respiration est plus rentable que la fermentation pour une cellule.`,
         String.raw`التنفس الخلوي يفكك الغلوكوز في وجود ثنائي الأكسجين.
 1. اكتب المعادلة الحصيلة للتنفس الخلوي.
 2. قارن المردود الطاقي للتنفس والتخمر (عدد جزيئات ATP المنتجة لكل جزيئة غلوكوز).
-3. إذا علمت أن تنفس مول واحد من الغلوكوز يحرر حوالي $2\,870\\ \\mathrm{kJ}$، احسب الطاقة المحررة من تنفس $0{,}18\\ \\mathrm{g}$ من الغلوكوز ($M=180\\ \\mathrm{g/mol}$).
+3. إذا علمت أن تنفس مول واحد من الغلوكوز يحرر حوالي $2\,870\ \mathrm{kJ}$، احسب الطاقة المحررة من تنفس $0{,}18\ \mathrm{g}$ من الغلوكوز ($M=180\ \mathrm{g/mol}$).
 4. اشرح لماذا يكون التنفس أكثر مردودية من التخمر بالنسبة للخلية.`
       ),
       hints: [
@@ -30,26 +30,26 @@ String.raw`La respiration cellulaire dégrade le glucose en présence de dioxyg�
         T("La respiration produit 36 à 38 ATP contre 2 ATP pour la fermentation.", "التنفس ينتج 36 إلى 38 ATP مقابل 2 ATP للتخمر."),
       ],
       solution: T(
-String.raw`1. $C_6H_{12}O_6+6O_2\\rightarrow6CO_2+6H_2O+\\text{énergie (ATP)}$.
+String.raw`1. $C_6H_{12}O_6+6O_2\rightarrow6CO_2+6H_2O+\text{énergie (ATP)}$.
 2. La respiration aérobie produit 36 à 38 ATP par glucose, contre seulement 2 ATP pour la fermentation : la respiration est beaucoup plus rentable.
-3. $n=\\dfrac{0{,}18}{180}=1{,}0\\times10^{-3}\\ \\mathrm{mol}$, donc $E=10^{-3}\\times2\\,870=2{,}87\\ \\mathrm{kJ}$.
+3. $n=\dfrac{0{,}18}{180}=1{,}0\times10^{-3}\ \mathrm{mol}$, donc $E=10^{-3}\times2\,870=2{,}87\ \mathrm{kJ}$.
 4. La respiration oxyde complètement le glucose en CO₂ et H₂O : elle libère toute l'énergie chimique du substrat et la convertit en ATP via la chaîne respiratoire mitochondriale. La fermentation s'arrête à des produits encore énergétiques (lactate, éthanol) et ne produit que 2 ATP.`,
-        String.raw`1. $C_6H_{12}O_6+6O_2\\rightarrow6CO_2+6H_2O+\\text{طاقة (ATP)}$.
+        String.raw`1. $C_6H_{12}O_6+6O_2\rightarrow6CO_2+6H_2O+\text{طاقة (ATP)}$.
 2. التنفس الهوائي ينتج 36 إلى 38 ATP لكل غلوكوز مقابل 2 ATP فقط للتخمر.
-3. $n=\\dfrac{0{,}18}{180}=1{,}0\\times10^{-3}\\ \\mathrm{mol}$ إذن $E=2{,}87\\ \\mathrm{kJ}$.
+3. $n=\dfrac{0{,}18}{180}=1{,}0\times10^{-3}\ \mathrm{mol}$ إذن $E=2{,}87\ \mathrm{kJ}$.
 4. التنفس يؤكسد الغلوكوز كلياً إلى CO₂ وH₂O فتتحول كل الطاقة إلى ATP، بينما يتوقف التخمر عند نواتج ما تزال غنية بالطاقة.`
       ),
     },
     medium: {
       title: T("Exploitation de documents : quotient respiratoire", "استثمار وثائق: حاصل التنفس"),
       statement: T(
-String.raw`On place une suspension de levures dans une enceinte fermée contenant du glucose. On mesure les échanges gazeux pendant $30\\ \\mathrm{min}$ : $2{,}4\\ \\mathrm{mmol}$ de $O_2$ consommé et $2{,}4\\ \\mathrm{mmol}$ de $CO_2$ rejeté.
-1. Calculer le quotient respiratoire $QR=\\dfrac{n(CO_2\\text{ rejeté})}{n(O_2\\text{ consommé})}$.
+String.raw`On place une suspension de levures dans une enceinte fermée contenant du glucose. On mesure les échanges gazeux pendant $30\ \mathrm{min}$ : $2{,}4\ \mathrm{mmol}$ de $O_2$ consommé et $2{,}4\ \mathrm{mmol}$ de $CO_2$ rejeté.
+1. Calculer le quotient respiratoire $QR=\dfrac{n(CO_2\text{ rejeté})}{n(O_2\text{ consommé})}$.
 2. En déduire la nature du substrat respiré et le type de métabolisme.
 3. Écrire l'équation bilan du métabolisme mis en évidence.
 4. Calculer la quantité de glucose consommée et le nombre de moles d'ATP produites (on admettra 38 ATP par glucose).`,
-        String.raw`نضع معلق خمائر في وعاء مغلق يحتوي على الغلوكوز. نقيس التبادلات الغازية خلال $30\\ \\mathrm{min}$: استهلاك $2{,}4\\ \\mathrm{mmol}$ من $O_2$ وإنتاج $2{,}4\\ \\mathrm{mmol}$ من $CO_2$.
-1. احسب حاصل التنفس $QR=\\dfrac{n(CO_2)}{n(O_2)}$.
+        String.raw`نضع معلق خمائر في وعاء مغلق يحتوي على الغلوكوز. نقيس التبادلات الغازية خلال $30\ \mathrm{min}$: استهلاك $2{,}4\ \mathrm{mmol}$ من $O_2$ وإنتاج $2{,}4\ \mathrm{mmol}$ من $CO_2$.
+1. احسب حاصل التنفس $QR=\dfrac{n(CO_2)}{n(O_2)}$.
 2. استنتج طبيعة المادة المُتنفسة ونوع الاستقلاب.
 3. اكتب المعادلة الحصيلة للاستقلاب المُثبت.
 4. احسب كمية الغلوكوز المستهلكة وعدد مولات ATP المنتجة (نعتبر 38 ATP لكل غلوكوز).`
@@ -58,14 +58,14 @@ String.raw`On place une suspension de levures dans une enceinte fermée contenan
         T("$QR=1$ caractérise le catabolisme des glucides ; $QR\\approx0{,}7$ celui des lipides.", "$QR=1$ يميز هدم الغلوكيدات؛ $QR\\approx0{,}7$ يميز الليبيدات."),
       ],
       solution: T(
-String.raw`1. $QR=\\dfrac{2{,}4}{2{,}4}=1{,}0$.
+String.raw`1. $QR=\dfrac{2{,}4}{2{,}4}=1{,}0$.
 2. Un $QR$ égal à 1 indique que le substrat respiré est un glucide (le glucose) et que le métabolisme est la respiration aérobie (consommation de $O_2$).
-3. $C_6H_{12}O_6+6O_2\\rightarrow6CO_2+6H_2O+38\\ \\text{ATP}$.
-4. $n(O_2)=6n(\\text{glucose})$, donc $n(\\text{glucose})=\\dfrac{2{,}4}{6}=0{,}40\\ \\mathrm{mmol}$. $n(ATP)=0{,}40\\times38=15{,}2\\ \\mathrm{mmol}$ d'ATP.`,
-        String.raw`1. $QR=\\dfrac{2{,}4}{2{,}4}=1{,}0$.
+3. $C_6H_{12}O_6+6O_2\rightarrow6CO_2+6H_2O+38\ \text{ATP}$.
+4. $n(O_2)=6n(\text{glucose})$, donc $n(\text{glucose})=\dfrac{2{,}4}{6}=0{,}40\ \mathrm{mmol}$. $n(ATP)=0{,}40\times38=15{,}2\ \mathrm{mmol}$ d'ATP.`,
+        String.raw`1. $QR=\dfrac{2{,}4}{2{,}4}=1{,}0$.
 2. $QR=1$ يعني أن المادة المُتنفسة سكرية وأن الاستقلاب هو التنفس الهوائي.
-3. $C_6H_{12}O_6+6O_2\\rightarrow6CO_2+6H_2O+38\\ \\text{ATP}$.
-4. $n(\\text{غلوكوز})=\\dfrac{2{,}4}{6}=0{,}40\\ \\mathrm{mmol}$ ومنه $n(ATP)=0{,}40\\times38=15{,}2\\ \\mathrm{mmol}$.`
+3. $C_6H_{12}O_6+6O_2\rightarrow6CO_2+6H_2O+38\ \text{ATP}$.
+4. $n(\text{غلوكوز})=\dfrac{2{,}4}{6}=0{,}40\ \mathrm{mmol}$ ومنه $n(ATP)=0{,}40\times38=15{,}2\ \mathrm{mmol}$.`
       ),
     },
     hard: {
@@ -96,11 +96,11 @@ String.raw`Lors d'un exercice musculaire intense, on suit l'évolution de la con
       ],
       solution: T(
 String.raw`1. Les voies se succèdent : (a) utilisation directe de l'ATP stocké (2-3 s) ; (b) régénération par la phosphocréatine (jusqu'à ~10 s) ; (c) voie anaérobie lactique (20-60 s) ; (d) respiration mitochondriale (effort prolongé).
-2. Voie lactique : $C_6H_{12}O_6\\rightarrow2\\ \\text{acide lactique}+2\\ \\text{ATP}$. Respiration : $C_6H_{12}O_6+6O_2\\rightarrow6CO_2+6H_2O+36\\text{ à }38\\ \\text{ATP}$.
+2. Voie lactique : $C_6H_{12}O_6\rightarrow2\ \text{acide lactique}+2\ \text{ATP}$. Respiration : $C_6H_{12}O_6+6O_2\rightarrow6CO_2+6H_2O+36\text{ à }38\ \text{ATP}$.
 3. En anaérobiose relative, le pyruvate est réduit en lactate qui s'accumule et contribue à la fatigue. Pendant la récupération, le lactate est transporté vers le foie et les muscles où il est oxydé et recyclé (cycle de Cori) ; cette oxydation et la reconstitution des réserves consomment l'oxygène supplémentaire : c'est la dette d'oxygène.
 4. Pour un effort long et modéré, l'apport d'oxygène est suffisant : la respiration mitochondriale fournit beaucoup plus d'ATP par glucose (36-38 ATP) et peut utiliser les lipides, sans accumulation de lactate.`,
         String.raw`1. المسالك: استعمال ATP المخزن (2-3 ثوان)؛ ثم العفن الفوسفوري (حوالي 10 ثوان)؛ ثم التخمر اللبني (20-60 ثانية)؛ ثم التنفس الميتوكوندري للمجهود الطويل.
-2. المسلك اللبني: $C_6H_{12}O_6\\rightarrow2\\ \\text{حمض لبني}+2\\ \\text{ATP}$؛ التنفس: $C_6H_{12}O_6+6O_2\\rightarrow6CO_2+6H_2O+36\\text{-}38\\ \\text{ATP}$.
+2. المسلك اللبني: $C_6H_{12}O_6\rightarrow2\ \text{حمض لبني}+2\ \text{ATP}$؛ التنفس: $C_6H_{12}O_6+6O_2\rightarrow6CO_2+6H_2O+36\text{-}38\ \text{ATP}$.
 3. يتراكم اللاكتات ثم يتأكسد ويُعاد استعماله أثناء الاسترجاع (دورة كوري)، ويستهلك الأكسجين الإضافي لتكوين الاحتياطات: هذا هو دين الأكسجين.
 4. في الجهد الطويل المعتدل يكون الأكسجين كافياً فتعطي الميتوكوندريا مردوداً أكبر (36-38 ATP) دون تراكم اللاكتات.`
       ),
@@ -114,12 +114,12 @@ String.raw`1. Les voies se succèdent : (a) utilisation directe de l'ATP stocké
     easy: {
       title: T("Transcription et traduction d'un gène", "الاستنساخ والترجمة لمورثة"),
       statement: T(
-String.raw`On considère le brin codant d'un gène : $3'$ ... ATG GGC TTA ... $5'$ (sens de lecture $5'\\rightarrow3'$ : ATG GGC TTA).
+String.raw`On considère le brin codant d'un gène : $3'$ ... ATG GGC TTA ... $5'$ (sens de lecture $5'\rightarrow3'$ : ATG GGC TTA).
 1. Définir la transcription et la traduction.
 2. Écrire la séquence de l'ARNm correspondante.
 3. À l'aide du code génétique, donner la séquence des acides aminés : AUG = Met, GGC = Gly, UUA = Leu.
 4. Écrire les anticodons des ARNt qui portent ces acides aminés.`,
-        String.raw`نعتبر السلسلة المرمزة لمورثة: $5'\\rightarrow3'$: ATG GGC TTA.
+        String.raw`نعتبر السلسلة المرمزة لمورثة: $5'\rightarrow3'$: ATG GGC TTA.
 1. عرف الاستنساخ والترجمة.
 2. اكتب تتابع ARNm الموافق.
 3. باستعمال الشفرة الوراثية أعط تتابع الأحماض الأمينية: AUG = Met، GGC = Gly، UUA = Leu.
@@ -172,7 +172,7 @@ String.raw`1. C'est une substitution d'une base (G → A) dans l'ARNm, donc une 
     hard: {
       title: T("Cas de la drépanocytose : de la mutation au phénotype", "حالة فقر الدم المنجلي: من الطفرة إلى النمط الظاهري"),
       statement: T(
-String.raw`La drépanocytose est une maladie génétique due à une mutation du gène de la $\\beta$-globine. Le document comparant la séquence de l'ARNm montre :
+String.raw`La drépanocytose est une maladie génétique due à une mutation du gène de la $\beta$-globine. Le document comparant la séquence de l'ARNm montre :
 - allèle normal : ... GAG ... (codon de l'acide glutamique) ;
 - allèle muté : ... GUG ... (codon de la valine).
 Les individus homozygotes $Hb^S/Hb^S$ ont des hématies en faucille qui se détruisent et s'agglutinent dans les petits vaisseaux.
@@ -181,7 +181,7 @@ Les individus homozygotes $Hb^S/Hb^S$ ont des hématies en faucille qui se détr
 2. Expliquer les étapes qui conduisent de cette mutation à la modification de l'hémoglobine.
 3. Relier la forme des hématies à leurs conséquences sur le transport de l'oxygène et la santé.
 4. Expliquer pourquoi les hétérozygotes $Hb^A/Hb^S$ sont souvent asymptomatiques et avantagés dans les régions impaludées.`,
-        String.raw`فقر الدم المنجلي مرض وراثي ناتج عن طفرة في مورثة الغلوبين $\\beta$. المقارنة بين تتابعي ARNm تبين:
+        String.raw`فقر الدم المنجلي مرض وراثي ناتج عن طفرة في مورثة الغلوبين $\beta$. المقارنة بين تتابعي ARNm تبين:
 - الأليل العادي: ... GAG ... (شفرة الحمض الغلوتاميكي)؛
 - الأليل المطفر: ... GUG ... (شفرة الفالين).
 الأفراد المتماثلون $Hb^S/Hb^S$ لهم كريات حمراء منجلية تتكسر وتتلاصق في الأوعية الدقيقة.
@@ -197,11 +197,11 @@ Les individus homozygotes $Hb^S/Hb^S$ ont des hématies en faucille qui se détr
       ],
       solution: T(
 String.raw`1. Dans l'ADN, le triplet GAG devient GTG (substitution A → T sur le brin codant). L'ARNm transcrit porte GUG au lieu de GAG.
-2. La mutation modifie le codon lu par le ribosome : la valine remplace l'acide glutamique en position 6 de la chaîne $\\beta$. L'hémoglobine HbS formée a une conformation modifiée : l'acide aminé hydrophobe crée une zone d'adhérence qui agrège les molécules d'HbS en fibre lorsque la pression d'oxygène est basse.
+2. La mutation modifie le codon lu par le ribosome : la valine remplace l'acide glutamique en position 6 de la chaîne $\beta$. L'hémoglobine HbS formée a une conformation modifiée : l'acide aminé hydrophobe crée une zone d'adhérence qui agrège les molécules d'HbS en fibre lorsque la pression d'oxygène est basse.
 3. Les fibres déforment l'hématie en faucille. Ces hématies rigides se bloquent dans les capillaires (crises vaso-occlusives, douleurs, ischémie) et sont détruites plus vite (anémie hémolytique), ce qui diminue le transport de l'oxygène.
 4. Les hétérozygotes possèdent à la fois HbA et HbS : la proportion d'HbS reste trop faible pour former des fibres, ils sont donc sains. En revanche, la présence d'HbS gêne le cycle du parasite du paludisme ($Plasmodium$), ce qui leur confère un avantage sélectif dans les zones impaludées (avantage de l'hétérozygote).`,
         String.raw`1. في الـADN تصبح GAG هي GTG (استبدال A بـT)، وفي ARNm تصبح GUG عوض GAG.
-2. تغير الشفرة يستبدل الحمض الغلوتاميكي بالفالين في الموضع 6 من السلسلة $\\beta$، فتتغير بنية الهيموغلوبين وتتجمّع جزيئاته HbS في ألياف عند انخفاض ضغط الأكسجين.
+2. تغير الشفرة يستبدل الحمض الغلوتاميكي بالفالين في الموضع 6 من السلسلة $\beta$، فتتغير بنية الهيموغلوبين وتتجمّع جزيئاته HbS في ألياف عند انخفاض ضغط الأكسجين.
 3. تتشوه الكريات إلى شكل منجلي فتنغلق في الشعيرات الدموية (أزمات وألم ونقص تروية) وتتكسر بسرعة (فقر دم انحلالي) مما يقلل نقل الأكسجين.
 4. عند متغايري الزيجوت تكون نسبة HbS ضعيفة فلا تتشكل الألياف فيكونون أصحاء، كما أن HbS تعيق تكاثر طفيلي الملاريا فتمنحهم ميزة انتقائية.`
       ),
@@ -215,12 +215,12 @@ String.raw`1. Dans l'ADN, le triplet GAG devient GTG (substitution A → T sur l
     easy: {
       title: T("Croisement monohybride", "تزاوج أحادي الهجين"),
       statement: T(
-String.raw`On croise deux plantes de pois hétérozygotes $Aa\\times Aa$ pour le caractère couleur des graines ($A$ : jaune dominant, $a$ : vert récessif).
+String.raw`On croise deux plantes de pois hétérozygotes $Aa\times Aa$ pour le caractère couleur des graines ($A$ : jaune dominant, $a$ : vert récessif).
 1. Écrire les génotypes des parents et les gamètes produits.
 2. Construire l'échiquier de croisement.
 3. Donner les proportions génotypiques et phénotypiques de la descendance.
 4. Calculer la probabilité d'obtenir une plante homozygote récessive.`,
-        String.raw`نزاوج نباتين من البازلاء متغايري الزيجوت $Aa\\times Aa$ لصفة لون البذور ($A$: أصفر سائد، $a$: أخضر متنحٍ).
+        String.raw`نزاوج نباتين من البازلاء متغايري الزيجوت $Aa\times Aa$ لصفة لون البذور ($A$: أصفر سائد، $a$: أخضر متنحٍ).
 1. اكتب النمطين الوراثيين للأبوين والأمشاج المنتجة.
 2. أنشئ شبكة التزاوج.
 3. أعط النسب الوراثية والمظهرية للخلف.
@@ -230,14 +230,14 @@ String.raw`On croise deux plantes de pois hétérozygotes $Aa\\times Aa$ pour le
         T("Chaque parent $Aa$ produit 50% de gamètes $A$ et 50% de gamètes $a$.", "كل أب $Aa$ ينتج 50% أمشاج $A$ و50% أمشاج $a$."),
       ],
       solution: T(
-String.raw`1. Parents : $Aa\\times Aa$. Gamètes : $A$ et $a$ pour chaque parent (50% chacun).
+String.raw`1. Parents : $Aa\times Aa$. Gamètes : $A$ et $a$ pour chaque parent (50% chacun).
 2. Échiquier : $AA$, $Aa$, $Aa$, $aa$.
-3. Génotypes : $1/4\\ AA$, $2/4\\ Aa$, $1/4\\ aa$ (1:2:1). Phénotypes : $3/4$ jaune, $1/4$ vert (3:1).
-4. Probabilité homozygote récessif $aa$ : $1/4=25\\%$.`,
-        String.raw`1. الأبوان $Aa\\times Aa$؛ الأمشاج $A$ و$a$ بنسبة 50% لكل منهما.
+3. Génotypes : $1/4\ AA$, $2/4\ Aa$, $1/4\ aa$ (1:2:1). Phénotypes : $3/4$ jaune, $1/4$ vert (3:1).
+4. Probabilité homozygote récessif $aa$ : $1/4=25\%$.`,
+        String.raw`1. الأبوان $Aa\times Aa$؛ الأمشاج $A$ و$a$ بنسبة 50% لكل منهما.
 2. الشبكة: $AA$، $Aa$، $Aa$، $aa$.
-3. الأنماط الوراثية $1/4\\ AA$ و$2/4\\ Aa$ و$1/4\\ aa$؛ المظهرية $3/4$ أصفر و$1/4$ أخضر.
-4. احتمال $aa$ هو $1/4=25\\%$.`
+3. الأنماط الوراثية $1/4\ AA$ و$2/4\ Aa$ و$1/4\ aa$؛ المظهرية $3/4$ أصفر و$1/4$ أخضر.
+4. احتمال $aa$ هو $1/4=25\%$.`
       ),
     },
     medium: {
@@ -260,12 +260,12 @@ String.raw`On croise une plante $AaBb$ (graines jaunes et lisses) avec une plant
       solution: T(
 String.raw`1. $AaBb$ : $AB, Ab, aB, ab$ (25% chacun). $Aabb$ : $Ab, ab$ (50% chacun).
 2. Échiquier 4×2 : $AABb$, $AAbb$, $AaBb$, $Aabb$, $AaBb$, $Aabb$, $aaBb$, $aabb$ (avec les combinaisons correspondantes).
-3. En raisonnant par gène : $Aa\\times Aa$ donne $3/4\\ A_-$ et $1/4\\ aa$ ; $Bb\\times bb$ donne $1/2\\ Bb$ et $1/2\\ bb$. D'où : $A_-B_- = 3/8$ (jaune lisse), $A_-bb = 3/8$ (jaune ridé), $aaB_- = 1/8$ (vert lisse), $aabb = 1/8$ (vert ridé).
-4. Croisement test $AaBb\\times aabb$ : chaque double hétérozygote donne 4 gamètes équiprobables, $aabb$ un seul type $ab$, donc 4 phénotypes en proportions égales $1/4:1/4:1/4:1/4$.`,
+3. En raisonnant par gène : $Aa\times Aa$ donne $3/4\ A_-$ et $1/4\ aa$ ; $Bb\times bb$ donne $1/2\ Bb$ et $1/2\ bb$. D'où : $A_-B_- = 3/8$ (jaune lisse), $A_-bb = 3/8$ (jaune ridé), $aaB_- = 1/8$ (vert lisse), $aabb = 1/8$ (vert ridé).
+4. Croisement test $AaBb\times aabb$ : chaque double hétérozygote donne 4 gamètes équiprobables, $aabb$ un seul type $ab$, donc 4 phénotypes en proportions égales $1/4:1/4:1/4:1/4$.`,
         String.raw`1. $AaBb$: $AB, Ab, aB, ab$؛ $Aabb$: $Ab, ab$.
 2. الشبكة 4×2 تعطي 8 تراكيب.
 3. $A_-B_- = 3/8$، $A_-bb = 3/8$، $aaB_- = 1/8$، $aabb = 1/8$.
-4. التزاوج الاختباري $AaBb\\times aabb$ يعطي 4 أنماط مظهرية بنسب متساوية $1/4$ لكل منها.`
+4. التزاوج الاختباري $AaBb\times aabb$ يعطي 4 أنماط مظهرية بنسب متساوية $1/4$ لكل منها.`
       ),
     },
     hard: {
@@ -305,12 +305,12 @@ String.raw`1. Chez l'humain, le gène de l'insuline contient des introns que la 
     easy: {
       title: T("Fréquences alléliques et génotypiques", "الترددات الأليلية والوراثية"),
       statement: T(
-String.raw`Dans une population humaine de $1\\,000$ individus, on compte $250$ individus $AA$, $500$ individus $Aa$ et $250$ individus $aa$ pour un gène autosomal.
+String.raw`Dans une population humaine de $1\,000$ individus, on compte $250$ individus $AA$, $500$ individus $Aa$ et $250$ individus $aa$ pour un gène autosomal.
 1. Calculer les fréquences génotypiques.
 2. Calculer les fréquences alléliques $p$ (allèle $A$) et $q$ (allèle $a$).
 3. Calculer les fréquences génotypiques attendues à l'équilibre de Hardy-Weinberg pour les mêmes $p$ et $q$.
 4. Comparer aux fréquences observées et conclure.`,
-        String.raw`في ساكنة بشرية من $1\\,000$ فرد نجد $250$ فرداً $AA$ و$500$ فرداً $Aa$ و$250$ فرداً $aa$ لمورثة جسمية.
+        String.raw`في ساكنة بشرية من $1\,000$ فرد نجد $250$ فرداً $AA$ و$500$ فرداً $Aa$ و$250$ فرداً $aa$ لمورثة جسمية.
 1. احسب الترددات الوراثية.
 2. احسب الترددين الأليليين $p$ (الأليل $A$) و$q$ (الأليل $a$).
 3. احسب الترددات الوراثية المنتظرة عند توازن هاردي-فاينبرغ لنفس $p$ و$q$.
@@ -320,8 +320,8 @@ String.raw`Dans une population humaine de $1\\,000$ individus, on compte $250$ i
         T("$p=f(AA)+\\frac12f(Aa)$, $q=f(aa)+\\frac12f(Aa)$ et $p+q=1$.", "$p=f(AA)+\\frac12f(Aa)$، $q=f(aa)+\\frac12f(Aa)$ و$p+q=1$."),
       ],
       solution: T(
-String.raw`1. $f(AA)=\\dfrac{250}{1000}=0{,}25$ ; $f(Aa)=0{,}50$ ; $f(aa)=0{,}25$.
-2. $p=0{,}25+\\dfrac{0{,}50}{2}=0{,}50$ et $q=0{,}25+\\dfrac{0{,}50}{2}=0{,}50$.
+String.raw`1. $f(AA)=\dfrac{250}{1000}=0{,}25$ ; $f(Aa)=0{,}50$ ; $f(aa)=0{,}25$.
+2. $p=0{,}25+\dfrac{0{,}50}{2}=0{,}50$ et $q=0{,}25+\dfrac{0{,}50}{2}=0{,}50$.
 3. À l'équilibre : $p^2=0{,}25$ ($AA$), $2pq=0{,}50$ ($Aa$), $q^2=0{,}25$ ($aa$).
 4. Les fréquences observées sont égales aux fréquences attendues : la population est en équilibre de Hardy-Weinberg (pas de sélection, pas de migration, panmixie, population grande).`,
         String.raw`1. $f(AA)=0{,}25$ و$f(Aa)=0{,}50$ و$f(aa)=0{,}25$.
@@ -333,15 +333,15 @@ String.raw`1. $f(AA)=\\dfrac{250}{1000}=0{,}25$ ; $f(Aa)=0{,}50$ ; $f(aa)=0{,}25
     medium: {
       title: T("Fréquence d'une maladie récessive dans une population", "تردد مرض متنحٍ في ساكنة"),
       statement: T(
-String.raw`Dans une population en équilibre de Hardy-Weinberg, $4\\%$ des individus sont atteints d'une maladie autosomale récessive ($aa$).
+String.raw`Dans une population en équilibre de Hardy-Weinberg, $4\%$ des individus sont atteints d'une maladie autosomale récessive ($aa$).
 1. Calculer la fréquence $q$ de l'allèle récessif et la fréquence $p$ de l'allèle dominant.
 2. Calculer la fréquence des hétérozygotes porteurs sains $Aa$.
-3. Combien y a-t-il de porteurs sains dans une population de $10\\,000$ habitants ?
+3. Combien y a-t-il de porteurs sains dans une population de $10\,000$ habitants ?
 4. Expliquer pourquoi la fréquence des porteurs sains est beaucoup plus élevée que celle des malades.`,
-        String.raw`في ساكنة في توازن هاردي-فاينبرغ، $4\\%$ من الأفراد مصابون بمرض جسمي متنحٍ ($aa$).
+        String.raw`في ساكنة في توازن هاردي-فاينبرغ، $4\%$ من الأفراد مصابون بمرض جسمي متنحٍ ($aa$).
 1. احسب تردد الأليل المتنحي $q$ وتردد الأليل السائد $p$.
 2. احسب تردد متغايري الزيجوت الحاملين الأصحاء $Aa$.
-3. كم عدد الحاملين الأصحاء في ساكنة من $10\\,000$ نسمة؟
+3. كم عدد الحاملين الأصحاء في ساكنة من $10\,000$ نسمة؟
 4. اشرح لماذا يكون تردد الحاملين الأصحاء أكبر بكثير من تردد المرضى.`
       ),
       hints: [
@@ -349,25 +349,25 @@ String.raw`Dans une population en équilibre de Hardy-Weinberg, $4\\%$ des indiv
         T("Porteurs sains : $2pq$.", "الحاملون الأصحاء: $2pq$."),
       ],
       solution: T(
-String.raw`1. $q^2=0{,}04\\Rightarrow q=\\sqrt{0{,}04}=0{,}20$ et $p=1-q=0{,}80$.
-2. $f(Aa)=2pq=2\\times0{,}80\\times0{,}20=0{,}32=32\\%$.
-3. $10\\,000\\times0{,}32=3\\,200$ porteurs sains.
+String.raw`1. $q^2=0{,}04\Rightarrow q=\sqrt{0{,}04}=0{,}20$ et $p=1-q=0{,}80$.
+2. $f(Aa)=2pq=2\times0{,}80\times0{,}20=0{,}32=32\%$.
+3. $10\,000\times0{,}32=3\,200$ porteurs sains.
 4. L'allèle récessif n'est exprimé que chez les homozygotes (32% de porteurs contre 4% de malades) : la sélection naturelle n'élimine que les $q^2$ malades, les hétérozygotes transmettent l'allèle sans être atteints.`,
-        String.raw`1. $q=\\sqrt{0{,}04}=0{,}20$ و$p=0{,}80$.
-2. $f(Aa)=2pq=0{,}32=32\\%$.
-3. $10\\,000\\times0{,}32=3\\,200$ حامل صحيح.
+        String.raw`1. $q=\sqrt{0{,}04}=0{,}20$ و$p=0{,}80$.
+2. $f(Aa)=2pq=0{,}32=32\%$.
+3. $10\,000\times0{,}32=3\,200$ حامل صحيح.
 4. لا يُعبَّر عن الأليل المتنحي إلا عند المتماثلين (4% مرضى مقابل 32% حاملين)، فالانتقاء لا يحذف إلا المرضى ويحافظ الحاملون على الأليل.`
       ),
     },
     hard: {
       title: T("Arbre généalogique et génétique des populations", "شجرة النسب ووراثة الساكنات"),
       statement: T(
-String.raw`Document : dans une famille, deux parents sains ont un enfant atteint d'une maladie autosomale. Dans la population générale, la fréquence de cette maladie (supposée en équilibre de Hardy-Weinberg) est de $1/2\\,500$.
+String.raw`Document : dans une famille, deux parents sains ont un enfant atteint d'une maladie autosomale. Dans la population générale, la fréquence de cette maladie (supposée en équilibre de Hardy-Weinberg) est de $1/2\,500$.
 1. Montrer que la maladie est autosomale récessive et écrire les génotypes des parents et de l'enfant.
 2. Calculer la probabilité que le couple ait un deuxième enfant atteint.
 3. Calculer les fréquences alléliques $p$ et $q$ dans la population.
 4. Calculer la fréquence des hétérozygotes dans la population et discuter l'intérêt du dépistage chez les apparentés.`,
-        String.raw`وثيقة: في عائلة، أبوان سليمان لهما طفل مصاب بمرض جسمي. في الساكنة العامة تردد هذا المرض (في توازن هاردي-فاينبرغ) هو $1/2\\,500$.
+        String.raw`وثيقة: في عائلة، أبوان سليمان لهما طفل مصاب بمرض جسمي. في الساكنة العامة تردد هذا المرض (في توازن هاردي-فاينبرغ) هو $1/2\,500$.
 1. بين أن المرض جسمي متنحٍ واكتب النمطين الوراثيين للأبوين والطفل.
 2. احسب احتمال أن يكون الطفل الثاني للزوجين مصاباً.
 3. احسب الترددين الأليليين $p$ و$q$ في الساكنة.
@@ -378,14 +378,14 @@ String.raw`Document : dans une famille, deux parents sains ont un enfant atteint
         T("$q^2=1/2500$ donc $q=1/50$.", "$q^2=1/2500$ إذن $q=1/50$."),
       ],
       solution: T(
-String.raw`1. Les parents sont phénotypiquement sains mais transmettent la maladie : l'allèle est récessif. La maladie touche les deux sexes et n'est pas liée au sexe : elle est autosomale. Parents : $Aa\\times Aa$ ; enfant atteint : $aa$.
-2. Pour deux parents $Aa$, la probabilité d'un enfant $aa$ est $1/4=25\\%$ à chaque naissance.
-3. $q^2=\\dfrac{1}{2\\,500}\\Rightarrow q=\\dfrac{1}{50}=0{,}02$ et $p=0{,}98$.
-4. $f(Aa)=2pq=2\\times0{,}98\\times0{,}02=0{,}0392\\approx3{,}9\\%$. Environ 1 personne sur 25 est porteuse saine, soit un risque non négligeable dans les unions apparentées où la probabilité de partager le même allèle récessif est plus forte : le conseil génétique et le dépistage des apparentés sont justifiés.`,
-        String.raw`1. الأبوان سليمان لكنهما ينقلان المرض إذن الأليل متنحٍ، والمرض يصيب الجنسين فهو جسمي. الأبوان $Aa\\times Aa$ والطفل $aa$.
-2. احتمال إصابة طفل ثانٍ هو $1/4=25\\%$.
+String.raw`1. Les parents sont phénotypiquement sains mais transmettent la maladie : l'allèle est récessif. La maladie touche les deux sexes et n'est pas liée au sexe : elle est autosomale. Parents : $Aa\times Aa$ ; enfant atteint : $aa$.
+2. Pour deux parents $Aa$, la probabilité d'un enfant $aa$ est $1/4=25\%$ à chaque naissance.
+3. $q^2=\dfrac{1}{2\,500}\Rightarrow q=\dfrac{1}{50}=0{,}02$ et $p=0{,}98$.
+4. $f(Aa)=2pq=2\times0{,}98\times0{,}02=0{,}0392\approx3{,}9\%$. Environ 1 personne sur 25 est porteuse saine, soit un risque non négligeable dans les unions apparentées où la probabilité de partager le même allèle récessif est plus forte : le conseil génétique et le dépistage des apparentés sont justifiés.`,
+        String.raw`1. الأبوان سليمان لكنهما ينقلان المرض إذن الأليل متنحٍ، والمرض يصيب الجنسين فهو جسمي. الأبوان $Aa\times Aa$ والطفل $aa$.
+2. احتمال إصابة طفل ثانٍ هو $1/4=25\%$.
 3. $q=1/50=0{,}02$ و$p=0{,}98$.
-4. $f(Aa)=2pq\\approx3{,}9\\%$: حوالي واحد من كل 25 نسمة حامل صحيح، والخطر يرتفع في زواج الأقارب مما يبرر الفحص والاستشارة الوراثية.`
+4. $f(Aa)=2pq\approx3{,}9\%$: حوالي واحد من كل 25 نسمة حامل صحيح، والخطر يرتفع في زواج الأقارب مما يبرر الفحص والاستشارة الوراثية.`
       ),
     },
   },
@@ -535,7 +535,7 @@ String.raw`يحدث زلزال في اللحظة $t_0=0$. محطة تسجل وص
 4. ميز بين قوة الزلزال (magnitude) وشدته.`
       ),
       hints: [
-        T("$d=v_Pt_P=v_St_S$ et $\Delta t=t_S-t_P$.", "$d=v_Pt_P=v_St_S$ و$\Delta t=t_S-t_P$."),
+        T("$d=v_Pt_P=v_St_S$ et $\\Delta t=t_S-t_P$.", "$d=v_Pt_P=v_St_S$ و$\\Delta t=t_S-t_P$."),
       ],
       solution: T(
 String.raw`1. $d=v_Pt_P=v_St_S$, donc $t_S=\dfrac{v_P}{v_S}t_P$ et $\Delta t=t_P\left(\dfrac{v_P}{v_S}-1\right)$. $t_P=\dfrac{\Delta t}{v_P/v_S-1}=\dfrac{11{,}9}{6{,}0/3{,}5-1}=\dfrac{11{,}9}{0{,}714}\approx16{,}7\ \mathrm{s}$. $d=v_Pt_P=6{,}0\times16{,}7\approx100\ \mathrm{km}$.
@@ -668,187 +668,6 @@ String.raw`1. $60\ \mathrm{سنة}=2T$ إذن النسبة المتبقية $25\
     },
   },
   {
-    slug: "svt-cellule",
-    subject: "svt",
-    level: "1bac",
-    filieres: SVT1,
-    easy: {
-      title: T("Organites et fonctions de la cellule", "عضيات الخلية ووظائفها"),
-      statement: T(
-String.raw`1. Définir la cellule et la membrane plasmique.
-2. Associer chaque organite à sa fonction : mitochondrie, ribosome, reticulum endoplasmique rugueux, appareil de Golgi, noyau.
-3. Donner deux différences entre une cellule animale et une cellule végétale.
-4. Donner deux différences entre une cellule procaryote et une cellule eucaryote.`,
-String.raw`1. عرف الخلية والغشاء البلازمي.
-2. اربط كل عضية بوظيفتها: الميتوكوندري، الريبوزوم، الشبكة الإندوبلازمية الخشنة، جهاز غولجي، النواة.
-3. أعط اختلافين بين الخلية الحيوانية والخلية النباتية.
-4. أعط اختلافين بين الخلية بدائية النواة والخلية حقيقية النواة.`
-      ),
-      hints: [
-        T("Mitochondrie : respiration et ATP ; ribosomes : synthèse des protéines ; noyau : information génétique.", "الميتوكوندري: التنفس وإنتاج ATP؛ الريبوزوم: تركيب البروتينات؛ النواة: المعلومة الوراثية."),
-      ],
-      solution: T(
-String.raw`1. La cellule est la plus petite unité structurale et fonctionnelle du vivant. La membrane plasmique est une double couche de phospholipides qui délimite la cellule et contrôle les échanges.
-2. Mitochondrie : respiration cellulaire et production d'ATP. Ribosome : synthèse des protéines. Reticulum endoplasmique rugueux : synthèse et maturation des protéines. Appareil de Golgi : tri, modification et sécrétion des protéines. Noyau : contient l'ADN et dirige l'activité cellulaire.
-3. La cellule végétale possède une paroi cellulosique, des chloroplastes et une grande vacuole, absents de la cellule animale.
-4. La cellule procaryote n'a pas de noyau délimité (ADN dans le cytoplasme) et pas d'organites membranaires, contrairement à l'eucaryote.`,
-String.raw`1. الخلية هي الوحدة البنائية والوظيفية للكائن الحي؛ الغشاء البلازمي طبقة مزدوجة من الدهون الفوسفاتية تحدد الخلية وتنظم التبادلات.
-2. الميتوكوندري: التنفس وإنتاج ATP؛ الريبوزوم: تركيب البروتينات؛ الشبكة الخشنة: تركيب البروتينات ونضجها؛ غولجي: تعديل وتوزيع البروتينات؛ النواة: تحفظ الـADN.
-3. الخلية النباتية لها جدار سليلوزي وبلاستيدات وفجوة كبيرة غير موجودة في الخلية الحيوانية.
-4. الخلية بدائية النواة لا نواة لها ولا عضيات غشائية عكس حقيقية النواة.`
-      ),
-    },
-    medium: {
-      title: T("Observation microscopique et échanges membranaires", "الملاحظة المجهرية والتبادلات الغشائية"),
-      statement: T(
-String.raw`Au microscope optique, une cellule d'oignon est observée avec un grossissement de $\times400$ ; son image mesure $40\ \mathrm{mm}$ de long.
-1. Calculer la taille réelle de cette cellule en $\mu\mathrm m$.
-2. On place des cellules d'oignon dans une solution salée concentrée : leur cytoplasme se rétracte. Expliquer ce phénomène.
-3. Que se passe-t-il si on les place ensuite dans l'eau distillée ?
-4. En déduire une propriété de la membrane plasmique.`,
-String.raw`تحت المجهر الضوئي تُلاحظ خلية بصل بتكبير $\times400$؛ طول صورتها $40\ \mathrm{mm}$.
-1. احسب الحجم الحقيقي لهذه الخلية بـ$\mu\mathrm m$.
-2. نضع خلايا البصل في محلول ملحي مركز فينكمش السيتوبلازم. اشرح هذه الظاهرة.
-3. ماذا يحدث إذا وضعناها بعد ذلك في ماء مقطر؟
-4. استنتج خاصية للغشاء البلازمي.`
-      ),
-      hints: [
-        T("Taille réelle $=$ taille de l'image / grossissement.", "الحجم الحقيقي $=$ حجم الصورة / التكبير."),
-      ],
-      solution: T(
-String.raw`1. $d=\dfrac{40\ \mathrm{mm}}{400}=0{,}10\ \mathrm{mm}=100\ \mu\mathrm m$.
-2. La solution salée est hypertonique : l'eau sort de la cellule par osmose, la vacuole et le cytoplasme se rétractent (plasmolyse).
-3. Dans l'eau distillée (hypotonique), l'eau entre dans la cellule : la cellule se gorge d'eau et retrouve sa turgescence (déplasmolyse), sans éclater grâce à la paroi.
-4. La membrane plasmique est sélectivement perméable et laisse passer l'eau par osmose : elle contrôle les échanges entre la cellule et le milieu.`,
-String.raw`1. $d=\dfrac{40}{400}=0{,}10\ \mathrm{mm}=100\ \mu\mathrm m$.
-2. المحلول الملحي مركز (فوق تناضحي) فيخرج الماء من الخلية بالتناضح ويتراجع السيتوبلازم (الانكماش البلازمي).
-3. في الماء المقطر يدخل الماء فتعود الخلية إلى الامتلاء دون أن تنفجر بفضل الجدار.
-4. الغشاء البلازمي منفذ انتقائياً ويسمح بمرور الماء بالتناضح.`
-      ),
-    },
-    hard: {
-      title: T("Ultrastructure d'une cellule pancréatique sécrétrice", "البنية الدقيقة لخلية بنكرياسية مفرزة"),
-      statement: T(
-String.raw`L'observation au microscope électronique d'une cellule d'acinus pancréatique montre : un noyau, un reticulum endoplasmique rugueux très développé, de nombreux ribosomes, un appareil de Golgi, des vésicules de sécrétion et des mitochondries nombreuses. Cette cellule sécrète des enzymes digestives.
-1. Identifier les organites impliqués dans la synthèse et la sécrétion des enzymes.
-2. Décrire le trajet d'une enzyme depuis son gène jusqu'à sa sécrétion.
-3. Expliquer le rôle des mitochondries dans cette cellule.
-4. Comparer avec un globule rouge mature (sans noyau ni organites) et expliquer cette particularité.`,
-String.raw`الملاحظة بالمجهر الإلكتروني لخلية أسنية بنكرياسية تبين: نواة، شبكة إندوبلازمية خشنة متطورة، ريبوزومات كثيرة، جهاز غولجي، حويصلات إفرازية وميتوكوندريات عديدة. هذه الخلية تفرز إنزيمات هاضمة.
-1. حدد العضيات المتدخلة في تركيب الإنزيمات وإفرازها.
-2. صف مسار الإنزيم من مورثته إلى إفرازه.
-3. اشرح دور الميتوكوندري في هذه الخلية.
-4. قارن مع كرية حمراء ناضجة (بدون نواة ولا عضيات) واشرح هذه الخاصية.`
-      ),
-      hints: [
-        T("Noyau → RER/ribosomes → Golgi → vésicules de sécrétion → membrane plasmique.", "النواة ← الشبكة الخشنة/الريبوزومات ← غولجي ← حويصلات الإفراز ← الغشاء البلازمي."),
-      ],
-      solution: T(
-String.raw`1. Le noyau (information génétique), le reticulum endoplasmique rugueux et les ribosomes (synthèse des protéines), l'appareil de Golgi (maturation et emballage), les vésicules de sécrétion (transport) et les mitochondries (énergie).
-2. Le gène est transcrit en ARNm dans le noyau ; l'ARNm sort par les pores nucléaires ; il est traduit par les ribosomes du RER en peptide ; la protéine entre dans la lumière du RER, est transportée vers le Golgi qui la modifie et la trie ; elle est enfermée dans une vésicule de sécrétion qui fusionne avec la membrane plasmique et libère l'enzyme par exocytose.
-3. Les mitochondries produisent l'ATP nécessaire à la synthèse des protéines, au transport vésiculaire et à l'exocytose : la cellule est très active.
-4. Le globule rouge mature a perdu son noyau et ses organites pendant sa maturation : il ne synthétise plus de protéines et consacre son espace à l'hémoglobine pour transporter l'oxygène. Il ne se divise pas et vit environ 120 jours.`,
-String.raw`1. النواة (المعلومة الوراثية)، الشبكة الخشنة والريبوزومات (تركيب البروتينات)، غولجي (التعديل والتغليف)، الحويصلات الإفرازية (النقل) والميتوكوندري (الطاقة).
-2. يُنسخ المورث إلى ARNm في النواة، يخرج إلى السيتوبلازم، تترجمه الريبوزومات إلى ببتيد، ينتقل إلى الشبكة ثم غولجي للتعديل والتصنيف، ثم يُحمل في حويصلة تندمج مع الغشاء وتُفرغ الإنزيم بالإخراج الخلوي.
-3. الميتوكوندري تنتج ATP اللازم للتركيب والنقل والإفراز.
-4. الكرية الحمراء الناضجة فقدت نواتها وعضياتها أثناء نضجها، فملأتها الهيموغلوبين لنقل الأكسجين ولا تنقسم وتعيش حوالي 120 يوماً.`
-      ),
-    },
-  },
-  {
-    slug: "svt-reproduction",
-    subject: "svt",
-    level: "1bac",
-    filieres: SVT1,
-    easy: {
-      title: T("Bases cellulaires de la méiose", "الأسس الخلوية للانقسام المنصف"),
-      statement: T(
-String.raw`On considère une cellule humaine diploïde à $2n=46$ chromosomes qui entre en méiose.
-1. Définir la méiose, la diploïdie et l'haploïdie.
-2. Combien de chromosomes contient chaque cellule à la fin de la méiose I ? Justifier.
-3. Combien de chromosomes contient chaque gamète à la fin de la méiose II ?
-4. Citer deux différences entre mitose et méiose.
-5. Expliquer pourquoi la méiose est une source de diversité génétique.`,
-String.raw`نعتبر خلية بشرية ثنائية الصيغة الصبغية $2n=46$ كروموسوماً تدخل الانقسام المنصف.
-1. عرف الانقسام المنصف وثنائية الصيغة الصبغية وأحادية الصيغة الصبغية.
-2. كم كروموسوماً تحتوي كل خلية في نهاية الانقسام المنصف I؟ برر.
-3. كم كروموسوماً تحتوي كل مشيج في نهاية الانقسام المنصف II؟
-4. اذكر اختلافين بين الانقسام الخيطي والانقسام المنصف.
-5. اشرح لماذا يُعد الانقسام المنصف مصدراً للتنوع الوراثي.`
-      ),
-      hints: [
-        T("La méiose I sépare les chromosomes homologues (division réductionnelle) ; la méiose II sépare les chromatides (division équationnelle).", "الانقسام المنصف I يفصل الكروموسومات المتماثلة (انقسام اختزالي)؛ II يفصل الكروماتيدات (انقسام معادل)."),
-      ],
-      solution: T(
-String.raw`1. La méiose est un ensemble de deux divisions successives qui, à partir d'une cellule diploïde, produit quatre cellules haploïdes (gamètes). Diploïdie : présence de deux lots de chromosomes homologues ($2n$) ; haploïdie : un seul lot ($n$).
-2. À la fin de la méiose I, la cellule contient 23 chromosomes, chacun formé de deux chromatides : les homologues se sont séparés.
-3. À la fin de la méiose II, chaque gamète contient 23 chromosomes à une seule chromatide ($n=23$).
-4. La mitose donne deux cellules diploïdes identiques à la cellule mère ; la méiose donne quatre cellules haploïdes différentes avec brassage génétique.
-5. La diversité provient du brassage interchromosomique (répartition aléatoire des homologues en anaphase I, $2^{23}$ combinaisons possibles) et du brassage intrachromosomique (crossing-over en prophase I), qui créent des combinaisons alléliques nouvelles.`,
-String.raw`1. الانقسام المنصف انقسامان متتاليان ينتجان أربع خلايا أحادية الصيغة الصبغية من خلية ثنائية. ثنائية الصيغة: مجموعتان من الكروموسومات $2n$؛ أحادية: مجموعة واحدة $n$.
-2. في نهاية المنصف I تحتوي الخلية 23 كروموسوماً بكروماتيدين لأن المتماثلات انفصلت.
-3. في نهاية المنصف II يحتوي كل مشيج 23 كروموسوماً بكروماتيد واحد.
-4. الانقسام الخيطي يعطي خليتين ثنائيتين مماثلتين، والمنصف يعطي أربع خلايا أحادية مختلفة.
-5. التنوع ناتج عن التوزيع العشوائي للمتماثلات (2^23 احتمالاً) وعن العبور الجيني في الطور التمهيدي I.`
-      ),
-    },
-    medium: {
-      title: T("Brassage génétique et anomalies de la méiose", "التشكل الوراثي واختلالات الانقسام المنصف"),
-      statement: T(
-String.raw`1. Expliquer pourquoi un individu humain peut produire $2^{23}$ combinaisons chromosomiques différentes dans ses gamètes en l'absence de crossing-over.
-2. Expliquer le rôle du crossing-over en prophase I et son effet sur le nombre de gamètes génétiquement différents.
-3. Lors de la méiose II chez une femme, les chromatides d'un chromosome 21 ne se séparent pas chez une cellule fille (non-disjonction). Un ovule contient alors 24 chromosomes. Expliquer le caryotype de l'enfant issu de la fécondation de cet ovule par un spermatozoïde normal.
-4. Citer un autre exemple d'anomalie chromosomique et ses conséquences.`,
-String.raw`1. اشرح لماذا يمكن لفرد بشري أن ينتج $2^{23}$ تركيبة كروموسومية مختلفة في أمشاجه دون احتساب العبور.
-2. اشرح دور العبور في الطور التمهيدي I وأثره على عدد الأمشاج المختلفة وراثياً.
-3. أثناء المنصف II عند امرأة لا تنفصل كروماتيدا كروموسوم 21 في إحدى الخليتين. فتحتوي البيضة على 24 كروموسوماً. اشرح نمط نووي لطفل ناتج عن إخصاب هذه البيضة بحي منوي عادي.
-4. اذكر مثالاً آخر لاختلال كروموسومي وآثاره.`
-      ),
-      hints: [
-        T("$2^{23}\approx8{,}4\times10^6$ : chaque paire d'homologues s'oriente indépendamment à l'anaphase I.", "$2^{23}\approx8{,}4\times10^6$: كل زوج من المتماثلات يتوجه عشوائياً في الطور الانفصالي I."),
-        T("Ovule 24 chromosomes + spermatozoïde 23 chromosomes = 47 chromosomes, trois chromosomes 21.", "بيضة بـ24 كروموسوماً + حي منوي بـ23 = 47 كروموسوماً، ثلاثة كروموسومات 21."),
-      ],
-      solution: T(
-String.raw`1. À l'anaphase I, chaque paire d'homologues se sépare au hasard : le gamète reçoit un chromosome de chaque paire, soit $2^{23}\approx8{,}4\times10^6$ combinaisons possibles.
-2. En prophase I, les chromatides non sœurs des homologues échangent des segments : chaque chromosome porte de nouvelles combinaisons d'allèles. Le crossing-over multiplie encore le nombre de gamètes différents (diversité quasi illimitée).
-3. L'ovule anormal apporte 24 chromosomes (dont deux chromosomes 21) et le spermatozoïde normal 23 (dont un chromosome 21) : l'enfant a 47 chromosomes avec trois chromosomes 21, c'est une trisomie 21 (syndrome de Down).
-4. Exemple : la monosomie X (syndrome de Turner, $45,X$) ou la trisomie 18 ; ces anomalies proviennent aussi de non-disjonctions et entraînent des troubles du développement et de la fertilité.`,
-String.raw`1. في الطور الانفصالي I ينفصل كل زوج متماثل عشوائياً فيأخذ المشيج كروموسوماً من كل زوج: $2^{23}\approx8{,}4\times10^6$ احتمالاً.
-2. في الطور التمهيدي I تتبادل الكروماتيدات غير الشقيقة قطعاً فتظهر تركيبات أليلية جديدة ويزداد تنوع الأمشاج.
-3. البيضة الشاذة تحمل 24 كروموسوماً (منها اثنان 21) والحي المنوي 23 (منه واحد 21): يصبح لدى الطفل 47 كروموسوماً بثلاثة كروموسومات 21 أي تثلث الصبغي 21.
-4. مثال: أحادية الصبغي X (متلازمة تورنر) أو تثلث الصبغي 18، وتنتج أيضاً عن عدم انفصال.`
-      ),
-    },
-    hard: {
-      title: T("Évolution de la quantité d'ADN au cours de la méiose", "تطور كمية الـADN أثناء الانقسام المنصف"),
-      statement: T(
-String.raw`On suit une cellule germinale $2n=4$ dont la quantité d'ADN est notée $Q$ avant la réplication. Le document décrit les variations de la quantité d'ADN par cellule : $Q\rightarrow2Q$ (phase S), $2Q$ en fin de méiose I, puis $Q$ en fin de méiose II.
-1. Situer la réplication de l'ADN et expliquer le passage de $Q$ à $2Q$.
-2. Expliquer pourquoi la quantité d'ADN passe de $2Q$ à $Q$ à la fin de la méiose I, tout en restant à 4 chromosomes par cellule.
-3. Pourquoi dit-on que la méiose I est réductionnelle et la méiose II équationnelle ?
-4. Si la non-disjonction se produit en méiose I pour une paire d'homologues, quels sont les lots chromosomiques des quatre cellules obtenues ?`,
-String.raw`نتتبع خلية جنسية $2n=4$ كمية الـADN بها $Q$ قبل التضاعف. توضح الوثيقة تغيرات كمية الـADN لكل خلية: $Q\rightarrow2Q$ (طور S)، $2Q$ في نهاية المنصف I، ثم $Q$ في نهاية المنصف II.
-1. حدد موقع تضاعف الـADN واشرح الانتقال من $Q$ إلى $2Q$.
-2. اشرح لماذا تنتقل كمية الـADN من $2Q$ إلى $Q$ في نهاية المنصف I مع بقاء 4 كروموسومات في الخلية.
-3. لماذا نقول إن المنصف I اختزالي والمنصف II معادل؟
-4. إذا وقع عدم انفصال في المنصف I لزوج متماثل فما حصص الكروموسومات للخلايا الأربع الناتجة؟`
-      ),
-      hints: [
-        T("La phase S duplique l'ADN sans augmenter le nombre de chromosomes.", "الطور S يضاعف الـADN دون زيادة عدد الكروموسومات."),
-      ],
-      solution: T(
-String.raw`1. La réplication a lieu pendant l'interphase (phase S) qui précède la méiose : chaque chromosome est copié en deux chromatides sœurs, donc la quantité d'ADN double ($Q\rightarrow2Q$) avec le même nombre de chromosomes.
-2. À la fin de la méiose I, les chromosomes homologues se séparent en deux cellules : chaque cellule reçoit 2 chromosomes (à 2 chromatides), donc 4 chromosomes au total dans les deux cellules, mais chaque cellule fille ne contient plus que $Q$ d'ADN.
-3. La méiose I divise le nombre de chromosomes par deux ($2n\rightarrow n$) : elle est réductionnelle. La méiose II sépare les chromatides sœurs sans changer le nombre de chromosomes par cellule ($n\rightarrow n$) : elle est équationnelle.
-4. En cas de non-disjonction en méiose I, une cellule reçoit les deux homologues ($n+1$) et l'autre aucun ($n-1$). À la méiose II, elles donnent deux cellules $n+1$ et deux cellules $n-1$ : tous les gamètes sont anormaux.`,
-String.raw`1. التضاعف يحدث في الطور البيني (S): يُنسخ كل كروموسوم إلى كروماتيدين فتتضاعف كمية الـADN ($Q\rightarrow2Q$) دون تغير عدد الكروموسومات.
-2. في نهاية المنصف I تنفصل المتماثلات: كل خلية تأخذ كروموسومين بكروماتيدين، فيبقى مجموع 4 كروموسومات لكن كمية الـADN في كل خلية تصبح $Q$.
-3. المنصف I يختزل عدد الكروموسومات من $2n$ إلى $n$، والثاني يفصل الكروماتيدات دون تغيير العدد فيكون معادلاً.
-4. عند عدم الانفصال في I تأخذ خلية $n+1$ وأخرى $n-1$، وينتج عن المنصف II مشيجان $n+1$ وهما $n-1$، أي أن كل الأمشاج شاذة.`
-      ),
-    },
-  },
-  {
     slug: "svt-cc-geologie-externe",
     subject: "svt",
     level: "1bac",
@@ -968,7 +787,7 @@ String.raw`1. اكتب المعادلة الحصيلة للتركيب الضوئ
 4. اشرح لماذا يُعد التركيب الضوئي أساس السلاسل الغذائية.`
       ),
       hints: [
-        T("$6CO_2+6H_2O+\text{énergie lumineuse}\rightarrow C_6H_{12}O_6+6O_2$", "$6CO_2+6H_2O+\text{طاقة ضوئية}\rightarrow C_6H_{12}O_6+6O_2$"),
+        T("$6CO_2+6H_2O+\\text{énergie lumineuse}\\rightarrow C_6H_{12}O_6+6O_2$", "$6CO_2+6H_2O+\\text{طاقة ضوئية}\\rightarrow C_6H_{12}O_6+6O_2$"),
       ],
       solution: T(
 String.raw`1. $6CO_2+6H_2O\xrightarrow{\text{lumière, chlorophylle}}C_6H_{12}O_6+6O_2$.
@@ -1030,7 +849,7 @@ String.raw`في مرج، الإنتاجية الأولية الصافية للن
 4. اشرح دور المحللات ونتائج اختفاء اللواحم على النظام البيئي.`
       ),
       hints: [
-        T("Rendement $=\dfrac{\text{énergie assimilée par le niveau supérieur}}{\text{énergie du niveau inférieur}}\times100$.", "المردود $=\dfrac{\text{طاقة المستوى الأعلى}}{\text{طاقة المستوى الأدنى}}\times100$."),
+        T("Rendement $=\\dfrac{\\text{énergie assimilée par le niveau supérieur}}{\\text{énergie du niveau inférieur}}\\times100$.", "المردود $=\\dfrac{\\text{طاقة المستوى الأعلى}}{\\text{طاقة المستوى الأدنى}}\\times100$."),
       ],
       solution: T(
 String.raw`1. Producteurs → herbivores : $\rho_1=\dfrac{2\,000}{20\,000}\times100=10\%$. Herbivores → carnivores : $\rho_2=\dfrac{200}{2\,000}\times100=10\%$.

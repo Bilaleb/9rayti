@@ -27,12 +27,12 @@ String.raw`موجة تقدمية تنتشر على طول وتر بسرعة $v=4
         T("$v=\\lambda N$ et $T=1/N$.", "$v=\\lambda N$ و$T=1/N$."),
       ],
       solution: T(
-String.raw`1. $N=\\dfrac{v}{\\lambda}=\\dfrac{40}{0{,}80}=50\ \mathrm{Hz}$.
-2. $T=\\dfrac1N=\\dfrac1{50}=0{,}02\ \mathrm{s}=20\ \mathrm{ms}$.
-3. $\\Delta t=\\dfrac{d}{v}=\\dfrac{2}{40}=0{,}05\ \mathrm{s}$.`,
-String.raw`1. $N=\\dfrac{v}{\\lambda}=\\dfrac{40}{0{,}80}=50\ \mathrm{Hz}$.
-2. $T=\\dfrac1N=0{,}02\ \mathrm{s}=20\ \mathrm{ms}$.
-3. $\\Delta t=\\dfrac{d}{v}=0{,}05\ \mathrm{s}$.`
+String.raw`1. $N=\dfrac{v}{\lambda}=\dfrac{40}{0{,}80}=50\ \mathrm{Hz}$.
+2. $T=\dfrac1N=\dfrac1{50}=0{,}02\ \mathrm{s}=20\ \mathrm{ms}$.
+3. $\Delta t=\dfrac{d}{v}=\dfrac{2}{40}=0{,}05\ \mathrm{s}$.`,
+String.raw`1. $N=\dfrac{v}{\lambda}=\dfrac{40}{0{,}80}=50\ \mathrm{Hz}$.
+2. $T=\dfrac1N=0{,}02\ \mathrm{s}=20\ \mathrm{ms}$.
+3. $\Delta t=\dfrac{d}{v}=0{,}05\ \mathrm{s}$.`
       ),
     },
     medium: {
@@ -40,11 +40,11 @@ String.raw`1. $N=\\dfrac{v}{\\lambda}=\\dfrac{40}{0{,}80}=50\ \mathrm{Hz}$.
       statement: T(
 String.raw`Un rayon lumineux passe de l'air (indice $n_1=1$) dans le verre d'indice $n_2=1{,}5$. L'angle d'incidence vaut $i=30°$.
 1. Calculer l'angle de réfraction $r$.
-2. Calculer la vitesse de la lumière dans le verre ($c=3\\times10^8\ \mathrm{m/s}$).
+2. Calculer la vitesse de la lumière dans le verre ($c=3\times10^8\ \mathrm{m/s}$).
 3. Calculer l'angle limite de réfraction totale pour le passage verre → air.`,
 String.raw`شعاع ضوئي ينتقل من الهواء ($n_1=1$) إلى الزجاج ذي المعامل $n_2=1{,}5$ بزاوية ورود $i=30°$.
 1. احسب زاوية الانكسار $r$.
-2. احسب سرعة الضوء في الزجاج ($c=3\\times10^8\ \mathrm{m/s}$).
+2. احسب سرعة الضوء في الزجاج ($c=3\times10^8\ \mathrm{m/s}$).
 3. احسب الزاوية الحدية للانكسار الكلي للانتقال زجاج ← هواء.`
       ),
       hints: [
@@ -52,25 +52,25 @@ String.raw`شعاع ضوئي ينتقل من الهواء ($n_1=1$) إلى ال�
         T("$\\sin l=\\frac{n_{air}}{n_{verre}}$.", "$\\sin l=\\frac{n_{air}}{n_{verre}}$."),
       ],
       solution: T(
-String.raw`1. $\\sin r=\\dfrac{n_1\\sin i}{n_2}=\\dfrac{1\\times0{,}5}{1{,}5}=\\dfrac13\\approx0{,}333$, donc $r\\approx19{,}5°$.
-2. $v=\\dfrac{c}{n_2}=\\dfrac{3\\times10^8}{1{,}5}=2\\times10^8\ \mathrm{m/s}$.
-3. $\\sin l=\\dfrac{1}{1{,}5}=\\dfrac23\\approx0{,}667$, donc $l\\approx41{,}8°$.`,
-String.raw`1. $\\sin r=\\dfrac{n_1\\sin i}{n_2}=\\dfrac13$ إذن $r\\approx19{,}5°$.
-2. $v=\\dfrac{c}{n_2}=2\\times10^8\ \mathrm{m/s}$.
-3. $\\sin l=\\dfrac23$ إذن $l\\approx41{,}8°$.`
+String.raw`1. $\sin r=\dfrac{n_1\sin i}{n_2}=\dfrac{1\times0{,}5}{1{,}5}=\dfrac13\approx0{,}333$, donc $r\approx19{,}5°$.
+2. $v=\dfrac{c}{n_2}=\dfrac{3\times10^8}{1{,}5}=2\times10^8\ \mathrm{m/s}$.
+3. $\sin l=\dfrac{1}{1{,}5}=\dfrac23\approx0{,}667$, donc $l\approx41{,}8°$.`,
+String.raw`1. $\sin r=\dfrac{n_1\sin i}{n_2}=\dfrac13$ إذن $r\approx19{,}5°$.
+2. $v=\dfrac{c}{n_2}=2\times10^8\ \mathrm{m/s}$.
+3. $\sin l=\dfrac23$ إذن $l\approx41{,}8°$.`
       ),
     },
     hard: {
       title: T("Diffraction de la lumière", "حيود الضوء"),
       statement: T(
-String.raw`Un laser émet une lumière monochromatique de longueur d'onde $\\lambda=633\ \mathrm{nm}$. Elle éclaire une fente de largeur $a=0{,}05\ \mathrm{mm}$. On observe la figure de diffraction sur un écran situé à $D=2\ \mathrm{m}$ de la fente.
+String.raw`Un laser émet une lumière monochromatique de longueur d'onde $\lambda=633\ \mathrm{nm}$. Elle éclaire une fente de largeur $a=0{,}05\ \mathrm{mm}$. On observe la figure de diffraction sur un écran situé à $D=2\ \mathrm{m}$ de la fente.
 1. Calculer la fréquence de cette lumière.
-2. Écrire la relation entre $\\lambda$, $a$ et l'écart angulaire $\\theta$, puis calculer $\\theta$ en radians.
+2. Écrire la relation entre $\lambda$, $a$ et l'écart angulaire $\theta$, puis calculer $\theta$ en radians.
 3. Calculer la largeur de la tache centrale sur l'écran.
 4. Que devient cette largeur si on remplace la fente par une fente deux fois plus large ?`,
-String.raw`ليزر يصدر ضوءاً أحادي اللون طول موجته $\\lambda=633\ \mathrm{nm}$ ويضيء شقاً عرضه $a=0{,}05\ \mathrm{mm}$. نلاحظ شكل الحيود على شاشة تبعد $D=2\ \mathrm{m}$ عن الشق.
+String.raw`ليزر يصدر ضوءاً أحادي اللون طول موجته $\lambda=633\ \mathrm{nm}$ ويضيء شقاً عرضه $a=0{,}05\ \mathrm{mm}$. نلاحظ شكل الحيود على شاشة تبعد $D=2\ \mathrm{m}$ عن الشق.
 1. احسب تردد هذا الضوء.
-2. اكتب العلاقة بين $\\lambda$ و$a$ والانفراج الزاوي $\\theta$ ثم احسب $\\theta$ بالراديان.
+2. اكتب العلاقة بين $\lambda$ و$a$ والانفراج الزاوي $\theta$ ثم احسب $\theta$ بالراديان.
 3. احسب عرض البقعة المركزية على الشاشة.
 4. ماذا يحدث لهذا العرض إذا ضاعفنا عرض الشق؟`
       ),
@@ -78,14 +78,14 @@ String.raw`ليزر يصدر ضوءاً أحادي اللون طول موجته 
         T("$\\theta\\approx\\lambda/a$ (petits angles) et largeur $L=2D\\theta$.", "$\\theta\\approx\\lambda/a$ (زوايا صغيرة) والعرض $L=2D\\theta$."),
       ],
       solution: T(
-String.raw`1. $N=\\dfrac{c}{\\lambda}=\\dfrac{3\\times10^8}{633\\times10^{-9}}\\approx4{,}74\\times10^{14}\ \mathrm{Hz}$.
-2. $\\theta=\\dfrac{\\lambda}{a}=\\dfrac{633\\times10^{-9}}{5\\times10^{-5}}\\approx1{,}27\\times10^{-5}\ \mathrm{rad}$.
-3. La tache centrale a pour largeur $L=2D\\theta=\\dfrac{2D\\lambda}{a}=\\dfrac{2\\times2\\times633\\times10^{-9}}{5\\times10^{-5}}\\approx0{,}051\ \mathrm{m}\\approx5{,}1\ \mathrm{cm}$.
-4. Si $a$ double, $L$ est divisée par $2$ : $L'\\approx2{,}5\ \mathrm{cm}$.`,
-String.raw`1. $N=\\dfrac{c}{\\lambda}\\approx4{,}74\\times10^{14}\ \mathrm{Hz}$.
-2. $\\theta=\\dfrac{\\lambda}{a}\\approx1{,}27\\times10^{-5}\ \mathrm{rad}$.
-3. $L=2D\\theta=\\dfrac{2D\\lambda}{a}\\approx0{,}051\ \mathrm{m}\\approx5{,}1\ \mathrm{cm}$.
-4. إذا تضاعف $a$ يُقسم $L$ على 2: $L'\\approx2{,}5\ \mathrm{cm}$.`
+String.raw`1. $N=\dfrac{c}{\lambda}=\dfrac{3\times10^8}{633\times10^{-9}}\approx4{,}74\times10^{14}\ \mathrm{Hz}$.
+2. $\theta=\dfrac{\lambda}{a}=\dfrac{633\times10^{-9}}{5\times10^{-5}}\approx1{,}27\times10^{-5}\ \mathrm{rad}$.
+3. La tache centrale a pour largeur $L=2D\theta=\dfrac{2D\lambda}{a}=\dfrac{2\times2\times633\times10^{-9}}{5\times10^{-5}}\approx0{,}051\ \mathrm{m}\approx5{,}1\ \mathrm{cm}$.
+4. Si $a$ double, $L$ est divisée par $2$ : $L'\approx2{,}5\ \mathrm{cm}$.`,
+String.raw`1. $N=\dfrac{c}{\lambda}\approx4{,}74\times10^{14}\ \mathrm{Hz}$.
+2. $\theta=\dfrac{\lambda}{a}\approx1{,}27\times10^{-5}\ \mathrm{rad}$.
+3. $L=2D\theta=\dfrac{2D\lambda}{a}\approx0{,}051\ \mathrm{m}\approx5{,}1\ \mathrm{cm}$.
+4. إذا تضاعف $a$ يُقسم $L$ على 2: $L'\approx2{,}5\ \mathrm{cm}$.`
       ),
     },
   },
@@ -98,11 +98,11 @@ String.raw`1. $N=\\dfrac{c}{\\lambda}\\approx4{,}74\\times10^{14}\ \mathrm{Hz}$.
       title: T("Demi-vie et décroissance radioactive", "نصف العمر والانحلال المشع"),
       statement: T(
 String.raw`Un échantillon radioactif a une demi-vie $T=15\ \mathrm{jours}$.
-1. Calculer sa constante radioactive $\\lambda$ en $\\mathrm{s^{-1}}$.
+1. Calculer sa constante radioactive $\lambda$ en $\mathrm{s^{-1}}$.
 2. Quelle fraction du nombre initial de noyaux reste-t-il après $45\ \mathrm{jours}$ ?
 3. Quelle fraction s'est désintégrée ?`,
 String.raw`عينة مشعة نصف عمرها $T=15\ \mathrm{jours}$.
-1. احسب ثابتها المشعة $\\lambda$ بـ$\\mathrm{s^{-1}}$.
+1. احسب ثابتها المشعة $\lambda$ بـ$\mathrm{s^{-1}}$.
 2. ما نسبة النوى المتبقية بعد $45\ \mathrm{jours}$؟
 3. ما نسبة النوى المنحلة؟`
       ),
@@ -111,53 +111,53 @@ String.raw`عينة مشعة نصف عمرها $T=15\ \mathrm{jours}$.
         T("$45$ jours $=3T$.", "$45$ يوماً $=3T$."),
       ],
       solution: T(
-String.raw`1. $T=15\\times24\\times3600=1{,}296\\times10^6\ \mathrm{s}$, donc $\\lambda=\\dfrac{\\ln2}{T}\\approx5{,}35\\times10^{-7}\ \mathrm{s^{-1}}$.
-2. $t=45\\ \mathrm{j}=3T$, donc $N=N_0\\left(\\frac12\\right)^3=\\dfrac{N_0}{8}$ : il reste $12{,}5\\%$ des noyaux.
-3. La fraction désintégrée est $1-\\dfrac18=\\dfrac78=87{,}5\\%$.`,
-String.raw`1. $T=15\\times24\\times3600=1{,}296\\times10^6\ \mathrm{s}$ إذن $\\lambda=\\dfrac{\\ln2}{T}\\approx5{,}35\\times10^{-7}\ \mathrm{s^{-1}}$.
-2. $t=3T$ إذن $N=\\dfrac{N_0}{8}$: يتبقى $12{,}5\%$.
-3. النسبة المنحلة $1-\\dfrac18=87{,}5\%$.`
+String.raw`1. $T=15\times24\times3600=1{,}296\times10^6\ \mathrm{s}$, donc $\lambda=\dfrac{\ln2}{T}\approx5{,}35\times10^{-7}\ \mathrm{s^{-1}}$.
+2. $t=45\ \mathrm{j}=3T$, donc $N=N_0\left(\frac12\right)^3=\dfrac{N_0}{8}$ : il reste $12{,}5\%$ des noyaux.
+3. La fraction désintégrée est $1-\dfrac18=\dfrac78=87{,}5\%$.`,
+String.raw`1. $T=15\times24\times3600=1{,}296\times10^6\ \mathrm{s}$ إذن $\lambda=\dfrac{\ln2}{T}\approx5{,}35\times10^{-7}\ \mathrm{s^{-1}}$.
+2. $t=3T$ إذن $N=\dfrac{N_0}{8}$: يتبقى $12{,}5\%$.
+3. النسبة المنحلة $1-\dfrac18=87{,}5\%$.`
       ),
     },
     medium: {
       title: T("Datation au carbone 14", "التأريخ بالكربون 14"),
       statement: T(
-String.raw`Le carbone 14 a une demi-vie $T=5730\ \mathrm{ans}$. Un fragment de bois ancien contient $N_0=2{,}0\\times10^{15}$ noyaux de carbone 14 à l'époque de sa formation.
-1. Calculer la constante radioactive $\\lambda$ (en $\\mathrm{s^{-1}}$).
-2. Calculer le nombre $N$ de noyaux restants après $11\\,460\ \mathrm{ans}$.
-3. Calculer l'activité $A=\\lambda N$ restante à cette date, en becquerels.
+String.raw`Le carbone 14 a une demi-vie $T=5730\ \mathrm{ans}$. Un fragment de bois ancien contient $N_0=2{,}0\times10^{15}$ noyaux de carbone 14 à l'époque de sa formation.
+1. Calculer la constante radioactive $\lambda$ (en $\mathrm{s^{-1}}$).
+2. Calculer le nombre $N$ de noyaux restants après $11\,460\ \mathrm{ans}$.
+3. Calculer l'activité $A=\lambda N$ restante à cette date, en becquerels.
 4. Estimer l'âge du bois si son activité actuelle est le quart de son activité initiale.`,
-String.raw`الكربون 14 نصف عمره $T=5730\ \mathrm{ans}$. قطعة خشب قديمة تحتوي عند تكوّنها على $N_0=2{,}0\\times10^{15}$ نواة كربون 14.
-1. احسب الثابتة المشعة $\\lambda$ (بـ$\\mathrm{s^{-1}}$).
-2. احسب عدد النوى المتبقية $N$ بعد $11\\,460\ \mathrm{ans}$.
-3. احسب النشاط المتبقي $A=\\lambda N$ بالبيكريل.
+String.raw`الكربون 14 نصف عمره $T=5730\ \mathrm{ans}$. قطعة خشب قديمة تحتوي عند تكوّنها على $N_0=2{,}0\times10^{15}$ نواة كربون 14.
+1. احسب الثابتة المشعة $\lambda$ (بـ$\mathrm{s^{-1}}$).
+2. احسب عدد النوى المتبقية $N$ بعد $11\,460\ \mathrm{ans}$.
+3. احسب النشاط المتبقي $A=\lambda N$ بالبيكريل.
 4. قدّر عمر الخشب إذا كان نشاطه الحالي ربع نشاطه الأولي.`
       ),
       hints: [
-        T("$1$ an $\\approx3{,}156\\times10^7\ \mathrm{s}$.", "$1$ سنة $\\approx3{,}156\\times10^7\ \mathrm{s}$."),
+        T("$1$ an $\\approx3{,}156\\times10^7\ \\mathrm{s}$.", "$1$ سنة $\\approx3{,}156\\times10^7\ \\mathrm{s}$."),
         T("$11\\,460=2\\times5730$.", "$11\\,460=2\\times5730$."),
       ],
       solution: T(
-String.raw`1. $T=5730\\times3{,}156\\times10^7\\approx1{,}808\\times10^{11}\ \mathrm{s}$, donc $\\lambda=\\dfrac{\\ln2}{T}\\approx3{,}83\\times10^{-12}\ \mathrm{s^{-1}}$.
-2. $11\\,460=2T$, donc $N=\\dfrac{N_0}{4}=5{,}0\\times10^{14}$ noyaux.
-3. $A=\\lambda N\\approx3{,}83\\times10^{-12}\\times5{,}0\\times10^{14}\\approx1{,}92\\times10^{3}\ \mathrm{Bq}$.
-4. $A=A_0\\left(\\frac12\\right)^n=\\frac{A_0}{4}$ donne $n=2$, donc $t=2T=11\\,460\ \mathrm{ans}$.`,
-String.raw`1. $T\\approx1{,}808\\times10^{11}\ \mathrm{s}$ إذن $\\lambda\\approx3{,}83\\times10^{-12}\ \mathrm{s^{-1}}$.
-2. $11\\,460=2T$ إذن $N=\\frac{N_0}{4}=5{,}0\\times10^{14}$ نواة.
-3. $A=\\lambda N\\approx1{,}92\\times10^3\ \mathrm{Bq}$.
-4. $\\frac{A_0}{4}=A_0(\\frac12)^n$ يعطي $n=2$ و$t=11\\,460$ سنة.`
+String.raw`1. $T=5730\times3{,}156\times10^7\approx1{,}808\times10^{11}\ \mathrm{s}$, donc $\lambda=\dfrac{\ln2}{T}\approx3{,}83\times10^{-12}\ \mathrm{s^{-1}}$.
+2. $11\,460=2T$, donc $N=\dfrac{N_0}{4}=5{,}0\times10^{14}$ noyaux.
+3. $A=\lambda N\approx3{,}83\times10^{-12}\times5{,}0\times10^{14}\approx1{,}92\times10^{3}\ \mathrm{Bq}$.
+4. $A=A_0\left(\frac12\right)^n=\frac{A_0}{4}$ donne $n=2$, donc $t=2T=11\,460\ \mathrm{ans}$.`,
+String.raw`1. $T\approx1{,}808\times10^{11}\ \mathrm{s}$ إذن $\lambda\approx3{,}83\times10^{-12}\ \mathrm{s^{-1}}$.
+2. $11\,460=2T$ إذن $N=\frac{N_0}{4}=5{,}0\times10^{14}$ نواة.
+3. $A=\lambda N\approx1{,}92\times10^3\ \mathrm{Bq}$.
+4. $\frac{A_0}{4}=A_0(\frac12)^n$ يعطي $n=2$ و$t=11\,460$ سنة.`
       ),
     },
     hard: {
       title: T("Activité, noyaux et temps de demi-vie", "النشاط والنوى وزمن نصف العمر"),
       statement: T(
-String.raw`Une source radioactive a une activité initiale $A_0=4{,}0\\times10^3\ \mathrm{Bq}$ et une demi-vie $T=8\ \mathrm{jours}$.
-1. Calculer $\\lambda$ en $\\mathrm{s^{-1}}$.
+String.raw`Une source radioactive a une activité initiale $A_0=4{,}0\times10^3\ \mathrm{Bq}$ et une demi-vie $T=8\ \mathrm{jours}$.
+1. Calculer $\lambda$ en $\mathrm{s^{-1}}$.
 2. Calculer le nombre initial de noyaux $N_0$.
 3. Au bout de combien de jours l'activité vaudra-t-elle $250\ \mathrm{Bq}$ ?
 4. Calculer le nombre de noyaux désintégrés au bout de $8\ \mathrm{jours}$.`,
-String.raw`مصدر مشع نشاطه الأولي $A_0=4{,}0\\times10^3\ \mathrm{Bq}$ ونصف عمره $T=8\ \mathrm{jours}$.
-1. احسب $\\lambda$ بـ$\\mathrm{s^{-1}}$.
+String.raw`مصدر مشع نشاطه الأولي $A_0=4{,}0\times10^3\ \mathrm{Bq}$ ونصف عمره $T=8\ \mathrm{jours}$.
+1. احسب $\lambda$ بـ$\mathrm{s^{-1}}$.
 2. احسب عدد النوى الأولي $N_0$.
 3. بعد كم يوم يصبح النشاط $250\ \mathrm{Bq}$؟
 4. احسب عدد النوى المنحلة بعد $8\ \mathrm{jours}$.`
@@ -167,14 +167,14 @@ String.raw`مصدر مشع نشاطه الأولي $A_0=4{,}0\\times10^3\ \mathr
         T("$\\frac{250}{4000}=\\frac1{16}=2^{-4}$.", "$\\frac{250}{4000}=\\frac1{16}=2^{-4}$."),
       ],
       solution: T(
-String.raw`1. $T=8\\times86400=6{,}912\\times10^5\ \mathrm{s}$, donc $\\lambda=\\dfrac{\\ln2}{T}\\approx1{,}00\\times10^{-6}\ \mathrm{s^{-1}}$.
-2. $N_0=\\dfrac{A_0}{\\lambda}=\\dfrac{4{,}0\\times10^3}{1{,}00\\times10^{-6}}\\approx4{,}0\\times10^9$ noyaux.
-3. $\\dfrac{A}{A_0}=\\dfrac{250}{4000}=\\dfrac1{16}=2^{-4}$ : $t=4T=32\ \mathrm{jours}$.
-4. À $t=T$, $N=\\frac{N_0}{2}$, donc les noyaux désintégrés sont $\\frac{N_0}{2}\\approx2{,}0\\times10^9$.`,
-String.raw`1. $T=6{,}912\\times10^5\ \mathrm{s}$ إذن $\\lambda\\approx1{,}00\\times10^{-6}\ \mathrm{s^{-1}}$.
-2. $N_0=\\dfrac{A_0}{\\lambda}\\approx4{,}0\\times10^9$ نواة.
-3. $\\dfrac{A}{A_0}=\\dfrac1{16}=2^{-4}$ إذن $t=4T=32$ يوماً.
-4. عند $t=T$ يبقى نصف $N_0$ إذن المنحل $\\approx2{,}0\\times10^9$ نواة.`
+String.raw`1. $T=8\times86400=6{,}912\times10^5\ \mathrm{s}$, donc $\lambda=\dfrac{\ln2}{T}\approx1{,}00\times10^{-6}\ \mathrm{s^{-1}}$.
+2. $N_0=\dfrac{A_0}{\lambda}=\dfrac{4{,}0\times10^3}{1{,}00\times10^{-6}}\approx4{,}0\times10^9$ noyaux.
+3. $\dfrac{A}{A_0}=\dfrac{250}{4000}=\dfrac1{16}=2^{-4}$ : $t=4T=32\ \mathrm{jours}$.
+4. À $t=T$, $N=\frac{N_0}{2}$, donc les noyaux désintégrés sont $\frac{N_0}{2}\approx2{,}0\times10^9$.`,
+String.raw`1. $T=6{,}912\times10^5\ \mathrm{s}$ إذن $\lambda\approx1{,}00\times10^{-6}\ \mathrm{s^{-1}}$.
+2. $N_0=\dfrac{A_0}{\lambda}\approx4{,}0\times10^9$ نواة.
+3. $\dfrac{A}{A_0}=\dfrac1{16}=2^{-4}$ إذن $t=4T=32$ يوماً.
+4. عند $t=T$ يبقى نصف $N_0$ إذن المنحل $\approx2{,}0\times10^9$ نواة.`
       ),
     },
   },
@@ -186,39 +186,39 @@ String.raw`1. $T=6{,}912\\times10^5\ \mathrm{s}$ إذن $\\lambda\\approx1{,}00\
     easy: {
       title: T("Défaut de masse du noyau d'hélium", "عيب كتلة نواة الهيليوم"),
       statement: T(
-String.raw`On donne : $m_p=1{,}00728\ \mathrm{u}$, $m_n=1{,}00866\ \mathrm{u}$, $m(^{4}_{2}\\mathrm{He})=4{,}00150\ \mathrm{u}$ et $1\ \mathrm{u}=931{,}5\ \mathrm{MeV/c^2}$.
-1. Calculer le défaut de masse $\\Delta m$ du noyau d'hélium $^{4}_{2}\\mathrm{He}$.
+String.raw`On donne : $m_p=1{,}00728\ \mathrm{u}$, $m_n=1{,}00866\ \mathrm{u}$, $m(^{4}_{2}\mathrm{He})=4{,}00150\ \mathrm{u}$ et $1\ \mathrm{u}=931{,}5\ \mathrm{MeV/c^2}$.
+1. Calculer le défaut de masse $\Delta m$ du noyau d'hélium $^{4}_{2}\mathrm{He}$.
 2. Calculer son énergie de liaison $E_l$.
 3. Calculer l'énergie de liaison par nucléon.`,
-String.raw`نعطي: $m_p=1{,}00728\ \mathrm{u}$، $m_n=1{,}00866\ \mathrm{u}$، $m(^{4}_{2}\\mathrm{He})=4{,}00150\ \mathrm{u}$ و$1\ \mathrm{u}=931{,}5\ \mathrm{MeV/c^2}$.
-1. احسب عيب كتلة نواة الهيليوم $^{4}_{2}\\mathrm{He}$.
+String.raw`نعطي: $m_p=1{,}00728\ \mathrm{u}$، $m_n=1{,}00866\ \mathrm{u}$، $m(^{4}_{2}\mathrm{He})=4{,}00150\ \mathrm{u}$ و$1\ \mathrm{u}=931{,}5\ \mathrm{MeV/c^2}$.
+1. احسب عيب كتلة نواة الهيليوم $^{4}_{2}\mathrm{He}$.
 2. احسب طاقة الربط $E_l$.
 3. احسب طاقة الربط لكل نوية.`
       ),
       hints: [
         T("$\\Delta m=Zm_p+Nm_n-m_{noyau}$.", "$\\Delta m=Zm_p+Nm_n-m_{noyau}$."),
-        T("$E_l=\\Delta m\\times931{,}5\ \mathrm{MeV}$.", "$E_l=\\Delta m\\times931{,}5\ \mathrm{MeV}$."),
+        T("$E_l=\\Delta m\\times931{,}5\ \\mathrm{MeV}$.", "$E_l=\\Delta m\\times931{,}5\ \\mathrm{MeV}$."),
       ],
       solution: T(
-String.raw`1. $^{4}_{2}\\mathrm{He}$ : $Z=2$ protons, $N=2$ neutrons. $\\Delta m=2(1{,}00728)+2(1{,}00866)-4{,}00150=0{,}03038\ \mathrm{u}$.
-2. $E_l=0{,}03038\\times931{,}5\\approx28{,}3\ \mathrm{MeV}$.
-3. $E_l/A=28{,}3/4\\approx7{,}08\ \mathrm{MeV/nucléon}$.`,
-String.raw`1. $Z=2$ و$N=2$: $\\Delta m=2(1{,}00728)+2(1{,}00866)-4{,}00150=0{,}03038\ \mathrm{u}$.
-2. $E_l=0{,}03038\\times931{,}5\\approx28{,}3\ \mathrm{MeV}$.
-3. $E_l/A=28{,}3/4\\approx7{,}08\ \mathrm{MeV/نوية}$.`
+String.raw`1. $^{4}_{2}\mathrm{He}$ : $Z=2$ protons, $N=2$ neutrons. $\Delta m=2(1{,}00728)+2(1{,}00866)-4{,}00150=0{,}03038\ \mathrm{u}$.
+2. $E_l=0{,}03038\times931{,}5\approx28{,}3\ \mathrm{MeV}$.
+3. $E_l/A=28{,}3/4\approx7{,}08\ \mathrm{MeV/nucléon}$.`,
+String.raw`1. $Z=2$ و$N=2$: $\Delta m=2(1{,}00728)+2(1{,}00866)-4{,}00150=0{,}03038\ \mathrm{u}$.
+2. $E_l=0{,}03038\times931{,}5\approx28{,}3\ \mathrm{MeV}$.
+3. $E_l/A=28{,}3/4\approx7{,}08\ \mathrm{MeV/نوية}$.`
       ),
     },
     medium: {
       title: T("Énergie de liaison du carbone 14", "طاقة ربط الكربون 14"),
       statement: T(
-String.raw`Le noyau de carbone 14 $^{14}_{6}\\mathrm{C}$ a une masse $m=14{,}00324\ \mathrm{u}$. On donne $m_p=1{,}00728\ \mathrm{u}$, $m_n=1{,}00866\ \mathrm{u}$ et $1\ \mathrm{u}=931{,}5\ \mathrm{MeV/c^2}$.
+String.raw`Le noyau de carbone 14 $^{14}_{6}\mathrm{C}$ a une masse $m=14{,}00324\ \mathrm{u}$. On donne $m_p=1{,}00728\ \mathrm{u}$, $m_n=1{,}00866\ \mathrm{u}$ et $1\ \mathrm{u}=931{,}5\ \mathrm{MeV/c^2}$.
 1. Déterminer $Z$ et $N$ pour ce noyau.
-2. Calculer le défaut de masse $\\Delta m$.
+2. Calculer le défaut de masse $\Delta m$.
 3. Calculer l'énergie de liaison $E_l$ en MeV, puis l'énergie de liaison par nucléon.
 4. Pourquoi cette énergie est-elle appelée énergie de liaison ?`,
-String.raw`نواة الكربون 14 $^{14}_{6}\\mathrm{C}$ كتلتها $m=14{,}00324\ \mathrm{u}$. نعطي $m_p=1{,}00728\ \mathrm{u}$، $m_n=1{,}00866\ \mathrm{u}$ و$1\ \mathrm{u}=931{,}5\ \mathrm{MeV/c^2}$.
+String.raw`نواة الكربون 14 $^{14}_{6}\mathrm{C}$ كتلتها $m=14{,}00324\ \mathrm{u}$. نعطي $m_p=1{,}00728\ \mathrm{u}$، $m_n=1{,}00866\ \mathrm{u}$ و$1\ \mathrm{u}=931{,}5\ \mathrm{MeV/c^2}$.
 1. حدد $Z$ و$N$ لهذه النواة.
-2. احسب عيب الكتلة $\\Delta m$.
+2. احسب عيب الكتلة $\Delta m$.
 3. احسب طاقة الربط $E_l$ بـMeV ثم طاقة الربط لكل نوية.
 4. لماذا تسمى هذه الطاقة طاقة الربط؟`
       ),
@@ -227,12 +227,12 @@ String.raw`نواة الكربون 14 $^{14}_{6}\\mathrm{C}$ كتلتها $m=14{
       ],
       solution: T(
 String.raw`1. $Z=6$ et $N=14-6=8$.
-2. $\\Delta m=6(1{,}00728)+8(1{,}00866)-14{,}00324=6{,}04368+8{,}06928-14{,}00324=0{,}10972\ \mathrm{u}$.
-3. $E_l=0{,}10972\\times931{,}5\\approx102{,}2\ \mathrm{MeV}$. Par nucléon : $E_l/A\\approx102{,}2/14\\approx7{,}30\ \mathrm{MeV/nucléon}$.
+2. $\Delta m=6(1{,}00728)+8(1{,}00866)-14{,}00324=6{,}04368+8{,}06928-14{,}00324=0{,}10972\ \mathrm{u}$.
+3. $E_l=0{,}10972\times931{,}5\approx102{,}2\ \mathrm{MeV}$. Par nucléon : $E_l/A\approx102{,}2/14\approx7{,}30\ \mathrm{MeV/nucléon}$.
 4. C'est l'énergie qu'il faut fournir pour dissocier le noyau en ses nucléons séparés au repos (ou libérée lors de leur réunion).`,
 String.raw`1. $Z=6$ و$N=8$.
-2. $\\Delta m=6(1{,}00728)+8(1{,}00866)-14{,}00324=0{,}10972\ \mathrm{u}$.
-3. $E_l\\approx102{,}2\ \mathrm{MeV}$ و$E_l/A\\approx7{,}30\ \mathrm{MeV/نوية}$.
+2. $\Delta m=6(1{,}00728)+8(1{,}00866)-14{,}00324=0{,}10972\ \mathrm{u}$.
+3. $E_l\approx102{,}2\ \mathrm{MeV}$ و$E_l/A\approx7{,}30\ \mathrm{MeV/نوية}$.
 4. هي الطاقة اللازمة لفصل النواة إلى نوياتها المنفصلة في السكون (أو المحررة عند تجميعها).`
       ),
     },
@@ -240,35 +240,35 @@ String.raw`1. $Z=6$ و$N=8$.
       title: T("Énergie libérée par la fission de l'uranium 235", "الطاقة المحررة من انشطار اليورانيوم 235"),
       statement: T(
 String.raw`La fission d'un noyau d'uranium 235 par un neutron s'écrit :
-$$^{1}_{0}n+^{235}_{92}U\\rightarrow^{94}_{38}Sr+^{140}_{54}Xe+2\\,^{1}_{0}n.$$
-On donne : $m(^{235}U)=235{,}0439\ \mathrm{u}$, $m(Sr)=93{,}9154\ \mathrm{u}$, $m(Xe)=139{,}9216\ \mathrm{u}$, $m_n=1{,}0087\ \mathrm{u}$, $1\ \mathrm{u}=931{,}5\ \mathrm{MeV/c^2}$ et $N_A=6{,}02\\times10^{23}\ \mathrm{mol^{-1}}$.
+$$^{1}_{0}n+^{235}_{92}U\rightarrow^{94}_{38}Sr+^{140}_{54}Xe+2\,^{1}_{0}n.$$
+On donne : $m(^{235}U)=235{,}0439\ \mathrm{u}$, $m(Sr)=93{,}9154\ \mathrm{u}$, $m(Xe)=139{,}9216\ \mathrm{u}$, $m_n=1{,}0087\ \mathrm{u}$, $1\ \mathrm{u}=931{,}5\ \mathrm{MeV/c^2}$ et $N_A=6{,}02\times10^{23}\ \mathrm{mol^{-1}}$.
 1. Vérifier la conservation du nombre de masse $A$ et du nombre de charge $Z$.
-2. Calculer le défaut de masse $\\Delta m$ de la réaction.
+2. Calculer le défaut de masse $\Delta m$ de la réaction.
 3. Calculer l'énergie $E$ libérée par fission en MeV.
 4. Calculer l'énergie libérée par la fission de $1\ \mathrm{g}$ d'uranium 235.`,
 String.raw`انشطار نواة اليورانيوم 235 بنيوترون يُكتب:
-$$^{1}_{0}n+^{235}_{92}U\\rightarrow^{94}_{38}Sr+^{140}_{54}Xe+2\\,^{1}_{0}n.$$
-نعطي: $m(^{235}U)=235{,}0439\ \mathrm{u}$، $m(Sr)=93{,}9154\ \mathrm{u}$، $m(Xe)=139{,}9216\ \mathrm{u}$، $m_n=1{,}0087\ \mathrm{u}$، $1\ \mathrm{u}=931{,}5\ \mathrm{MeV/c^2}$ و$N_A=6{,}02\\times10^{23}\ \mathrm{mol^{-1}}$.
+$$^{1}_{0}n+^{235}_{92}U\rightarrow^{94}_{38}Sr+^{140}_{54}Xe+2\,^{1}_{0}n.$$
+نعطي: $m(^{235}U)=235{,}0439\ \mathrm{u}$، $m(Sr)=93{,}9154\ \mathrm{u}$، $m(Xe)=139{,}9216\ \mathrm{u}$، $m_n=1{,}0087\ \mathrm{u}$، $1\ \mathrm{u}=931{,}5\ \mathrm{MeV/c^2}$ و$N_A=6{,}02\times10^{23}\ \mathrm{mol^{-1}}$.
 1. تحقق من انحفاظ عدد الكتلة $A$ وعدد الشحنة $Z$.
-2. احسب عيب الكتلة $\\Delta m$ للتفاعل.
+2. احسب عيب الكتلة $\Delta m$ للتفاعل.
 3. احسب الطاقة $E$ المحررة لكل انشطار بـMeV.
 4. احسب الطاقة المحررة من انشطار $1\ \mathrm{g}$ من اليورانيوم 235.`
       ),
       hints: [
         T("$\\Delta m=m_{reactifs}-m_{produits}$.", "$\\Delta m=m_{reactifs}-m_{produits}$."),
-        T("Nombre de noyaux dans $1\\ \mathrm{g}$ : $\\frac{m}{M}N_A$.", "عدد النوى في $1\\ \mathrm{g}$: $\\frac{m}{M}N_A$."),
+        T("Nombre de noyaux dans $1\\ \\mathrm{g}$ : $\\frac{m}{M}N_A$.", "عدد النوى في $1\\ \\mathrm{g}$: $\\frac{m}{M}N_A$."),
       ],
       solution: T(
 String.raw`1. $A$ : $1+235=236$ et $94+140+2=236$. $Z$ : $0+92=92$ et $38+54+0=92$. Conservation vérifiée.
-2. $\\Delta m=m(U)+m_n-m(Sr)-m(Xe)-2m_n=m(U)-m(Sr)-m(Xe)-m_n$.
-$\\Delta m=235{,}0439-93{,}9154-139{,}9216-1{,}0087=0{,}1982\ \mathrm{u}$.
-3. $E=0{,}1982\\times931{,}5\\approx184{,}6\ \mathrm{MeV}$.
-4. $1\ \mathrm{g}$ contient $\\frac{1}{235}\\times6{,}02\\times10^{23}\\approx2{,}56\\times10^{21}$ noyaux.
-$E_{tot}\\approx2{,}56\\times10^{21}\\times184{,}6\\times1{,}6\\times10^{-13}\\approx7{,}6\\times10^{10}\ \mathrm{J}$.`,
+2. $\Delta m=m(U)+m_n-m(Sr)-m(Xe)-2m_n=m(U)-m(Sr)-m(Xe)-m_n$.
+$\Delta m=235{,}0439-93{,}9154-139{,}9216-1{,}0087=0{,}1982\ \mathrm{u}$.
+3. $E=0{,}1982\times931{,}5\approx184{,}6\ \mathrm{MeV}$.
+4. $1\ \mathrm{g}$ contient $\frac{1}{235}\times6{,}02\times10^{23}\approx2{,}56\times10^{21}$ noyaux.
+$E_{tot}\approx2{,}56\times10^{21}\times184{,}6\times1{,}6\times10^{-13}\approx7{,}6\times10^{10}\ \mathrm{J}$.`,
 String.raw`1. $A$: $236=236$ و$Z$: $92=92$: الانحفاظ محقق.
-2. $\\Delta m=m(U)-m(Sr)-m(Xe)-m_n=0{,}1982\ \mathrm{u}$.
-3. $E=0{,}1982\\times931{,}5\\approx184{,}6\ \mathrm{MeV}$.
-4. $1\ \mathrm{g}$ يحتوي $\\approx2{,}56\\times10^{21}$ نواة، إذن $E_{tot}\\approx7{,}6\\times10^{10}\ \mathrm{J}$.`
+2. $\Delta m=m(U)-m(Sr)-m(Xe)-m_n=0{,}1982\ \mathrm{u}$.
+3. $E=0{,}1982\times931{,}5\approx184{,}6\ \mathrm{MeV}$.
+4. $1\ \mathrm{g}$ يحتوي $\approx2{,}56\times10^{21}$ نواة، إذن $E_{tot}\approx7{,}6\times10^{10}\ \mathrm{J}$.`
       ),
     },
   },
@@ -280,39 +280,39 @@ String.raw`1. $A$: $236=236$ و$Z$: $92=92$: الانحفاظ محقق.
     easy: {
       title: T("Constante de temps et charge d'un condensateur", "ثابت الزمن وشحن مكثف"),
       statement: T(
-String.raw`On charge un condensateur de capacité $C=10\ \mu\mathrm{F}$ à travers un conducteur ohmique $R=1\ \mathrm{k\\Omega}$ avec un générateur de tension constante $E=12\ \mathrm{V}$.
-1. Calculer la constante de temps $\\tau=RC$.
+String.raw`On charge un condensateur de capacité $C=10\ \mu\mathrm{F}$ à travers un conducteur ohmique $R=1\ \mathrm{k\Omega}$ avec un générateur de tension constante $E=12\ \mathrm{V}$.
+1. Calculer la constante de temps $\tau=RC$.
 2. Calculer la charge finale $Q$ du condensateur.
-3. Calculer la tension $u_C$ à la date $t=\\tau$.`,
-String.raw`نشحن مكثفاً سعته $C=10\ \mu\mathrm{F}$ عبر موصل أومي $R=1\ \mathrm{k\\Omega}$ بمولد توتره $E=12\ \mathrm{V}$.
-1. احسب ثابت الزمن $\\tau=RC$.
+3. Calculer la tension $u_C$ à la date $t=\tau$.`,
+String.raw`نشحن مكثفاً سعته $C=10\ \mu\mathrm{F}$ عبر موصل أومي $R=1\ \mathrm{k\Omega}$ بمولد توتره $E=12\ \mathrm{V}$.
+1. احسب ثابت الزمن $\tau=RC$.
 2. احسب الشحنة النهائية $Q$ للمكثف.
-3. احسب التوتر $u_C$ عند اللحظة $t=\\tau$.`
+3. احسب التوتر $u_C$ عند اللحظة $t=\tau$.`
       ),
       hints: [
         T("$\\tau=RC$ en secondes.", "$\\tau=RC$ بالثواني."),
         T("À $t=\\tau$, $u_C\\approx0{,}63E$.", "عند $t=\\tau$: $u_C\\approx0{,}63E$."),
       ],
       solution: T(
-String.raw`1. $\\tau=RC=10^3\\times10\\times10^{-6}=10^{-2}\ \mathrm{s}=10\ \mathrm{ms}$.
-2. $Q=CE=10\\times10^{-6}\\times12=1{,}2\\times10^{-4}\ \mathrm{C}=120\ \mu\mathrm{C}$.
-3. $u_C(\\tau)=E(1-e^{-1})\\approx0{,}632\\times12\\approx7{,}58\ \mathrm{V}$.`,
-String.raw`1. $\\tau=RC=10^{-2}\ \mathrm{s}=10\ \mathrm{ms}$.
-2. $Q=CE=1{,}2\\times10^{-4}\ \mathrm{C}=120\ \mu\mathrm{C}$.
-3. $u_C(\\tau)=E(1-e^{-1})\\approx7{,}58\ \mathrm{V}$.`
+String.raw`1. $\tau=RC=10^3\times10\times10^{-6}=10^{-2}\ \mathrm{s}=10\ \mathrm{ms}$.
+2. $Q=CE=10\times10^{-6}\times12=1{,}2\times10^{-4}\ \mathrm{C}=120\ \mu\mathrm{C}$.
+3. $u_C(\tau)=E(1-e^{-1})\approx0{,}632\times12\approx7{,}58\ \mathrm{V}$.`,
+String.raw`1. $\tau=RC=10^{-2}\ \mathrm{s}=10\ \mathrm{ms}$.
+2. $Q=CE=1{,}2\times10^{-4}\ \mathrm{C}=120\ \mu\mathrm{C}$.
+3. $u_C(\tau)=E(1-e^{-1})\approx7{,}58\ \mathrm{V}$.`
       ),
     },
     medium: {
       title: T("Équation différentielle de la charge", "المعادلة التفاضلية للشحن"),
       statement: T(
-String.raw`Un circuit série comprend un générateur $E=6\ \mathrm{V}$, un résistor $R=1\ \mathrm{k\\Omega}$ et un condensateur $C=2\ \mu\mathrm{F}$. À $t=0$, on ferme l'interrupteur (condensateur initialement déchargé).
+String.raw`Un circuit série comprend un générateur $E=6\ \mathrm{V}$, un résistor $R=1\ \mathrm{k\Omega}$ et un condensateur $C=2\ \mu\mathrm{F}$. À $t=0$, on ferme l'interrupteur (condensateur initialement déchargé).
 1. Établir l'équation différentielle vérifiée par $u_C(t)$.
-2. Vérifier que $u_C(t)=E\\left(1-e^{-t/\\tau}\\right)$ est solution avec $\\tau=RC$.
+2. Vérifier que $u_C(t)=E\left(1-e^{-t/\tau}\right)$ est solution avec $\tau=RC$.
 3. Calculer la date $t_1$ à laquelle $u_C=4{,}8\ \mathrm{V}$.
 4. Calculer l'intensité initiale $i(0^+)$.`,
-String.raw`دارة على التوالي تضم مولداً $E=6\ \mathrm{V}$ وموصلاً أومياً $R=1\ \mathrm{k\\Omega}$ ومكثفاً $C=2\ \mu\mathrm{F}$. عند $t=0$ نغلق القاطع (المكثف فارغ ابتداءً).
+String.raw`دارة على التوالي تضم مولداً $E=6\ \mathrm{V}$ وموصلاً أومياً $R=1\ \mathrm{k\Omega}$ ومكثفاً $C=2\ \mu\mathrm{F}$. عند $t=0$ نغلق القاطع (المكثف فارغ ابتداءً).
 1. أنشئ المعادلة التفاضلية التي يحققها $u_C(t)$.
-2. تحقق أن $u_C(t)=E\\left(1-e^{-t/\\tau}\\right)$ حل مع $\\tau=RC$.
+2. تحقق أن $u_C(t)=E\left(1-e^{-t/\tau}\right)$ حل مع $\tau=RC$.
 3. احسب اللحظة $t_1$ التي عندها $u_C=4{,}8\ \mathrm{V}$.
 4. احسب شدة التيار الابتدائية $i(0^+)$.`
       ),
@@ -321,43 +321,43 @@ String.raw`دارة على التوالي تضم مولداً $E=6\ \mathrm{V}$ 
         T("$RC\\frac{du_C}{dt}+u_C=E$.", "$RC\\frac{du_C}{dt}+u_C=E$."),
       ],
       solution: T(
-String.raw`1. $E=Ri+u_C$ et $i=C\\frac{du_C}{dt}$, donc $RC\\frac{du_C}{dt}+u_C=E$.
-2. $\\tau=RC=10^3\\times2\\times10^{-6}=2\\times10^{-3}\ \mathrm{s}=2\ \mathrm{ms}$. Pour $u_C=E(1-e^{-t/\\tau})$ : $u_C'=\\frac{E}{\\tau}e^{-t/\\tau}$, et $\\tau\\frac{E}{\\tau}e^{-t/\\tau}+E(1-e^{-t/\\tau})=E$. De plus $u_C(0)=0$ : c'est bien la solution.
-3. $4{,}8=6(1-e^{-t_1/\\tau})\\Rightarrow e^{-t_1/\\tau}=0{,}2\\Rightarrow t_1=\\tau\\ln5\\approx2\\times1{,}609\\approx3{,}22\ \mathrm{ms}$.
-4. À $t=0^+$, $u_C=0$, donc $i(0^+)=\\dfrac{E}{R}=\\dfrac6{10^3}=6\\times10^{-3}\ \mathrm{A}=6\ \mathrm{mA}$.`,
-String.raw`1. $E=Ri+u_C$ و$i=C\\frac{du_C}{dt}$ إذن $RC\\frac{du_C}{dt}+u_C=E$.
-2. $\\tau=RC=2\ \mathrm{ms}$. بالتعويض يتحقق أن $u_C=E(1-e^{-t/\\tau})$ حل و$u_C(0)=0$.
-3. $4{,}8=6(1-e^{-t_1/\\tau})\\Rightarrow t_1=\\tau\\ln5\\approx3{,}22\ \mathrm{ms}$.
-4. $i(0^+)=\\dfrac{E}{R}=6\ \mathrm{mA}$.`
+String.raw`1. $E=Ri+u_C$ et $i=C\frac{du_C}{dt}$, donc $RC\frac{du_C}{dt}+u_C=E$.
+2. $\tau=RC=10^3\times2\times10^{-6}=2\times10^{-3}\ \mathrm{s}=2\ \mathrm{ms}$. Pour $u_C=E(1-e^{-t/\tau})$ : $u_C'=\frac{E}{\tau}e^{-t/\tau}$, et $\tau\frac{E}{\tau}e^{-t/\tau}+E(1-e^{-t/\tau})=E$. De plus $u_C(0)=0$ : c'est bien la solution.
+3. $4{,}8=6(1-e^{-t_1/\tau})\Rightarrow e^{-t_1/\tau}=0{,}2\Rightarrow t_1=\tau\ln5\approx2\times1{,}609\approx3{,}22\ \mathrm{ms}$.
+4. À $t=0^+$, $u_C=0$, donc $i(0^+)=\dfrac{E}{R}=\dfrac6{10^3}=6\times10^{-3}\ \mathrm{A}=6\ \mathrm{mA}$.`,
+String.raw`1. $E=Ri+u_C$ و$i=C\frac{du_C}{dt}$ إذن $RC\frac{du_C}{dt}+u_C=E$.
+2. $\tau=RC=2\ \mathrm{ms}$. بالتعويض يتحقق أن $u_C=E(1-e^{-t/\tau})$ حل و$u_C(0)=0$.
+3. $4{,}8=6(1-e^{-t_1/\tau})\Rightarrow t_1=\tau\ln5\approx3{,}22\ \mathrm{ms}$.
+4. $i(0^+)=\dfrac{E}{R}=6\ \mathrm{mA}$.`
       ),
     },
     hard: {
       title: T("Charge, énergie et temps de montée", "الشحن والطاقة وزمن الصعود"),
       statement: T(
-String.raw`Un condensateur $C=10\ \mu\mathrm{F}$ est chargé sous une tension constante $E=10\ \mathrm{V}$ à travers $R=10\ \mathrm{k\\Omega}$.
+String.raw`Un condensateur $C=10\ \mu\mathrm{F}$ est chargé sous une tension constante $E=10\ \mathrm{V}$ à travers $R=10\ \mathrm{k\Omega}$.
 1. Établir l'équation différentielle et donner l'expression de $u_C(t)$.
-2. Calculer $\\tau$ et la date $t_{90}$ à laquelle $u_C=0{,}9E$.
+2. Calculer $\tau$ et la date $t_{90}$ à laquelle $u_C=0{,}9E$.
 3. Calculer l'énergie électrique stockée par le condensateur lorsque $u_C=8\ \mathrm{V}$.
-4. Calculer l'intensité du courant à la date $t=\\tau$.`,
-String.raw`مكثف سعته $C=10\ \mu\mathrm{F}$ يُشحن تحت توتر ثابت $E=10\ \mathrm{V}$ عبر موصل أومي $R=10\ \mathrm{k\\Omega}$.
+4. Calculer l'intensité du courant à la date $t=\tau$.`,
+String.raw`مكثف سعته $C=10\ \mu\mathrm{F}$ يُشحن تحت توتر ثابت $E=10\ \mathrm{V}$ عبر موصل أومي $R=10\ \mathrm{k\Omega}$.
 1. أنشئ المعادلة التفاضلية وأعط تعبير $u_C(t)$.
-2. احسب $\\tau$ واللحظة $t_{90}$ التي عندها $u_C=0{,}9E$.
+2. احسب $\tau$ واللحظة $t_{90}$ التي عندها $u_C=0{,}9E$.
 3. احسب الطاقة الكهربائية المخزنة عندما $u_C=8\ \mathrm{V}$.
-4. احسب شدة التيار عند اللحظة $t=\\tau$.`
+4. احسب شدة التيار عند اللحظة $t=\tau$.`
       ),
       hints: [
         T("$u_C(t)=E(1-e^{-t/\\tau})$ avec $\\tau=RC$.", "$u_C(t)=E(1-e^{-t/\\tau})$ مع $\\tau=RC$."),
         T("Énergie : $E_e=\\frac12Cu_C^2$.", "الطاقة: $E_e=\\frac12Cu_C^2$."),
       ],
       solution: T(
-String.raw`1. La loi des mailles donne $RC\\frac{du_C}{dt}+u_C=E$, avec $u_C(0)=0$, donc $u_C(t)=E\\left(1-e^{-t/\\tau}\\right)$.
-2. $\\tau=RC=10^4\\times10\\times10^{-6}=0{,}1\ \mathrm{s}$. $0{,}9E=E(1-e^{-t_{90}/\\tau})\\Rightarrow e^{-t_{90}/\\tau}=0{,}1\\Rightarrow t_{90}=\\tau\\ln10\\approx0{,}230\ \mathrm{s}$.
-3. $E_e=\\dfrac12Cu_C^2=\\dfrac12\\times10\\times10^{-6}\\times8^2=3{,}2\\times10^{-4}\ \mathrm{J}$.
-4. $i(t)=\\dfrac{E}{R}e^{-t/\\tau}$, donc $i(\\tau)=\\dfrac{10}{10^4}e^{-1}\\approx3{,}68\\times10^{-4}\ \mathrm{A}=0{,}37\ \mathrm{mA}$.`,
-String.raw`1. من قانون العقد: $RC\\frac{du_C}{dt}+u_C=E$ مع $u_C(0)=0$ إذن $u_C(t)=E(1-e^{-t/\\tau})$.
-2. $\\tau=0{,}1\ \mathrm{s}$ و$t_{90}=\\tau\\ln10\\approx0{,}230\ \mathrm{s}$.
-3. $E_e=\\dfrac12Cu_C^2=3{,}2\\times10^{-4}\ \mathrm{J}$.
-4. $i(\\tau)=\\dfrac{E}{R}e^{-1}\\approx0{,}37\ \mathrm{mA}$.`
+String.raw`1. La loi des mailles donne $RC\frac{du_C}{dt}+u_C=E$, avec $u_C(0)=0$, donc $u_C(t)=E\left(1-e^{-t/\tau}\right)$.
+2. $\tau=RC=10^4\times10\times10^{-6}=0{,}1\ \mathrm{s}$. $0{,}9E=E(1-e^{-t_{90}/\tau})\Rightarrow e^{-t_{90}/\tau}=0{,}1\Rightarrow t_{90}=\tau\ln10\approx0{,}230\ \mathrm{s}$.
+3. $E_e=\dfrac12Cu_C^2=\dfrac12\times10\times10^{-6}\times8^2=3{,}2\times10^{-4}\ \mathrm{J}$.
+4. $i(t)=\dfrac{E}{R}e^{-t/\tau}$, donc $i(\tau)=\dfrac{10}{10^4}e^{-1}\approx3{,}68\times10^{-4}\ \mathrm{A}=0{,}37\ \mathrm{mA}$.`,
+String.raw`1. من قانون العقد: $RC\frac{du_C}{dt}+u_C=E$ مع $u_C(0)=0$ إذن $u_C(t)=E(1-e^{-t/\tau})$.
+2. $\tau=0{,}1\ \mathrm{s}$ و$t_{90}=\tau\ln10\approx0{,}230\ \mathrm{s}$.
+3. $E_e=\dfrac12Cu_C^2=3{,}2\times10^{-4}\ \mathrm{J}$.
+4. $i(\tau)=\dfrac{E}{R}e^{-1}\approx0{,}37\ \mathrm{mA}$.`
       ),
     },
   },
@@ -407,8 +407,8 @@ String.raw`دارة على التوالي تضم مولداً $E=6\ \mathrm{V}$ 
 4. احسب الطاقة المغناطيسية المخزنة في الوشيعة في النظام الدائم.`
       ),
       hints: [
-        T("$E=Ri+L\frac{di}{dt}$.", "$E=Ri+L\frac{di}{dt}$."),
-        T("Énergie : $E_m=\frac12Li^2$.", "الطاقة: $E_m=\frac12Li^2$."),
+        T("$E=Ri+L\\frac{di}{dt}$.", "$E=Ri+L\\frac{di}{dt}$."),
+        T("Énergie : $E_m=\\frac12Li^2$.", "الطاقة: $E_m=\\frac12Li^2$."),
       ],
       solution: T(
 String.raw`1. La loi des mailles : $E=Ri+L\dfrac{di}{dt}$, soit $\dfrac{L}{R}\dfrac{di}{dt}+i=\dfrac{E}{R}$.
@@ -438,7 +438,7 @@ String.raw`نغلق دارة RL ($E=12\ \mathrm{V}$، $R=120\ \Omega$، $L=0{,}6
 4. احسب القدرة المبددة بمفعول جول في النظام الدائم.`
       ),
       hints: [
-        T("$I_0=E/R$ et $\tau=L/R$.", "$I_0=E/R$ و$\tau=L/R$."),
+        T("$I_0=E/R$ et $\\tau=L/R$.", "$I_0=E/R$ و$\\tau=L/R$."),
         T("Puissance Joule : $P=RI_0^2$.", "قدرة جول: $P=RI_0^2$."),
       ],
       solution: T(
@@ -475,7 +475,7 @@ String.raw`مكثف سعته $C=1\ \mu\mathrm{F}$ مشحون يُربط بوشي
 `
       ),
       hints: [
-        T("$\omega_0=1/\sqrt{LC}$.", "$\omega_0=1/\sqrt{LC}$."),
+        T("$\\omega_0=1/\\sqrt{LC}$.", "$\\omega_0=1/\\sqrt{LC}$."),
       ],
       solution: T(
 String.raw`1. $LC=0{,}1\times10^{-6}=10^{-7}$, donc $\omega_0=\dfrac1{\sqrt{10^{-7}}}\approx3{,}16\times10^3\ \mathrm{rad/s}$.
@@ -505,7 +505,7 @@ String.raw`دارة RLC حرة على التوالي تضم $L=0{,}1\ \mathrm{H}
 `
       ),
       hints: [
-        T("Pour un régime peu amorti, $E=\frac12LI_{max}^2$ et $\langle i^2\rangle=\frac{I_{max}^2}{2}$.", "لنظام قليل التخميد $E=\frac12LI_{max}^2$ و$\langle i^2\rangle=\frac{I_{max}^2}{2}$."),
+        T("Pour un régime peu amorti, $E=\\frac12LI_{max}^2$ et $\\langle i^2\\rangle=\\frac{I_{max}^2}{2}$.", "لنظام قليل التخميد $E=\\frac12LI_{max}^2$ و$\\langle i^2\\rangle=\\frac{I_{max}^2}{2}$."),
       ],
       solution: T(
 String.raw`1. $\omega_0=\dfrac1{\sqrt{LC}}\approx3{,}16\times10^3\ \mathrm{rad/s}$ et $T_0\approx1{,}99\ \mathrm{ms}$.
@@ -537,8 +537,8 @@ String.raw`دارة RLC حرة على التوالي لها $L=0{,}1\ \mathrm{H}
 `
       ),
       hints: [
-        T("Régime critique : discriminant nul $\Delta=0$.", "النظام الحرج: المميز منعدم $\Delta=0$."),
-        T("$\Delta=\left(\frac{R}{L}\right)^2-\frac4{LC}$.", "$\Delta=(\frac{R}{L})^2-\frac4{LC}$."),
+        T("Régime critique : discriminant nul $\\Delta=0$.", "النظام الحرج: المميز منعدم $\\Delta=0$."),
+        T("$\\Delta=\\left(\\frac{R}{L}\\right)^2-\\frac4{LC}$.", "$\\Delta=(\\frac{R}{L})^2-\\frac4{LC}$."),
       ],
       solution: T(
 String.raw`1. $\omega_0=\dfrac1{\sqrt{LC}}\approx3{,}16\times10^3\ \mathrm{rad/s}$.
@@ -574,7 +574,7 @@ String.raw`جسم صلب كتلته $m=2\ \mathrm{kg}$ يوجد على مستو�
 `
       ),
       hints: [
-        T("Sur l'axe horizontal : $\sum F=ma$.", "على المحور الأفقي: $\sum F=ma$."),
+        T("Sur l'axe horizontal : $\\sum F=ma$.", "على المحور الأفقي: $\\sum F=ma$."),
       ],
       solution: T(
 String.raw`1. Forces : poids $\vec P$, réaction normale $\vec R_N$ (verticales, se compensent) et force $\vec F$ horizontale. Sur $(Ox)$ : $F=ma$.
@@ -602,7 +602,7 @@ String.raw`تُقذف قذيفة من الأرض بسرعة ابتدائية $v_
 `
       ),
       hints: [
-        T("$v_{0x}=v_0\cos\alpha$, $v_{0y}=v_0\sin\alpha$.", "$v_{0x}=v_0\cos\alpha$ و$v_{0y}=v_0\sin\alpha$."),
+        T("$v_{0x}=v_0\\cos\\alpha$, $v_{0y}=v_0\\sin\\alpha$.", "$v_{0x}=v_0\\cos\\alpha$ و$v_{0y}=v_0\\sin\\alpha$."),
         T("Durée du vol : $y(t)=0$ avec $t>0$.", "مدة الطيران: $y(t)=0$ مع $t>0$."),
       ],
       solution: T(
@@ -632,8 +632,8 @@ String.raw`جسم كتلته $m=1\ \mathrm{kg}$ يُقذف نحو الأعلى �
 `
       ),
       hints: [
-        T("Frottement : $f=\mu R_N$ avec $R_N=mg\cos\alpha$.", "الاحتكاك: $f=\mu R_N$ مع $R_N=mg\cos\alpha$."),
-        T("À la descente, le frottement change de sens : $a'=-g\sin\alpha+\mu g\cos\alpha$.", "عند النزول ينعكس الاحتكاك: $a'=-g\sin\alpha+\mu g\cos\alpha$."),
+        T("Frottement : $f=\\mu R_N$ avec $R_N=mg\\cos\\alpha$.", "الاحتكاك: $f=\\mu R_N$ مع $R_N=mg\\cos\\alpha$."),
+        T("À la descente, le frottement change de sens : $a'=-g\\sin\\alpha+\\mu g\\cos\\alpha$.", "عند النزول ينعكس الاحتكاك: $a'=-g\\sin\\alpha+\\mu g\\cos\\alpha$."),
       ],
       solution: T(
 String.raw`1. Forces : poids, réaction normale $R_N=mg\cos\alpha$, frottement $f=\mu mg\cos\alpha$ opposé au mouvement. Sur l'axe du plan orienté vers le haut : $ma=-mg\sin\alpha-\mu mg\cos\alpha$, donc $a=-g(\sin\alpha+\mu\cos\alpha)$.
@@ -669,7 +669,7 @@ String.raw`جسم كتلته $m=0{,}2\ \mathrm{kg}$ معلق بنابض صلاب
 `
       ),
       hints: [
-        T("$\omega_0=\sqrt{k/m}$ et $E=\frac12kX_m^2$.", "$\omega_0=\sqrt{k/m}$ و$E=\frac12kX_m^2$."),
+        T("$\\omega_0=\\sqrt{k/m}$ et $E=\\frac12kX_m^2$.", "$\\omega_0=\\sqrt{k/m}$ و$E=\\frac12kX_m^2$."),
       ],
       solution: T(
 String.raw`1. $\omega_0=\sqrt{\dfrac{k}{m}}=\sqrt{\dfrac5{0{,}2}}=\sqrt{25}=5\ \mathrm{rad/s}$.
@@ -697,8 +697,8 @@ String.raw`يتكون النواس البسيط من كتلة نقطية معل�
 `
       ),
       hints: [
-        T("Petites oscillations : $\theta''+\frac{g}{\ell}\theta=0$.", "التذبذبات الصغيرة: $\theta''+\frac{g}{\ell}\theta=0$."),
-        T("$\theta(t)=\theta_m\cos(\omega_0 t+\varphi)$, donc $\dot\theta_{max}=\omega_0\theta_m$.", "$\theta(t)=\theta_m\cos(\omega_0t+\varphi)$ إذن $\dot\theta_{max}=\omega_0\theta_m$."),
+        T("Petites oscillations : $\\theta''+\\frac{g}{\\ell}\\theta=0$.", "التذبذبات الصغيرة: $\\theta''+\\frac{g}{\\ell}\\theta=0$."),
+        T("$\\theta(t)=\\theta_m\\cos(\\omega_0 t+\\varphi)$, donc $\\dot\\theta_{max}=\\omega_0\\theta_m$.", "$\\theta(t)=\\theta_m\\cos(\\omega_0t+\\varphi)$ إذن $\\dot\\theta_{max}=\\omega_0\\theta_m$."),
       ],
       solution: T(
 String.raw`1. Le moment du poids donne $\ell\theta''+g\sin\theta=0$. Pour $\theta$ petit, $\sin\theta\approx\theta$, donc $\theta''+\dfrac{g}{\ell}\theta=0$ avec $\omega_0=\sqrt{\dfrac{g}{\ell}}=\sqrt{10}\approx3{,}16\ \mathrm{rad/s}$.
@@ -728,7 +728,7 @@ String.raw`مذبذب ميكانيكي أفقي يتكون من كتلة $m=0{,}
 `
       ),
       hints: [
-        T("$m\ddot x+b\dot x+kx=0$.", "$m\ddot x+b\dot x+kx=0$."),
+        T("$m\\ddot x+b\\dot x+kx=0$.", "$m\\ddot x+b\\dot x+kx=0$."),
         T("La variation d'énergie mécanique est le travail du frottement.", "تغير الطاقة الميكانيكية هو شغل قوة الاحتكاك."),
       ],
       solution: T(
@@ -765,7 +765,7 @@ String.raw`نتتبع التحول $A\rightarrow B$ في محلول. تركيز 
 `
       ),
       hints: [
-        T("$v=-\dfrac1V\dfrac{d[A]}{dt}$.", "$v=-\dfrac1V\dfrac{d[A]}{dt}$."),
+        T("$v=-\\dfrac1V\\dfrac{d[A]}{dt}$.", "$v=-\\dfrac1V\\dfrac{d[A]}{dt}$."),
       ],
       solution: T(
 String.raw`1. $v=\dfrac1V\dfrac{dx}{dt}=-\dfrac{d[A]}{dt}$ (volume constant).
@@ -805,7 +805,7 @@ String.raw`نتتبع اختفاء متفاعل $A$؛ حجم المحلول $V=1
 `
       ),
       hints: [
-        T("À chaque intervalle, $v_{moy}=\dfrac{[A]_1-[A]_2}{t_2-t_1}$.", "في كل مجال $v_{moy}=\dfrac{[A]_1-[A]_2}{t_2-t_1}$."),
+        T("À chaque intervalle, $v_{moy}=\\dfrac{[A]_1-[A]_2}{t_2-t_1}$.", "في كل مجال $v_{moy}=\\dfrac{[A]_1-[A]_2}{t_2-t_1}$."),
         T("Vitesse instantanée = pente de la tangente à la courbe à la date considérée.", "السرعة اللحظية = ميل المماس للمنحنى عند اللحظة."),
       ],
       solution: T(
@@ -874,7 +874,7 @@ String.raw`نعطي $K_e=10^{-14}$.
 `
       ),
       hints: [
-        T("Acide fort : $[H_3O^+]=C$ ; base forte : $[OH^-]=C$ et $pH=14+\log C$.", "حمض قوي: $[H_3O^+]=C$؛ قاعدة قوية: $[OH^-]=C$ و$pH=14+\log C$."),
+        T("Acide fort : $[H_3O^+]=C$ ; base forte : $[OH^-]=C$ et $pH=14+\\log C$.", "حمض قوي: $[H_3O^+]=C$؛ قاعدة قوية: $[OH^-]=C$ و$pH=14+\\log C$."),
       ],
       solution: T(
 String.raw`1. $[H_3O^+]=10^{-3}\ \mathrm{mol/L}$, donc $pH=-\log(10^{-3})=3$.
@@ -905,7 +905,7 @@ String.raw`نحضر محلولاً مائياً لحمض ضعيف $HA$ تركي�
       ),
       hints: [
         T("$[H_3O^+]=10^{-pH}$.", "$[H_3O^+]=10^{-pH}$."),
-        T("$K_a=\dfrac{[H_3O^+][A^-]}{[HA]}$.", "$K_a=\dfrac{[H_3O^+][A^-]}{[HA]}$."),
+        T("$K_a=\\dfrac{[H_3O^+][A^-]}{[HA]}$.", "$K_a=\\dfrac{[H_3O^+][A^-]}{[HA]}$."),
       ],
       solution: T(
 String.raw`1. $[H_3O^+]=10^{-2{,}90}\approx1{,}26\times10^{-3}\ \mathrm{mol/L}$.
@@ -939,7 +939,7 @@ String.raw`نعاير حجماً $V_A=20{,}0\ \mathrm{mL}$ من محلول حم�
       ),
       hints: [
         T("À l'équivalence : $C_A V_A=C_B V_E$.", "عند التكافؤ: $C_A V_A=C_B V_E$."),
-        T("Avant l'équivalence, $H_3O^+$ est en excès : $[H_3O^+]=\frac{n_{H_3O^+}^{restant}}{V_{total}}$.", "قبل التكافؤ يبقى $H_3O^+$ زائداً: $[H_3O^+]=\frac{n_{restant}}{V_{total}}$."),
+        T("Avant l'équivalence, $H_3O^+$ est en excès : $[H_3O^+]=\\frac{n_{H_3O^+}^{restant}}{V_{total}}$.", "قبل التكافؤ يبقى $H_3O^+$ زائداً: $[H_3O^+]=\\frac{n_{restant}}{V_{total}}$."),
       ],
       solution: T(
 String.raw`1. $\mathrm{HCl}+\mathrm{NaOH}\rightarrow\mathrm{NaCl}+\mathrm{H_2O}$ (ou $H_3O^++OH^-\rightarrow2H_2O$).
@@ -1007,7 +1007,7 @@ String.raw`نجري التحليل الكهربائي لمحلول كبريتا�
       ),
       hints: [
         T("$Q=It$ et $n(e^-)=Q/F$.", "$Q=It$ و$n(e^-)=Q/F$."),
-        T("Anode : $2H_2O\rightarrow O_2+4H^++4e^-$.", "الأنود: $2H_2O\rightarrow O_2+4H^++4e^-$."),
+        T("Anode : $2H_2O\\rightarrow O_2+4H^++4e^-$.", "الأنود: $2H_2O\\rightarrow O_2+4H^++4e^-$."),
       ],
       solution: T(
 String.raw`1. Cathode : $\mathrm{Cu^{2+}}+2e^-\rightarrow\mathrm{Cu}$.
@@ -1041,8 +1041,8 @@ String.raw`نريد ترسيب $m=2{,}0\ \mathrm{g}$ من النحاس المع�
 `
       ),
       hints: [
-        T("$n(\mathrm{Cu})=m/M$ et $n(e^-)=2n(\mathrm{Cu})$.", "$n(\mathrm{Cu})=m/M$ و$n(e^-)=2n(\mathrm{Cu})$."),
-        T("$Q=n(e^-)F=I\Delta t$.", "$Q=n(e^-)F=I\Delta t$."),
+        T("$n(\\mathrm{Cu})=m/M$ et $n(e^-)=2n(\\mathrm{Cu})$.", "$n(\\mathrm{Cu})=m/M$ و$n(e^-)=2n(\\mathrm{Cu})$."),
+        T("$Q=n(e^-)F=I\\Delta t$.", "$Q=n(e^-)F=I\\Delta t$."),
       ],
       solution: T(
 String.raw`1. Cathode : $\mathrm{Cu^{2+}}+2e^-\rightarrow\mathrm{Cu}$. Anode : $2H_2O\rightarrow O_2+4H^++4e^-$. Bilan : $2\mathrm{Cu^{2+}}+2H_2O\rightarrow2\mathrm{Cu}+O_2+4H^+$.
@@ -1078,7 +1078,7 @@ String.raw`نجعل حمض الإيثانويك $\mathrm{CH_3COOH}$ يتفاعل
 4. اذكر خاصيتين للأسترة.`
       ),
       hints: [
-        T("Acide + alcool $\rightleftharpoons$ ester + eau.", "حمض + كحول $\rightleftharpoons$ إستر + ماء."),
+        T("Acide + alcool $\\rightleftharpoons$ ester + eau.", "حمض + كحول $\\rightleftharpoons$ إستر + ماء."),
       ],
       solution: T(
 String.raw`1. $\mathrm{CH_3COOH+CH_3CH_2OH\rightleftharpoons CH_3COOCH_2CH_3+H_2O}$.
@@ -1110,7 +1110,7 @@ String.raw`نمزج $0{,}50\ \mathrm{mol}$ من حمض الإيثانويك و$0
 `
       ),
       hints: [
-        T("$K=\dfrac{n_{ester}\,n_{eau}}{n_{acide}\,n_{alcool}}$ (les volumes se simplifient).", "$K=\dfrac{n_{ester}\,n_{eau}}{n_{acide}\,n_{alcool}}$."),
+        T("$K=\\dfrac{n_{ester}\,n_{eau}}{n_{acide}\,n_{alcool}}$ (les volumes se simplifient).", "$K=\\dfrac{n_{ester}\,n_{eau}}{n_{acide}\,n_{alcool}}$."),
       ],
       solution: T(
 String.raw`1. État initial : $n_{ac}=n_{alc}=0{,}50$, $n_{ester}=n_{eau}=0$. État d'équilibre : $n_{ac}=n_{alc}=0{,}50-0{,}33=0{,}17$ et $n_{ester}=n_{eau}=0{,}33$.
@@ -1142,7 +1142,7 @@ String.raw`نجري أسترة بين $1{,}0\ \mathrm{mol}$ من الحمض و$2
 `
       ),
       hints: [
-        T("$K=\dfrac{x^2}{(1-x)(2-x)}=4$.", "$K=\dfrac{x^2}{(1-x)(2-x)}=4$."),
+        T("$K=\\dfrac{x^2}{(1-x)(2-x)}=4$.", "$K=\\dfrac{x^2}{(1-x)(2-x)}=4$."),
       ],
       solution: T(
 String.raw`1. L'alcool en excès déplace l'équilibre dans le sens direct (principe de Le Chatelier) et augmente le rendement en ester.
@@ -1210,7 +1210,7 @@ String.raw`التوتر المضمن في السعة يُكتب $u(t)=U_m(1+m\co
       ),
       hints: [
         T("$U_{max}=U_m(1+m)$ et $U_{min}=U_m(1-m)$.", "$U_{max}=U_m(1+m)$ و$U_{min}=U_m(1-m)$."),
-        T("$m=\dfrac{U_{max}-U_{min}}{U_{max}+U_{min}}$.", "$m=\dfrac{U_{max}-U_{min}}{U_{max}+U_{min}}$."),
+        T("$m=\\dfrac{U_{max}-U_{min}}{U_{max}+U_{min}}$.", "$m=\\dfrac{U_{max}-U_{min}}{U_{max}+U_{min}}$."),
       ],
       solution: T(
 String.raw`1. $U_{max}=U_m(1+m)$ (cos $=+1$) et $U_{min}=U_m(1-m)$ (cos $=-1$).
@@ -1279,7 +1279,7 @@ String.raw`جسم يُترك يسقط دون سرعة ابتدائية من ار
 `
       ),
       hints: [
-        T("$h=\frac12gt^2$ et $v=gt$.", "$h=\frac12gt^2$ و$v=gt$."),
+        T("$h=\\frac12gt^2$ et $v=gt$.", "$h=\\frac12gt^2$ و$v=gt$."),
       ],
       solution: T(
 String.raw`1. Seule la force de pesanteur agit : $\vec a=\vec g$ constant, vertical vers le bas.
@@ -1307,7 +1307,7 @@ String.raw`تُقذف قذيفة من الأرض بسرعة $v_0=20\ \mathrm{m/s
 `
       ),
       hints: [
-        T("$v_{0x}=v_0\cos\alpha$ et $v_{0y}=v_0\sin\alpha$.", "$v_{0x}=v_0\cos\alpha$ و$v_{0y}=v_0\sin\alpha$."),
+        T("$v_{0x}=v_0\\cos\\alpha$ et $v_{0y}=v_0\\sin\\alpha$.", "$v_{0x}=v_0\\cos\\alpha$ و$v_{0y}=v_0\\sin\\alpha$."),
         T("Hauteur maximale atteinte quand $v_y=0$.", "أقصى ارتفاع يُبلغ عندما $v_y=0$."),
       ],
       solution: T(
@@ -1437,7 +1437,7 @@ String.raw`نحرق $8{,}0\ \mathrm{g}$ من الميثان $\mathrm{CH_4}$ مع
 `
       ),
       hints: [
-        T("Tableau : $n(\mathrm{CH_4})=0{,}50-x$, $n(\mathrm{O_2})=0{,}75-2x$.", "الجدول: $n(\mathrm{CH_4})=0{,}50-x$ و$n(\mathrm{O_2})=0{,}75-2x$."),
+        T("Tableau : $n(\\mathrm{CH_4})=0{,}50-x$, $n(\\mathrm{O_2})=0{,}75-2x$.", "الجدول: $n(\\mathrm{CH_4})=0{,}50-x$ و$n(\\mathrm{O_2})=0{,}75-2x$."),
       ],
       solution: T(
 String.raw`1. $n_0(\mathrm{CH_4})=\dfrac{8{,}0}{16}=0{,}50\ \mathrm{mol}$.
@@ -1449,105 +1449,6 @@ String.raw`1. $n_0(\mathrm{CH_4})=0{,}50\ \mathrm{mol}$.
 2. أثناء التفاعل: $n(\mathrm{CH_4})=0{,}50-x$ و$n(\mathrm{O_2})=0{,}75-2x$.
 3. $\mathrm{O_2}$ محدد لأن $0{,}75/2=0{,}375<0{,}50$؛ إذن $x_{max}=0{,}375\ \mathrm{mol}$.
 4. يبقى $0{,}125\ \mathrm{mol}$ من الميثان أي $2{,}0\ \mathrm{g}$؛ $V(\mathrm{CO_2})=8{,}4\ \mathrm{L}$.
-`
-      ),
-    },
-  },
-  {
-    slug: "pc-force-equilibre",
-    subject: "pc",
-    level: "1bac",
-    filieres: PC1,
-    easy: {
-      title: T("Résultante de deux forces", "محصلة قوتين"),
-      statement: T(
-String.raw`Un solide ponctuel est soumis à deux forces $\vec F_1$ et $\vec F_2$ perpendiculaires, de valeurs $F_1=3\ \mathrm{N}$ et $F_2=4\ \mathrm{N}$.
-1. Faire un schéma des deux forces.
-2. Calculer la valeur de la résultante $\vec F=\vec F_1+\vec F_2$.
-3. Calculer l'angle $\alpha$ que fait $\vec F$ avec $\vec F_1$.
-`,
-String.raw`جسم نقطي يخضع لقوتين $\vec F_1$ و$\vec F_2$ متعامدتين شدتاهما $F_1=3\ \mathrm{N}$ و$F_2=4\ \mathrm{N}$.
-1. أنجز رسمًا للقوتين.
-2. احسب شدة المحصلة $\vec F=\vec F_1+\vec F_2$.
-3. احسب الزاوية $\alpha$ بين $\vec F$ و$\vec F_1$.
-`
-      ),
-      hints: [
-        T("Théorème de Pythagore pour deux forces perpendiculaires.", "نظرية فيتاغورس لقوتين متعامدتين."),
-      ],
-      solution: T(
-String.raw`1. Schéma : $\vec F_1$ horizontal, $\vec F_2$ vertical, $\vec F$ diagonale.
-2. $F=\sqrt{F_1^2+F_2^2}=\sqrt{3^2+4^2}=\sqrt{25}=5\ \mathrm{N}$.
-3. $\cos\alpha=\dfrac{F_1}{F}=\dfrac35=0{,}6\Rightarrow\alpha\approx53{,}1°$.
-`,
-String.raw`1. رسم: $\vec F_1$ أفقي و$\vec F_2$ عمودي و$\vec F$ قطري.
-2. $F=\sqrt{3^2+4^2}=5\ \mathrm{N}$.
-3. $\cos\alpha=3/5=0{,}6$ إذن $\alpha\approx53{,}1°$.
-`
-      ),
-    },
-    medium: {
-      title: T("Équilibre d'un corps suspendu", "توازن جسم معلق"),
-      statement: T(
-String.raw`Un solide de masse $m=2{,}0\ \mathrm{kg}$ est suspendu au point $O$ par deux fils symétriques. Chaque fil fait un angle de $30°$ avec la verticale. On prend $g=10\ \mathrm{N/kg}$.
-1. Faire le bilan des forces agissant sur le solide.
-2. Écrire la condition d'équilibre.
-3. En projetant sur les axes, calculer la tension $T$ de chaque fil.
-4. Calculer la tension dans le cas où un seul fil vertical supporte le solide.
-`,
-String.raw`جسم كتلته $m=2{,}0\ \mathrm{kg}$ معلق بنقطتين بواسطة خيطين متماثلين، كل خيط يصنع زاوية $30°$ مع الشاقول. نأخذ $g=10\ \mathrm{N/kg}$.
-1. اذكر القوى المؤثرة على الجسم.
-2. اكتب شرط التوازن.
-3. بالاسقاط على المحاور، احسب توتر كل خيط $T$.
-4. احسب التوتر في حالة خيط واحد عمودي يحمل الجسم.
-`
-      ),
-      hints: [
-        T("Par symétrie, les composantes horizontales s'annulent : $2T\cos30°=P$.", "بالتناظر تنعدم المركبتان الأفقيتان: $2T\cos30°=P$."),
-      ],
-      solution: T(
-String.raw`1. Forces : poids $\vec P$ vertical vers le bas et deux tensions $\vec T_1$, $\vec T_2$ le long des fils.
-2. Équilibre : $\vec P+\vec T_1+\vec T_2=\vec 0$.
-3. $P=mg=2{,}0\times10=20\ \mathrm{N}$. Sur la verticale : $2T\cos30°=P\Rightarrow T=\dfrac{P}{2\cos30°}=\dfrac{20}{2\times0{,}866}\approx11{,}5\ \mathrm{N}$.
-4. Un seul fil vertical : $T'=P=20\ \mathrm{N}$. (La suspension par deux fils inclinés augmente la tension dans chaque fil.)
-`,
-String.raw`1. القوى: الثقل $\vec P$ وتوترا الخيطين $\vec T_1$ و$\vec T_2$.
-2. شرط التوازن: $\vec P+\vec T_1+\vec T_2=\vec 0$.
-3. $P=20\ \mathrm{N}$؛ على الشاقول $2T\cos30°=P$ إذن $T\approx11{,}5\ \mathrm{N}$.
-4. خيط عمودي واحد: $T'=P=20\ \mathrm{N}$.
-`
-      ),
-    },
-    hard: {
-      title: T("Équilibre sur un plan incliné", "التوازن على مستوى مائل"),
-      statement: T(
-String.raw`Un solide de masse $m=5{,}0\ \mathrm{kg}$ repose sur un plan incliné d'angle $\alpha=30°$. On prend $g=10\ \mathrm{N/kg}$.
-1. Faire le bilan des forces et représenter-les.
-2. Calculer la valeur de la composante du poids parallèle au plan et celle perpendiculaire au plan.
-3. Le solide est maintenu en équilibre par un fil parallèle au plan sans frottement. Calculer la tension du fil.
-4. En l'absence de fil, calculer le coefficient de frottement minimal $\mu$ permettant l'équilibre.
-`,
-String.raw`جسم كتلته $m=5{,}0\ \mathrm{kg}$ يوجد على مستوى مائل بزاوية $\alpha=30°$. نأخذ $g=10\ \mathrm{N/kg}$.
-1. اذكر القوى ومثلها.
-2. احسب مركبة الوزن الموازية للمستوى والعمودية عليه.
-3. يُحفظ الجسم في توازن بخيط موازٍ للمستوى دون احتكاك. احسب توتر الخيط.
-4. في غياب الخيط، احسب معامل الاحتكاك الأدنى $\mu$ الذي يحقق التوازن.
-`
-      ),
-      hints: [
-        T("$P_{\parallel}=mg\sin\alpha$ et $P_{\perp}=mg\cos\alpha$.", "$P_{\parallel}=mg\sin\alpha$ و$P_{\perp}=mg\cos\alpha$."),
-        T("À la limite d'équilibre : $f=\mu R_N$ avec $R_N=mg\cos\alpha$.", "عند حد التوازن: $f=\mu R_N$ مع $R_N=mg\cos\alpha$."),
-      ],
-      solution: T(
-String.raw`1. Forces : poids $\vec P$, réaction normale $\vec R_N$ perpendiculaire au plan et, éventuellement, tension ou frottement.
-2. $P=mg=50\ \mathrm{N}$. $P_{\parallel}=P\sin30°=25\ \mathrm{N}$ ; $P_{\perp}=P\cos30°\approx43{,}3\ \mathrm{N}$.
-3. Sans frottement, la tension équilibre $P_{\parallel}$ : $T=25\ \mathrm{N}$.
-4. $R_N=P_{\perp}\approx43{,}3\ \mathrm{N}$. Il faut $f=P_{\parallel}=25\ \mathrm{N}$, donc $\mu_{min}=\dfrac{f}{R_N}=\tan30°\approx0{,}58$.
-`,
-String.raw`1. القوى: الثقل $\vec P$ ورد الفعل العمودي $\vec R_N$ وربما التوتر أو الاحتكاك.
-2. $P=50\ \mathrm{N}$؛ $P_{\parallel}=25\ \mathrm{N}$ و$P_{\perp}\approx43{,}3\ \mathrm{N}$.
-3. دون احتكاك: $T=P_{\parallel}=25\ \mathrm{N}$.
-4. $R_N\approx43{,}3\ \mathrm{N}$ و$f=25\ \mathrm{N}$ إذن $\mu_{min}=\tan30°\approx0{,}58$.
 `
       ),
     },
@@ -1572,7 +1473,7 @@ String.raw`أسطوانة عزم قصورها $I=0{,}50\ \mathrm{kg\,m^2}$ تد�
 `
       ),
       hints: [
-        T("$M=I\alpha$ et $\omega=\alpha t$.", "$M=I\alpha$ و$\omega=\alpha t$."),
+        T("$M=I\\alpha$ et $\\omega=\\alpha t$.", "$M=I\\alpha$ و$\\omega=\\alpha t$."),
       ],
       solution: T(
 String.raw`1. $\alpha=\dfrac{M}{I}=\dfrac{2{,}0}{0{,}50}=4{,}0\ \mathrm{rad/s^2}$.
@@ -1602,8 +1503,8 @@ String.raw`دولاب عزم قصوره $I=0{,}20\ \mathrm{kg\,m^2}$ يدور ب
 `
       ),
       hints: [
-        T("$E_c=\dfrac12I\omega^2$ et $W_{frott}=-E_c$.", "$E_c=\dfrac12I\omega^2$ و$W_{frott}=-E_c$."),
-        T("$W=M_f\theta$ en valeur absolue.", "$W=M_f\theta$ بالقيمة المطلقة."),
+        T("$E_c=\\dfrac12I\\omega^2$ et $W_{frott}=-E_c$.", "$E_c=\\dfrac12I\\omega^2$ و$W_{frott}=-E_c$."),
+        T("$W=M_f\\theta$ en valeur absolue.", "$W=M_f\\theta$ بالقيمة المطلقة."),
       ],
       solution: T(
 String.raw`1. $E_c=\dfrac12I\omega^2=\dfrac12\times0{,}20\times10^2=10\ \mathrm{J}$.
@@ -1635,8 +1536,8 @@ String.raw`بكرة متجانسة عزم قصورها $I=0{,}050\ \mathrm{kg\,m
 `
       ),
       hints: [
-        T("Pour la masse : $mg-T=ma$ ; pour la poulie : $TR=I\alpha$.", "للکتلة: $mg-T=ma$؛ للبكرة: $TR=I\alpha$."),
-        T("$a=R\alpha$.", "$a=R\alpha$."),
+        T("Pour la masse : $mg-T=ma$ ; pour la poulie : $TR=I\\alpha$.", "للکتلة: $mg-T=ma$؛ للبكرة: $TR=I\\alpha$."),
+        T("$a=R\\alpha$.", "$a=R\\alpha$."),
       ],
       solution: T(
 String.raw`1. Le fil ne glisse pas : $a=R\alpha$.
@@ -1673,7 +1574,7 @@ String.raw`سيارة كتلتها $m=1000\ \mathrm{kg}$ تسير على طري�
 `
       ),
       hints: [
-        T("$E_c=\frac12mv^2$ et $\Delta E_c=W$.", "$E_c=\frac12mv^2$ و$\Delta E_c=W$."),
+        T("$E_c=\\frac12mv^2$ et $\\Delta E_c=W$.", "$E_c=\\frac12mv^2$ و$\\Delta E_c=W$."),
       ],
       solution: T(
 String.raw`1. $E_c=\dfrac12mv^2=\dfrac12\times1000\times20^2=2{,}0\times10^5\ \mathrm{J}$.
@@ -1701,7 +1602,7 @@ String.raw`كرة كتلتها $m=0{,}20\ \mathrm{kg}$ تُترك تسقط دو�
 `
       ),
       hints: [
-        T("$E_m=E_{pp}+E_c=\mathrm{constante}$.", "$E_m=E_{pp}+E_c=\mathrm{ثابت}$."),
+        T("$E_m=E_{pp}+E_c=\\mathrm{constante}$.", "$E_m=E_{pp}+E_c=\\mathrm{ثابت}$."),
       ],
       solution: T(
 String.raw`1. $E_{pp}=mgh=0{,}20\times10\times5{,}0=10\ \mathrm{J}$.
@@ -1717,7 +1618,7 @@ String.raw`1. $E_{pp}=mgh=10\ \mathrm{J}$.
     hard: {
       title: T("Plan incliné avec frottement et bilan énergétique", "مستوى مائل مع احتكاك وحصيلة طاقية"),
       statement: T(
-String.raw`Un solide de masse $m=2{,}0\ \mathrm{kg}$ part sans vitesse du haut d'un plan incliné de $30°$ et de longueur $L=5{,}0\ \mathrm{m}$. Il est soumis à une force de frottement frottement constante $f=4{,}0\ \mathrm{N}$ parallèle au plan et opposée au mouvement. On prend $g=10\ \mathrm{m/s^2}$.
+String.raw`Un solide de masse $m=2{,}0\ \mathrm{kg}$ part sans vitesse du haut d'un plan incliné de $30°$ et de longueur $L=5{,}0\ \mathrm{m}$. Il est soumis à une force de frottement constante $f=4{,}0\ \mathrm{N}$ parallèle au plan et opposée au mouvement. On prend $g=10\ \mathrm{m/s^2}$.
 1. Calculer le travail du poids entre le départ et le bas du plan.
 2. Calculer le travail de la force de frottement.
 3. En déduire la vitesse du solide en bas du plan.
@@ -1731,8 +1632,8 @@ String.raw`جسم كتلته $m=2{,}0\ \mathrm{kg}$ ينطلق دون سرعة �
 `
       ),
       hints: [
-        T("$W(\vec P)=mgL\sin\alpha$ et $W(\vec f)=-fL$.", "$W(\vec P)=mgL\sin\alpha$ و$W(\vec f)=-fL$."),
-        T("Théorème de l'énergie cinétique : $\Delta E_c=W(\vec P)+W(\vec f)$.", "مبرهنة الطاقة الحركية: $\Delta E_c=W(\vec P)+W(\vec f)$."),
+        T("$W(\\vec P)=mgL\\sin\\alpha$ et $W(\\vec f)=-fL$.", "$W(\\vec P)=mgL\\sin\\alpha$ و$W(\\vec f)=-fL$."),
+        T("Théorème de l'énergie cinétique : $\\Delta E_c=W(\\vec P)+W(\\vec f)$.", "مبرهنة الطاقة الحركية: $\\Delta E_c=W(\\vec P)+W(\\vec f)$."),
       ],
       solution: T(
 String.raw`1. $W(\vec P)=mgL\sin30°=2{,}0\times10\times5{,}0\times0{,}5=50\ \mathrm{J}$.
@@ -1768,7 +1669,7 @@ String.raw`شحنة نقطية $q=1{,}0\times10^{-9}\ \mathrm{C}$ موضوعة �
 `
       ),
       hints: [
-        T("$E=k\dfrac{|q|}{r^2}$ et $F=|q'|E$.", "$E=k\dfrac{|q|}{r^2}$ و$F=|q'|E$."),
+        T("$E=k\\dfrac{|q|}{r^2}$ et $F=|q'|E$.", "$E=k\\dfrac{|q|}{r^2}$ و$F=|q'|E$."),
       ],
       solution: T(
 String.raw`1. $E=k\dfrac{|q|}{r^2}$.
@@ -1796,8 +1697,8 @@ String.raw`بروتون كتلته $m_p=1{,}67\times10^{-27}\ \mathrm{kg}$ وش�
 `
       ),
       hints: [
-        T("$F=qvB=\dfrac{mv^2}{r}$.", "$F=qvB=\dfrac{mv^2}{r}$."),
-        T("$T=\dfrac{2\pi r}{v}=\dfrac{2\pi m}{qB}$.", "$T=\dfrac{2\pi r}{v}=\dfrac{2\pi m}{qB}$."),
+        T("$F=qvB=\\dfrac{mv^2}{r}$.", "$F=qvB=\\dfrac{mv^2}{r}$."),
+        T("$T=\\dfrac{2\\pi r}{v}=\\dfrac{2\\pi m}{qB}$.", "$T=\\dfrac{2\\pi r}{v}=\\dfrac{2\\pi m}{qB}$."),
       ],
       solution: T(
 String.raw`1. $\vec F=q\vec v\wedge\vec B$ est perpendiculaire à $\vec v$ et constante en norme : elle ne modifie pas la vitesse, mais courbe la trajectoire. Sans autre force, le mouvement est circulaire uniforme.
@@ -1811,35 +1712,39 @@ String.raw`1. $\vec F=q\vec v\wedge\vec B$ عمودية على $\vec v$ وثاب
       ),
     },
     hard: {
-      title: T("Satellite en orbite circulaire", "قمر اصطناعي في مدار دائري"),
+      title: T("Force de Laplace sur une tige conductrice", "قوة لابلاس على قضيب ناقل"),
       statement: T(
-String.raw`Un satellite de masse $m$ décrit une orbite circulaire autour de la Terre à l'altitude $h=400\ \mathrm{km}$. On donne le rayon terrestre $R=6{,}4\times10^6\ \mathrm{m}$ et $g_0=9{,}8\ \mathrm{m/s^2}$ à la surface (on rappelle $g_0=\dfrac{GM}{R^2}$).
-1. Montrer que la vitesse du satellite sur son orbite est $v=\sqrt{\dfrac{g_0R^2}{R+h}}$.
-2. Calculer la vitesse $v$.
-3. Calculer la période de révolution $T$.
-4. Expliquer pourquoi un satellite géostationnaire doit avoir une orbite équatoriale et une altitude d'environ $36\,000\ \mathrm{km}$.
+String.raw`Une tige conductrice rectiligne de longueur $L=20\ \mathrm{cm}$ et de masse $m=20\ \mathrm{g}$ est suspendue horizontalement par ses deux extrémités à deux ressorts identiques, dans un champ magnétique uniforme horizontal $B=0{,}25\ \mathrm{T}$ perpendiculaire à la tige. Elle est parcourue par un courant d'intensité $I=2{,}0\ \mathrm{A}$ dans un sens tel que la force de Laplace soit verticale vers le haut. On donne $g=10\ \mathrm{N/kg}$.
+1. Rappeler l'expression de la force de Laplace et indiquer la direction et le sens de cette force.
+2. Calculer l'intensité $F$ de la force de Laplace.
+3. Avant le passage du courant, calculer la tension de chaque ressort.
+4. Le courant circule maintenant. Établir la relation d'équilibre de la tige et calculer la nouvelle tension de chaque ressort.
+5. On inverse le sens du courant. Que devient la tension de chaque ressort ?
 `,
-String.raw`قمر اصطناعي كتلته $m$ يصف مداراً دائرياً حول الأرض على ارتفاع $h=400\ \mathrm{km}$. نعطي نصف قطر الأرض $R=6{,}4\times10^6\ \mathrm{m}$ و$g_0=9{,}8\ \mathrm{m/s^2}$ عند السطح ($g_0=\dfrac{GM}{R^2}$).
-1. بين أن سرعة القمر على مداره $v=\sqrt{\dfrac{g_0R^2}{R+h}}$.
-2. احسب السرعة $v$.
-3. احسب دور الثورة $T$.
-4. اشرح لماذا يجب أن يكون مدار القمر الجيومستقر استوائياً وعلى ارتفاع يقارب $36\,000\ \mathrm{km}$.
+String.raw`قضيب ناقل مستقيم طوله $L=20\ \mathrm{cm}$ وكتلته $m=20\ \mathrm{g}$ معلق أفقياً من طرفيه بنابضين متماثلين، في مجال مغناطيسي منتظم أفقي $B=0{,}25\ \mathrm{T}$ عمودي على القضيب. يمر فيه تيار شدته $I=2{,}0\ \mathrm{A}$ في اتجاه يجعل قوة لابلاس عمودية نحو الأعلى. نعطي $g=10\ \mathrm{N/kg}$.
+1. اذكر تعبير قوة لابلاس وحدد اتجاهها ومنحاها.
+2. احسب شدة قوة لابلاس $F$.
+3. قبل مرور التيار، احسب توتر كل نابض.
+4. يمر التيار الآن. اكتب شرط توازن القضيب واحسب التوتر الجديد لكل نابض.
+5. نعكس منحى التيار. ماذا يصبح توتر كل نابض؟
 `
       ),
       hints: [
-        T("Gravitation : $\dfrac{GMm}{r^2}=\dfrac{mv^2}{r}$ avec $r=R+h$.", "التجاذب: $\dfrac{GMm}{r^2}=\dfrac{mv^2}{r}$ مع $r=R+h$."),
-        T("$T=\dfrac{2\pi r}{v}$.", "$T=\dfrac{2\pi r}{v}$."),
+        T("$F=BI L\\sin\\alpha$ avec $\\alpha=90°$ ici.", "$F=BIL\\sin\\alpha$ مع $\\alpha=90°$ هنا."),
+        T("À l'équilibre vertical : $2T+F-mg=0$.", "عند التوازن العمودي: $2T+F-mg=0$."),
       ],
       solution: T(
-String.raw`1. $\dfrac{GMm}{r^2}=\dfrac{mv^2}{r}$ avec $r=R+h$, donc $v=\sqrt{\dfrac{GM}{R+h}}$. Comme $GM=g_0R^2$, $v=\sqrt{\dfrac{g_0R^2}{R+h}}$.
-2. $R+h=6{,}4\times10^6+0{,}4\times10^6=6{,}8\times10^6\ \mathrm{m}$. $v=\sqrt{\dfrac{9{,}8\times(6{,}4\times10^6)^2}{6{,}8\times10^6}}\approx\sqrt{5{,}90\times10^7}\approx7{,}7\times10^3\ \mathrm{m/s}=7{,}7\ \mathrm{km/s}$.
-3. $T=\dfrac{2\pi r}{v}=\dfrac{2\pi\times6{,}8\times10^6}{7{,}7\times10^3}\approx5{,}55\times10^3\ \mathrm{s}\approx92{,}5\ \mathrm{min}$.
-4. Un satellite géostationnaire doit rester fixe au-dessus d'un même point de l'équateur : son orbite est dans le plan équatorial, son sens suit la rotation de la Terre et sa période vaut $T=23\ \mathrm{h}\ 56\ \mathrm{min}$. La relation $T^2=\dfrac{4\pi^2r^3}{GM}$ donne alors $r\approx42\,000\ \mathrm{km}$, soit $h\approx36\,000\ \mathrm{km}$.
+String.raw`1. $F=BI L\sin\alpha$, perpendiculaire au champ magnétique et à la tige : ici elle est verticale, de sens donné par la règle de Laplace (main droite).
+2. $F=BIL=0{,}25\times2{,}0\times0{,}20=0{,}10\ \mathrm{N}$.
+3. Sans courant, $2T_0=mg$, donc $T_0=\dfrac{mg}{2}=\dfrac{0{,}020\times10}{2}=0{,}10\ \mathrm{N}$.
+4. Avec le courant et la force de Laplace vers le haut : $2T+F=mg$, soit $T=\dfrac{mg-F}{2}=\dfrac{0{,}20-0{,}10}{2}=0{,}05\ \mathrm{N}$. Les ressorts se détendent et leur tension diminue de moitié.
+5. En inversant le courant, la force de Laplace change de sens et devient verticale vers le bas : $2T'=mg+F$, soit $T'=\dfrac{0{,}20+0{,}10}{2}=0{,}15\ \mathrm{N}$. Les ressorts s'étirent davantage.
 `,
-String.raw`1. $\dfrac{GMm}{r^2}=\dfrac{mv^2}{r}$ إذن $v=\sqrt{\dfrac{GM}{R+h}}=\sqrt{\dfrac{g_0R^2}{R+h}}$.
-2. $v\approx7{,}7\ \mathrm{km/s}$.
-3. $T=\dfrac{2\pi r}{v}\approx5{,}55\times10^3\ \mathrm{s}\approx92{,}5\ \mathrm{min}$.
-4. المدار الجيومستقر استوائي ودورته تساوي دورة دوران الأرض، والعلاقة $T^2=\frac{4\pi^2r^3}{GM}$ تعطي $r\approx42\,000\ \mathrm{km}$ أي $h\approx36\,000\ \mathrm{km}$.
+String.raw`1. $F=BIL\sin\alpha$، عمودية على المجال المغناطيسي وعلى القضيب: هنا عمودية نحو الأعلى حسب قاعدة لابلاس.
+2. $F=BIL=0{,}25\times2{,}0\times0{,}20=0{,}10\ \mathrm{N}$.
+3. دون تيار: $2T_0=mg$ إذن $T_0=\dfrac{mg}{2}=0{,}10\ \mathrm{N}$.
+4. مع مرور التيار والقوة نحو الأعلى: $2T+F=mg$، إذن $T=\dfrac{mg-F}{2}=0{,}05\ \mathrm{N}$. يتقلص شد النابضين إلى النصف.
+5. عند عكس التيار تنعكس قوة لابلاس نحو الأسفل: $2T'=mg+F$، إذن $T'=0{,}15\ \mathrm{N}$. يزداد شد النابضين.
 `
       ),
     },
@@ -1894,7 +1799,7 @@ String.raw`نقيس ناقلية محلول كلوريد البوتاسيوم $\
 `
       ),
       hints: [
-        T("$\sigma=\sum_i\lambda_i C_i$ avec $C_i$ en $\mathrm{mol/m^3}$.", "$\sigma=\sum_i\lambda_i C_i$ مع $C_i$ بـ$\mathrm{mol/m^3}$."),
+        T("$\\sigma=\\sum_i\\lambda_i C_i$ avec $C_i$ en $\\mathrm{mol/m^3}$.", "$\\sigma=\\sum_i\\lambda_i C_i$ مع $C_i$ بـ$\\mathrm{mol/m^3}$."),
       ],
       solution: T(
 String.raw`1. $\sigma=\lambda(\mathrm{K^+})[\mathrm{K^+}]+\lambda(\mathrm{Cl^-})[\mathrm{Cl^-}]$.
@@ -1948,30 +1853,35 @@ String.raw`1. $n_{tot}=0{,}020+0{,}030=0{,}050\ \mathrm{mol}$.
     level: "1bac",
     filieres: PC1,
     easy: {
-      title: T("Combustion complète du propane", "الاحتراق التام للبروبان"),
+      title: T("pH d'une solution d'acide chlorhydrique", "pH محلول حمض كلور الماء"),
       statement: T(
-String.raw`On brûle complètement $2{,}0\ \mathrm{mol}$ de propane $\mathrm{C_3H_8}$ dans le dioxygène.
-1. Équilibrer l'équation de la combustion complète.
-2. Déterminer les quantités de matière de $\mathrm{O_2}$ consommé et de $\mathrm{CO_2}$ et $\mathrm{H_2O}$ formés.
-3. Calculer le volume de $\mathrm{CO_2}$ formé dans les conditions standards ($V_m=22{,}4\ \mathrm{L/mol}$).
+String.raw`On dissout $0{,}365\ \mathrm{g}$ de chlorure d'hydrogène $\mathrm{HCl}$ dans l'eau pure pour obtenir $500\ \mathrm{mL}$ de solution. On donne $M(\mathrm{HCl})=36{,}5\ \mathrm{g/mol}$ et on suppose la dissociation totale dans l'eau.
+1. Donner le couple acide/base mis en jeu et écrire l'équation de la réaction avec l'eau.
+2. Calculer la concentration molaire $C$ de la solution obtenue.
+3. Calculer la concentration des ions $\mathrm{H_3O^+}$ et en déduire le pH de la solution.
+4. On dilue 10 fois cette solution. Calculer le pH de la solution diluée.
 `,
-String.raw`نحرق كلياً $2{,}0\ \mathrm{mol}$ من البروبان $\mathrm{C_3H_8}$ في ثنائي الأكسجين.
-1. وازن معادلة الاحتراق التام.
-2. حدد كميات مادة $\mathrm{O_2}$ المستهلك و$\mathrm{CO_2}$ و$\mathrm{H_2O}$ المتكونين.
-3. احسب حجم $\mathrm{CO_2}$ المتكون في الشروط المعيارية ($V_m=22{,}4\ \mathrm{L/mol}$).
+String.raw`نذيب $0{,}365\ \mathrm{g}$ من كلورور الهيدروجين $\mathrm{HCl}$ في الماء النقي للحصول على $500\ \mathrm{mL}$ من المحلول. نعطي $M(\mathrm{HCl})=36{,}5\ \mathrm{g/mol}$ ونفترض التفكك التام في الماء.
+1. أعط الثنائي حمض/قاعدة واكتب معادلة التفاعل مع الماء.
+2. احسب التركيز المولي $C$ للمحلول المحصل عليه.
+3. احسب تركيز أيونات $\mathrm{H_3O^+}$ واستنتج pH المحلول.
+4. نخفف هذا المحلول 10 مرات. احسب pH المحلول المخفف.
 `
       ),
       hints: [
-        T("Conservation des atomes : $\mathrm{C_3H_8+5O_2\rightarrow3CO_2+4H_2O}$.", "انحفاظ الذرات: $\mathrm{C_3H_8+5O_2\rightarrow3CO_2+4H_2O}$."),
+        T("Acide fort : $[\\mathrm{H_3O^+}]=C$ et $\\mathrm{pH}=-\\log[\\mathrm{H_3O^+}]$.", "حمض قوي: $[\\mathrm{H_3O^+}]=C$ و$\\mathrm{pH}=-\\log[\\mathrm{H_3O^+}]$."),
+        T("Diluer 10 fois divise la concentration par 10 : le pH augmente de 1.", "التخفيف 10 مرات يقسم التركيز على 10: يرتفع pH بمقدار 1."),
       ],
       solution: T(
-String.raw`1. $\mathrm{C_3H_8+5O_2\rightarrow3CO_2+4H_2O}$ (3 C, 8 H, 10 O de chaque côté).
-2. Pour $2{,}0\ \mathrm{mol}$ : $n(\mathrm{O_2})=5\times2{,}0=10\ \mathrm{mol}$ ; $n(\mathrm{CO_2})=3\times2{,}0=6{,}0\ \mathrm{mol}$ ; $n(\mathrm{H_2O})=4\times2{,}0=8{,}0\ \mathrm{mol}$.
-3. $V(\mathrm{CO_2})=6{,}0\times22{,}4=134{,}4\ \mathrm{L}$.
+String.raw`1. Couple : $\mathrm{H_3O^+/H_2O}$. Équation : $\mathrm{HCl+H_2O\rightarrow H_3O^++Cl^-}$.
+2. $n=\dfrac{m}{M}=\dfrac{0{,}365}{36{,}5}=0{,}010\ \mathrm{mol}$ et $C=\dfrac{n}{V}=\dfrac{0{,}010}{0{,}500}=0{,}020\ \mathrm{mol/L}$.
+3. $\mathrm{HCl}$ est un acide fort : $[\mathrm{H_3O^+}]=C=0{,}020\ \mathrm{mol/L}$, donc $\mathrm{pH}=-\log(0{,}020)\approx1{,}70$.
+4. Après dilution par 10 : $C'=2{,}0\times10^{-3}\ \mathrm{mol/L}$, donc $\mathrm{pH}'=-\log(2{,}0\times10^{-3})\approx2{,}70$.
 `,
-String.raw`1. $\mathrm{C_3H_8+5O_2\rightarrow3CO_2+4H_2O}$.
-2. $n(\mathrm{O_2})=10\ \mathrm{mol}$ و$n(\mathrm{CO_2})=6{,}0\ \mathrm{mol}$ و$n(\mathrm{H_2O})=8{,}0\ \mathrm{mol}$.
-3. $V(\mathrm{CO_2})=134{,}4\ \mathrm{L}$.
+String.raw`1. الثنائي: $\mathrm{H_3O^+/H_2O}$؛ المعادلة: $\mathrm{HCl+H_2O\rightarrow H_3O^++Cl^-}$.
+2. $n=\dfrac{m}{M}=0{,}010\ \mathrm{mol}$ و$C=\dfrac{n}{V}=0{,}020\ \mathrm{mol/L}$.
+3. $\mathrm{HCl}$ حمض قوي: $[\mathrm{H_3O^+}]=C=0{,}020\ \mathrm{mol/L}$ إذن $\mathrm{pH}\approx1{,}70$.
+4. بعد التخفيف 10 مرات: $C'=2{,}0\times10^{-3}\ \mathrm{mol/L}$ إذن $\mathrm{pH}'\approx2{,}70$.
 `
       ),
     },
@@ -1992,7 +1902,7 @@ String.raw`نضع $6{,}5\ \mathrm{g}$ من الزنك في $100\ \mathrm{mL}$ م
 `
       ),
       hints: [
-        T("$n(\mathrm{Zn})=m/M$ et $n(\mathrm{HCl})=CV$.", "$n(\mathrm{Zn})=m/M$ و$n(\mathrm{HCl})=CV$."),
+        T("$n(\\mathrm{Zn})=m/M$ et $n(\\mathrm{HCl})=CV$.", "$n(\\mathrm{Zn})=m/M$ و$n(\\mathrm{HCl})=CV$."),
       ],
       solution: T(
 String.raw`1. $n_0(\mathrm{Zn})=\dfrac{6{,}5}{65}=0{,}10\ \mathrm{mol}$ et $n_0(\mathrm{HCl})=1{,}0\times0{,}100=0{,}10\ \mathrm{mol}$.
@@ -2008,34 +1918,39 @@ String.raw`1. $n_0(\mathrm{Zn})=0{,}10\ \mathrm{mol}$ و$n_0(\mathrm{HCl})=0{,}1
       ),
     },
     hard: {
-      title: T("Synthèse de l'ammoniac et rendement", "تصنيع الأمونياك والمردود"),
+      title: T("Dosage acido-basique d'une solution d'acide chlorhydrique", "معايرة حمض-قاعدة لمحلول حمض كلور الماء"),
       statement: T(
-String.raw`On fait réagir $1{,}0\ \mathrm{mol}$ de diazote avec $3{,}0\ \mathrm{mol}$ de dihydrogène selon $\mathrm{N_2+3H_2\rightleftharpoons2NH_3}$. On obtient réellement $1{,}4\ \mathrm{mol}$ d'ammoniac. On donne $M(\mathrm{NH_3})=17\ \mathrm{g/mol}$.
-1. Dresser le tableau d'avancement et montrer que le mélange est stoechiométrique.
-2. Calculer l'avancement maximal et la masse théorique d'ammoniac.
-3. Calculer la masse réelle d'ammoniac obtenue et le rendement de la réaction.
-4. Calculer le volume théorique d'ammoniac dans les conditions standards ($V_m=22{,}4\ \mathrm{L/mol}$).
+String.raw`On dose un volume $V_A=20{,}0\ \mathrm{mL}$ d'une solution d'acide chlorhydrique $\mathrm{HCl}$ par une solution d'hydroxyde de sodium $\mathrm{NaOH}$ de concentration $C_B=0{,}100\ \mathrm{mol/L}$. L'équivalence est obtenue pour $V_E=15{,}0\ \mathrm{mL}$. On donne $K_e=10^{-14}$ à $25\ °\mathrm{C}$.
+1. Écrire l'équation de la réaction de dosage et préciser les couples acide/base mis en jeu.
+2. Expliquer pourquoi le pH du mélange à l'équivalence vaut 7.
+3. Calculer la concentration molaire $C_A$ de la solution acide.
+4. Calculer le pH de la solution acide avant le dosage.
+5. Choisir un indicateur coloré adapté parmi : hélianthine (zone de virage 3,1–4,4), bleu de bromothymol (6,0–7,6) et phénolphtaléine (8,2–10,0).
 `,
-String.raw`نجعل $1{,}0\ \mathrm{mol}$ من ثنائي النيتروجين يتفاعل مع $3{,}0\ \mathrm{mol}$ من ثنائي الهيدروجين حسب $\mathrm{N_2+3H_2\rightleftharpoons2NH_3}$. نحصل فعلياً على $1{,}4\ \mathrm{mol}$ من الأمونياك. نعطي $M(\mathrm{NH_3})=17\ \mathrm{g/mol}$.
-1. أنشئ جدول التقدم وبين أن المزيج متكافئ.
-2. احسب التقدم الأقصى والكتلة النظرية للأمونياك.
-3. احسب الكتلة الحقيقية للأمونياك والمردود.
-4. احسب الحجم النظري للأمونياك في الشروط المعيارية ($V_m=22{,}4\ \mathrm{L/mol}$).
+String.raw`نعاير حجماً $V_A=20{,}0\ \mathrm{mL}$ من محلول حمض كلور الماء $\mathrm{HCl}$ بمحلول هيدروكسيد الصوديوم $\mathrm{NaOH}$ تركيزه $C_B=0{,}100\ \mathrm{mol/L}$. نبلغ التكافؤ عند $V_E=15{,}0\ \mathrm{mL}$. نعطي $K_e=10^{-14}$ عند $25\ °\mathrm{C}$.
+1. اكتب معادلة تفاعل المعايرة وحدد الثنائيين حمض/قاعدة.
+2. اشرح لماذا يكون pH المزيج عند التكافؤ مساوياً لـ7.
+3. احسب التركيز المولي $C_A$ للمحلول الحمضي.
+4. احسب pH المحلول الحمضي قبل المعايرة.
+5. اختر كاشفاً ملوناً مناسباً من: الهليانثين (مجال التغير 3,1–4,4)، أزرق البروموتيمول (6,0–7,6) والفينولفثالين (8,2–10,0).
 `
       ),
       hints: [
-        T("$x_{max}$ tel que $n_0(\mathrm{N_2})-x=0$ ou $n_0(\mathrm{H_2})-3x=0$.", "$x_{max}$ حيث $n_0(\mathrm{N_2})-x=0$ أو $n_0(\mathrm{H_2})-3x=0$."),
+        T("À l'équivalence : $n(\\mathrm{H_3O^+})_{initial}=n(\\mathrm{OH^-})_{versé}$.", "عند التكافؤ: $n(\\mathrm{H_3O^+})_{بدئي}=n(\\mathrm{OH^-})_{المضاف}$."),
+        T("Acide fort + base forte : la solution à l'équivalence est neutre.", "حمض قوي + قاعدة قوية: المحلول عند التكافؤ متعادل."),
       ],
       solution: T(
-String.raw`1. En cours : $n(\mathrm{N_2})=1{,}0-x$, $n(\mathrm{H_2})=3{,}0-3x$, $n(\mathrm{NH_3})=2x$. Les rapports $n_0(\mathrm{N_2})/1=1{,}0$ et $n_0(\mathrm{H_2})/3=1{,}0$ sont égaux : mélange stoechiométrique.
-2. $x_{max}=1{,}0\ \mathrm{mol}$ et $n_{th}(\mathrm{NH_3})=2x_{max}=2{,}0\ \mathrm{mol}$, soit $m_{th}=2{,}0\times17=34\ \mathrm{g}$.
-3. $m_{réelle}=1{,}4\times17=23{,}8\ \mathrm{g}$. Rendement $\rho=\dfrac{n_{réel}}{n_{th}}=\dfrac{1{,}4}{2{,}0}=0{,}70=70\%$.
-4. $V_{th}=2{,}0\times22{,}4=44{,}8\ \mathrm{L}$.
+String.raw`1. $\mathrm{H_3O^++OH^-\rightarrow 2H_2O}$ (ou $\mathrm{HCl+NaOH\rightarrow Na^++Cl^-+H_2O}$). Couples : $\mathrm{H_3O^+/H_2O}$ et $\mathrm{H_2O/OH^-}$.
+2. Les ions spectateurs $\mathrm{Na^+}$ et $\mathrm{Cl^-}$ ne réagissent pas. À l'équivalence, il ne reste ni $\mathrm{H_3O^+}$ ni $\mathrm{OH^-}$ : $[\mathrm{H_3O^+}]=[\mathrm{OH^-}]=\sqrt{K_e}=10^{-7}\ \mathrm{mol/L}$, donc $\mathrm{pH}=7$.
+3. $C_A V_A=C_B V_E$, d'où $C_A=\dfrac{0{,}100\times15{,}0}{20{,}0}=0{,}075\ \mathrm{mol/L}$.
+4. Avant dosage, $\mathrm{HCl}$ est un acide fort : $[\mathrm{H_3O^+}]=C_A=0{,}075\ \mathrm{mol/L}$, donc $\mathrm{pH}=-\log(0{,}075)\approx1{,}12$.
+5. Le saut de pH encadre 7 : on choisit le bleu de bromothymol (zone de virage 6,0–7,6), dont la couleur change autour de l'équivalence.
 `,
-String.raw`1. أثناء التفاعل $n(\mathrm{N_2})=1-x$ و$n(\mathrm{H_2})=3-3x$ و$n(\mathrm{NH_3})=2x$؛ النسب متساوية إذن المزيج متكافئ.
-2. $x_{max}=1{,}0\ \mathrm{mol}$ و$m_{th}=34\ \mathrm{g}$.
-3. $m_{réelle}=23{,}8\ \mathrm{g}$ والمردود $70\%$.
-4. $V_{th}=44{,}8\ \mathrm{L}$.
+String.raw`1. $\mathrm{H_3O^++OH^-\rightarrow 2H_2O}$ (أو $\mathrm{HCl+NaOH\rightarrow Na^++Cl^-+H_2O}$). الثنائيان: $\mathrm{H_3O^+/H_2O}$ و$\mathrm{H_2O/OH^-}$.
+2. الأيونات المتفرجة $\mathrm{Na^+}$ و$\mathrm{Cl^-}$ لا تتفاعل. عند التكافؤ لا يبقى $\mathrm{H_3O^+}$ ولا $\mathrm{OH^-}$: $[\mathrm{H_3O^+}]=[\mathrm{OH^-}]=10^{-7}\ \mathrm{mol/L}$ إذن $\mathrm{pH}=7$.
+3. $C_A V_A=C_B V_E$ إذن $C_A=\dfrac{0{,}100\times15{,}0}{20{,}0}=0{,}075\ \mathrm{mol/L}$.
+4. قبل المعايرة، $\mathrm{HCl}$ حمض قوي: $[\mathrm{H_3O^+}]=C_A=0{,}075\ \mathrm{mol/L}$ إذن $\mathrm{pH}\approx1{,}12$.
+5. قفزة pH تشمل 7: نختار أزرق البروموتيمول (6,0–7,6) لأن لونه يتغير قرب التكافؤ.
 `
       ),
     },
@@ -2094,7 +2009,7 @@ String.raw`الاحتراق التام لمول واحد من ألكان $\mathr
 `
       ),
       hints: [
-        T("Un alcane à $n$ carbones donne $n$ moles de $\mathrm{CO_2}$.", "ألكان بـ$n$ كربون يعطي $n$ مول من $\mathrm{CO_2}$."),
+        T("Un alcane à $n$ carbones donne $n$ moles de $\\mathrm{CO_2}$.", "ألكان بـ$n$ كربون يعطي $n$ مول من $\\mathrm{CO_2}$."),
       ],
       solution: T(
 String.raw`1. $n=3$ : c'est le propane $\mathrm{C_3H_8}$.
@@ -2110,34 +2025,35 @@ String.raw`1. $n=3$: البروبان $\mathrm{C_3H_8}$.
       ),
     },
     hard: {
-      title: T("Oxydation de l'éthanol et estérification", "أكسدة الإيثانول والأسترة"),
+      title: T("Oxydation ménagée de l'éthanol en acide éthanoïque", "الأكسدة المعتدلة للإيثانول إلى حمض الإيثانويك"),
       statement: T(
-String.raw`On oxyde $92\ \mathrm{g}$ d'éthanol en acide éthanoïque par oxydation ménagée : $\mathrm{CH_3CH_2OH+O_2\rightarrow CH_3COOH+H_2O}$. On obtient $90\ \mathrm{g}$ d'acide. On donne $M(\text{éthanol})=46$, $M(\text{acide éthanoïque})=60$, $M(\text{éthanoate d'éthyle})=88\ \mathrm{g/mol}$.
-1. Calculer la quantité initiale d'éthanol et la quantité théorique d'acide.
+String.raw`On réalise l'oxydation ménagée de $92\ \mathrm{g}$ d'éthanol $\mathrm{CH_3CH_2OH}$ en acide éthanoïque $\mathrm{CH_3COOH}$ par le dioxygène selon l'équation : $\mathrm{CH_3CH_2OH+O_2\rightarrow CH_3COOH+H_2O}$. On obtient $90\ \mathrm{g}$ d'acide éthanoïque. On donne $M(\mathrm{éthanol})=46\ \mathrm{g/mol}$, $M(\mathrm{acide\ éthanoïque})=60\ \mathrm{g/mol}$ et $V_m=22{,}4\ \mathrm{L/mol}$.
+1. Calculer la quantité initiale d'éthanol et la quantité théorique d'acide éthanoïque.
 2. Calculer la masse théorique d'acide et le rendement de l'oxydation.
-3. Lors de l'estérification de $1{,}0\ \mathrm{mol}$ d'acide avec $1{,}0\ \mathrm{mol}$ d'éthanol, la constante d'équilibre vaut $K=4{,}0$. Écrire l'équation et déterminer l'avancement final $x_f$.
-4. Nommer l'ester formé et calculer la masse d'ester obtenue à l'équilibre.
+3. Calculer le volume de dioxygène consommé dans les conditions standards pour cette oxydation.
+4. Donner la demi-équation électronique du couple acide éthanoïque / éthanol en milieu acide.
 `,
-String.raw`نؤكسد $92\ \mathrm{g}$ من الإيثانول إلى حمض الإيثانويك بأكسدة معتدلة: $\mathrm{CH_3CH_2OH+O_2\rightarrow CH_3COOH+H_2O}$. نحصل على $90\ \mathrm{g}$ من الحمض. نعطي $M(\text{الإيثانول})=46$، $M(\text{حمض الإيثانويك})=60$، $M(\text{إيثانوات الإيثيل})=88\ \mathrm{g/mol}$.
-1. احسب كمية الإيثانول الابتدائية والكمية النظرية للحمض.
+String.raw`نجري أكسدة معتدلة لـ$92\ \mathrm{g}$ من الإيثانول $\mathrm{CH_3CH_2OH}$ إلى حمض الإيثانويك $\mathrm{CH_3COOH}$ بواسطة ثنائي الأكسجين حسب المعادلة: $\mathrm{CH_3CH_2OH+O_2\rightarrow CH_3COOH+H_2O}$. نحصل على $90\ \mathrm{g}$ من حمض الإيثانويك. نعطي $M(\mathrm{الإيثانول})=46\ \mathrm{g/mol}$، $M(\mathrm{حمض\ الإيثانويك})=60\ \mathrm{g/mol}$ و$V_m=22{,}4\ \mathrm{L/mol}$.
+1. احسب كمية الإيثانول الابتدائية والكمية النظرية لحمض الإيثانويك.
 2. احسب الكتلة النظرية للحمض ومردود الأكسدة.
-3. عند أسترة $1{,}0\ \mathrm{mol}$ من الحمض مع $1{,}0\ \mathrm{mol}$ من الإيثانول، ثابت التوازن $K=4{,}0$. اكتب المعادلة وحدد التقدم النهائي $x_f$.
-4. سمِّ الإستر المتكون واحسب كتلته عند التوازن.
+3. احسب حجم ثنائي الأكسجين المستهلك في الشروط المعيارية لهذه الأكسدة.
+4. أعط نصف المعادلة الإلكترونية للثنائي حمض الإيثانويك / الإيثانول في وسط حمضي.
 `
       ),
       hints: [
-        T("$K=\dfrac{x_f^2}{(1-x_f)^2}=4\Rightarrow\dfrac{x_f}{1-x_f}=2$.", "$K=\dfrac{x_f^2}{(1-x_f)^2}=4\Rightarrow\dfrac{x_f}{1-x_f}=2$."),
+        T("$n_0=\\dfrac{m}{M}$ ; la stoechiométrie est 1 pour 1.", "$n_0=\\dfrac{m}{M}$؛ التناسب 1 إلى 1."),
+        T("Couple acide carboxylique / alcool : le carbone perd des électrons.", "ثنائي حمض كربوكسيلي / كحول: الكربون يفقد إلكترونات."),
       ],
       solution: T(
-String.raw`1. $n_0=\dfrac{92}{46}=2{,}0\ \mathrm{mol}$. La stoechiométrie donne $n_{th}(\text{acide})=2{,}0\ \mathrm{mol}$.
-2. $m_{th}=2{,}0\times60=120\ \mathrm{g}$. $n_{réel}=\dfrac{90}{60}=1{,}5\ \mathrm{mol}$, donc rendement $\rho=\dfrac{1{,}5}{2{,}0}=0{,}75=75\%$.
-3. $\mathrm{CH_3COOH+CH_3CH_2OH\rightleftharpoons CH_3COOCH_2CH_3+H_2O}$. À l'équilibre : $n_{ac}=n_{alc}=1-x_f$, $n_{ester}=n_{eau}=x_f$. $K=\dfrac{x_f^2}{(1-x_f)^2}=4\Rightarrow\dfrac{x_f}{1-x_f}=2\Rightarrow x_f=\dfrac23\approx0{,}667\ \mathrm{mol}$.
-4. L'ester est l'éthanoate d'éthyle. $m=x_f\times88\approx0{,}667\times88\approx58{,}7\ \mathrm{g}$.
+String.raw`1. $n_0=\dfrac{92}{46}=2{,}0\ \mathrm{mol}$. D'après les coefficients de l'équation, $n_{th}(\mathrm{acide})=2{,}0\ \mathrm{mol}$.
+2. $m_{th}=n_{th}M=2{,}0\times60=120\ \mathrm{g}$. $n_{réel}=\dfrac{90}{60}=1{,}5\ \mathrm{mol}$, donc le rendement vaut $\rho=\dfrac{n_{réel}}{n_{th}}=\dfrac{1{,}5}{2{,}0}=0{,}75=75\%$.
+3. $n(\mathrm{O_2})=n_0=2{,}0\ \mathrm{mol}$, donc $V(\mathrm{O_2})=2{,}0\times22{,}4=44{,}8\ \mathrm{L}$.
+4. $\mathrm{CH_3COOH+4H^++4e^-\rightleftharpoons CH_3CH_2OH+H_2O}$. Le passage de l'alcool à l'acide carboxylique libère 4 électrons par mole.
 `,
-String.raw`1. $n_0=2{,}0\ \mathrm{mol}$ والكمية النظرية للحمض $2{,}0\ \mathrm{mol}$.
-2. $m_{th}=120\ \mathrm{g}$ والمردود $75\%$.
-3. $\mathrm{CH_3COOH+CH_3CH_2OH\rightleftharpoons CH_3COOCH_2CH_3+H_2O}$؛ $K=\frac{x_f^2}{(1-x_f)^2}=4$ إذن $x_f=2/3\approx0{,}667\ \mathrm{mol}$.
-4. الإستر هو إيثانوات الإيثيل وكتلته $\approx58{,}7\ \mathrm{g}$.
+String.raw`1. $n_0=\dfrac{92}{46}=2{,}0\ \mathrm{mol}$؛ حسب معاملات المعادلة $n_{نظري}(\mathrm{الحمض})=2{,}0\ \mathrm{mol}$.
+2. $m_{th}=2{,}0\times60=120\ \mathrm{g}$؛ $n_{الحقيقي}=\dfrac{90}{60}=1{,}5\ \mathrm{mol}$ إذن المردود $\rho=\dfrac{1{,}5}{2{,}0}=75\%$.
+3. $n(\mathrm{O_2})=n_0=2{,}0\ \mathrm{mol}$ إذن $V(\mathrm{O_2})=2{,}0\times22{,}4=44{,}8\ \mathrm{L}$.
+4. $\mathrm{CH_3COOH+4H^++4e^-\rightleftharpoons CH_3CH_2OH+H_2O}$؛ تحول الكحول إلى حمض كربوكسيلي يحرر 4 إلكترونات لكل مول.
 `
       ),
     },

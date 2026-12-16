@@ -182,7 +182,7 @@ String.raw`1. Introduction: "Although school attendance has improved, the qualit
       statement: M(
 String.raw`1. Match: (a) renewable energy, (b) carbon footprint, (c) waste sorting, (d) depletion.
 2. Complete: "Solar power is a ... source of energy because it never runs out."
-3. Form the adjective from: environment, recyle? (recycle), sustain.
+3. Form the adjective from: environment, recycle, sustain.
 4. Give two examples of actions that reduce the carbon footprint.`
       ),
       hints: [M("Renewable = that can be replaced naturally; depletion = using up resources.")],
@@ -278,7 +278,7 @@ String.raw`Write an essay (120-150 words): "Educating girls is the best investme
       hints: [M("Benefits: better income, health, participation in decision-making; obstacles: poverty, early marriage, rural distance.")],
       solution: M(
 String.raw`1. Educating girls improves family income, health and hygiene, lowers child mortality and encourages women's participation in economic and political life.
-2. Example: Morocco's compulsory schooling programmes and boarding houses (Dar Taliba) helping rural girls continue their studies; Tawjihi? (or UNICEF scholarships).
+2. Example: Morocco's boarding houses (Dar Taliba) help rural girls continue their studies; UNICEF scholarships and the Tayssir cash transfer programme also support girls' education.
 3. Obstacle: poverty and early marriage in rural areas. Solution: financial support to families, free transport, boarding houses, raising parents' awareness and enforcing the minimum age of marriage.
 4. Model: "Investing in girls' education is the best investment a country can make. Indeed, educated women earn more, raise healthier children and take part in decision-making. For example, boarding houses help rural girls continue their studies. However, poverty and early marriage still push some girls out of school. With financial support and awareness campaigns, we can keep every girl in school and build a fairer society."`
       ),

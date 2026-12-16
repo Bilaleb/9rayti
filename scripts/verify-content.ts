@@ -1,4 +1,4 @@
-import { ALL_LESSONS, EXAMS, VAULT, FLASHCARDS } from '../lib/content/index';
+import { ALL_LESSONS, EXAMS, VAULT, FLASHCARDS, HIDDEN_LESSON_SLUGS } from '../lib/content/index';
 import { EXERCISES, EXERCISE_VIDEOS, exercisesForLesson, exerciseVideosForLesson } from '../lib/content/exercises';
 
 const ARABIC_SUBJECTS = new Set(['philo', 'ar', 'histgeo', 'islamique', 'traduction']);
@@ -88,56 +88,108 @@ for (const card of (FLASHCARDS as any)) {
   }
 }
 
-// 5. Exercises: 3 per lesson (easy, medium, hard), full content, valid IDs.
+// 5. Exercises: linked to existing visible lessons, 3 per lesson, strict level/filiere rules.
+const ACTIVE_LESSONS = ALL_LESSONS.filter((l) => !HIDDEN_LESSON_SLUGS.has(l.slug));
+const activeBySlug = new Map(ACTIVE_LESSONS.map((l) => [l.slug, l]));
 const exerciseIds = new Set<string>();
 const DIFFS = ['easy', 'medium', 'hard'] as const;
-const subjectBySlug = new Map(ALL_LESSONS.map((l) => [l.slug, l.subject]));
+const coveredTracks = (f: string): string[] => {
+  if (['sm', 'smA', 'smB'].includes(f)) return ['sm'];
+  if (f === 'sciExp') return ['pc', 'svt'];
+  if (['se', 'sgc'].includes(f)) return ['eco'];
+  return [f];
+};
 for (const ex of EXERCISES) {
+  const lesson = activeBySlug.get(ex.lessonSlug);
+  if (!lesson) {
+    fail(`Exercise ${ex.id}: non-existent or hidden lessonSlug ${ex.lessonSlug}`);
+    continue;
+  }
   if (exerciseIds.has(ex.id)) fail(`Exercise ${ex.id}: duplicate id`);
   exerciseIds.add(ex.id);
-  if (!/^ex-.+-(easy|medium|hard)-\d+$/.test(ex.id)) fail(`Exercise ${ex.id}: bad id format`);
-  if (ex.subject !== subjectBySlug.get(ex.lessonSlug)) fail(`Exercise ${ex.id}: subject mismatch`);
+  if (ex.id !== `ex-${ex.lessonSlug}-${ex.difficulty}-1`) fail(`Exercise ${ex.id}: bad id format`);
+  if (ex.subject !== lesson.subject) fail(`Exercise ${ex.id}: subject mismatch`);
   if (!ex.filieres || ex.filieres.length === 0) fail(`Exercise ${ex.id}: no filiere`);
   if (!ex.estimatedMinutes || !ex.points) fail(`Exercise ${ex.id}: missing time/points`);
+  const levelOk = ex.level === 'both' ? lesson.levels.length === 2 : lesson.levels.length === 1 && lesson.levels[0] === ex.level;
+  if (!levelOk) fail(`Exercise ${ex.id}: level ${ex.level} contradicts lesson [${lesson.levels.join(',')}]`);
+  const is1Bac = lesson.levels.includes('1bac') && !lesson.levels.includes('2bac');
+  const covered = new Set<string>();
+  for (const f of ex.filieres) {
+    if (is1Bac && (f === 'smA' || f === 'smB')) fail(`Exercise ${ex.id}: smA/smB filiere in 1ère Bac`);
+    if (!is1Bac && (f === 'sm' || f === 'sciExp')) fail(`Exercise ${ex.id}: legacy filiere ${f} in 2ème Bac`);
+    for (const t of coveredTracks(f)) {
+      covered.add(t);
+      if (!(lesson.tracks as string[]).includes(t)) fail(`Exercise ${ex.id}: filiere ${f} contradicts lesson track ${t}`);
+    }
+  }
+  for (const t of lesson.tracks) {
+    if (!covered.has(t)) fail(`Exercise ${ex.id}: lesson track ${t} not covered by filieres`);
+  }
   for (const key of ['fr', 'ar'] as const) {
     if (!ex.title[key]?.trim()) fail(`Exercise ${ex.id}: empty title (${key})`);
     if (!ex.statement[key]?.trim()) fail(`Exercise ${ex.id}: empty statement (${key})`);
     if (!ex.solution[key]?.trim()) fail(`Exercise ${ex.id}: empty solution (${key})`);
   }
-  // Track separation: SVG-only / PC-only chapters must never cross tracks.
-  const svtOnly = ['svt-immunologie', 'svt-genetique-pop'];
-  const pcOnly = ['pc-modulation-amplitude', 'pc-chute-frottements-champs', 'svt-pollution-matieres-radioactives'];
-  if (svtOnly.includes(ex.lessonSlug) && ex.filieres.includes('pc')) fail(`Exercise ${ex.id}: SVT-only chapter includes PC`);
-  if (pcOnly.includes(ex.lessonSlug) && ex.filieres.includes('svt')) fail(`Exercise ${ex.id}: PC-only chapter includes SVT`);
+  if (!ex.hints?.fr?.length && !ex.hints?.ar?.length) fail(`Exercise ${ex.id}: no hint`);
 }
-for (const lesson of ALL_LESSONS) {
+for (const lesson of ACTIVE_LESSONS) {
   const list = exercisesForLesson(lesson.slug);
   if (list.length < 3) fail(`Lesson ${lesson.slug}: only ${list.length} exercises (need >=3)`);
   for (const d of DIFFS) {
     if (!list.some((e) => e.difficulty === d)) fail(`Lesson ${lesson.slug}: missing ${d} exercise`);
   }
 }
+// Sensitive chapter guards: exact chapter and track separation.
+const CHAPTER_RULES: Record<string, { must: RegExp; forbid?: RegExp }> = {
+  'math-limites': { must: /limite|asymptote|continuit|bijection/i },
+  'math-derivation': { must: /dériv|tangente|variation|polynôme|rationnelle/i },
+  'pc-modulation-amplitude': { must: /modulation|démodulation|porteuse/i, forbid: /immun|génétique/i },
+  'pc-chute-frottements-champs': { must: /chute|frottement|projectile|champ/i, forbid: /immun|génétique/i },
+  'pc-cc-champs': { must: /champ|électrique|magnétique|Laplace|particule/i, forbid: /satellite|orbite|gravitation/i },
+  'pc-cc-reactions': { must: /acide|base|pH|oxydo|réduction|dosage|titrage/i, forbid: /ammoniac|combustion/i },
+  'pc-cc-organique': { must: /alcane|alcène|alcool|organique|éthanol|isomère|combustion/i, forbid: /estérification|ester/i },
+  'svt-immunologie': { must: /immun|VIH|SIDA|antigène|anticorps|lymphocyte/i, forbid: /Hardy|allélique/i },
+  'svt-genetique-pop': { must: /fréquence|allél|Hardy|généalogique|population/i, forbid: /immun|SIDA|VIH/i },
+  'svt-pollution-matieres-radioactives': { must: /radioact|pollution|iode|césium|déchet/i },
+  'fr-1bac-oeuvres': { must: /Boîte à Merveilles|Antigone|Dernier Jour/i },
+};
+for (const lesson of ACTIVE_LESSONS) {
+  const rule = CHAPTER_RULES[lesson.slug];
+  if (!rule) continue;
+  for (const ex of exercisesForLesson(lesson.slug)) {
+    const text = `${ex.title.fr}\n${ex.title.ar}\n${ex.statement.fr}\n${ex.statement.ar}`;
+    if (!rule.must.test(text)) fail(`Exercise ${ex.id}: topic does not match chapter ${lesson.slug}`);
+    if (rule.forbid && rule.forbid.test(text)) fail(`Exercise ${ex.id}: off-chapter content in ${lesson.slug}`);
+  }
+}
+// Track separation: PC-only and SVT-only chapters must never cross tracks.
+for (const ex of EXERCISES) {
+  const svtOnly = ['svt-immunologie', 'svt-genetique-pop'];
+  const pcOnly = ['pc-modulation-amplitude', 'pc-chute-frottements-champs', 'svt-pollution-matieres-radioactives'];
+  if (svtOnly.includes(ex.lessonSlug) && ex.filieres.includes('pc')) fail(`Exercise ${ex.id}: SVT-only chapter includes PC`);
+  if (pcOnly.includes(ex.lessonSlug) && (ex.filieres.includes('svt') || ex.filieres.includes('sciExp'))) fail(`Exercise ${ex.id}: PC-only chapter includes SVT`);
+}
 
-// 6. Exercise videos: 2-3 valid IDs per lesson, level and language rules.
+// 6. Exercise videos: active lessons only, 2-3 valid IDs per language, level and language rules.
 const ARABIC_SUBJECTS_SET = new Set(['philo', 'ar', 'histgeo', 'islamique', 'traduction']);
 const FRENCH_ONLY = new Set(['fr', 'eco', 'gestion', 'si']);
-for (const v of EXERCISE_VIDEOS) {
-  if (!/^[A-Za-z0-9_-]{11}$/.test(v.youtubeId)) fail(`Video ${v.id}: invalid YouTube id ${v.youtubeId}`);
-  if (!v.title?.trim() || !v.channel?.trim() || !v.focus?.trim()) fail(`Video ${v.id}: missing metadata`);
-  const lesson = ALL_LESSONS.find((l) => l.slug === v.lessonSlug);
-  if (!lesson) { fail(`Video ${v.id}: unknown lesson ${v.lessonSlug}`); continue; }
-  if (!lesson.levels.includes(v.level)) fail(`Video ${v.id}: off-level ${v.level} for ${lesson.slug}`);
-  if (ARABIC_SUBJECTS_SET.has(lesson.subject) && v.lang !== 'ar') fail(`Video ${v.id}: expected Arabic video`);
-  if (FRENCH_ONLY.has(lesson.subject) && v.lang !== 'fr') fail(`Video ${v.id}: expected French video`);
-  if (lesson.subject === 'en' && v.lang !== 'en') fail(`Video ${v.id}: expected English video`);
-}
 const SM_ONLY_MATH = new Set(['sm-structures-algebriques', 'sm-arithmetique-z', 'sm-espaces-vectoriels', 'sm-probabilites-avance', 'math-cc-denombrement']);
 const videoIds = new Set<string>();
 for (const v of EXERCISE_VIDEOS) {
+  if (!/^[A-Za-z0-9_-]{11}$/.test(v.youtubeId)) fail(`Video ${v.id}: invalid YouTube id ${v.youtubeId}`);
+  if (!v.title?.trim() || !v.channel?.trim() || !v.focus?.trim()) fail(`Video ${v.id}: missing metadata`);
+  const lesson = activeBySlug.get(v.lessonSlug);
+  if (!lesson) { fail(`Video ${v.id}: non-existent or hidden lessonSlug ${v.lessonSlug}`); continue; }
   if (videoIds.has(v.id)) fail(`Video ${v.id}: duplicate id`);
   videoIds.add(v.id);
+  if (lesson.levels.length === 1 && v.level !== lesson.levels[0]) fail(`Video ${v.id}: level ${v.level} contradicts lesson [${lesson.levels.join(',')}]`);
+  if (ARABIC_SUBJECTS_SET.has(lesson.subject) && v.lang !== 'ar') fail(`Video ${v.id}: expected Arabic video`);
+  if (FRENCH_ONLY.has(lesson.subject) && v.lang !== 'fr') fail(`Video ${v.id}: expected French video`);
+  if (lesson.subject === 'en' && v.lang !== 'en') fail(`Video ${v.id}: expected English video`);
+  if (['math', 'pc', 'svt'].includes(lesson.subject) && !['fr', 'ar'].includes(v.lang)) fail(`Video ${v.id}: expected French or Arabic`);
 }
-for (const lesson of ALL_LESSONS) {
+for (const lesson of ACTIVE_LESSONS) {
   const vids = exerciseVideosForLesson(lesson.slug);
   if (vids.length < 2) fail(`Lesson ${lesson.slug}: only ${vids.length} videos`);
   if (['math', 'pc', 'svt'].includes(lesson.subject)) {

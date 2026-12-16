@@ -1,15 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useApp } from "@/lib/store";
-import { SUBJECTS, contentLangFor, getSubject, lessonsFor } from "@/lib/content";
+import { SUBJECTS, contentLangFor, getLocalizedLesson, getSubject, lessonsFor } from "@/lib/content";
 import { pickFor } from "@/lib/content/subjects";
+import { EXERCISE_COUNTS } from "@/lib/content/exercise-counts";
+import { readSolvedExercises } from "@/lib/exerciseProgress";
 import { weakSubjects } from "@/lib/weakTopics";
 import ProgressBar from "@/components/ProgressBar";
 
 export default function StatsPage() {
   const { state, t } = useApp();
+  const [solvedExercises, setSolvedExercises] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    setSolvedExercises(readSolvedExercises());
+  }, []);
   const completed = state.completed.length;
   const quizEntries = Object.entries(state.quiz);
   const quizAvg =
@@ -26,6 +33,26 @@ export default function StatsPage() {
 
   const weak = weakSubjects(state, state.profile);
   const lessons = lessonsFor(state.profile);
+  const exerciseProgress = useMemo(() => {
+    const solvedIds = Object.keys(solvedExercises).filter((id) => solvedExercises[id]);
+    const perSubject = SUBJECTS.map((s) => {
+      const rows = lessons
+        .filter((l) => l.subject === s.id && EXERCISE_COUNTS[l.slug])
+        .map((lesson) => {
+          const prefix = `ex-${lesson.slug}-`;
+          const done = solvedIds.filter((id) => id.startsWith(prefix)).length;
+          return { lesson, done, total: EXERCISE_COUNTS[lesson.slug] };
+        });
+      const done = rows.reduce((sum, r) => sum + r.done, 0);
+      const total = rows.reduce((sum, r) => sum + r.total, 0);
+      return { s, done, total, lessons: rows.filter((r) => r.done > 0) };
+    }).filter((x) => x.total > 0);
+    return {
+      done: perSubject.reduce((sum, x) => sum + x.done, 0),
+      total: perSubject.reduce((sum, x) => sum + x.total, 0),
+      perSubject,
+    };
+  }, [lessons, solvedExercises]);
   const perSubject = SUBJECTS.map((s) => {
     const list = lessons.filter((l) => l.subject === s.id);
     const done = list.filter((l) => state.completed.includes(l.slug)).length;
@@ -93,6 +120,62 @@ export default function StatsPage() {
                 </div>
                 <ProgressBar value={pct} />
               </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="card p-4">
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <p className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            {t("stats.exercisesBySubject")}
+          </p>
+          <span className="shrink-0 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+            {exerciseProgress.done}/{exerciseProgress.total} {t("stats.exercisesSolved")}
+          </span>
+        </div>
+        {exerciseProgress.done === 0 && (
+          <p className="text-xs text-slate-500 dark:text-slate-400">{t("stats.exercisesNoData")}</p>
+        )}
+        <div className="space-y-3">
+          {exerciseProgress.perSubject.map(({ s, done, total, lessons: solvedLessons }) => {
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            return (
+              <div key={s.id}>
+                <div className="mb-1 flex items-center justify-between gap-2 text-[12px] font-semibold text-navy dark:text-slate-100">
+                  <span className="truncate">
+                    {s.emoji} {pickFor(s.id, s.name, contentLangFor(state.lang, state.profile), state.profile?.track)}
+                  </span>
+                  <span className="shrink-0 text-[11px] text-slate-500 dark:text-slate-400">
+                    {done}/{total}
+                  </span>
+                </div>
+                <ProgressBar value={pct} />
+                {solvedLessons.length > 0 && (
+                  <ul className="mt-1.5 space-y-1">
+                    {solvedLessons.map(({ lesson, done: lessonDone, total: lessonTotal }) => {
+                      const localized = getLocalizedLesson(lesson, {
+                        uiLang: state.lang,
+                        arabicOption: state.profile?.arabicOption,
+                        track: state.profile?.track,
+                      });
+                      return (
+                        <li key={lesson.slug}>
+                          <Link
+                            href={`/lessons/${lesson.slug}#exercices`}
+                            className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-2 py-1 text-[11px] text-slate-600 hover:underline dark:bg-slate-800/60 dark:text-slate-300"
+                          >
+                            <span className="truncate">{localized.title}</span>
+                            <span className="shrink-0 font-bold">
+                              {lessonDone}/{lessonTotal}
+                            </span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
             );
           })}
         </div>

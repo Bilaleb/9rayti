@@ -21,9 +21,8 @@ import { useApp } from "@/lib/store";
 import { getLocalizedLesson } from "@/lib/content/subjects";
 import { exercisesForLesson, exerciseVideosForLesson } from "@/lib/content/exercises";
 import { chatHref } from "@/lib/linking";
+import { EXERCISE_PROGRESS_KEY as STORAGE_KEY, readSolvedExercises } from "@/lib/exerciseProgress";
 import MathText from "./MathText";
-
-const STORAGE_KEY = "9rayti-exercise-progress-v1";
 
 type Difficulty = "easy" | "medium" | "hard";
 type Filter = "all" | Difficulty;
@@ -64,15 +63,7 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") setSolved(parsed);
-      }
-    } catch {
-      /* ignore corrupted storage */
-    }
+    setSolved(readSolvedExercises());
     setHydrated(true);
   }, []);
 

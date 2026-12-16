@@ -1,73 +1,154 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ALL_LESSONS } from "../lib/content/index";
+import { ALL_LESSONS, HIDDEN_LESSON_SLUGS } from "../lib/content/index";
 import { EXERCISES, EXERCISE_VIDEOS, exercisesForLesson, exerciseVideosForLesson } from "../lib/content/exercises";
+import type { ExerciseFiliere, Lesson } from "../lib/types";
 
 const ARABIC_SUBJECTS = new Set(["philo", "ar", "histgeo", "islamique", "traduction"]);
 const FRENCH_ONLY = new Set(["fr", "eco", "gestion", "si"]);
+const ACTIVE_LESSONS = ALL_LESSONS.filter((l) => !HIDDEN_LESSON_SLUGS.has(l.slug));
+const ACTIVE_BY_SLUG = new Map(ACTIVE_LESSONS.map((l) => [l.slug, l]));
+const DIFFS = ["easy", "medium", "hard"] as const;
+const SM_ONLY = new Set([
+  "sm-structures-algebriques",
+  "sm-arithmetique-z",
+  "sm-espaces-vectoriels",
+  "sm-probabilites-avance",
+  "math-cc-denombrement",
+]);
 
-test("every lesson has at least 3 exercises covering easy, medium and hard", () => {
-  for (const lesson of ALL_LESSONS) {
+function coveredTracks(f: ExerciseFiliere): string[] {
+  if (f === "sm" || f === "smA" || f === "smB") return ["sm"];
+  if (f === "sciExp") return ["pc", "svt"];
+  if (f === "se" || f === "sgc") return ["eco"];
+  return [f];
+}
+
+function filiereAllowed(f: ExerciseFiliere, lesson: Lesson): boolean {
+  const is1Bac = lesson.levels.includes("1bac") && !lesson.levels.includes("2bac");
+  if (is1Bac && (f === "smA" || f === "smB")) return false;
+  if (!is1Bac && (f === "sm" || f === "sciExp")) return false;
+  return coveredTracks(f).every((t) => lesson.tracks.includes(t as Lesson["tracks"][number]));
+}
+import type { Track } from "../lib/types";
+
+const CHAPTER_RULES: Record<string, { must: RegExp; forbid?: RegExp }> = {
+  "math-limites": { must: /limite|asymptote|continuit|bijection/i },
+  "math-derivation": { must: /dériv|tangente|variation|polynôme|rationnelle/i },
+  "pc-modulation-amplitude": { must: /modulation|démodulation|porteuse/i, forbid: /immun|génétique/i },
+  "pc-chute-frottements-champs": { must: /chute|frottement|projectile|champ/i, forbid: /immun|génétique/i },
+  "pc-cc-champs": { must: /champ|électrique|magnétique|Laplace|particule/i, forbid: /satellite|orbite|gravitation/i },
+  "pc-cc-reactions": { must: /acide|base|pH|oxydo|réduction|dosage|titrage/i, forbid: /ammoniac|combustion/i },
+  "pc-cc-organique": { must: /alcane|alcène|alcool|organique|éthanol|isomère|combustion/i, forbid: /estérification|ester/i },
+  "svt-immunologie": { must: /immun|VIH|SIDA|antigène|anticorps|lymphocyte/i, forbid: /Hardy|allélique/i },
+  "svt-genetique-pop": { must: /fréquence|allél|Hardy|généalogique|population/i, forbid: /immun|SIDA|VIH/i },
+  "svt-pollution-matieres-radioactives": { must: /radioact|pollution|iode|césium|déchet/i },
+  "fr-1bac-oeuvres": { must: /Boîte à Merveilles|Antigone|Dernier Jour/i },
+};
+
+test("no exercise or video references a missing or hidden lesson", () => {
+  for (const ex of EXERCISES) {
+    assert.ok(ACTIVE_BY_SLUG.has(ex.lessonSlug), `orphan/hidden exercise ${ex.id} -> ${ex.lessonSlug}`);
+    assert.equal(HIDDEN_LESSON_SLUGS.has(ex.lessonSlug), false, `hidden lesson exercise ${ex.id}`);
+  }
+  for (const v of EXERCISE_VIDEOS) {
+    assert.ok(ACTIVE_BY_SLUG.has(v.lessonSlug), `orphan/hidden video ${v.id} -> ${v.lessonSlug}`);
+    assert.equal(HIDDEN_LESSON_SLUGS.has(v.lessonSlug), false, `hidden lesson video ${v.id}`);
+  }
+});
+
+test("every visible lesson has 3 exercises with easy, medium, hard and complete corrections", () => {
+  for (const lesson of ACTIVE_LESSONS) {
     const list = exercisesForLesson(lesson.slug);
     assert.ok(list.length >= 3, `${lesson.slug}: ${list.length} exercises`);
-    for (const d of ["easy", "medium", "hard"] as const) {
-      assert.ok(list.some((e) => e.difficulty === d), `${lesson.slug}: missing ${d}`);
-    }
-    for (const ex of list) {
-      assert.ok(ex.statement.fr.trim() && ex.statement.ar.trim(), `${ex.id}: empty statement`);
-      assert.ok(ex.solution.fr.trim() && ex.solution.ar.trim(), `${ex.id}: empty correction`);
-      assert.ok(ex.hints.fr.length + ex.hints.ar.length >= 1, `${ex.id}: no hint`);
-      assert.equal(ex.id, `ex-${lesson.slug}-${ex.difficulty}-1`);
+    for (const d of DIFFS) {
+      const found = list.filter((e) => e.difficulty === d);
+      assert.ok(found.length >= 1, `${lesson.slug}: missing ${d}`);
+      for (const ex of found) {
+        assert.equal(ex.id, `ex-${lesson.slug}-${ex.difficulty}-1`);
+        assert.ok(ex.title.fr.trim() && ex.title.ar.trim(), `${ex.id}: empty title`);
+        assert.ok(ex.statement.fr.trim().length > 20, `${ex.id}: empty French statement`);
+        assert.ok(ex.statement.ar.trim().length > 20, `${ex.id}: empty Arabic statement`);
+        assert.ok(ex.solution.fr.trim().length > 20, `${ex.id}: empty French correction`);
+        assert.ok(ex.solution.ar.trim().length > 20, `${ex.id}: empty Arabic correction`);
+        assert.ok(ex.hints.fr.length + ex.hints.ar.length >= 1, `${ex.id}: no hint`);
+      }
     }
   }
 });
 
-test("exercise ids are unique and linked to an existing lesson and subject", () => {
+test("exercise ids are unique and subject, level and filieres match the linked lesson", () => {
   const ids = new Set<string>();
-  const bySlug = new Map(ALL_LESSONS.map((l) => [l.slug, l]));
   for (const ex of EXERCISES) {
-    assert.equal(ids.has(ex.id), false, `duplicate id ${ex.id}`);
+    assert.equal(ids.has(ex.id), false, `duplicate exercise id ${ex.id}`);
     ids.add(ex.id);
-    const lesson = bySlug.get(ex.lessonSlug);
+    const lesson = ACTIVE_BY_SLUG.get(ex.lessonSlug);
     assert.ok(lesson, `orphan exercise ${ex.id}`);
-    assert.equal(ex.subject, lesson!.subject);
+    assert.equal(ex.subject, lesson!.subject, `${ex.id}: subject mismatch`);
+    const levelOk =
+      ex.level === "both"
+        ? lesson!.levels.length === 2
+        : lesson!.levels.length === 1 && lesson!.levels[0] === ex.level;
+    assert.ok(levelOk, `${ex.id}: level ${ex.level} contradicts lesson [${lesson!.levels.join(",")}]`);
     assert.ok(ex.filieres.length > 0, `${ex.id}: no filiere`);
+    for (const f of ex.filieres) {
+      assert.ok(filiereAllowed(f, lesson!), `${ex.id}: filiere ${f} contradicts lesson tracks [${lesson!.tracks.join(",")}]`);
+    }
+    const covered = new Set<string>();
+    for (const f of ex.filieres) for (const t of coveredTracks(f)) covered.add(t);
+    for (const t of lesson!.tracks) {
+      assert.ok(covered.has(t), `${ex.id}: lesson track ${t} not covered by exercise filieres [${ex.filieres.join(",")}]`);
+    }
   }
 });
 
-test("track separation is respected for PC-only and SVT-only chapters", () => {
+test("sensitive PC-only, SVT-only and SM-only chapters keep their strict filières", () => {
   for (const slug of ["pc-modulation-amplitude", "pc-chute-frottements-champs", "svt-pollution-matieres-radioactives"]) {
     for (const ex of exercisesForLesson(slug)) {
-      assert.equal(ex.filieres.includes("svt"), false, `${ex.id}: PC-only chapter includes SVT`);
-      assert.deepEqual(ex.filieres, ["pc"]);
+      assert.equal(ex.filieres.includes("svt") || ex.filieres.includes("sciExp"), false, `${ex.id}: PC-only chapter includes SVT`);
+      assert.deepEqual(ex.filieres, ["pc"], `${ex.id}: expected PC only`);
     }
   }
   for (const slug of ["svt-immunologie", "svt-genetique-pop"]) {
     for (const ex of exercisesForLesson(slug)) {
-      assert.deepEqual(ex.filieres, ["svt"]);
+      assert.deepEqual(ex.filieres, ["svt"], `${ex.id}: expected SVT only`);
     }
   }
   for (const slug of ["sm-structures-algebriques", "sm-arithmetique-z", "sm-espaces-vectoriels", "sm-probabilites-avance"]) {
     for (const ex of exercisesForLesson(slug)) {
-      assert.ok(ex.filieres.every((f) => f === "smA" || f === "smB"), `${ex.id}: SM-only lesson includes other tracks`);
+      assert.deepEqual([...ex.filieres].sort(), ["smA", "smB"], `${ex.id}: expected SM-A / SM-B only`);
     }
   }
 });
 
-const SM_ONLY = new Set(["sm-structures-algebriques", "sm-arithmetique-z", "sm-espaces-vectoriels", "sm-probabilites-avance", "math-cc-denombrement"]);
+test("exercise topics match their chapter (guards on sensitive chapters)", () => {
+  for (const [slug, rule] of Object.entries(CHAPTER_RULES)) {
+    for (const ex of exercisesForLesson(slug)) {
+      const text = `${ex.title.fr}\n${ex.title.ar}\n${ex.statement.fr}\n${ex.statement.ar}`;
+      assert.match(text, rule.must, `${ex.id}: topic does not match chapter ${slug}`);
+      if (rule.forbid) assert.doesNotMatch(text, rule.forbid, `${ex.id}: off-chapter content in ${slug}`);
+    }
+  }
+  const islamique1 = exercisesForLesson("islamique-1bac");
+  assert.ok(islamique1.some((e) => /يوسف/.test(e.statement.ar + e.title.ar)), "islamique-1bac must cover سورة يوسف");
+  const oeuvres = exercisesForLesson("fr-1bac-oeuvres");
+  for (const work of ["Boîte à Merveilles", "Antigone"]) {
+    assert.ok(oeuvres.some((e) => (e.statement.fr + e.title.fr).includes(work)), `fr-1bac-oeuvres must cover ${work}`);
+  }
+});
 
-test("every lesson has 2-3 valid YouTube exercise videos per language", () => {
-  for (const lesson of ALL_LESSONS) {
+test("every visible lesson has 2-3 chapter-matched YouTube videos in its language rules", () => {
+  for (const lesson of ACTIVE_LESSONS) {
     const vids = exerciseVideosForLesson(lesson.slug);
     assert.ok(vids.length >= 2, `${lesson.slug}: ${vids.length} videos`);
     if (["math", "pc", "svt"].includes(lesson.subject)) {
       assert.ok(vids.length <= 4, `${lesson.slug}: ${vids.length} videos`);
-      assert.ok(vids.filter((v) => v.lang === "fr").length >= 2, `${lesson.slug}: <2 French videos`);
+      assert.ok(vids.filter((v) => v.lang === "fr").length >= 2, `${lesson.slug}: need 2 French videos`);
       if (!SM_ONLY.has(lesson.slug)) {
-        assert.ok(vids.filter((v) => v.lang === "ar").length >= 2, `${lesson.slug}: <2 Arabic videos`);
+        assert.ok(vids.filter((v) => v.lang === "ar").length >= 2, `${lesson.slug}: need 2 Arabic videos`);
       }
     } else {
-      assert.ok(vids.length <= 3, `${lesson.slug}: ${vids.length} videos`);
+      assert.ok(vids.length <= 3, `${lesson.slug}: ${vids.length} videos (need 2-3)`);
     }
     for (const v of vids) {
       assert.match(v.youtubeId, /^[A-Za-z0-9_-]{11}$/, `${v.id}: bad YouTube id`);
@@ -79,12 +160,13 @@ test("every lesson has 2-3 valid YouTube exercise videos per language", () => {
       if (["math", "pc", "svt"].includes(lesson.subject)) assert.ok(v.lang === "fr" || v.lang === "ar");
     }
   }
-  assert.ok(EXERCISE_VIDEOS.length >= ALL_LESSONS.length * 2);
   const seen = new Set<string>();
-  for (const lesson of ALL_LESSONS) {
+  for (const lesson of ACTIVE_LESSONS) {
     for (const v of exerciseVideosForLesson(lesson.slug)) {
       assert.equal(seen.has(v.id), false, `duplicate video id ${v.id}`);
       seen.add(v.id);
     }
   }
 });
+
+export type _UnusedTrack = Track;

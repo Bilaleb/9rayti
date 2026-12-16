@@ -22,16 +22,16 @@ String.raw`On donne, pour une économie nationale (en milliards de DH) : valeur 
         M("$PIB = \\sum VA + \\text{impôts sur les produits} - \\text{subventions}$."),
       ],
       solution: M(
-String.raw`1. La valeur ajoutée est la richesse créée par une unité de production : $VA = \\text{production} - \\text{consommations intermédiaires}$. Le PIB mesure la production finale de biens et services réalisée dans un pays pendant une année.
-2. $\\sum VA = 120 + 280 + 600 = 1\\,000$ milliards de DH.
-3. $PIB = 1\\,000 + 60 + 10 - 20 = 1\\,050$ milliards de DH.
+String.raw`1. La valeur ajoutée est la richesse créée par une unité de production : $VA = \text{production} - \text{consommations intermédiaires}$. Le PIB mesure la production finale de biens et services réalisée dans un pays pendant une année.
+2. $\sum VA = 120 + 280 + 600 = 1\,000$ milliards de DH.
+3. $PIB = 1\,000 + 60 + 10 - 20 = 1\,050$ milliards de DH.
 4. Le PIB par habitant rapporte la richesse au nombre d'habitants : il permet de comparer le niveau de vie ou la productivité moyenne de pays de tailles différentes, alors que le PIB global favorise les pays très peuplés.`
       ),
     },
     medium: {
       title: M("Du PIB au revenu national brut disponible"),
       statement: M(
-String.raw`Pour une économie, on donne : $PIB = 1\\,050$ milliards de DH ; revenus primaires reçus de l'étranger $40$ ; revenus primaires versés à l'étranger $70$ ; transferts courants reçus $15$ ; transferts courants versés $5$. La population est de $30$ millions d'habitants.
+String.raw`Pour une économie, on donne : $PIB = 1\,050$ milliards de DH ; revenus primaires reçus de l'étranger $40$ ; revenus primaires versés à l'étranger $70$ ; transferts courants reçus $15$ ; transferts courants versés $5$. La population est de $30$ millions d'habitants.
 1. Calculer le PNB et le solde des revenus primaires avec l'étranger.
 2. Calculer le revenu national brut disponible (RNBD).
 3. Calculer le RNBD par habitant (en DH).
@@ -41,32 +41,32 @@ String.raw`Pour une économie, on donne : $PIB = 1\\,050$ milliards de DH ; reve
         M("$PNB = PIB + \\text{revenus primaires reçus} - \\text{revenus primaires versés}$ ; $RNBD = PNB + \\text{solde des transferts courants}$."),
       ],
       solution: M(
-String.raw`1. Solde des revenus primaires $= 40 - 70 = -30$ milliards. $PNB = PIB + (-30) = 1\\,050 - 30 = 1\\,020$ milliards de DH.
-2. Solde des transferts courants $= 15 - 5 = +10$ milliards. $RNBD = PNB + 10 = 1\\,030$ milliards de DH.
-3. $RNBD$ par habitant $= \\dfrac{1\\,030 \\times 10^9}{30 \\times 10^6} \\approx 34\\,333$ DH/habitant.
+String.raw`1. Solde des revenus primaires $= 40 - 70 = -30$ milliards. $PNB = PIB + (-30) = 1\,050 - 30 = 1\,020$ milliards de DH.
+2. Solde des transferts courants $= 15 - 5 = +10$ milliards. $RNBD = PNB + 10 = 1\,030$ milliards de DH.
+3. $RNBD$ par habitant $= \dfrac{1\,030 \times 10^9}{30 \times 10^6} \approx 34\,333$ DH/habitant.
 4. Le PIB mesure la richesse produite sur le territoire national, même par des étrangers ; le RNBD mesure le revenu effectivement disponible pour les résidents après les revenus primaires et les transferts avec le reste du monde.`
       ),
     },
     hard: {
       title: M("Croissance, inflation, pouvoir d'achat et chômage"),
       statement: M(
-String.raw`Un pays avait un PIB nominal de $1\\,000$ milliards en N-1 et de $1\\,050$ milliards en N. La population a augmenté de $1{,}2\\%$ et les prix de $2{,}5\\%$. La population active est de $12$ millions de personnes, dont $10{,}2$ millions occupées.
+String.raw`Un pays avait un PIB nominal de $1\,000$ milliards en N-1 et de $1\,050$ milliards en N. La population a augmenté de $1{,}2\%$ et les prix de $2{,}5\%$. La population active est de $12$ millions de personnes, dont $10{,}2$ millions occupées.
 1. Calculer le taux de croissance nominal du PIB.
 2. Calculer le taux de croissance réel du PIB.
 3. Calculer le taux de croissance réel du PIB par habitant.
 4. Calculer le taux de chômage et interpréter.
-5. Que se passe-t-il pour le pouvoir d'achat si les salaires nominaux augmentent de $2\\%$ ?`
+5. Que se passe-t-il pour le pouvoir d'achat si les salaires nominaux augmentent de $2\%$ ?`
       ),
       hints: [
         M("Croissance réelle : $\\dfrac{1+\\text{croissance nominale}}{1+\\text{inflation}}-1$."),
         M("Taux de chômage $=\\dfrac{\\text{chômeurs}}{\\text{population active}} \\times 100$."),
       ],
       solution: M(
-String.raw`1. Taux de croissance nominal $= \\dfrac{1\\,050 - 1\\,000}{1\\,000} \\times 100 = 5\\%$.
-2. Croissance réelle $= \\dfrac{1{,}05}{1{,}025} - 1 \\approx 0{,}0244 = 2{,}44\\%$.
-3. Croissance réelle par habitant $= \\dfrac{1{,}0244}{1{,}012} - 1 \\approx 0{,}0123 = 1{,}23\\%$.
-4. Chômeurs $= 12 - 10{,}2 = 1{,}8$ million. Taux de chômage $= \\dfrac{1{,}8}{12} \\times 100 = 15\\%$ : environ un actif sur sept est sans emploi.
-5. Les salaires progressent de $2\\%$ alors que les prix augmentent de $2{,}5\\%$ : le pouvoir d'achat baisse d'environ $0{,}5\\%$ (pouvoir d'achat $= \\frac{1{,}02}{1{,}025} - 1 \\approx -0{,}49\\%$).`
+String.raw`1. Taux de croissance nominal $= \dfrac{1\,050 - 1\,000}{1\,000} \times 100 = 5\%$.
+2. Croissance réelle $= \dfrac{1{,}05}{1{,}025} - 1 \approx 0{,}0244 = 2{,}44\%$.
+3. Croissance réelle par habitant $= \dfrac{1{,}0244}{1{,}012} - 1 \approx 0{,}0123 = 1{,}23\%$.
+4. Chômeurs $= 12 - 10{,}2 = 1{,}8$ million. Taux de chômage $= \dfrac{1{,}8}{12} \times 100 = 15\%$ : environ un actif sur sept est sans emploi.
+5. Les salaires progressent de $2\%$ alors que les prix augmentent de $2{,}5\%$ : le pouvoir d'achat baisse d'environ $0{,}5\%$ (pouvoir d'achat $= \frac{1{,}02}{1{,}025} - 1 \approx -0{,}49\%$).`
       ),
     },
   },
@@ -89,7 +89,7 @@ String.raw`Sur un marché, l'offre et la demande sont données par $Q_d = 100 - 
       ],
       solution: M(
 String.raw`1. Le marché est le lieu de rencontre de l'offre et de la demande ; le prix d'équilibre est le prix pour lequel les quantités offertes et demandées sont égales.
-2. $100 - 2P = -20 + 3P \\Rightarrow 5P = 120 \\Rightarrow P^* = 24$ DH et $Q^* = 100 - 2(24) = 52$ milliers d'unités.
+2. $100 - 2P = -20 + 3P \Rightarrow 5P = 120 \Rightarrow P^* = 24$ DH et $Q^* = 100 - 2(24) = 52$ milliers d'unités.
 3. Pour $P = 30$ : $Q_d = 40$ et $Q_o = 70$. L'offre dépasse la demande de $30$ : il y a excédent (offre excédentaire), ce qui pousse le prix à baisser.
 4. À $P = 20$ : $Q_d = 60$ et $Q_o = 40$. La demande dépasse l'offre de $20$ : il apparaît une pénurie (demande excédentaire) et un marché parallèle possible.`
       ),
@@ -107,9 +107,9 @@ String.raw`Le prix d'un bien passe de $50$ à $55$ DH ; la quantité demandée p
         M("$e = \\dfrac{\\%\\Delta Q}{\\%\\Delta P}$."),
       ],
       solution: M(
-String.raw`1. $\\%\\Delta Q = \\dfrac{85-100}{100} = -15\\%$ ; $\\%\\Delta P = \\dfrac{55-50}{50} = +10\\%$. Donc $e = \\dfrac{-15\\%}{10\\%} = -1{,}5$.
+String.raw`1. $\%\Delta Q = \dfrac{85-100}{100} = -15\%$ ; $\%\Delta P = \dfrac{55-50}{50} = +10\%$. Donc $e = \dfrac{-15\%}{10\%} = -1{,}5$.
 2. $|e| = 1{,}5 > 1$ : la demande est élastique, la quantité réagit plus que proportionnellement au prix.
-3. Recette initiale $= 50 \\times 100 = 5\\,000$ DH ; recette finale $= 55 \\times 85 = 4\\,675$ DH. La recette baisse de $325$ DH car la hausse du prix fait perdre plus de ventes qu'elle ne rapporte.
+3. Recette initiale $= 50 \times 100 = 5\,000$ DH ; recette finale $= 55 \times 85 = 4\,675$ DH. La recette baisse de $325$ DH car la hausse du prix fait perdre plus de ventes qu'elle ne rapporte.
 4. Les biens de première nécessité (pain, médicaments vitaux, eau) et les biens sans substitut proche ont une demande peu élastique (inélastique).`
       ),
     },
@@ -126,10 +126,10 @@ String.raw`On reprend $Q_d = 100 - 2P$ et $Q_o = -20 + 3P$ (prix en DH). L'État
         M("Le producteur reçoit $P - 4$ : la nouvelle offre est $Q_o' = -20 + 3(P - 4)$."),
       ],
       solution: M(
-String.raw`1. $Q_o' = -20 + 3(P - 4) = -32 + 3P$. Équilibre : $100 - 2P = -32 + 3P \\Rightarrow 5P = 132 \\Rightarrow P' = 26{,}4$ DH ; $Q' = 100 - 52{,}8 = 47{,}2$ milliers d'unités.
+String.raw`1. $Q_o' = -20 + 3(P - 4) = -32 + 3P$. Équilibre : $100 - 2P = -32 + 3P \Rightarrow 5P = 132 \Rightarrow P' = 26{,}4$ DH ; $Q' = 100 - 52{,}8 = 47{,}2$ milliers d'unités.
 2. Prix reçu par le producteur $= P' - 4 = 22{,}4$ DH.
-3. Le consommateur paie $26{,}4 - 24 = 2{,}4$ DH de plus, soit $2{,}4/4 = 60\\%$ de la taxe. Le producteur reçoit $24 - 22{,}4 = 1{,}6$ DH de moins, soit $40\\%$ de la taxe.
-4. Recette fiscale $= 4 \\times 47{,}2 = 188{,}8$ milliers de DH. La répartition dépend des élasticités : le côté du marché le plus inélastique supporte la plus grande part de la taxe.`
+3. Le consommateur paie $26{,}4 - 24 = 2{,}4$ DH de plus, soit $2{,}4/4 = 60\%$ de la taxe. Le producteur reçoit $24 - 22{,}4 = 1{,}6$ DH de moins, soit $40\%$ de la taxe.
+4. Recette fiscale $= 4 \times 47{,}2 = 188{,}8$ milliers de DH. La répartition dépend des élasticités : le côté du marché le plus inélastique supporte la plus grande part de la taxe.`
       ),
     },
   },
@@ -160,30 +160,30 @@ String.raw`1. La monnaie sert d'unité de compte, d'intermédiaire des échanges
     medium: {
       title: M("Multiplicateur de crédit et création monétaire"),
       statement: M(
-String.raw`Une banque reçoit un dépôt initial de $1\\,000$ DH. Le taux de réserves obligatoires est de $10\\%$.
+String.raw`Une banque reçoit un dépôt initial de $1\,000$ DH. Le taux de réserves obligatoires est de $10\%$.
 1. Expliquer le mécanisme de création monétaire par le crédit.
 2. Calculer le montant des réserves obligatoires et celui des crédits accordés par la première banque.
 3. Calculer le multiplicateur de crédit et la création totale de dépôts dans le système bancaire.
-4. Que devient la création totale de dépôts si le taux de réserves passe à $20\\%$ ?`
+4. Que devient la création totale de dépôts si le taux de réserves passe à $20\%$ ?`
       ),
       hints: [
         M("Multiplicateur $= 1/r$ avec $r$ le taux de réserves obligatoires."),
       ],
       solution: M(
 String.raw`1. Une banque reçoit un dépôt, garde une fraction en réserves et prête le reste ; les crédits créent de nouveaux dépôts chez d'autres banques, qui prêtent à leur tour : le processus se répète.
-2. Réserves $= 10\\% \\times 1\\,000 = 100$ DH ; crédits accordés $= 900$ DH.
-3. Multiplicateur $= \\dfrac{1}{0{,}10} = 10$. Création totale de dépôts $= 1\\,000 \\times 10 = 10\\,000$ DH ; création monétaire nette $= 10\\,000 - 1\\,000 = 9\\,000$ DH.
-4. Avec $r = 20\\%$ : multiplicateur $= 5$, dépôts totaux $= 5\\,000$ DH et création nette $= 4\\,000$ DH.`
+2. Réserves $= 10\% \times 1\,000 = 100$ DH ; crédits accordés $= 900$ DH.
+3. Multiplicateur $= \dfrac{1}{0{,}10} = 10$. Création totale de dépôts $= 1\,000 \times 10 = 10\,000$ DH ; création monétaire nette $= 10\,000 - 1\,000 = 9\,000$ DH.
+4. Avec $r = 20\%$ : multiplicateur $= 5$, dépôts totaux $= 5\,000$ DH et création nette $= 4\,000$ DH.`
       ),
     },
     hard: {
       title: M("Politique monétaire expansionniste et inflation"),
       statement: M(
-String.raw`Pour relancer l'économie, la banque centrale achète pour $500$ milliards de titres sur le marché monétaire. Le taux de réserves obligatoires est de $10\\%$. Par ailleurs, la masse monétaire augmente de $8\\%$, la vitesse de circulation de la monnaie est constante et la production réelle augmente de $3\\%$.
+String.raw`Pour relancer l'économie, la banque centrale achète pour $500$ milliards de titres sur le marché monétaire. Le taux de réserves obligatoires est de $10\%$. Par ailleurs, la masse monétaire augmente de $8\%$, la vitesse de circulation de la monnaie est constante et la production réelle augmente de $3\%$.
 1. Expliquer l'effet d'un achat de titres sur la liquidité des banques.
 2. Calculer la création monétaire potentielle maximale induite par cet achat.
 3. À l'aide de l'équation des échanges $MV = PY$, calculer le taux d'inflation.
-4. Quelle croissance de la masse monétaire la banque centrale doit-elle viser pour une inflation de $2\\%$ avec une croissance réelle de $4\\%$ ?`
+4. Quelle croissance de la masse monétaire la banque centrale doit-elle viser pour une inflation de $2\%$ avec une croissance réelle de $4\%$ ?`
       ),
       hints: [
         M("Achat de titres $\\Rightarrow$ injection de liquidités $\\Rightarrow$ crédits $\\Rightarrow$ dépôts."),
@@ -191,9 +191,9 @@ String.raw`Pour relancer l'économie, la banque centrale achète pour $500$ mill
       ],
       solution: M(
 String.raw`1. En achetant des titres, la banque centrale verse de la monnaie aux banques : leurs réserves augmentent, elles peuvent accorder plus de crédits et la masse monétaire s'accroît (politique expansionniste).
-2. Multiplicateur $= 1/0{,}10 = 10$ ; création potentielle $= 500 \\times 10 = 5\\,000$ milliards de DH.
-3. Avec $V$ constant : $\\%\\Delta M = \\%\\Delta P + \\%\\Delta Y \\Rightarrow \\%\\Delta P = 8\\% - 3\\% = 5\\%$.
-4. $\\%\\Delta M = \\%\\Delta P + \\%\\Delta Y = 2\\% + 4\\% = 6\\%$ : la banque centrale doit viser une croissance monétaire d'environ $6\\%$.`
+2. Multiplicateur $= 1/0{,}10 = 10$ ; création potentielle $= 500 \times 10 = 5\,000$ milliards de DH.
+3. Avec $V$ constant : $\%\Delta M = \%\Delta P + \%\Delta Y \Rightarrow \%\Delta P = 8\% - 3\% = 5\%$.
+4. $\%\Delta M = \%\Delta P + \%\Delta Y = 2\% + 4\% = 6\%$ : la banque centrale doit viser une croissance monétaire d'environ $6\%$.`
       ),
     },
   },
@@ -208,7 +208,7 @@ String.raw`1. En achetant des titres, la banque centrale verse de la monnaie aux
 String.raw`Le budget de l'État pour l'année N est le suivant (en milliards de DH) : recettes fiscales $420$ ; recettes non fiscales $100$ ; dépenses de fonctionnement $360$ ; dépenses d'investissement $200$ ; intérêts de la dette $40$.
 1. Définir la politique budgétaire.
 2. Calculer le total des recettes et des dépenses ; en déduire le solde budgétaire.
-3. Calculer le déficit en pourcentage du PIB si le PIB vaut $1\\,000$ milliards de DH.
+3. Calculer le déficit en pourcentage du PIB si le PIB vaut $1\,000$ milliards de DH.
 4. Calculer le solde primaire et interpréter.`
       ),
       hints: [
@@ -217,7 +217,7 @@ String.raw`Le budget de l'État pour l'année N est le suivant (en milliards de 
       solution: M(
 String.raw`1. La politique budgétaire regroupe les décisions de l'État sur ses dépenses et ses recettes afin d'agir sur l'activité économique, la répartition et la stabilisation.
 2. Recettes $= 420 + 100 = 520$ ; dépenses $= 360 + 200 + 40 = 600$. Solde $= 520 - 600 = -80$ milliards de DH : déficit budgétaire de $80$ milliards.
-3. Déficit/PIB $= \\dfrac{80}{1\\,000} \\times 100 = 8\\%$ du PIB.
+3. Déficit/PIB $= \dfrac{80}{1\,000} \times 100 = 8\%$ du PIB.
 4. Solde primaire $= -80 + 40 = -40$ milliards. Même sans payer les intérêts, l'État dépense $40$ milliards de plus qu'il ne perçoit.`
       ),
     },
@@ -234,7 +234,7 @@ String.raw`Un gouvernement hésite entre deux mesures : (A) augmenter les dépen
         M("$\\Delta Y = k \\times \\Delta G$ ou $k \\times \\Delta T$."),
       ],
       solution: M(
-String.raw`1. Mesure A : $\\Delta Y = 1{,}5 \\times 20 = 30$ milliards. Mesure B : $\\Delta Y = 1{,}2 \\times 20 = 24$ milliards.
+String.raw`1. Mesure A : $\Delta Y = 1{,}5 \times 20 = 30$ milliards. Mesure B : $\Delta Y = 1{,}2 \times 20 = 24$ milliards.
 2. La hausse des dépenses publiques a un effet plus fort ($30 > 24$) car elle injecte directement de la demande, alors qu'une baisse d'impôts est en partie épargnée.
 3. Les deux mesures creusent le déficit de $20$ milliards avant prise en compte des recettes supplémentaires liées à la croissance.
 4. Limites : délais de mise en œuvre, éviction de l'investissement privé par la hausse des taux, hausse des importations qui réduit l'effet interne, anticipations des ménages, contraintes de dette.`
@@ -243,20 +243,20 @@ String.raw`1. Mesure A : $\\Delta Y = 1{,}5 \\times 20 = 30$ milliards. Mesure B
     hard: {
       title: M("Dette publique et soutenabilité"),
       statement: M(
-String.raw`La dette publique d'un pays est de $800$ milliards de DH pour un PIB de $1\\,000$ milliards. Le taux d'intérêt apparent est de $5\\%$, la croissance nominale du PIB de $4\\%$.
+String.raw`La dette publique d'un pays est de $800$ milliards de DH pour un PIB de $1\,000$ milliards. Le taux d'intérêt apparent est de $5\%$, la croissance nominale du PIB de $4\%$.
 1. Calculer le taux d'endettement public.
 2. Expliquer pourquoi le ratio d'endettement augmente même si le solde primaire est nul.
 3. Calculer le solde primaire nécessaire pour stabiliser le taux d'endettement.
-4. Que se passe-t-il si la croissance nominale atteint $6\\%$ avec le même taux d'intérêt ?`
+4. Que se passe-t-il si la croissance nominale atteint $6\%$ avec le même taux d'intérêt ?`
       ),
       hints: [
         M("Variation de la dette : $\\Delta D = iD - SP - gD$ où $SP$ est le solde primaire et $g$ la croissance nominale."),
       ],
       solution: M(
-String.raw`1. Taux d'endettement $= \\dfrac{800}{1\\,000} \\times 100 = 80\\%$ du PIB.
-2. Avec un solde primaire nul, l'État doit emprunter pour payer les intérêts ($5\\%$ de $800 = 40$). Comme la croissance nominale ($4\\%$) est plus faible que le taux d'intérêt ($5\\%$), la dette progresse plus vite que le PIB : effet boule de neige.
-3. Stabilisation : $SP = (i - g)D = (0{,}05 - 0{,}04) \\times 800 = 8$ milliards de DH de solde primaire positif (excédent primaire).
-4. Si $g = 6\\% > i = 5\\%$, la croissance réduit le ratio de dette même avec un solde primaire nul : $(i-g)D = (0{,}05-0{,}06)\\times800 = -8$ milliards.`
+String.raw`1. Taux d'endettement $= \dfrac{800}{1\,000} \times 100 = 80\%$ du PIB.
+2. Avec un solde primaire nul, l'État doit emprunter pour payer les intérêts ($5\%$ de $800 = 40$). Comme la croissance nominale ($4\%$) est plus faible que le taux d'intérêt ($5\%$), la dette progresse plus vite que le PIB : effet boule de neige.
+3. Stabilisation : $SP = (i - g)D = (0{,}05 - 0{,}04) \times 800 = 8$ milliards de DH de solde primaire positif (excédent primaire).
+4. Si $g = 6\% > i = 5\%$, la croissance réduit le ratio de dette même avec un solde primaire nul : $(i-g)D = (0{,}05-0{,}06)\times800 = -8$ milliards.`
       ),
     },
   },
@@ -279,7 +279,7 @@ String.raw`Pour l'année N, un pays enregistre (en milliards de DH) : exportatio
       ],
       solution: M(
 String.raw`1. La balance commerciale est la différence entre les exportations et les importations de marchandises.
-2. Solde commercial $= 320 - 480 = -160$ milliards (déficit). Taux de couverture $= \\dfrac{320}{480} \\times 100 \\approx 66{,}7\\%$ : les exportations ne couvrent que deux tiers des importations.
+2. Solde commercial $= 320 - 480 = -160$ milliards (déficit). Taux de couverture $= \dfrac{320}{480} \times 100 \approx 66{,}7\%$ : les exportations ne couvrent que deux tiers des importations.
 3. Solde courant $= -160 + 80 - 20 + 40 = -60$ milliards de DH.
 4. L'économie est déficitaire sur les marchandises, mais les services et les transferts (dont les transferts des MRE) atténuent le déficit courant. Le pays doit financer le solde par des entrées de capitaux ou des emprunts.`
       ),
@@ -308,7 +308,7 @@ String.raw`1. Pays A : $5/10 = 0{,}5$ unité de textile par unité de blé. Pays
     hard: {
       title: M("PIB par habitant et termes de l'échange"),
       statement: M(
-String.raw`Un pays a un PIB de $1\\,200$ milliards de DH et une population de $40$ millions d'habitants. Ses prix à l'exportation augmentent de $6\\%$ et ses prix à l'importation de $8\\%$.
+String.raw`Un pays a un PIB de $1\,200$ milliards de DH et une population de $40$ millions d'habitants. Ses prix à l'exportation augmentent de $6\%$ et ses prix à l'importation de $8\%$.
 1. Calculer le PIB par habitant.
 2. Calculer l'indice des termes de l'échange (base 100) et interpréter.
 3. Expliquer pourquoi un pays dépendant des exportations de matières premières est vulnérable à la détérioration des termes de l'échange.
@@ -318,8 +318,8 @@ String.raw`Un pays a un PIB de $1\\,200$ milliards de DH et une population de $4
         M("Indice des termes de l'échange $= 100 \\times \\dfrac{\\text{indice des prix à l'exportation}}{\\text{indice des prix à l'importation}}$."),
       ],
       solution: M(
-String.raw`1. PIB par habitant $= \\dfrac{1\\,200 \\times 10^9}{40 \\times 10^6} = 30\\,000$ DH/habitant.
-2. Indice $= 100 \\times \\dfrac{106}{108} \\approx 98{,}1$. L'indice est inférieur à 100 : les termes de l'échange se détériorent de $1{,}9\\%$. Pour importer la même quantité de biens, le pays doit exporter davantage.
+String.raw`1. PIB par habitant $= \dfrac{1\,200 \times 10^9}{40 \times 10^6} = 30\,000$ DH/habitant.
+2. Indice $= 100 \times \dfrac{106}{108} \approx 98{,}1$. L'indice est inférieur à 100 : les termes de l'échange se détériorent de $1{,}9\%$. Pour importer la même quantité de biens, le pays doit exporter davantage.
 3. Si les exportations sont peu diversifiées et portent sur des produits de base à prix volatils, une baisse des cours mondiaux réduit fortement les recettes en devises, dégrade la balance commerciale et le pouvoir d'achat, et fragilise la croissance (malédiction des matières premières).
 4. Politiques : diversifier les exportations et monter en gamme (produits manufacturés, services), améliorer l'infrastructure et la formation, maîtriser les coûts, favoriser l'innovation et la qualité, négocier des accords commerciaux.`
       ),
@@ -371,7 +371,7 @@ String.raw`1. Les consommations intermédiaires sont les biens et services détr
     hard: {
       title: M("PIB nominal, PIB réel et limites du PIB"),
       statement: M(
-String.raw`Une économie produit un PIB nominal de $600$ milliards de DH. Les prix ont augmenté de $3\\%$ et la population est de $20$ millions d'habitants.
+String.raw`Une économie produit un PIB nominal de $600$ milliards de DH. Les prix ont augmenté de $3\%$ et la population est de $20$ millions d'habitants.
 1. Calculer le PIB nominal par habitant.
 2. Calculer le PIB réel par habitant (en DH de l'année de base).
 3. Le PIB réel par habitant mesure-t-il le bien-être ? Expliquer.
@@ -381,8 +381,8 @@ String.raw`Une économie produit un PIB nominal de $600$ milliards de DH. Les pr
         M("PIB réel $=$ PIB nominal / (1 + taux d'inflation)."),
       ],
       solution: M(
-String.raw`1. PIB nominal par habitant $= \\dfrac{600 \\times 10^9}{20 \\times 10^6} = 30\\,000$ DH.
-2. PIB réel $= \\dfrac{600}{1{,}03} \\approx 582{,}5$ milliards ; PIB réel par habitant $\\approx \\dfrac{582{,}5 \\times 10^9}{20 \\times 10^6} \\approx 29\\,126$ DH. La hausse de $3\\%$ des prix réduit le pouvoir d'achat du revenu.
+String.raw`1. PIB nominal par habitant $= \dfrac{600 \times 10^9}{20 \times 10^6} = 30\,000$ DH.
+2. PIB réel $= \dfrac{600}{1{,}03} \approx 582{,}5$ milliards ; PIB réel par habitant $\approx \dfrac{582{,}5 \times 10^9}{20 \times 10^6} \approx 29\,126$ DH. La hausse de $3\%$ des prix réduit le pouvoir d'achat du revenu.
 3. Non : le PIB réel par habitant est une moyenne qui ignore la répartition des revenus, la santé, l'éducation, l'environnement et le travail non rémunéré.
 4. Limites : ne mesure pas les inégalités, ignore l'économie informelle et le bénévolat, ne tient pas compte de la dégradation de l'environnement ni de l'épuisement des ressources, et confond croissance et développement.`
       ),
@@ -397,13 +397,13 @@ String.raw`1. PIB nominal par habitant $= \\dfrac{600 \\times 10^9}{20 \\times 1
       title: M("Amortissement linéaire et valeur nette comptable"),
       statement: M(
 String.raw`Une entreprise acquiert une machine le 1er janvier N pour $120\,000$ DH HT. Sa durée d'utilisation est de $5$ ans et sa valeur résiduelle est nulle.
-1. Définir l'amortissement et le principe de linearité.
+1. Définir l'amortissement et le principe de l'amortissement linéaire.
 2. Calculer le taux d'amortissement et l'annuité constante.
 3. Calculer l'amortissement cumulé et la VNC à la fin de l'année N+2.
 4. Passer l'écriture comptable de l'amortissement de l'année N (compte 6811 dotations, 2815 amortissements).`
       ),
       hints: [
-        M("Taux $= 100/\text{durée}$ ; annuité $=$ valeur d'origine $\times$ taux."),
+        M("Taux $= 100/\\text{durée}$ ; annuité $=$ valeur d'origine $\\times$ taux."),
       ],
       solution: M(
 String.raw`1. L'amortissement est la constatation comptable de la dépréciation irréversible d'une immobilisation. En linéaire, la charge est répartie également sur la durée d'utilisation.
@@ -424,7 +424,7 @@ String.raw`Une machine acquise le 1er janvier N pour $100\,000$ DH HT est amorti
 4. Expliquer pourquoi l'amortissement dégressif est plus favorable fiscalement au début.`
       ),
       hints: [
-        M("Taux dégressif $=$ taux linéaire $\times$ coefficient ; l'annuité se calcule sur la VNC de début d'année."),
+        M("Taux dégressif $=$ taux linéaire $\\times$ coefficient ; l'annuité se calcule sur la VNC de début d'année."),
       ],
       solution: M(
 String.raw`1. Taux linéaire $= 100/5 = 20\%$ ; taux dégressif $= 20\% \times 2 = 40\%$.
@@ -447,7 +447,7 @@ String.raw`À la clôture de l'exercice N, une entreprise dispose de deux inform
 4. Indiquer l'effet de ces provisions sur le résultat de l'exercice N et sur le bilan.`
       ),
       hints: [
-        M("Provision client $= 60\,000 \times 40\%$ ; provision stock $= 80\,000 - 60\,000$."),
+        M("Provision client $= 60\,000 \\times 40\%$ ; provision stock $= 80\,000 - 60\,000$."),
       ],
       solution: M(
 String.raw`1. Une provision constate une dépréciation ou une perte probable à la clôture. L'amortissement concerne une dépréciation certaine et irréversible liée à l'utilisation du temps, tandis que la provision couvre un risque ou une perte éventuelle mais probable.
@@ -474,7 +474,7 @@ String.raw`Le 1er septembre N, une entreprise paie une prime d'assurance de $24\
 4. Expliquer l'effet de cette régularisation sur le résultat de N.`
       ),
       hints: [
-        M("Charge N $= 24\,000 \times 4/12$."),
+        M("Charge N $= 24\,000 \\times 4/12$."),
       ],
       solution: M(
 String.raw`1. La régularisation consiste à rattacher à chaque exercice les charges et produits qui le concernent réellement, en respectant le principe d'indépendance des exercices.
@@ -490,7 +490,7 @@ String.raw`1. La régularisation consiste à rattacher à chaque exercice les ch
       statement: M(
 String.raw`Le bilan d'une entreprise au 31/12/N donne : capitaux propres $500$ ; dettes financières stables $300$ ; immobilisations nettes $550$ ; stocks $250$ ; créances clients $300$ ; disponibilités $50$ ; dettes fournisseurs $250$ ; dettes à court terme $150$.
 1. Calculer le fonds de roulement financier (FR), le besoin en fonds de roulement d'exploitation (BFR) et la trésorerie nette (TN).
-2. Vérifier la relation $TN = FR - BFR$.
+2. Vérifier la relation $TN = FR - BFR$ et expliquer la trésorerie négative.
 3. Calculer le ratio de liquidité générale (actif circulant / dettes à court terme) et interpréter.
 4. Proposer une interprétation de la situation financière de l'entreprise.`
       ),
@@ -498,10 +498,10 @@ String.raw`Le bilan d'une entreprise au 31/12/N donne : capitaux propres $500$ ;
         M("FR $=$ ressources stables $-$ emplois stables ; BFR $=$ stocks $+$ clients $-$ fournisseurs."),
       ],
       solution: M(
-String.raw`1. Ressources stables $= 500 + 300 = 800$ ; FR $= 800 - 550 = 250$ DH. BFR $= 250 + 300 - 250 = 300$ DH. TN $=$ disponibilités $-$ dettes financières à court terme $= 50 - 150 = -100$ DH.
-2. On vérifie : $FR - BFR = 250 - 300 = -50$ DH. En effet, la trésorerie nette vaut aussi : disponibilités $-$ dettes financières à court terme $= 50 - (150 - 50) = -50$ DH.
+String.raw`1. Ressources stables $= 500 + 300 = 800$ ; FR $= 800 - 550 = 250$ DH. Actif circulant $= 250 + 300 + 50 = 600$ DH ; passif circulant $= 250 + 150 = 400$ DH ; BFR $= 250 + 300 - 250 = 300$ DH.
+2. On vérifie : $TN = FR - BFR = 250 - 300 = -50$ DH. La trésorerie est négative : les disponibilités ($50$) ne couvrent pas le besoin de financement du cycle d'exploitation, financé par des concours bancaires courants.
 3. Ratio de liquidité générale $= \dfrac{600}{400} = 1{,}5 > 1$ : l'actif circulant couvre les dettes à court terme, mais une part importante est constituée de stocks.
-4. Le FR positif ($250$) finance une partie du BFR, mais le BFR ($300$) est supérieur au FR : la trésorerie est négative ($-50$) et l'entreprise dépend de découverts bancaires. Il faut réduire les stocks et les délais clients, ou augmenter les ressources stables.`
+4. Le FR positif ($250$) finance une partie du BFR, mais le BFR ($300$) est supérieur au FR : la trésorerie nette est négative ($-50$) et l'entreprise dépend de découverts bancaires. Il faut réduire les stocks et les délais clients, ou augmenter les ressources stables.`
       ),
     },
     hard: {
@@ -539,7 +539,7 @@ String.raw`L'entreprise Alpha a $200$ salariés au 1er janvier N. Pendant l'ann�
 4. Expliquer pourquoi un taux de rotation élevé est coûteux pour l'entreprise.`
       ),
       hints: [
-        M("Taux de rotation $=$ départs / effectif moyen $\times 100$."),
+        M("Taux de rotation $=$ départs / effectif moyen $\\times 100$."),
       ],
       solution: M(
 String.raw`1. La stratégie est l'ensemble des choix à long terme qui orientent l'entreprise : définition des activités (domaines d'activité), avantage concurrentiel (coût, différenciation, focalisation), mode de croissance et allocation des ressources.
@@ -642,7 +642,7 @@ String.raw`Une entreprise soumise à une TVA de $20\%$ effectue les opérations 
 4. Calculer le résultat de l'exercice et expliquer pourquoi la TVA n'est pas une charge pour l'entreprise.`
       ),
       hints: [
-        M("TVA $=$ HT $\times 20\%$ ; TVA due $=$ TVA facturée $-$ TVA récupérable."),
+        M("TVA $=$ HT $\\times 20\%$ ; TVA due $=$ TVA facturée $-$ TVA récupérable."),
       ],
       solution: M(
 String.raw`1. Achat TTC $= 20\,000 \times 1{,}20 = 24\,000$ DH ; vente TTC $= 30\,000 \times 1{,}20 = 36\,000$ DH.

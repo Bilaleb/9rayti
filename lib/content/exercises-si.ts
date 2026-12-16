@@ -19,7 +19,7 @@ String.raw`On étudie une bouilloire électrique familiale.
 4. Donner un critère d'évaluation et un niveau attendu pour la fonction « chauffer rapidement l'eau ».`
       ),
       hints: [
-        M("La FP exprime leservice rendu ; les FC sont imposées par le milieu extérieur et le cahier des charges."),
+        M("La FP exprime le service rendu ; les FC sont imposées par le milieu extérieur et le cahier des charges."),
       ],
       solution: M(
 String.raw`1. La fonction principale décrit le service rendu par le produit à l'utilisateur. Les fonctions contraintes sont des fonctions imposées par l'environnement, la sécurité, les normes ou l'utilisateur.
@@ -31,7 +31,7 @@ String.raw`1. La fonction principale décrit le service rendu par le produit à 
     medium: {
       title: M("Cahier des charges d'une trottinette électrique"),
       statement: M(
-String.raw`Un fabricant veut concevoir une trottinette électrique pour étudiants. Les données du cahier des charges sont : autonomie minimale $30$ km, vitesse maximale $25$ km/h, masse maximale $15$ kg, prix cible inférieur à $4\\,000$ DH.
+String.raw`Un fabricant veut concevoir une trottinette électrique pour étudiants. Les données du cahier des charges sont : autonomie minimale $30$ km, vitesse maximale $25$ km/h, masse maximale $15$ kg, prix cible inférieur à $4\,000$ DH.
 1. Identifier la fonction principale et au moins trois fonctions contraintes.
 2. Associer à chaque exigence un critère, un niveau et une flexibilité (imposé, négociable).
 3. Proposer un classement des critères par importance.
@@ -42,7 +42,7 @@ String.raw`Un fabricant veut concevoir une trottinette électrique pour étudian
       ],
       solution: M(
 String.raw`1. FP : « Permettre à un étudiant de se déplacer en ville ». FC : autonomie, vitesse, masse, prix, sécurité (freinage, éclairage).
-2. Autonomie : critère $\\ge 30$ km, imposé ; vitesse : critère $\\le 25$ km/h, imposé (réglementation) ; masse : critère $\\le 15$ kg, négociable ; prix : critère $< 4\\,000$ DH, négociable.
+2. Autonomie : critère $\ge 30$ km, imposé ; vitesse : critère $\le 25$ km/h, imposé (réglementation) ; masse : critère $\le 15$ kg, négociable ; prix : critère $< 4\,000$ DH, négociable.
 3. Classement : sécurité (imposé) > autonomie > prix > masse > esthétique.
 4. Le cahier des charges formalise le besoin, guide la conception et sert de référence pour évaluer et valider les solutions proposées.`
       ),
@@ -75,7 +75,7 @@ String.raw`1. L'analyse fonctionnelle décompose le besoin en fonctions, associe
     easy: {
       title: M("Chaîne d'énergie d'un vélo électrique"),
       statement: M(
-String.raw`Un vélo électrique possède une batterie de $48$ V et $10$ Ah, un moteur de puissance électrique absorbée $250$ W et un rendement global de $80\\%$. Il roule à $20$ km/h.
+String.raw`Un vélo électrique possède une batterie de $48$ V et $10$ Ah, un moteur de puissance électrique absorbée $250$ W et un rendement global de $80\%$. Il roule à $20$ km/h.
 1. Citer les éléments de la chaîne d'énergie (alimenter, distribuer, convertir, transmettre, agir).
 2. Calculer l'énergie stockée dans la batterie (en Wh).
 3. Calculer la puissance utile restituée à la roue.
@@ -86,15 +86,15 @@ String.raw`Un vélo électrique possède une batterie de $48$ V et $10$ Ah, un m
       ],
       solution: M(
 String.raw`1. Alimenter : batterie ; distribuer : contacteur/onduleur ; convertir : moteur électrique ; transmettre : réducteur et chaîne ; agir : roue.
-2. $E = 48 \\times 10 = 480$ Wh.
-3. $P_u = 0{,}80 \\times 250 = 200$ W.
-4. Durée $= 480/250 = 1{,}92$ h ; distance $= 20 \\times 1{,}92 = 38{,}4$ km. (Si on tient compte du rendement, la puissance utile à la roue est 200 W, mais l'énergie consommée reste celle de la batterie.)`
+2. $E = 48 \times 10 = 480$ Wh.
+3. $P_u = 0{,}80 \times 250 = 200$ W.
+4. Durée $= 480/250 = 1{,}92$ h ; distance $= 20 \times 1{,}92 = 38{,}4$ km. (Si on tient compte du rendement, la puissance utile à la roue est 200 W, mais l'énergie consommée reste celle de la batterie.)`
       ),
     },
     medium: {
       title: M("Réducteur : vitesse, couple et rendement"),
       statement: M(
-String.raw`Un moteur tourne à $1\\,500$ tr/min et fournit un couple utile de $10$ N·m. Un réducteur de rapport de réduction $r = 1/5$ et de rendement $\\eta = 0{,}90$ entraîne une charge.
+String.raw`Un moteur tourne à $1\,500$ tr/min et fournit un couple utile de $10$ N·m. Un réducteur de rapport de réduction $r = 1/5$ et de rendement $\eta = 0{,}90$ entraîne une charge.
 1. Calculer la vitesse de rotation en sortie du réducteur.
 2. Calculer la puissance mécanique fournie par le moteur.
 3. Calculer la puissance disponible en sortie et le couple de sortie.
@@ -104,16 +104,16 @@ String.raw`Un moteur tourne à $1\\,500$ tr/min et fournit un couple utile de $1
         M("$P = C \\times \\omega$ avec $\\omega = 2\\pi N/60$ ; $C_s = P_s/\\omega_s$."),
       ],
       solution: M(
-String.raw`1. $N_s = N_e \\times r = 1\\,500/5 = 300$ tr/min.
-2. $\\omega_e = \\dfrac{2\\pi \\times 1\\,500}{60} = 50\\pi \\approx 157$ rad/s ; $P_e = C_e \\omega_e = 10 \\times 157 = 1\\,571$ W.
-3. $P_s = \\eta P_e = 0{,}90 \\times 1\\,571 \\approx 1\\,414$ W. $\\omega_s = 10\\pi \\approx 31{,}4$ rad/s ; $C_s = P_s/\\omega_s = 1\\,414/31{,}4 \\approx 45$ N·m.
-4. Le réducteur réduit la vitesse et augmente le couple dans le même rapport (ici environ $\\times 4{,}5$ en tenant compte du rendement) : il adapte le moteur rapide et peu coupleux à une charge lente qui demande un couple élevé.`
+String.raw`1. $N_s = N_e \times r = 1\,500/5 = 300$ tr/min.
+2. $\omega_e = \dfrac{2\pi \times 1\,500}{60} = 50\pi \approx 157$ rad/s ; $P_e = C_e \omega_e = 10 \times 157 = 1\,571$ W.
+3. $P_s = \eta P_e = 0{,}90 \times 1\,571 \approx 1\,414$ W. $\omega_s = 10\pi \approx 31{,}4$ rad/s ; $C_s = P_s/\omega_s = 1\,414/31{,}4 \approx 45$ N·m.
+4. Le réducteur réduit la vitesse et augmente le couple dans le même rapport (ici environ $\times 4{,}5$ en tenant compte du rendement) : il adapte le moteur rapide et peu coupleux à une charge lente qui demande un couple élevé.`
       ),
     },
     hard: {
       title: M("Bilan énergétique d'un véhicule électrique"),
       statement: M(
-String.raw`Un véhicule électrique dispose d'une batterie de $60$ kWh. Le rendement du moteur est de $90\\%$, celui de la transmission de $95\\%$. La traction demande $15$ kWh par $100$ km et les auxiliaires consomment une puissance de $1$ kW. Le véhicule roule à $100$ km/h.
+String.raw`Un véhicule électrique dispose d'une batterie de $60$ kWh. Le rendement du moteur est de $90\%$, celui de la transmission de $95\%$. La traction demande $15$ kWh par $100$ km et les auxiliaires consomment une puissance de $1$ kW. Le véhicule roule à $100$ km/h.
 1. Calculer le rendement global de la chaîne de traction.
 2. Calculer l'énergie prélevée à la batterie par $100$ km pour la traction.
 3. Calculer l'énergie consommée par les auxiliaires sur $100$ km et l'énergie totale par $100$ km.
@@ -123,10 +123,10 @@ String.raw`Un véhicule électrique dispose d'une batterie de $60$ kWh. Le rende
         M("$\\eta_{global} = \\eta_{moteur} \\times \\eta_{transmission}$."),
       ],
       solution: M(
-String.raw`1. $\\eta_{global} = 0{,}90 \\times 0{,}95 = 0{,}855 = 85{,}5\\%$.
-2. Énergie batterie pour la traction $= \\dfrac{15}{0{,}855} \\approx 17{,}54$ kWh par $100$ km.
-3. À $100$ km/h, $100$ km durent $1$ h : les auxiliaires consomment $1$ kWh. Énergie totale $\\approx 17{,}54 + 1 = 18{,}54$ kWh par $100$ km.
-4. Autonomie $= \\dfrac{60}{18{,}54} \\times 100 \\approx 324$ km.`
+String.raw`1. $\eta_{global} = 0{,}90 \times 0{,}95 = 0{,}855 = 85{,}5\%$.
+2. Énergie batterie pour la traction $= \dfrac{15}{0{,}855} \approx 17{,}54$ kWh par $100$ km.
+3. À $100$ km/h, $100$ km durent $1$ h : les auxiliaires consomment $1$ kWh. Énergie totale $\approx 17{,}54 + 1 = 18{,}54$ kWh par $100$ km.
+4. Autonomie $= \dfrac{60}{18{,}54} \times 100 \approx 324$ km.`
       ),
     },
   },
@@ -167,28 +167,36 @@ String.raw`Un capteur de température délivre une tension linéaire de $0$ V à
         M("$2^{10} = 1\\,024$ niveaux ; résolution $= \\Delta U / 2^n$."),
       ],
       solution: M(
-String.raw`1. $2^{10} = 1\\,024$ niveaux. Résolution en tension $= \\dfrac{5}{1\\,024} \\approx 4{,}88$ mV.
-2. Résolution en température $= \\dfrac{100}{1\\,024} \\approx 0{,}098$ °C.
-3. $N = \\dfrac{2{,}5}{5} \\times 1\\,024 = 512$. Température $= \\dfrac{2{,}5}{5} \\times 100 = 50$ °C.
-4. Un CAN de $12$ bits donne $2^{12} = 4\\,096$ niveaux : la résolution passe à $5/4\\,096 \\approx 1{,}22$ mV, soit environ $0{,}024$ °C : la mesure est quatre fois plus précise.`
+String.raw`1. $2^{10} = 1\,024$ niveaux. Résolution en tension $= \dfrac{5}{1\,024} \approx 4{,}88$ mV.
+2. Résolution en température $= \dfrac{100}{1\,024} \approx 0{,}098$ °C.
+3. $N = \dfrac{2{,}5}{5} \times 1\,024 = 512$. Température $= \dfrac{2{,}5}{5} \times 100 = 50$ °C.
+4. Un CAN de $12$ bits donne $2^{12} = 4\,096$ niveaux : la résolution passe à $5/4\,096 \approx 1{,}22$ mV, soit environ $0{,}024$ °C : la mesure est quatre fois plus précise.`
       ),
     },
     hard: {
       title: M("Boucle de régulation et algorithme de commande"),
       statement: M(
-String.raw`Un système d'irrigation doit maintenir l'humidité du sol entre $30\\%$ et $60\\%$. Le capteur mesure $H$. La pompe doit fonctionner si $H < 30\\%$ et s'arrêter si $H \\ge 60\\%$ (commande à hysteresis).
+String.raw`Un système d'irrigation doit maintenir l'humidité du sol entre $30\%$ et $60\%$. Le capteur mesure $H$. La pompe doit fonctionner si $H < 30\%$ et s'arrêter si $H \ge 60\%$ (commande à hystérésis).
 1. Représenter la boucle de régulation (consigne, comparateur, correcteur, actionneur, capteur).
-2. Calculer l'écart si la consigne est $45\\%$ et la mesure $38\\%$.
+2. Calculer l'écart si la consigne est $45\%$ et la mesure $38\%$.
 3. Écrire l'algorithme (pseudo-code) de commande de la pompe.
-4. Expliquer pourquoi l'hysteresis évite les oscillations fréquentes de la pompe.`
+4. Expliquer pourquoi l'hystérésis évite les oscillations fréquentes de la pompe.`
       ),
       hints: [
         M("Écart $=$ consigne $-$ mesure."),
       ],
       solution: M(
-String.raw`1. Chaîne : consigne $45\\%$ → comparateur (écart) → correcteur → actionneur (relais/pompe) → sol → capteur d'humidité → retour au comparateur.
-2. Écart $= 45 - 38 = +7\\%$ : la mesure est inférieure à la consigne, le correcteur commande l'ouverture de la pompe.
-3. Algorithme :\n\nRépéter :\n  lire H\n  si H < 30 alors pompe = MARCHE\n  sinon si H >= 60 alors pompe = ARRET\n  sinon conserver l'état de la pompe\nFin\n4. Sans hysteresis, autour de $45\\%$ la pompe s'allumerait et s'éteindrait à chaque petite variation. Avec deux seuils (30% et 60%), la pompe reste allumée jusqu'à 60% et éteinte jusqu'à 30%, ce qui réduit l'usure et la consommation.`
+String.raw`1. Chaîne : consigne $45\%$ → comparateur (écart) → correcteur → actionneur (relais/pompe) → sol → capteur d'humidité → retour au comparateur.
+2. Écart $= 45 - 38 = +7\%$ : la mesure est inférieure à la consigne, le correcteur commande l'ouverture de la pompe.
+3. Algorithme :
+
+Répéter :
+  lire H
+  si H < 30 alors pompe = MARCHE
+  sinon si H >= 60 alors pompe = ARRET
+  sinon conserver l'état de la pompe
+Fin
+4. Sans hystérésis, autour de $45\%$ la pompe s'allumerait et s'éteindrait à chaque petite variation. Avec deux seuils (30% et 60%), la pompe reste allumée jusqu'à 60% et éteinte jusqu'à 30%, ce qui réduit l'usure et la consommation.`
       ),
     },
   },

@@ -85,7 +85,7 @@ String.raw`لتكن $f(x)=x+\sqrt{x^2+1}$ المعرفة على $\mathbb R$.
 4. تحقق من أن $f(x)\cdot f(-x)=1$ لكل عدد حقيقي $x$.`
       ),
       hints: [
-        T("Pour la limite en $-\infty$, utiliser la forme conjuguée.", "لنهاية $-\infty$ استعمل المرافق."),
+        T("Pour la limite en $-\\infty$, utiliser la forme conjuguée.", "لنهاية $-\\infty$ استعمل المرافق."),
         T("Le théorème de la bijection exige continuité et stricte monotonie.", "مبرهنة التقابل تتطلب الاتصال والتزايد القطعي."),
       ],
       solution: T(
@@ -264,7 +264,7 @@ String.raw`لتكن $(u_n)$ المعرفة بـ $u_0=1$ و $u_{n+1}=\dfrac12 u_n
       ),
       hints: [
         T("Calculer $v_{n+1}$ en remplaçant $u_{n+1}$.", "احسب $v_{n+1}$ بتعويض $u_{n+1}$."),
-        T("Le point fixe de $x\mapsto \frac12x+3$ est $6$.", "النقطة الثابتة للدالة $x\mapsto \frac12x+3$ هي $6$."),
+        T("Le point fixe de $x\\mapsto \\frac12x+3$ est $6$.", "النقطة الثابتة للدالة $x\\mapsto \\frac12x+3$ هي $6$."),
       ],
       solution: T(
 String.raw`1. $v_{n+1}=u_{n+1}-6=\dfrac12u_n+3-6=\dfrac12(u_n-6)=\dfrac12 v_n$. Donc $(v_n)$ est géométrique de raison $\dfrac12$ et de premier terme $v_0=1-6=-5$.
@@ -294,7 +294,7 @@ String.raw`1. حل في $]0,+\infty[$: $\ln x+\ln 3=\ln 6$.
 3. احسب مشتقة $f(x)=x\ln x$ على $]0,+\infty[$.`
       ),
       hints: [
-        T("$\ln a+\ln b=\ln(ab)$.", "$\ln a+\ln b=\ln(ab)$."),
+        T("$\\ln a+\\ln b=\\ln(ab)$.", "$\\ln a+\\ln b=\\ln(ab)$."),
         T("Dérivée d'un produit : $(uv)'=u'v+uv'$.", "مشتقة جداء: $(uv)'=u'v+uv'$."),
       ],
       solution: T(
@@ -307,7 +307,7 @@ String.raw`1. $\ln(3x)=\ln6 \iff 3x=6 \iff x=2$ (في $]0,+\infty[$). $S=\{2\}$.
       ),
     },
     medium: {
-      title: T("Étude de $\ln(x^2-1)$", "دراسة $\ln(x^2-1)$"),
+      title: T("Étude de $\\ln(x^2-1)$", "دراسة $\\ln(x^2-1)$"),
       statement: T(
 String.raw`Soit $f(x)=\ln(x^2-1)$.
 1. Déterminer le domaine de définition $D_f$.
@@ -319,8 +319,8 @@ String.raw`لتكن $f(x)=\ln(x^2-1)$.
 3. احسب $f'(x)$ وأنشئ جدول تغيرات $f$ على $]1,+\infty[$.`
       ),
       hints: [
-        T("$x^2-1>0 \iff x<-1$ ou $x>1$.", "$x^2-1>0 \iff x<-1$ أو $x>1$."),
-        T("Dérivée de $\ln u$ : $\frac{u'}{u}$.", "مشتقة $\ln u$: $\frac{u'}{u}$."),
+        T("$x^2-1>0 \\iff x<-1$ ou $x>1$.", "$x^2-1>0 \\iff x<-1$ أو $x>1$."),
+        T("Dérivée de $\\ln u$ : $\\frac{u'}{u}$.", "مشتقة $\\ln u$: $\\frac{u'}{u}$."),
       ],
       solution: T(
 String.raw`1. $D_f=]-\infty,-1[\cup]1,+\infty[$.
@@ -346,7 +346,7 @@ String.raw`لتكن $f(x)=x-\ln x$ المعرفة على $]0,+\infty[$.
 4. حل المعادلة $\ln x=x-1$.`
       ),
       hints: [
-        T("$f'(x)=1-\frac1x=\frac{x-1}{x}$.", "$f'(x)=1-\frac1x=\frac{x-1}{x}$."),
+        T("$f'(x)=1-\\frac1x=\\frac{x-1}{x}$.", "$f'(x)=1-\\frac1x=\\frac{x-1}{x}$."),
         T("Le minimum de $f$ est $f(1)$.", "الحد الأدنى لـ$f$ هو $f(1)$."),
       ],
       solution: T(
@@ -379,8 +379,8 @@ String.raw`1. حل في $\mathbb R$: $e^{2x-1}=1$.
 3. احسب مشتقة $f(x)=xe^x$.`
       ),
       hints: [
-        T("$e^a=1 \iff a=0$.", "$e^a=1 \iff a=0$."),
-        T("$e^{\ln a}=a$ pour $a>0$.", "$e^{\ln a}=a$ لـ $a>0$."),
+        T("$e^a=1 \\iff a=0$.", "$e^a=1 \\iff a=0$."),
+        T("$e^{\\ln a}=a$ pour $a>0$.", "$e^{\\ln a}=a$ لـ $a>0$."),
       ],
       solution: T(
 String.raw`1. $e^{2x-1}=1=e^0 \iff 2x-1=0 \iff x=\dfrac12$. $S=\{\frac12\}$.
@@ -407,7 +407,7 @@ String.raw`لتكن $f(x)=(x+1)e^{-x}$.
       ),
       hints: [
         T("$(uv)'=u'v+uv'$ avec $v'=-e^{-x}$.", "$(uv)'=u'v+uv'$ مع $v'=-e^{-x}$."),
-        T("En $+\infty$, $xe^{-x}\to0$ (croissances comparées).", "عند $+\infty$، $xe^{-x}\to0$ (المقارنة في النمو)."),
+        T("En $+\\infty$, $xe^{-x}\\to0$ (croissances comparées).", "عند $+\\infty$، $xe^{-x}\\to0$ (المقارنة في النمو)."),
       ],
       solution: T(
 String.raw`1. $f'(x)=1\cdot e^{-x}+(x+1)(-e^{-x})=e^{-x}(1-x-1)=-xe^{-x}$.
@@ -464,8 +464,8 @@ String.raw`احسب:
 3. $K=\int_1^2\dfrac1x\,dx$`
       ),
       hints: [
-        T("Primitive de $x^n$ : $\frac{x^{n+1}}{n+1}$.", "أصل $x^n$: $\frac{x^{n+1}}{n+1}$."),
-        T("Une primitive de $1/x$ est $\ln x$.", "أصل $1/x$ هو $\ln x$."),
+        T("Primitive de $x^n$ : $\\frac{x^{n+1}}{n+1}$.", "أصل $x^n$: $\\frac{x^{n+1}}{n+1}$."),
+        T("Une primitive de $1/x$ est $\\ln x$.", "أصل $1/x$ هو $\\ln x$."),
       ],
       solution: T(
 String.raw`1. $I=\left[x^3+x^2\right]_0^1=1+1=2$.
@@ -485,7 +485,7 @@ String.raw`1. احسب $A=\int_1^e \dfrac{\ln x}{x}\,dx$ باستعمال تغي
 2. احسب $B=\int_0^1 xe^x\,dx$ باستعمال المكاملة بالتجزئة.`
       ),
       hints: [
-        T("Avec $u=\ln x$, $du=\frac{dx}{x}$ et $x=1\mapsto u=0$, $x=e\mapsto u=1$.", "مع $u=\ln x$، $du=\frac{dx}{x}$ و$x=1\mapsto u=0$، $x=e\mapsto u=1$."),
+        T("Avec $u=\\ln x$, $du=\\frac{dx}{x}$ et $x=1\\mapsto u=0$, $x=e\\mapsto u=1$.", "مع $u=\\ln x$، $du=\\frac{dx}{x}$ و$x=1\\mapsto u=0$، $x=e\\mapsto u=1$."),
         T("Poser $u=x$, $v'=e^x$.", "ضع $u=x$ و$v'=e^x$."),
       ],
       solution: T(
@@ -513,7 +513,7 @@ String.raw`لتكن $f(x)=x\ln x$ المعرفة على $]0,+\infty[$ و$\mathca
       ),
       hints: [
         T("Dériver $F$ terme à terme.", "اشتق $F$ حداً حداً."),
-        T("Aire = $\int_a^b f(x)\,dx$ en unités d'aire si $f\geq0$.", "المساحة = $\int_a^b f(x)\,dx$ بوحدات المساحة إذا $f\geq0$."),
+        T("Aire = $\\int_a^b f(x)\,dx$ en unités d'aire si $f\\geq0$.", "المساحة = $\\int_a^b f(x)\,dx$ بوحدات المساحة إذا $f\\geq0$."),
       ],
       solution: T(
 String.raw`1. $F'(x)=\left(\dfrac{x^2}{2}\cdot\dfrac1x+x\ln x\right)-\dfrac{2x}{4}=\dfrac x2+x\ln x-\dfrac x2=x\ln x=f(x)$. Donc $F$ est une primitive de $f$.
@@ -544,7 +544,7 @@ String.raw`1. حل المعادلة التفاضلية $y'=2y$.
       ),
       hints: [
         T("$y'=ay$ a pour solutions $Ce^{ax}$.", "حلول $y'=ay$ هي $Ce^{ax}$."),
-        T("$y''+\omega^2y=0$ a pour solutions $A\cos(\omega x)+B\sin(\omega x)$.", "حلول $y''+\omega^2y=0$ هي $A\cos(\omega x)+B\sin(\omega x)$."),
+        T("$y''+\\omega^2y=0$ a pour solutions $A\\cos(\\omega x)+B\\sin(\\omega x)$.", "حلول $y''+\\omega^2y=0$ هي $A\\cos(\\omega x)+B\\sin(\\omega x)$."),
       ],
       solution: T(
 String.raw`1. $y(x)=C e^{2x}$, $C\in\mathbb R$.
@@ -597,8 +597,8 @@ String.raw`نعتبر $(E): y''+4y=0$.
 3. اكتب هذا الحل على الشكل $y(x)=\sqrt2\cos(2x-\varphi)$ وأعط دوراً لـ$y$.`
       ),
       hints: [
-        T("Ici $\omega=2$.", "هنا $\omega=2$."),
-        T("$A\cos2x+B\sin2x=\sqrt{A^2+B^2}\cos(2x-\varphi)$ avec $\cos\varphi=A/R$, $\sin\varphi=B/R$.", "$A\cos2x+B\sin2x=\sqrt{A^2+B^2}\cos(2x-\varphi)$."),
+        T("Ici $\\omega=2$.", "هنا $\\omega=2$."),
+        T("$A\\cos2x+B\\sin2x=\\sqrt{A^2+B^2}\\cos(2x-\\varphi)$ avec $\\cos\\varphi=A/R$, $\\sin\\varphi=B/R$.", "$A\\cos2x+B\\sin2x=\\sqrt{A^2+B^2}\\cos(2x-\\varphi)$."),
       ],
       solution: T(
 String.raw`1. $y(x)=A\cos2x+B\sin2x$, $A,B\in\mathbb R$.
@@ -628,7 +628,7 @@ String.raw`لتكن $z=1+i$.
 3. استنتج $\cos\frac\pi2+i\sin\frac\pi2$.`
       ),
       hints: [
-        T("$|1+i|=\sqrt{1^2+1^2}$.", "$|1+i|=\sqrt{1^2+1^2}$."),
+        T("$|1+i|=\\sqrt{1^2+1^2}$.", "$|1+i|=\\sqrt{1^2+1^2}$."),
         T("$z^2=|z|^2 e^{2i\arg z}$.", "$z^2=|z|^2 e^{2i\arg z}$."),
       ],
       solution: T(
@@ -641,7 +641,7 @@ String.raw`1. $|z|=\sqrt2$ و$\arg(z)=\dfrac\pi4$.
       ),
     },
     medium: {
-      title: T("Équation du second degré dans $\mathbb C$", "معادلة من الدرجة الثانية في $\mathbb C$"),
+      title: T("Équation du second degré dans $\\mathbb C$", "معادلة من الدرجة الثانية في $\\mathbb C$"),
       statement: T(
 String.raw`On considère l'équation $(E): z^2-2z+5=0$.
 1. Calculer le discriminant $\Delta$ et résoudre $(E)$ dans $\mathbb C$.
@@ -653,8 +653,8 @@ String.raw`نعتبر المعادلة $(E): z^2-2z+5=0$.
 3. اكتب الحلين بالشكل المثلثي.`
       ),
       hints: [
-        T("$\Delta=4-20=-16=(4i)^2$.", "$\Delta=4-20=-16=(4i)^2$."),
-        T("Pour $z=1+2i$, $\cos\theta=\frac1{\sqrt5}$, $\sin\theta=\frac2{\sqrt5}$.", "من أجل $z=1+2i$: $\cos\theta=\frac1{\sqrt5}$ و$\sin\theta=\frac2{\sqrt5}$."),
+        T("$\\Delta=4-20=-16=(4i)^2$.", "$\\Delta=4-20=-16=(4i)^2$."),
+        T("Pour $z=1+2i$, $\\cos\\theta=\\frac1{\\sqrt5}$, $\\sin\\theta=\\frac2{\\sqrt5}$.", "من أجل $z=1+2i$: $\\cos\\theta=\\frac1{\\sqrt5}$ و$\\sin\\theta=\\frac2{\\sqrt5}$."),
       ],
       solution: T(
 String.raw`1. $\Delta=(-2)^2-4\cdot1\cdot5=4-20=-16$. Les solutions sont $z_1=\dfrac{2-4i}{2}=1-2i$ et $z_2=1+2i$.
@@ -680,8 +680,8 @@ String.raw`المستوى العقدي منسوب إلى معلم متعامد �
 4. احسب الطول $AC$.`
       ),
       hints: [
-        T("Rotation : $c-b=e^{i\pi/2}(a-b)=i(a-b)$.", "الدوران: $c-b=e^{i\pi/2}(a-b)=i(a-b)$."),
-        T("$CA/BA=|i|=1$ et $(\vec{BA},\vec{BC})\equiv\frac\pi2$.", "$CA/BA=|i|=1$ و$(\vec{BA},\vec{BC})\equiv\frac\pi2$."),
+        T("Rotation : $c-b=e^{i\\pi/2}(a-b)=i(a-b)$.", "الدوران: $c-b=e^{i\\pi/2}(a-b)=i(a-b)$."),
+        T("$CA/BA=|i|=1$ et $(\\vec{BA},\\vec{BC})\\equiv\\frac\\pi2$.", "$CA/BA=|i|=1$ و$(\\vec{BA},\\vec{BC})\\equiv\\frac\\pi2$."),
       ],
       solution: T(
 String.raw`1. $c-b=i(a-b)$ avec $a-b=(1+i)-(2-i)=-1+2i$. Donc $c-b=i(-1+2i)=-i+2i^2=-2-i$, d'où $c=(2-i)+(-2-i)=-2i$.
@@ -713,8 +713,8 @@ String.raw`في الفضاء الممنظم نعطي $A(1,0,0)$ و$B(0,1,0)$ و$
 3. استنتج معادلة ديكارتية للمستوى $(ABC)$.`
       ),
       hints: [
-        T("$\overrightarrow{AB}=(-1,1,0)$ et $\overrightarrow{AC}=(-1,0,1)$.", "$\overrightarrow{AB}=(-1,1,0)$ و$\overrightarrow{AC}=(-1,0,1)$."),
-        T("Plan passant par $A$ de vecteur normal $\vec n$ : $\vec n\cdot\overrightarrow{AM}=0$.", "المستوى المار من $A$ والناظم $\vec n$: $\vec n\cdot\overrightarrow{AM}=0$."),
+        T("$\\overrightarrow{AB}=(-1,1,0)$ et $\\overrightarrow{AC}=(-1,0,1)$.", "$\\overrightarrow{AB}=(-1,1,0)$ و$\\overrightarrow{AC}=(-1,0,1)$."),
+        T("Plan passant par $A$ de vecteur normal $\\vec n$ : $\\vec n\\cdot\\overrightarrow{AM}=0$.", "المستوى المار من $A$ والناظم $\\vec n$: $\\vec n\\cdot\\overrightarrow{AM}=0$."),
       ],
       solution: T(
 String.raw`1. $\overrightarrow{AB}=(-1,1,0)$ et $\overrightarrow{AC}=(-1,0,1)$.
@@ -768,7 +768,7 @@ $x=1+t$، $y=2-t$، $z=3+2t$ ($t\in\mathbb R$)، والمستوى $(P): x+2y-z+1
       ),
       hints: [
         T("Remplacer $x,y,z$ par leur expression dans l'équation de $(P)$.", "عوض $x,y,z$ بتعابيرها في معادلة $(P)$."),
-        T("Distance point-plan : $\frac{|ax_A+by_A+cz_A+d|}{\sqrt{a^2+b^2+c^2}}$.", "بعد نقطة عن مستوى: $\frac{|ax_A+by_A+cz_A+d|}{\sqrt{a^2+b^2+c^2}}$."),
+        T("Distance point-plan : $\\frac{|ax_A+by_A+cz_A+d|}{\\sqrt{a^2+b^2+c^2}}$.", "بعد نقطة عن مستوى: $\\frac{|ax_A+by_A+cz_A+d|}{\\sqrt{a^2+b^2+c^2}}$."),
       ],
       solution: T(
 String.raw`1. Un point : $A_0(1,2,3)$ (pour $t=0$). Un vecteur directeur : $\vec u(1,-1,2)$.
@@ -827,7 +827,7 @@ String.raw`صندوق يحتوي على $3$ كرات حمراء و$5$ كرات �
 3. احسب احتمال الحصول على كرة حمراء واحدة على الأقل.`
       ),
       hints: [
-        T("Nombre total de tirages : $\binom82=28$.", "عدد السحبات الكلي: $\binom82=28$."),
+        T("Nombre total de tirages : $\\binom82=28$.", "عدد السحبات الكلي: $\\binom82=28$."),
         T("« Au moins une rouge » = événement contraire de « deux blanches ».", "«كرة حمراء على الأقل» = نفي «كرتين بيضاوين»."),
       ],
       solution: T(
@@ -852,7 +852,7 @@ String.raw`في مجتمع، نسبة انتشار مرض $M$ هي $1\%$. اخت
 3. احسب احتمال أن يكون الشخص الموجب مصاباً فعلاً. علّق.`
       ),
       hints: [
-        T("$P(M)=0{,}01$, $P(T^+|M)=0{,}95$, $P(T^+|\overline M)=0{,}02$.", "$P(M)=0{,}01$، $P(T^+|M)=0{,}95$، $P(T^+|\overline M)=0{,}02$."),
+        T("$P(M)=0{,}01$, $P(T^+|M)=0{,}95$, $P(T^+|\\overline M)=0{,}02$.", "$P(M)=0{,}01$، $P(T^+|M)=0{,}95$، $P(T^+|\\overline M)=0{,}02$."),
         T("Formule des probabilités totales puis Bayes.", "صيغة الاحتمالات الكلية ثم بايز."),
       ],
       solution: T(
@@ -899,7 +899,7 @@ String.raw`1. الاستقرار: مجموع عددين صحيحين صحيح. �
       ),
     },
     medium: {
-      title: T("Groupe multiplicatif $\mathbb Z/7\mathbb Z$", "الزمرة الضربية $\mathbb Z/7\mathbb Z$"),
+      title: T("Groupe multiplicatif $\\mathbb Z/7\\mathbb Z$", "الزمرة الضربية $\\mathbb Z/7\\mathbb Z$"),
       statement: T(
 String.raw`On considère $G=(\mathbb Z/7\mathbb Z)^*$ munit de la multiplication modulo $7$.
 1. Lister les éléments de $G$ et donner son ordre.
@@ -911,7 +911,7 @@ String.raw`نعتبر $G=(\mathbb Z/7\mathbb Z)^*$ مزودة بالضرب بت�
 3. استنتج مقلوب $2$ في $G$.`
       ),
       hints: [
-        T("$3^2=9\equiv2$, continuer modulo 7.", "$3^2=9\equiv2$ ثم تابع بترديد 7."),
+        T("$3^2=9\\equiv2$, continuer modulo 7.", "$3^2=9\\equiv2$ ثم تابع بترديد 7."),
         T("L'inverse de $2$ est la puissance $3^k$ égale à $2$.", "مقلوب $2$ هو القوة $3^k$ المساوية لـ$2$."),
       ],
       solution: T(
@@ -989,7 +989,7 @@ String.raw`1. جد أعداداً صحيحة $u,v$ بحيث $48u+36v=12$.
 3. حل الجملة $x\equiv1 \pmod 2$ و$x\equiv2 \pmod 3$ في $\mathbb Z$.`
       ),
       hints: [
-        T("Pour $5x\equiv3\pmod7$, l'inverse de $5$ modulo $7$ est $3$.", "من أجل $5x\equiv3\pmod7$، مقلوب $5$ بترديد $7$ هو $3$."),
+        T("Pour $5x\\equiv3\\pmod7$, l'inverse de $5$ modulo $7$ est $3$.", "من أجل $5x\\equiv3\\pmod7$، مقلوب $5$ بترديد $7$ هو $3$."),
       ],
       solution: T(
 String.raw`1. $48-36=12$, donc $u=1$ et $v=-1$ conviennent.
@@ -1012,7 +1012,7 @@ String.raw`1. بين أن $n^3-n$ يقبل القسمة على $6$ لكل عدد
       ),
       hints: [
         T("$n^3-n=n(n-1)(n+1)$ : produit de trois entiers consécutifs.", "$n^3-n=n(n-1)(n+1)$: جداء ثلاثة أعداد متتالية."),
-        T("$7\equiv2\pmod5$ et $2^4\equiv1\pmod5$.", "$7\equiv2\pmod5$ و$2^4\equiv1\pmod5$."),
+        T("$7\\equiv2\\pmod5$ et $2^4\\equiv1\\pmod5$.", "$7\\equiv2\\pmod5$ و$2^4\\equiv1\\pmod5$."),
       ],
       solution: T(
 String.raw`1. $n^3-n=n(n-1)(n+1)$. Parmi trois entiers consécutifs, l'un est pair (produit divisible par $2$) et l'un est divisible par $3$. Comme $\gcd(2,3)=1$, le produit est divisible par $6$.
@@ -1042,7 +1042,7 @@ String.raw`في $\mathbb R^2$ نعتبر المتجهتين $u=(1,1)$ و$v=(1,-1
 3. هل تنتمي $(1,2)$ إلى $\mathrm{Vect}(u)$؟`
       ),
       hints: [
-        T("Deux vecteurs non colinéaires forment une base de $\mathbb R^2$.", "متجهتان غير متوازيتين تشكلان أساساً لـ$\mathbb R^2$."),
+        T("Deux vecteurs non colinéaires forment une base de $\\mathbb R^2$.", "متجهتان غير متوازيتين تشكلان أساساً لـ$\\mathbb R^2$."),
       ],
       solution: T(
 String.raw`1. $u$ et $v$ ne sont pas colinéaires (le déterminant $\begin{vmatrix}1&1\\1&-1\end{vmatrix}=-2\neq0$), donc $(u,v)$ est libre et de cardinal $2=\dim\mathbb R^2$ : c'est une base.
@@ -1054,7 +1054,7 @@ String.raw`1. $u$ و$v$ غير متوازيتين (المحدد يساوي $-2\n
       ),
     },
     medium: {
-      title: T("Base de $\mathbb R^3$ et matrice", "أساس لـ$\mathbb R^3$ ومصفوفة"),
+      title: T("Base de $\\mathbb R^3$ et matrice", "أساس لـ$\\mathbb R^3$ ومصفوفة"),
       statement: T(
 String.raw`Dans $\mathbb R^3$, on considère $e_1=(1,0,0)$, $e_2=(1,1,0)$ et $e_3=(1,1,1)$.
 1. Montrer que $(e_1,e_2,e_3)$ est une base de $\mathbb R^3$.
@@ -1094,8 +1094,8 @@ String.raw`لتكن $f:\mathbb R^3\to\mathbb R^2$ المعرفة بـ$f(x,y,z)=(
 4. اكتب مصفوفة $f$ في الأساسين الكانونيين.`
       ),
       hints: [
-        T("$f(u)=0 \iff x=-y$ et $z=-y$.", "$f(u)=0 \iff x=-y$ و$z=-y$."),
-        T("Théorème du rang : $\dim\mathbb R^3=\dim\ker f+\operatorname{rang}f$.", "مبرهنة الرتبة: $\dim\mathbb R^3=\dim\ker f+\operatorname{rang}f$."),
+        T("$f(u)=0 \\iff x=-y$ et $z=-y$.", "$f(u)=0 \\iff x=-y$ و$z=-y$."),
+        T("Théorème du rang : $\dim\\mathbb R^3=\dim\ker f+\operatorname{rang}f$.", "مبرهنة الرتبة: $\dim\\mathbb R^3=\dim\ker f+\operatorname{rang}f$."),
       ],
       solution: T(
 String.raw`1. Pour $u=(x,y,z)$, $u'=(x',y',z')$ et $\lambda\in\mathbb R$ : $f(\lambda u+u')=(\lambda x+x'+\lambda y+y',\,\lambda y+y'+\lambda z+z')=\lambda f(u)+f(u')$. Donc $f$ est linéaire.
@@ -1128,7 +1128,7 @@ String.raw`لتكن $X$ متغيرة عشوائية تتبع قانون ذي ا�
 3. احسب $P(X\geq1)$ على الشكل $1-\left(\tfrac23\right)^5$.`
       ),
       hints: [
-        T("$P(X=k)=\binom5k p^k(1-p)^{5-k}$.", "$P(X=k)=\binom5k p^k(1-p)^{5-k}$."),
+        T("$P(X=k)=\\binom5k p^k(1-p)^{5-k}$.", "$P(X=k)=\\binom5k p^k(1-p)^{5-k}$."),
       ],
       solution: T(
 String.raw`1. $P(X=2)=\binom52\left(\tfrac13\right)^2\left(\tfrac23\right)^3=10\times\dfrac{4}{243}=\dfrac{40}{243}$.
@@ -1154,7 +1154,7 @@ String.raw`لتكن $X\sim\mathcal B(10;0{,}4)$.
       ),
       hints: [
         T("$E=np$, $V=np(1-p)$.", "$E=np$ و$V=np(1-p)$."),
-        T("Utiliser l'événement contraire pour $P(X\geq1)$.", "استعمل الحادث المنافي من أجل $P(X\geq1)$."),
+        T("Utiliser l'événement contraire pour $P(X\\geq1)$.", "استعمل الحادث المنافي من أجل $P(X\\geq1)$."),
       ],
       solution: T(
 String.raw`1. $E(X)=10\times0{,}4=4$ et $V(X)=10\times0{,}4\times0{,}6=2{,}4$.
@@ -1183,7 +1183,7 @@ String.raw`آلة تكون إما مشتغلة ($M$) أو معطلة ($P$). إذ
       ),
       hints: [
         T("Probabilités totales : $p_{n+1}=0{,}9p_n+0{,}6(1-p_n)$.", "الاحتمالات الكلية: $p_{n+1}=0{,}9p_n+0{,}6(1-p_n)$."),
-        T("Le point fixe de $x\mapsto0{,}3x+0{,}6$ est $\frac67$.", "النقطة الثابتة للدالة $x\mapsto0{,}3x+0{,}6$ هي $\frac67$."),
+        T("Le point fixe de $x\\mapsto0{,}3x+0{,}6$ est $\\frac67$.", "النقطة الثابتة للدالة $x\\mapsto0{,}3x+0{,}6$ هي $\\frac67$."),
       ],
       solution: T(
 String.raw`1. Par la formule des probabilités totales : $p_{n+1}=0{,}9p_n+0{,}6(1-p_n)=0{,}3p_n+0{,}6$.
@@ -1216,7 +1216,7 @@ String.raw`لتكن $(u_n)$ المتتالية المعرفة لكل $n\in\mathb
       ),
       hints: [
         T("Calculer $u_{n+1}-u_n$.", "احسب $u_{n+1}-u_n$."),
-        T("Somme de 11 termes : $11\times\frac{u_0+u_{10}}2$.", "مجموع 11 حداً: $11\times\frac{u_0+u_{10}}2$."),
+        T("Somme de 11 termes : $11\\times\\frac{u_0+u_{10}}2$.", "مجموع 11 حداً: $11\\times\\frac{u_0+u_{10}}2$."),
       ],
       solution: T(
 String.raw`1. $u_{n+1}-u_n=2(n+1)-5-(2n-5)=2$. La suite est arithmétique de raison $r=2$.
@@ -1240,7 +1240,7 @@ String.raw`لتكن $(w_n)$ المعرفة بـ$w_n=3\left(\dfrac12\right)^n$ ل
 3. هل $(w_n)$ تزايدية أم تناقصية؟ برر.`
       ),
       hints: [
-        T("$S_n=w_0\frac{1-q^{n+1}}{1-q}$.", "$S_n=w_0\frac{1-q^{n+1}}{1-q}$."),
+        T("$S_n=w_0\\frac{1-q^{n+1}}{1-q}$.", "$S_n=w_0\\frac{1-q^{n+1}}{1-q}$."),
       ],
       solution: T(
 String.raw`1. $\dfrac{w_{n+1}}{w_n}=\dfrac12$ : $(w_n)$ est géométrique de raison $q=\dfrac12$ et $w_0=3$.
@@ -1269,8 +1269,8 @@ String.raw`لتكن $(u_n)$ المعرفة بـ$u_0=5$ و$u_{n+1}=\dfrac13u_n+1$
 4. بين أن $(u_n)$ تناقصية.`
       ),
       hints: [
-        T("$f(x)=x \iff \frac13x+1=x$.", "$f(x)=x \iff \frac13x+1=x$."),
-        T("$v_{n+1}=u_{n+1}-\frac32=\frac13(u_n-\frac32)$.", "$v_{n+1}=u_{n+1}-\frac32=\frac13(u_n-\frac32)$."),
+        T("$f(x)=x \\iff \\frac13x+1=x$.", "$f(x)=x \\iff \\frac13x+1=x$."),
+        T("$v_{n+1}=u_{n+1}-\\frac32=\\frac13(u_n-\\frac32)$.", "$v_{n+1}=u_{n+1}-\\frac32=\\frac13(u_n-\\frac32)$."),
       ],
       solution: T(
 String.raw`1. $f(x)=x\iff \frac13x+1=x\iff \frac23x=1\iff x=\dfrac32$.
@@ -1301,7 +1301,7 @@ String.raw`1. احسب $\cos\dfrac\pi3$ و$\sin\dfrac\pi6$ و$\cos\dfrac\pi4+\si
 2. حل في $[0,2\pi]$ المعادلة $\sin x=\dfrac12$.`
       ),
       hints: [
-        T("$\sin x=\sin\frac\pi6$ donne deux solutions sur un tour.", "$\sin x=\sin\frac\pi6$ يعطي حلين على دورة كاملة."),
+        T("$\\sin x=\\sin\\frac\\pi6$ donne deux solutions sur un tour.", "$\\sin x=\\sin\\frac\\pi6$ يعطي حلين على دورة كاملة."),
       ],
       solution: T(
 String.raw`1. $\cos\frac\pi3=\dfrac12$, $\sin\frac\pi6=\dfrac12$, $\cos\frac\pi4+\sin\frac\pi4=\frac{\sqrt2}2+\frac{\sqrt2}2=\sqrt2$.
@@ -1325,8 +1325,8 @@ String.raw`1. بسط $A=\cos\dfrac\pi5+\cos\dfrac{4\pi}5$.
 `
       ),
       hints: [
-        T("$\cos\frac{4\pi}5=\cos(\pi-\frac\pi5)=-\cos\frac\pi5$.", "$\cos\frac{4\pi}5=\cos(\pi-\frac\pi5)=-\cos\frac\pi5$."),
-        T("Poser $X=\cos x$ et résoudre $2X^2-X-1=0$.", "ضع $X=\cos x$ وحل $2X^2-X-1=0$."),
+        T("$\\cos\\frac{4\\pi}5=\\cos(\\pi-\\frac\\pi5)=-\\cos\\frac\\pi5$.", "$\\cos\\frac{4\\pi}5=\\cos(\\pi-\\frac\\pi5)=-\\cos\\frac\\pi5$."),
+        T("Poser $X=\\cos x$ et résoudre $2X^2-X-1=0$.", "ضع $X=\\cos x$ وحل $2X^2-X-1=0$."),
       ],
       solution: T(
 String.raw`1. $\cos\dfrac{4\pi}5=-\cos\dfrac\pi5$, donc $A=0$.
@@ -1355,8 +1355,8 @@ String.raw`لتكن $f(x)=\cos^2x-\sin x$ على $I=\left[-\dfrac\pi2,\dfrac\pi2
 4. حل $f(x)=0$ على $I$.`
       ),
       hints: [
-        T("$\cos^2x=1-\sin^2x=1-t^2$.", "$\cos^2x=1-\sin^2x=1-t^2$."),
-        T("$x\mapsto\sin x$ est strictement croissante sur $[-\frac\pi2,\frac\pi2]$.", "$x\mapsto\sin x$ تزايدية قطعاً على $[-\frac\pi2,\frac\pi2]$."),
+        T("$\\cos^2x=1-\\sin^2x=1-t^2$.", "$\\cos^2x=1-\\sin^2x=1-t^2$."),
+        T("$x\\mapsto\\sin x$ est strictement croissante sur $[-\\frac\\pi2,\\frac\\pi2]$.", "$x\\mapsto\\sin x$ تزايدية قطعاً على $[-\\frac\\pi2,\\frac\\pi2]$."),
       ],
       solution: T(
 String.raw`1. $f(x)=\cos^2x-\sin x=1-\sin^2x-\sin x=1-t^2-t$ avec $t=\sin x\in[-1,1]$.
@@ -1390,7 +1390,7 @@ String.raw`نعتبر السلسلة الإحصائية: $2,\;4,\;4,\;6,\;9$.
 3. أي قيمة تتأثر أكثر بقيمة شاذة: المتوسط أم الوسيط؟`
       ),
       hints: [
-        T("$\bar x=\frac{\sum x_i}{N}$ avec $N=5$.", "$\bar x=\frac{\sum x_i}{N}$ مع $N=5$."),
+        T("$\\bar x=\\frac{\\sum x_i}{N}$ avec $N=5$.", "$\\bar x=\\frac{\\sum x_i}{N}$ مع $N=5$."),
       ],
       solution: T(
 String.raw`1. $\bar x=\dfrac{2+4+4+6+9}{5}=\dfrac{25}5=5$.
@@ -1427,7 +1427,7 @@ String.raw`سلسلة إحصائية معطاة بالجدول:
 3. احسب التباين $V$ والانحراف المعياري $\sigma$.`
       ),
       hints: [
-        T("$V=\frac{\sum n_ix_i^2}{N}-\bar x^2$.", "$V=\frac{\sum n_ix_i^2}{N}-\bar x^2$."),
+        T("$V=\\frac{\\sum n_ix_i^2}{N}-\\bar x^2$.", "$V=\\frac{\\sum n_ix_i^2}{N}-\\bar x^2$."),
         T("La médiane est la 8e valeur (N=15).", "الوسيط هو القيمة الثامنة ($N=15$)."),
       ],
       solution: T(
@@ -1527,7 +1527,7 @@ String.raw`1. بين أن الجداء $n(n+1)$ زوجي لكل عدد طبيع�
       ),
       hints: [
         T("Tout entier est pair ou impair.", "كل عدد صحيح إما زوجي أو فردي."),
-        T("Contraposée : $n$ pair $\Rightarrow n^2$ pair.", "النقيض العكسي: $n$ زوجي $\Rightarrow n^2$ زوجي."),
+        T("Contraposée : $n$ pair $\\Rightarrow n^2$ pair.", "النقيض العكسي: $n$ زوجي $\\Rightarrow n^2$ زوجي."),
       ],
       solution: T(
 String.raw`1. Cas 1 : $n=2k$ pair, alors $n(n+1)=2k(2k+1)$ pair. Cas 2 : $n=2k+1$ impair, alors $n+1=2k+2=2(k+1)$ pair, donc le produit est pair.
@@ -1554,8 +1554,8 @@ String.raw`1. بين أن $x^2+x+1>0$ لكل عدد حقيقي $x$.
 4. لتكن $P(x)$: «$x^2=2\Rightarrow x\in\mathbb Q$». هل هذه القضية صحيحة من أجل $x=\sqrt2$؟ استنتج.`
       ),
       hints: [
-        T("Discriminant de $x^2+x+1$ : $\Delta=-3<0$.", "مميز $x^2+x+1$ هو $\Delta=-3<0$."),
-        T("Pour nier « $\exists M$ », prendre un $x$ qui dépend de $M$.", "لنفي «$\exists M$» خذ $x$ يعتمد على $M$."),
+        T("Discriminant de $x^2+x+1$ : $\\Delta=-3<0$.", "مميز $x^2+x+1$ هو $\\Delta=-3<0$."),
+        T("Pour nier « $\\exists M$ », prendre un $x$ qui dépend de $M$.", "لنفي «$\\exists M$» خذ $x$ يعتمد على $M$."),
       ],
       solution: T(
 String.raw`1. $x^2+x+1=\left(x+\frac12\right)^2+\frac34>0$ pour tout $x\in\mathbb R$.
@@ -1648,7 +1648,7 @@ String.raw`لتكن $f(x)=\dfrac{x+1}{x-1}$.
       ),
       hints: [
         T("Pour $f(f(x))$, remplacer $x$ par $f(x)$ dans l'expression.", "لحساب $f(f(x))$ عوض $x$ بـ$f(x)$."),
-        T("$f(x)=x \iff x^2-2x-1=0$.", "$f(x)=x \iff x^2-2x-1=0$."),
+        T("$f(x)=x \\iff x^2-2x-1=0$.", "$f(x)=x \\iff x^2-2x-1=0$."),
       ],
       solution: T(
 String.raw`1. $D_f=\mathbb R\setminus\{1\}$.
@@ -1684,8 +1684,8 @@ String.raw`في معلم متعامد ممنظم نعطي $A(0,0)$ و$B(3,0)$.
 `
       ),
       hints: [
-        T("$\overrightarrow{AG}=\frac{2}{1+2}\overrightarrow{AB}$.", "$\overrightarrow{AG}=\frac{2}{1+2}\overrightarrow{AB}$."),
-        T("$\vec u\cdot\vec v=x_ux_v+y_uy_v$.", "$\vec u\cdot\vec v=x_ux_v+y_uy_v$."),
+        T("$\\overrightarrow{AG}=\\frac{2}{1+2}\\overrightarrow{AB}$.", "$\\overrightarrow{AG}=\\frac{2}{1+2}\\overrightarrow{AB}$."),
+        T("$\\vec u\\cdot\\vec v=x_ux_v+y_uy_v$.", "$\\vec u\\cdot\\vec v=x_ux_v+y_uy_v$."),
       ],
       solution: T(
 String.raw`1. $\overrightarrow{AG}=\dfrac{2}{3}\overrightarrow{AB}=\dfrac23(3,0)=(2,0)$, donc $G(2,0)$.
@@ -1715,8 +1715,8 @@ String.raw`في معلم متعامد ممنظم نعطي $A(0,0)$ و$B(4,0)$ و
 `
       ),
       hints: [
-        T("$\overrightarrow{AB}\cdot\overrightarrow{AC}=0$.", "$\overrightarrow{AB}\cdot\overrightarrow{AC}=0$."),
-        T("$\cos\widehat{ABC}=\frac{\overrightarrow{BA}\cdot\overrightarrow{BC}}{BA\times BC}$.", "$\cos\widehat{ABC}=\frac{\overrightarrow{BA}\cdot\overrightarrow{BC}}{BA\times BC}$."),
+        T("$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=0$.", "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=0$."),
+        T("$\\cos\\widehat{ABC}=\\frac{\\overrightarrow{BA}\\cdot\\overrightarrow{BC}}{BA\\times BC}$.", "$\\cos\\widehat{ABC}=\\frac{\\overrightarrow{BA}\\cdot\\overrightarrow{BC}}{BA\\times BC}$."),
       ],
       solution: T(
 String.raw`1. $\overrightarrow{AB}=(4,0)$ et $\overrightarrow{AC}=(0,3)$ : $\overrightarrow{AB}\cdot\overrightarrow{AC}=4\times0+0\times3=0$, donc $(AB)\perp(AC)$ : le triangle est rectangle en $A$.
@@ -1811,7 +1811,7 @@ String.raw`لتكن $f(x)=\dfrac{3x+1}{x+2}$.
 `
       ),
       hints: [
-        T("$f(x)=3-\frac5{x+2}$.", "$f(x)=3-\frac5{x+2}$."),
+        T("$f(x)=3-\\frac5{x+2}$.", "$f(x)=3-\\frac5{x+2}$."),
       ],
       solution: T(
 String.raw`1. $D_f=\mathbb R\setminus\{-2\}$. $f(x)=3-\dfrac5{x+2}$. $\lim_{x\to\pm\infty}f(x)=3$ ; $\lim_{x\to-2^+}f(x)=-\infty$ ; $\lim_{x\to-2^-}f(x)=+\infty$. Asymptotes : $y=3$ et $x=-2$.
@@ -1841,7 +1841,7 @@ String.raw`لتكن $f(x)=x^3-3x$ و$\mathcal C$ منحناها.
 `
       ),
       hints: [
-        T("$f(x)=x(x-\sqrt3)(x+\sqrt3)$.", "$f(x)=x(x-\sqrt3)(x+\sqrt3)$."),
+        T("$f(x)=x(x-\\sqrt3)(x+\\sqrt3)$.", "$f(x)=x(x-\\sqrt3)(x+\\sqrt3)$."),
         T("Changement de concavité en $x=0$.", "تغير التقعر عند $x=0$."),
       ],
       solution: T(
@@ -1936,7 +1936,7 @@ String.raw`نعتبر الكلمة BACCALAUREAT (تُعتبر الحروف مع 
 `
       ),
       hints: [
-        T("Compter les lettres : $A\times4$, $C\times2$, puis $B,L,U,R,E,T$.", "عد الحروف: $A\times4$، $C\times2$، ثم $B,L,U,R,E,T$."),
+        T("Compter les lettres : $A\\times4$, $C\\times2$, puis $B,L,U,R,E,T$.", "عد الحروف: $A\\times4$، $C\\times2$، ثم $B,L,U,R,E,T$."),
         T("Avec un bloc AAAA, on arrange $9$ objets dont deux C identiques.", "مع كتلة AAAA نرتب $9$ عناصر منها C متطابقان."),
       ],
       solution: T(

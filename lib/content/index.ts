@@ -116,11 +116,12 @@ const LESSON_POOL: Lesson[] = [
 // Off-programme at 1ère Bac: mitosis and meiosis/reproduction SVT lessons sit
 // outside the official 1BAC units, and Newton's laws are 2BAC PC. They stay
 // in the pool but are hidden from 1ère Bac profiles.
-const OFF_PROGRAMME_1BAC = new Set([
+export const HIDDEN_LESSON_SLUGS: ReadonlySet<string> = new Set([
   "svt-cellule",
   "svt-reproduction",
   "pc-force-equilibre",
 ]);
+const OFF_PROGRAMME_1BAC = HIDDEN_LESSON_SLUGS;
 export function deckCardsFor(profile: Profile | null): DeckCard[] {
   if (!profile) return FLASHCARDS;
   if (profile.bacLibre) return FLASHCARDS.filter((f) => f.levels?.includes("2bac") ?? false);
