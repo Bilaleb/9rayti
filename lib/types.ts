@@ -77,6 +77,50 @@ export type LessonVideo = {
 /** Old content used a search URL. New media is normalized in content/index.ts. */
 export type LessonVideoInput = LessonVideo | { title: Localized; url: string };
 
+export type ExerciseDifficulty = "easy" | "medium" | "hard";
+export type ExerciseLevel = "1bac" | "2bac" | "both";
+export type ExerciseFiliere =
+  | "sm"
+  | "smA"
+  | "smB"
+  | "pc"
+  | "svt"
+  | "sciExp"
+  | "se"
+  | "sgc"
+  | "lettres";
+
+/** One solved exercise attached to a lesson (Exercices corrigés / تمارين مصححة). */
+export type ExerciseItem = {
+  id: string;
+  lessonSlug: string;
+  subject: SubjectId;
+  level: ExerciseLevel;
+  filieres: ExerciseFiliere[];
+  difficulty: ExerciseDifficulty;
+  estimatedMinutes: string;
+  points: string;
+  title: Localized;
+  statement: Localized;
+  hints: { fr: string[]; ar: string[] };
+  solution: Localized;
+};
+
+/** A verified YouTube exercise-correction video for one lesson chapter. */
+export type ExerciseVideoItem = {
+  id: string;
+  lessonSlug: string;
+  youtubeId: string;
+  title: string;
+  titleAr?: string;
+  channel: string;
+  duration: string;
+  lang: "fr" | "ar" | "en";
+  level: "1bac" | "2bac";
+  focus: string;
+  focusAr?: string;
+};
+
 export type GraphExpression = {
   fn: string;
   label: Localized;

@@ -1,4 +1,5 @@
 import { ALL_LESSONS, EXAMS, VAULT, FLASHCARDS } from '../lib/content/index';
+import { EXERCISES, EXERCISE_VIDEOS, exercisesForLesson, exerciseVideosForLesson } from '../lib/content/exercises';
 
 const ARABIC_SUBJECTS = new Set(['philo', 'ar', 'histgeo', 'islamique', 'traduction']);
 const LATIN = /[A-Za-z]/;
@@ -84,6 +85,69 @@ for (const card of (FLASHCARDS as any)) {
     for (const f of fields) {
       if (LATIN.test(f)) { fail(`Flashcard ${card.id}: Latin char in Arabic content: ${f.slice(0, 60)}`); break; }
     }
+  }
+}
+
+// 5. Exercises: 3 per lesson (easy, medium, hard), full content, valid IDs.
+const exerciseIds = new Set<string>();
+const DIFFS = ['easy', 'medium', 'hard'] as const;
+const subjectBySlug = new Map(ALL_LESSONS.map((l) => [l.slug, l.subject]));
+for (const ex of EXERCISES) {
+  if (exerciseIds.has(ex.id)) fail(`Exercise ${ex.id}: duplicate id`);
+  exerciseIds.add(ex.id);
+  if (!/^ex-.+-(easy|medium|hard)-\d+$/.test(ex.id)) fail(`Exercise ${ex.id}: bad id format`);
+  if (ex.subject !== subjectBySlug.get(ex.lessonSlug)) fail(`Exercise ${ex.id}: subject mismatch`);
+  if (!ex.filieres || ex.filieres.length === 0) fail(`Exercise ${ex.id}: no filiere`);
+  if (!ex.estimatedMinutes || !ex.points) fail(`Exercise ${ex.id}: missing time/points`);
+  for (const key of ['fr', 'ar'] as const) {
+    if (!ex.title[key]?.trim()) fail(`Exercise ${ex.id}: empty title (${key})`);
+    if (!ex.statement[key]?.trim()) fail(`Exercise ${ex.id}: empty statement (${key})`);
+    if (!ex.solution[key]?.trim()) fail(`Exercise ${ex.id}: empty solution (${key})`);
+  }
+  // Track separation: SVG-only / PC-only chapters must never cross tracks.
+  const svtOnly = ['svt-immunologie', 'svt-genetique-pop'];
+  const pcOnly = ['pc-modulation-amplitude', 'pc-chute-frottements-champs', 'svt-pollution-matieres-radioactives'];
+  if (svtOnly.includes(ex.lessonSlug) && ex.filieres.includes('pc')) fail(`Exercise ${ex.id}: SVT-only chapter includes PC`);
+  if (pcOnly.includes(ex.lessonSlug) && ex.filieres.includes('svt')) fail(`Exercise ${ex.id}: PC-only chapter includes SVT`);
+}
+for (const lesson of ALL_LESSONS) {
+  const list = exercisesForLesson(lesson.slug);
+  if (list.length < 3) fail(`Lesson ${lesson.slug}: only ${list.length} exercises (need >=3)`);
+  for (const d of DIFFS) {
+    if (!list.some((e) => e.difficulty === d)) fail(`Lesson ${lesson.slug}: missing ${d} exercise`);
+  }
+}
+
+// 6. Exercise videos: 2-3 valid IDs per lesson, level and language rules.
+const ARABIC_SUBJECTS_SET = new Set(['philo', 'ar', 'histgeo', 'islamique', 'traduction']);
+const FRENCH_ONLY = new Set(['fr', 'eco', 'gestion', 'si']);
+for (const v of EXERCISE_VIDEOS) {
+  if (!/^[A-Za-z0-9_-]{11}$/.test(v.youtubeId)) fail(`Video ${v.id}: invalid YouTube id ${v.youtubeId}`);
+  if (!v.title?.trim() || !v.channel?.trim() || !v.focus?.trim()) fail(`Video ${v.id}: missing metadata`);
+  const lesson = ALL_LESSONS.find((l) => l.slug === v.lessonSlug);
+  if (!lesson) { fail(`Video ${v.id}: unknown lesson ${v.lessonSlug}`); continue; }
+  if (!lesson.levels.includes(v.level)) fail(`Video ${v.id}: off-level ${v.level} for ${lesson.slug}`);
+  if (ARABIC_SUBJECTS_SET.has(lesson.subject) && v.lang !== 'ar') fail(`Video ${v.id}: expected Arabic video`);
+  if (FRENCH_ONLY.has(lesson.subject) && v.lang !== 'fr') fail(`Video ${v.id}: expected French video`);
+  if (lesson.subject === 'en' && v.lang !== 'en') fail(`Video ${v.id}: expected English video`);
+}
+const SM_ONLY_MATH = new Set(['sm-structures-algebriques', 'sm-arithmetique-z', 'sm-espaces-vectoriels', 'sm-probabilites-avance', 'math-cc-denombrement']);
+const videoIds = new Set<string>();
+for (const v of EXERCISE_VIDEOS) {
+  if (videoIds.has(v.id)) fail(`Video ${v.id}: duplicate id`);
+  videoIds.add(v.id);
+}
+for (const lesson of ALL_LESSONS) {
+  const vids = exerciseVideosForLesson(lesson.slug);
+  if (vids.length < 2) fail(`Lesson ${lesson.slug}: only ${vids.length} videos`);
+  if (['math', 'pc', 'svt'].includes(lesson.subject)) {
+    if (vids.length > 4) fail(`Lesson ${lesson.slug}: ${vids.length} videos (max 4)`);
+    if (vids.filter((v) => v.lang === 'fr').length < 2) fail(`Lesson ${lesson.slug}: need 2 French videos`);
+    if (!SM_ONLY_MATH.has(lesson.slug) && vids.filter((v) => v.lang === 'ar').length < 2) {
+      fail(`Lesson ${lesson.slug}: need 2 Arabic videos`);
+    }
+  } else if (vids.length > 3) {
+    fail(`Lesson ${lesson.slug}: ${vids.length} videos (need 2-3)`);
   }
 }
 

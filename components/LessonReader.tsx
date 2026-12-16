@@ -55,6 +55,7 @@ import LessonVideos from "./LessonVideos";
 import LessonGraphs from "./FunctionGraph";
 import LessonDiagram from "./LessonDiagram";
 import SimulationLab from "./SimulationLab";
+import LessonExercises from "./LessonExercises";
 import { cn } from "@/lib/utils";
 import { reportHref } from "@/lib/report";
 
@@ -250,6 +251,10 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
         >
           <Layers className="h-3.5 w-3.5 text-orange" /> {t("lessons.flashcards")}
         </Link>
+        <a href="#exercices" className="btn-ghost flex-1 text-xs">
+          <FileText className="h-3.5 w-3.5 text-orange" />{" "}
+          {contentLang === "ar" ? "تمارين" : "Exercices"}
+        </a>
         <Link
           href={chatHref({
             subject: lesson.subject,
@@ -503,6 +508,8 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
       {lesson.diagram && <LessonDiagram diagram={lesson.diagram} />}
 
       <SimulationLab simulationUrl={lesson.simulationUrl} />
+
+      <LessonExercises lesson={lesson} />
 
       <section className="card p-3">
         <button

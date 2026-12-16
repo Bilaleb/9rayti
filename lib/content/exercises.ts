@@ -1,0 +1,41 @@
+import type { ExerciseItem, ExerciseVideoItem } from "../types";
+import { EXERCISES_MATH } from "./exercises-math";
+import { EXERCISES_PC } from "./exercises-pc";
+import { EXERCISES_SVT } from "./exercises-svt";
+import { EXERCISES_ECO } from "./exercises-eco";
+import { EXERCISES_SI } from "./exercises-si";
+import { EXERCISES_EN } from "./exercises-en";
+import { EXERCISES_LETTRES } from "./exercises-lettres";
+import { EXERCISES_PHILO } from "./exercises-philo";
+import { EXERCISES_HISTGEO } from "./exercises-histgeo";
+import { EXERCISES_ISLAMIQUE } from "./exercises-islamique";
+import { EXERCISES_REGIONAL } from "./exercises-regional";
+import { EXERCISE_VIDEOS } from "./exercise-videos";
+
+export { EXERCISE_VIDEOS };
+
+/** All exercises for all 146 lessons (3 per lesson: easy, medium, hard). */
+export const EXERCISES: ExerciseItem[] = [
+  ...EXERCISES_MATH,
+  ...EXERCISES_PC,
+  ...EXERCISES_SVT,
+  ...EXERCISES_ECO,
+  ...EXERCISES_SI,
+  ...EXERCISES_EN,
+  ...EXERCISES_LETTRES,
+  ...EXERCISES_PHILO,
+  ...EXERCISES_HISTGEO,
+  ...EXERCISES_ISLAMIQUE,
+  ...EXERCISES_REGIONAL,
+];
+
+export function exercisesForLesson(slug: string): ExerciseItem[] {
+  const order = { easy: 0, medium: 1, hard: 2 } as const;
+  return EXERCISES.filter((e) => e.lessonSlug === slug).sort(
+    (a, b) => order[a.difficulty] - order[b.difficulty]
+  );
+}
+
+export function exerciseVideosForLesson(slug: string): ExerciseVideoItem[] {
+  return EXERCISE_VIDEOS.filter((v) => v.lessonSlug === slug);
+}
