@@ -32,6 +32,34 @@ function filiereAllowed(f: ExerciseFiliere, lesson: Lesson): boolean {
 }
 import type { Track } from "../lib/types";
 
+const EXERCISE_TOKEN = /(exercic|corrig|série|serie|examen|contrôle|controle|devoir|quiz|test|تمرين|تمارين|تصحيح|محلول|محلولة|حلول|سلسلة|سلاسل|فرض|امتحان|امتحانات|نموذج|تطبيقات|أنشطة|نشاط|solution|solved|practice)/i;
+// Videos that are on-chapter lesson videos kept because no verified solved-exercise
+// Arabic candidate was found. Documented in docs/accepted-lesson-videos.md.
+const ACCEPTED_NON_EXERCISE_VIDEO_IDS = new Set([
+  "vid-islamique-2bac-yassine-1-1",
+  "vid-islamique-2bac-yassine-1-2",
+  "vid-islamique-2bac-yassine-2-1",
+  "vid-islamique-2bac-yassine-3-1",
+  "vid-islamique-2bac-yassine-3-2",
+  "vid-islamique-2bac-yassine-4-1",
+  "vid-islamique-2bac-yassine-4-2",
+  "vid-islamique-2bac-yassine-5-1",
+  "vid-islamique-2bac-yassine-5-2",
+  "vid-islamique-2bac-yassine-6-1",
+  "vid-islamique-2bac-yassine-6-2",
+  "vid-islamique-2bac-aqida-ilhad-1",
+  "vid-islamique-2bac-aqida-ilhad-2",
+  "vid-islamique-2bac-iqtida-ikmal-1",
+  "vid-islamique-2bac-iqtida-ikmal-2",
+  "vid-islamique-2bac-iqtida-wajib-1",
+  "vid-islamique-2bac-iqtida-wajib-2",
+  "vid-islamique-2bac-istijaba-nass-2",
+  "vid-islamique-2bac-qist-nafs-2",
+  "vid-islamique-lesson-22-1",
+  "vid-islamique-lesson-22-2",
+  "vid-traduction-lesson-2-2",
+  "vid-histgeo-1bac-monde-froide-2",
+]);
 const TITLE_STOP = new Set([
   "exercice", "exercices", "corrigé", "corrige", "correction", "serie", "série", "series", "exercise", "exercises", "lesson", "leçon", "cours", "chap", "chapitre", "bac", "2bac", "1bac", "pour", "avec", "dans", "les", "des", "une", "sur", "aux", "est", "par", "que", "qui", "plus", "tous", "toutes", "tout", "bien", "comment", "preparation", "préparation", "examen", "national", "regional", "régional", "controle", "contrôle", "devoir", "maths", "physique", "chimie", "svt", "francais", "français", "anglais", "arabe", "درس", "تمارين", "تمرين", "حلول", "محلولة", "محلول", "مصححة", "تصحيح", "سلسلة", "سلاسل", "الثانية", "الأولى", "باك", "أولى", "ثانية", "بكالوريا", "الوطني", "الجهوي", "فرض", "محروس", "نموذج", "مع", "على", "من", "في", "إلى", "عن", "هذا", "هذه", "جميع", "كل", "كيف", "طريقة", "شرح", "ملخص", "مراجعة", "أساسيات", "أهم", "أقوى", "أفضل", "تانية", "تالتة", "ثانوي", "ثانوية", "إعدادي", "اعدادي", "السنة", "الجزء", "المقطع", "مفهوم", "مفاهيم", "مجزوءة", "المادة", "مادة", "التربية", "الإسلامية", "le", "la", "les", "de", "du", "des", "un", "une", "et", "en", "a", "à", "au", "aux", "pour", "avec", "dans", "sur", "par", "que", "qui", "ce", "cette", "ces", "son", "sa", "ses", "mon", "ma", "mes", "ton", "ta", "tes", "notre", "nos", "votre", "vos", "leur", "leurs", "ne", "pas", "plus", "ou", "où", "mais", "donc", "or", "ni", "car", "si", "comme", "quand", "comment", "pourquoi", "quoi", "quel", "quelle", "quels", "quelles"
 ]);
@@ -188,6 +216,12 @@ test("every visible lesson has 2-3 chapter-matched YouTube videos in its languag
         videoTopicTokens.some((t) => lessonTopicTokens.has(t)),
         `${v.id}: video title "${v.title}" does not match lesson topic "${lesson.title.fr}"`,
       );
+      if (!ACCEPTED_NON_EXERCISE_VIDEO_IDS.has(v.id)) {
+        assert.ok(
+          EXERCISE_TOKEN.test(v.title),
+          `${v.id}: video title "${v.title}" lacks an exercise/correction token`,
+        );
+      }
     }
   }
   const seen = new Set<string>();
