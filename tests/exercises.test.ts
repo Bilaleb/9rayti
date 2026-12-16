@@ -32,6 +32,25 @@ function filiereAllowed(f: ExerciseFiliere, lesson: Lesson): boolean {
 }
 import type { Track } from "../lib/types";
 
+const TITLE_STOP = new Set([
+  "exercice", "exercices", "corrigé", "corrige", "correction", "serie", "série", "series", "exercise", "exercises", "lesson", "leçon", "cours", "chap", "chapitre", "bac", "2bac", "1bac", "pour", "avec", "dans", "les", "des", "une", "sur", "aux", "est", "par", "que", "qui", "plus", "tous", "toutes", "tout", "bien", "comment", "preparation", "préparation", "examen", "national", "regional", "régional", "controle", "contrôle", "devoir", "maths", "physique", "chimie", "svt", "francais", "français", "anglais", "arabe", "درس", "تمارين", "تمرين", "حلول", "محلولة", "محلول", "مصححة", "تصحيح", "سلسلة", "سلاسل", "الثانية", "الأولى", "باك", "أولى", "ثانية", "بكالوريا", "الوطني", "الجهوي", "فرض", "محروس", "نموذج", "مع", "على", "من", "في", "إلى", "عن", "هذا", "هذه", "جميع", "كل", "كيف", "طريقة", "شرح", "ملخص", "مراجعة", "أساسيات", "أهم", "أقوى", "أفضل", "تانية", "تالتة", "ثانوي", "ثانوية", "إعدادي", "اعدادي", "السنة", "الجزء", "المقطع", "مفهوم", "مفاهيم", "مجزوءة", "المادة", "مادة", "التربية", "الإسلامية", "le", "la", "les", "de", "du", "des", "un", "une", "et", "en", "a", "à", "au", "aux", "pour", "avec", "dans", "sur", "par", "que", "qui", "ce", "cette", "ces", "son", "sa", "ses", "mon", "ma", "mes", "ton", "ta", "tes", "notre", "nos", "votre", "vos", "leur", "leurs", "ne", "pas", "plus", "ou", "où", "mais", "donc", "or", "ni", "car", "si", "comme", "quand", "comment", "pourquoi", "quoi", "quel", "quelle", "quels", "quelles"
+]);
+function normAr(s: string) { return s.replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه"); }
+function topicTokens(s: string | undefined): string[] {
+  if (!s) return [];
+  let t = s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  t = t.replace(/[^a-z0-9\u0600-\u06FF]+/g, " ");
+  return t.split(/\s+/).map((w) => {
+    let x = w;
+    if (/[\u0600-\u06FF]/.test(x)) {
+      x = normAr(x);
+      if (x.startsWith("ال") && x.length > 4) x = x.slice(2);
+      if (x.startsWith("و") && x.length > 4) x = x.slice(1);
+    }
+    return x;
+  }).filter((w) => w.length >= (/^[a-z]/.test(w) ? 3 : 2) && !TITLE_STOP.has(w) && !TITLE_STOP.has(normAr(w)));
+}
+
 const CHAPTER_RULES: Record<string, { must: RegExp; forbid?: RegExp }> = {
   "math-limites": { must: /limite|asymptote|continuit|bijection/i },
   "math-derivation": { must: /dériv|tangente|variation|polynôme|rationnelle/i },
@@ -158,6 +177,17 @@ test("every visible lesson has 2-3 chapter-matched YouTube videos in its languag
       if (FRENCH_ONLY.has(lesson.subject)) assert.equal(v.lang, "fr", `${v.id}: French expected`);
       if (lesson.subject === "en") assert.equal(v.lang, "en", `${v.id}: English expected`);
       if (["math", "pc", "svt"].includes(lesson.subject)) assert.ok(v.lang === "fr" || v.lang === "ar");
+      const lessonTopicTokens = new Set([
+        ...topicTokens(lesson.title.fr),
+        ...topicTokens(lesson.title.ar),
+        ...topicTokens(lesson.module ?? ""),
+        ...(lesson.chunks ?? []).flatMap((c) => [topicTokens(c.title), topicTokens(c.body), topicTokens(c.ar?.title), topicTokens(c.ar?.body)]).flat(),
+      ]);
+      const videoTopicTokens = topicTokens(v.title);
+      assert.ok(
+        videoTopicTokens.some((t) => lessonTopicTokens.has(t)),
+        `${v.id}: video title "${v.title}" does not match lesson topic "${lesson.title.fr}"`,
+      );
     }
   }
   const seen = new Set<string>();
