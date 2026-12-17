@@ -23,7 +23,89 @@ const phet = (sim: string) => ({
  * youtube-nocookie.com.
  */
 export const LESSON_MEDIA: Record<string, LessonMedia> = {
+  "math-geometrie-1bac": {
+    videos: [
+      {
+        title: "Le produit scalaire. séance 10. 1 Bac. Correction modèle contrôle N3",
+        titleAr: "الجداء السلمي. الحصة 10. 1 باك. تصحيح نموذج فرض N3",
+        channel: "maths variés",
+        youtubeId: "98rGHZCuvks",
+        lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Produit scalaire et vectoriel, équation cartésienne du plan et sphère.",
+          ar: "ملخص الدرس بالعربية: الجداء السلمي والمتّجهي، معادلة المستوى الديكارتية والكرة.",
+        },
+      },
+      {
+        title: "لايف 73 : الهندسة الفضائية || Géométrie dans l'espace || Produit vectoriel الجداء المتجهـــي",
+        titleAr: "لايف 73 : الهندسة الفضائية || Géométrie dans l'espace || Produit vectoriel الجداء المتجهـــي",
+        channel: "Aderdour Mustapha - أضرضور مصطفى",
+        youtubeId: "bAveVUnGO_Q",
+        lang: "ar",
+
+        takeaway: {
+          fr: "À retenir : Produit scalaire et vectoriel, équation cartésienne du plan et sphère.",
+          ar: "ملخص الدرس بالعربية: الجداء السلمي والمتّجهي، معادلة المستوى الديكارتية والكرة.",
+        },
+      },
+    ],
+  },
+  "math-cc-limites-derivation": {
+    videos: [
+      {
+        title: "La Dérivation.1 Bac. séance 1. dérivation en un point",
+        titleAr: "الاشتقاق. الأولى باك. الحصة 1. الاشتقاق في نقطة",
+        channel: "maths variés",
+        youtubeId: "C5rKHG386I8",
+        lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Limites en un point et à l'infini, nombre dérivé, équation de la tangente.",
+          ar: "ملخص الدرس بالعربية: النهايات عند نقطة وعند اللانهاية، العدد المشتق، معادلة المماس.",
+        },
+      },
+      {
+        title: "Les limites - 2bac astuces et méthode . calculer les limites . bac 2027",
+        titleAr: "Les limites - 2bac astuces et méthode . calculer les limites . bac 2027",
+        channel: "Mouad Tahiri",
+        youtubeId: "Hgs8sEngvTw",
+        lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Limites en un point et à l'infini, nombre dérivé, équation de la tangente.",
+          ar: "ملخص الدرس بالعربية: النهايات عند نقطة وعند اللانهاية، العدد المشتق، معادلة المماس.",
+        },
+      },
+    ],
+  },
   "math-derivation": {
+    videos: [
+      {
+        title: "Dérivation | 1BAC | جميع الفقرات + تمرين شامل",
+        titleAr: "Dérivation | 1BAC | جميع الفقرات + تمرين شامل",
+        channel: "Math_houara",
+        youtubeId: "8G4N1ajk_L4",
+        lang: "ar",
+
+        takeaway: {
+          fr: "À retenir : Nombre dérivé, tangente, dérivabilité, variations et branches infinies.",
+          ar: "ملخص الدرس بالعربية: العدد المشتق، المماس، الاشتقاق، التغيرات والفروع اللانهائية.",
+        },
+      },
+      {
+        title: "Etude de fonction . 2 bac . resume .",
+        titleAr: "Etude de fonction . 2 bac . resume .",
+        channel: "Mouad Tahiri",
+        youtubeId: "mpITl5dHMeE",
+        lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Nombre dérivé, tangente, dérivabilité, variations et branches infinies.",
+          ar: "ملخص الدرس بالعربية: العدد المشتق، المماس، الاشتقاق، التغيرات والفروع اللانهائية.",
+        },
+      },
+    ],
     graphs: [
       {
         title: {
@@ -331,6 +413,21 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
+  "histgeo-lesson-2": {
+    videos: [
+      {
+        title: "درس التنافس الإمبريالي واندلاع الحرب العالمية الأولى # الأولى بكالوريا # التاريخ",
+        channel: "منصة الاجتماعيات",
+        youtubeId: "cvBMsd6C8lE",
+        lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: التنافس الإمبريالي واندلاع الحرب العالمية الأولى. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: التنافس الإمبريالي واندلاع الحرب العالمية الأولى. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
+      },
+    ],
+  },
   "histgeo-lesson-4": {
     videos: [
       {
@@ -357,6 +454,21 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         takeaway: {
           fr: "أهم أفكار الدرس: العالم من 1914 إلى 1945. ركّز على الأمثلة والتمارين في الفيديو.",
           ar: "أهم أفكار الدرس: العالم من 1914 إلى 1945. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
+      },
+    ],
+  },
+  "histgeo-1bac-maroc-geo": {
+    videos: [
+      {
+        title: "المجال المغربي الموارد الطبيعية والبشرية",
+        channel: "prof fouad اجتماعيات",
+        youtubeId: "TXzXMc8dZaQ",
+        lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: جغرافية المغرب. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: جغرافية المغرب. ركّز على الأمثلة والتمارين في الفيديو.",
         },
       },
     ],
@@ -452,6 +564,21 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
+  "math-suites": {
+    videos: [
+      {
+        title: "Les suites numériques. Résumé du cours. 1 bac et 2 Bac sciences",
+        channel: "maths variés",
+        youtubeId: "arUvUcG9UuA",
+        lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Suites arithmétiques, géométriques, convergence et suites récurrentes.",
+          ar: "ملخص الدرس بالعربية: المتتاليات الحسابية والهندسية، التقارب والمتتاليات التراجعية.",
+        },
+      },
+    ],
+  },
   "math-suites-1bac": {
     videos: [
       {
@@ -538,6 +665,21 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         takeaway: {
           fr: "À retenir : Cardinal d'un ensemble, arrangements, combinaisons et principe multiplicatif.",
           ar: "ملخص الدرس بالعربية: عدد عناصر مجموعة، ترتيبات، توفيقات ومبدأ الضرب.",
+        },
+      },
+    ],
+  },
+  "math-cc-barycentre-scalaire": {
+    videos: [
+      {
+        title: "Le barycentre dans le plan. séance 1. 1Bac sciences. barycentre des points et Homogénéité et figure",
+        channel: "maths variés",
+        youtubeId: "4mX2Dc8LBLI",
+        lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Barycentre de points pondérés, homogénéité et propriétés.",
+          ar: "ملخص الدرس بالعربية: مركز ثقل نقاط مرجحة والتجانس والخصائص.",
         },
       },
     ],
@@ -673,6 +815,32 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         takeaway: {
           fr: "En arabe : Reproduction sexuée et méiose — explications, exemples et méthode de révision.",
           ar: "شرح بالعربية: التكاثر الجنسي والانقسام المنصف مع أمثلة وتمارين تطبيقية.",
+        },
+      },
+    ],
+  },
+  "eco-1bac-generale": {
+    videos: [
+      {
+        title: "L’activité économique: Les notions de base",
+        channel: "Tout sur l'économie",
+        youtubeId: "xCTEL4Mpbno",
+        lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Familles, entreprises, État, reste du monde : mesurer et comprendre l'activité.",
+          ar: "ملخص الدرس بالعربية: الأسر والمقاولات والدولة وباقي العالم: قياس وفهم النشاط الاقتصادي.",
+        },
+      },
+      {
+        title: "L’activité économique: Les agents et les opérations économique",
+        channel: "Tout sur l'économie",
+        youtubeId: "ScHwpt5lJJw",
+        lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Familles, entreprises, État, reste du monde : mesurer et comprendre l'activité.",
+          ar: "ملخص الدرس بالعربية: الأسر والمقاولات والدولة وباقي العالم: قياس وفهم النشاط الاقتصادي.",
         },
       },
     ],
@@ -1505,6 +1673,36 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
+  "lsh-hg-ola-harb": {
+    videos: [
+      {
+        title: "شرح رائع للدرس الأول في التاريخ \" العالم غداة الحرب العالمية الأولى\"",
+        channel: "قناة المغراوي elmaghraoui channel",
+        youtubeId: "iRjm4pTQWlk",
+        lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: التاريخ: العالم غداة الحرب العالمية الأولى. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: التاريخ: العالم غداة الحرب العالمية الأولى. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
+      },
+    ],
+  },
+  "lsh-hg-awlama-takattulat": {
+    videos: [
+      {
+        title: "شرح مبسط لدرس العولمة المفهوم الآليات والفاعلون",
+        channel: "قناة المغراوي elmaghraoui channel",
+        youtubeId: "ny9YVMUD0pY",
+        lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الجغرافيا: العولمة والتكتلات الاقتصادية الكبرى. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الجغرافيا: العولمة والتكتلات الاقتصادية الكبرى. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
+      },
+    ],
+  },
   "lsh-hg-harba-barda-tasfiyya": {
     videos: [
       {
@@ -1966,6 +2164,21 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         takeaway: {
           fr: "À retenir : Charges et produits constatés d'avance, à payer/recevoir, puis ratios de structure et de rentabilité.",
           ar: "ملخص الدرس بالعربية: أعباء ومنتوجات مسجلة مسبقا ومستحقة ثم نسب البنية والمردودية.",
+        },
+      },
+    ],
+  },
+  "eoae-strategie-ressources-humaines": {
+    videos: [
+      {
+        title: "Grh ( La gestion des ressources humaines ): الدارجة   partie 1",
+        channel: "Amina Learning",
+        youtubeId: "_GGhFVc4_dc",
+        lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Diagnostic SWOT, stratégies de croissance et gestion des ressources humaines.",
+          ar: "ملخص الدرس بالعربية: التشخيص الاستراتيجي وخيارات النمو وتدبير الموارد البشرية.",
         },
       },
     ],
