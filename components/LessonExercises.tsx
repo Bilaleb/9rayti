@@ -10,19 +10,31 @@ import {
   Eye,
   EyeOff,
   Lightbulb,
-  Play,
   Sparkles,
   Video,
   X,
 } from "lucide-react";
-import type { Lesson } from "@/lib/types";
+import type { ExerciseVideoItem, Lesson } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useApp } from "@/lib/store";
-import { getLocalizedLesson } from "@/lib/content/subjects";
+import { getLocalizedLesson, isArabicSubject } from "@/lib/content/subjects";
 import { exercisesForLesson, exerciseVideosForLesson } from "@/lib/content/exercises";
 import { chatHref } from "@/lib/linking";
 import { EXERCISE_PROGRESS_KEY as STORAGE_KEY, readSolvedExercises } from "@/lib/exerciseProgress";
+import { filterPlayableVideos, localizedText } from "@/lib/video-utils";
+import {
+  isVideoWatched,
+  recordVideoOpen,
+  setVideoWatched,
+  type VideoScope,
+} from "@/lib/video-analytics";
 import MathText from "./MathText";
+import VideoPlayer from "./VideoPlayer";
+import VideoCard from "./VideoCard";
+import VideoKeyMoments from "./VideoKeyMoments";
+
+const FOCUS =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900";
 
 type Difficulty = "easy" | "medium" | "hard";
 type Filter = "all" | Difficulty;
@@ -61,11 +73,27 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
   const [openHint, setOpenHint] = useState<string | null>(null);
   const [openSolution, setOpenSolution] = useState<string | null>(null);
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [videoStart, setVideoStart] = useState(0);
+  const [videoSeek, setVideoSeek] = useState(0);
+  const [watchedVideos, setWatchedVideos] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     setSolved(readSolvedExercises());
     setHydrated(true);
   }, []);
+
+  // Close the video modal with Escape.
+  useEffect(() => {
+    if (!activeVideo) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setActiveVideo(null);
+        setVideoStart(0);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeVideo]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -86,6 +114,9 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
   const isEn = lesson.subject === "en";
   const ui = rtl ? "ar" : isEn ? "en" : "fr";
 
+  const level: "1bac" | "2bac" =
+    lesson.levels.includes("1bac") && !lesson.levels.includes("2bac") ? "1bac" : "2bac";
+
   const exercises = useMemo(() => {
     const all = exercisesForLesson(lesson.slug);
     if (!profile) return all;
@@ -94,12 +125,35 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
     return allowed.length >= 3 ? allowed : all;
   }, [lesson.slug, profile]);
 
+  // Guardrails: exact lesson videos only, no invalid id, placeholder or duplicate.
+  const videoLang: "fr" | "ar" | "en" = isArabicSubject(lesson.subject)
+    ? "ar"
+    : isEn
+      ? "en"
+      : lesson.subject === "fr" ||
+          lesson.subject === "eco" ||
+          lesson.subject === "gestion" ||
+          lesson.subject === "si"
+        ? "fr"
+        : rtl
+          ? "ar"
+          : "fr";
   const videos = useMemo(() => {
-    const all = exerciseVideosForLesson(lesson.slug);
-    const target = rtl ? "ar" : isEn ? "en" : "fr";
-    const matching = all.filter((v) => v.lang === target);
-    return (matching.length > 0 ? matching : all).slice(0, 3);
-  }, [lesson.slug, rtl, isEn]);
+    const all = filterPlayableVideos(exerciseVideosForLesson(lesson.slug));
+    const matching = all.filter((v) => v.lang === videoLang);
+    return matching.slice(0, 3);
+  }, [lesson.slug, videoLang]);
+  const videoIdsKey = videos.map((v) => v.youtubeId).join("|");
+
+  // Hydrate watched flags from localStorage (client only).
+  useEffect(() => {
+    const next: Record<string, boolean> = {};
+    for (const video of videos) {
+      next[video.youtubeId] = isVideoWatched({ lessonSlug: lesson.slug, videoId: video.youtubeId });
+    }
+    setWatchedVideos(next);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lesson.slug, videoIdsKey]);
 
   const visible = useMemo(
     () => (filter === "all" ? exercises : exercises.filter((e) => e.difficulty === filter)),
@@ -142,7 +196,21 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
     minutes: { fr: "min", ar: "د", en: "min" }[ui],
     pts: { fr: "pts", ar: "ن", en: "pts" }[ui],
     empty: { fr: "Aucun exercice pour ce niveau.", ar: "لا توجد تمارين لهذا المستوى.", en: "No exercise for this level." }[ui],
+    closeVideo: { fr: "Fermer la vidéo", ar: "إغلاق الفيديو", en: "Close video" }[ui],
+    videoModal: { fr: "Vidéo d'exercice", ar: "فيديو تمرين", en: "Exercise video" }[ui],
   };
+
+  const scopeFor = (v: ExerciseVideoItem): VideoScope => ({
+    videoId: v.youtubeId,
+    lessonSlug: lesson.slug,
+    subject: lesson.subject,
+    level,
+  });
+  const videoTitle = (v: ExerciseVideoItem) =>
+    rtl ? v.titleAr?.trim() || v.title : v.title;
+  const activeVideoItem = activeVideo
+    ? videos.find((v) => v.youtubeId === activeVideo) ?? null
+    : null;
 
   const tab = (key: Filter, label: string) => (
     <button
@@ -329,85 +397,105 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
             <Video className="h-4 w-4 text-rose-500" />
             {L.videos}
           </h3>
-          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          <div className="mt-2 grid min-w-0 gap-2 md:grid-cols-2">
             {videos.map((v) => (
-              <button
+              <VideoCard
                 key={v.id}
-                onClick={() => setActiveVideo(v.youtubeId)}
-                className={cn(
-                  "group flex w-full items-start gap-2 rounded-xl border border-slate-200 bg-white p-2 text-start transition hover:border-rose-300 dark:border-slate-700 dark:bg-slate-800"
-                )}
-              >
-                <span className="relative h-16 w-28 shrink-0 overflow-hidden rounded-lg bg-gradient-to-br from-slate-800 to-navy">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
-                    alt=""
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover"
-                  />
-                  <span className="absolute inset-0 grid place-items-center bg-black/25">
-                    <span className="grid h-7 w-7 place-items-center rounded-full bg-white/90 text-navy">
-                      <Play className="ms-0.5 h-3.5 w-3.5 fill-current" />
-                    </span>
-                  </span>
-                  {v.duration && (
-                    <span className="absolute bottom-1 end-1 rounded bg-black/75 px-1 text-[9px] font-bold text-white">
-                      {v.duration}
-                    </span>
-                  )}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="line-clamp-2 block text-[12px] font-bold text-navy group-hover:text-rose-600 dark:text-slate-100">
-                    {v.title}
-                  </span>
-                  <span className="mt-0.5 block truncate text-[10.5px] text-slate-500 dark:text-slate-400">
-                    {v.channel}
-                  </span>
-                  <span className="mt-1 inline-flex items-center gap-1">
-                    <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[9px] font-black text-slate-600 dark:bg-slate-700 dark:text-slate-300">
-                      {v.lang.toUpperCase()}
-                    </span>
-                    <span className="text-[9.5px] text-slate-400 dark:text-slate-500">{v.focus}</span>
-                  </span>
-                </span>
-              </button>
+                youtubeId={v.youtubeId}
+                title={videoTitle(v)}
+                channel={v.channel}
+                lang={v.lang}
+                duration={v.duration}
+                takeaway={localizedText(v.takeaway, ui)}
+                badgeText={rtl ? v.focusAr ?? v.focus : v.focus}
+                selected={activeVideo === v.youtubeId}
+                onSelect={() => {
+                  if (v.youtubeId !== activeVideo) {
+                    setActiveVideo(v.youtubeId);
+                    setVideoStart(0);
+                    setVideoSeek(0);
+                  }
+                }}
+                watched={!!watchedVideos[v.youtubeId]}
+                onToggleWatched={() => {
+                  const next = !watchedVideos[v.youtubeId];
+                  setVideoWatched(scopeFor(v), next);
+                  setWatchedVideos((prev) => ({ ...prev, [v.youtubeId]: next }));
+                }}
+                ui={ui}
+              />
             ))}
           </div>
         </div>
       )}
 
-      {activeVideo && (
+      {activeVideo && activeVideoItem && (
         <div
-          className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-3"
-          onClick={() => setActiveVideo(null)}
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-2 sm:items-center sm:p-4"
+          onClick={() => {
+            setActiveVideo(null);
+            setVideoStart(0);
+          }}
           role="dialog"
           aria-modal="true"
+          aria-label={L.videoModal}
+          dir={rtl ? "rtl" : "ltr"}
         >
           <div
-            className="w-full max-w-2xl overflow-hidden rounded-2xl bg-black shadow-2xl"
+            className="my-auto w-full max-w-2xl min-w-0 overflow-hidden rounded-2xl bg-slate-900 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
+            role="document"
           >
-            <div className="flex items-center justify-between bg-slate-900 px-3 py-2 text-white">
-              <span className="text-xs font-bold">{L.videos}</span>
+            <div className="flex items-center justify-between gap-2 px-3 py-2 text-white">
+              <span className="min-w-0 truncate text-xs font-bold">{L.videos}</span>
               <button
-                onClick={() => setActiveVideo(null)}
-                aria-label="Close"
-                className="grid h-7 w-7 place-items-center rounded-full bg-white/10 hover:bg-white/20"
+                type="button"
+                onClick={() => {
+                  setActiveVideo(null);
+                  setVideoStart(0);
+                }}
+                aria-label={L.closeVideo}
+                title={L.closeVideo}
+                className={cn(
+                  "grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20",
+                  FOCUS
+                )}
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-            <div className="aspect-video w-full">
-              <iframe
-                key={activeVideo}
-                src={`https://www.youtube-nocookie.com/embed/${activeVideo}?autoplay=1&rel=0`}
-                title={L.videos}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="h-full w-full"
+            <div className="max-h-[88vh] overflow-y-auto bg-slate-950 p-2 sm:p-3">
+              <VideoPlayer
+                key={activeVideoItem.youtubeId}
+                youtubeId={activeVideoItem.youtubeId}
+                title={videoTitle(activeVideoItem)}
+                duration={activeVideoItem.duration}
+                start={videoStart}
+                seekToken={videoSeek}
+                ui={ui}
+                onOpen={() => recordVideoOpen(scopeFor(activeVideoItem))}
               />
+              <div className="mt-2 min-w-0 rounded-xl bg-slate-900 p-2.5">
+                <p className="break-words text-xs font-bold text-white">
+                  {videoTitle(activeVideoItem)}
+                </p>
+                {localizedText(activeVideoItem.takeaway, ui) && (
+                  <p className="mt-1 break-words text-[11px] leading-snug text-slate-300">
+                    {localizedText(activeVideoItem.takeaway, ui)}
+                  </p>
+                )}
+                <div className="mt-2">
+                  <VideoKeyMoments
+                    timestamps={activeVideoItem.timestamps}
+                    ui={ui}
+                    activeSeconds={videoStart}
+                    onSeek={(seconds) => {
+                      setVideoStart(seconds);
+                      setVideoSeek((token) => token + 1);
+                    }}
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>

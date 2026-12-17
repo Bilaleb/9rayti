@@ -21,6 +21,7 @@ import { canUseArabicOption } from "@/lib/content/subjects";
 import { cn } from "@/lib/utils";
 import ShareButton from "@/components/ShareButton";
 import ToolsDirectory from "@/components/ToolsDirectory";
+import VideoStatsPanel from "@/components/VideoStatsPanel";
 import type { Lang, LevelChoice, Track } from "@/lib/types";
 
 export default function MorePage() {
@@ -209,6 +210,9 @@ export default function MorePage() {
       <section className="space-y-1">
         <ToolsDirectory showSettings={false} />
       </section>
+
+      {/* Local video usage stats */}
+      <VideoStatsPanel />
 
       {/* Account */}
       <section className="card p-4">

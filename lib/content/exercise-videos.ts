@@ -12,6 +12,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Limites et continuité » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « النهايات والاتصال » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "31:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "1:03:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-limites-2",
@@ -23,6 +33,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Limites et continuité » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « النهايات والاتصال » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "1:33:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "3:07:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-limites-3",
@@ -34,6 +54,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Limites et continuité.",
+      ar: "تمارين محلولة بالعربية حول: النهايات والاتصال.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "6:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-limites-4",
@@ -45,6 +75,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Limites et continuité.",
+      ar: "تمارين محلولة بالعربية حول: النهايات والاتصال.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "51:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "1:43:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-derivation-1",
@@ -56,6 +96,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Dérivation et étude des fonctions » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الاشتقاق ودراسة الدوال » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "6:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-derivation-2",
@@ -67,6 +117,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Dérivation et étude des fonctions » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الاشتقاق ودراسة الدوال » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "5:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-derivation-3",
@@ -78,6 +138,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Dérivation et étude des fonctions.",
+      ar: "تمارين محلولة بالعربية حول: الاشتقاق ودراسة الدوال.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "0:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "1:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-derivation-4",
@@ -89,6 +159,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Dérivation et étude des fonctions.",
+      ar: "تمارين محلولة بالعربية حول: الاشتقاق ودراسة الدوال.",
+    },
   },
   {
     id: "vid-math-suites-1",
@@ -100,6 +175,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Suites numériques » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المتتاليات العددية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "15:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "30:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-suites-2",
@@ -111,6 +196,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Suites numériques » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المتتاليات العددية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "13:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "26:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-suites-3",
@@ -122,6 +217,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Suites numériques.",
+      ar: "تمارين محلولة بالعربية حول: المتتاليات العددية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "16:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-suites-4",
@@ -133,6 +238,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Suites numériques.",
+      ar: "تمارين محلولة بالعربية حول: المتتاليات العددية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "16:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-fonctions-logarithmiques-1",
@@ -144,6 +259,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Fonctions logarithmiques » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الدوال اللوغاريتمية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "16:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "32:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-fonctions-logarithmiques-2",
@@ -155,6 +280,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Fonctions logarithmiques » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الدوال اللوغاريتمية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "10:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "20:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-fonctions-logarithmiques-3",
@@ -166,6 +301,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Fonctions logarithmiques.",
+      ar: "تمارين محلولة بالعربية حول: الدوال اللوغاريتمية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "11:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "23:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-fonctions-logarithmiques-4",
@@ -177,6 +322,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Fonctions logarithmiques.",
+      ar: "تمارين محلولة بالعربية حول: الدوال اللوغاريتمية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "27:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "55:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-logarithme-2bac-1",
@@ -188,6 +343,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Fonctions exponentielles » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الدوال الأسية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "11:05", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "22:10", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-logarithme-2bac-2",
@@ -199,6 +364,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Fonctions exponentielles » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الدوال الأسية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "16:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "32:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-logarithme-2bac-3",
@@ -210,6 +385,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Fonctions exponentielles.",
+      ar: "تمارين محلولة بالعربية حول: الدوال الأسية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "14:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "29:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-logarithme-2bac-4",
@@ -221,6 +406,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Fonctions exponentielles.",
+      ar: "تمارين محلولة بالعربية حول: الدوال الأسية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "13:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "26:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-calcul-integral-1",
@@ -232,6 +427,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Calcul intégral » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الحساب التكاملي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "32:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "1:05:10", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-calcul-integral-2",
@@ -243,6 +448,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Calcul intégral » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الحساب التكاملي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "17:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "34:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-calcul-integral-3",
@@ -254,6 +469,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Calcul intégral.",
+      ar: "تمارين محلولة بالعربية حول: الحساب التكاملي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "12:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "25:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-calcul-integral-4",
@@ -265,6 +490,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Calcul intégral.",
+      ar: "تمارين محلولة بالعربية حول: الحساب التكاملي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "39:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "1:18:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-equations-differentielles-2bac-1",
@@ -276,6 +511,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Équations différentielles » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المعادلات التفاضلية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "11:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "22:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-equations-differentielles-2bac-2",
@@ -287,6 +532,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Équations différentielles » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المعادلات التفاضلية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "11:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-equations-differentielles-2bac-3",
@@ -298,6 +553,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Équations différentielles.",
+      ar: "تمارين محلولة بالعربية حول: المعادلات التفاضلية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "15:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "30:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-equations-differentielles-2bac-4",
@@ -309,6 +574,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Équations différentielles.",
+      ar: "تمارين محلولة بالعربية حول: المعادلات التفاضلية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "11:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "23:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-complexes-1",
@@ -320,6 +595,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Nombres complexes » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الأعداد العقدية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "18:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-complexes-2",
@@ -331,6 +616,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Nombres complexes » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الأعداد العقدية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "19:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-complexes-3",
@@ -342,6 +637,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Nombres complexes.",
+      ar: "تمارين محلولة بالعربية حول: الأعداد العقدية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "19:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "38:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-complexes-4",
@@ -353,6 +658,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Nombres complexes.",
+      ar: "تمارين محلولة بالعربية حول: الأعداد العقدية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "1:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "3:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-geometrie-1bac-1",
@@ -364,6 +679,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Géométrie dans l'espace » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الهندسة الفضائية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "15:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "30:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-geometrie-1bac-2",
@@ -375,6 +700,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Géométrie dans l'espace » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الهندسة الفضائية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "16:05", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "32:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-geometrie-1bac-3",
@@ -386,6 +721,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Géométrie dans l'espace.",
+      ar: "تمارين محلولة بالعربية حول: الهندسة الفضائية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "14:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "29:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-geometrie-1bac-4",
@@ -397,6 +742,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Géométrie dans l'espace.",
+      ar: "تمارين محلولة بالعربية حول: الهندسة الفضائية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "24:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "49:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-probabilites-1",
@@ -408,6 +763,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Calcul des probabilités » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « حساب الاحتمالات » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "37:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "1:15:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-probabilites-2",
@@ -419,6 +784,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Calcul des probabilités » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « حساب الاحتمالات » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "16:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "32:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-probabilites-3",
@@ -430,6 +805,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Calcul des probabilités.",
+      ar: "تمارين محلولة بالعربية حول: حساب الاحتمالات.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "10:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-probabilites-4",
@@ -441,6 +826,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Calcul des probabilités.",
+      ar: "تمارين محلولة بالعربية حول: حساب الاحتمالات.",
+    },
   },
   {
     id: "vid-pc-ondes-1",
@@ -452,6 +842,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Ondes mécaniques et lumineuses » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الموجات الميكانيكية والضوئية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "11:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "23:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-ondes-2",
@@ -463,6 +863,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Ondes mécaniques et lumineuses » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الموجات الميكانيكية والضوئية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "12:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-ondes-3",
@@ -474,6 +884,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Ondes mécaniques et lumineuses.",
+      ar: "تمارين محلولة بالعربية حول: الموجات الميكانيكية والضوئية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "17:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-ondes-4",
@@ -485,6 +905,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Ondes mécaniques et lumineuses.",
+      ar: "تمارين محلولة بالعربية حول: الموجات الميكانيكية والضوئية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-radioactivite-1",
@@ -496,6 +926,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Décroissance radioactive » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الانحلال المشع » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "16:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-radioactivite-2",
@@ -507,6 +947,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Décroissance radioactive » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الانحلال المشع » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "19:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-radioactivite-3",
@@ -518,6 +968,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Décroissance radioactive.",
+      ar: "تمارين محلولة بالعربية حول: الانحلال المشع.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "11:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-radioactivite-4",
@@ -529,6 +989,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Décroissance radioactive.",
+      ar: "تمارين محلولة بالعربية حول: الانحلال المشع.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "19:10", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-noyaux-energie-2bac-1",
@@ -540,6 +1010,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Noyaux, masse et énergie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « النوى والكتلة والطاقة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "6:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-noyaux-energie-2bac-2",
@@ -551,6 +1031,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Noyaux, masse et énergie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « النوى والكتلة والطاقة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "15:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-noyaux-energie-2bac-3",
@@ -562,6 +1052,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Noyaux, masse et énergie.",
+      ar: "تمارين محلولة بالعربية حول: النوى والكتلة والطاقة.",
+    },
   },
   {
     id: "vid-pc-noyaux-energie-2bac-4",
@@ -573,6 +1068,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Noyaux, masse et énergie.",
+      ar: "تمارين محلولة بالعربية حول: النوى والكتلة والطاقة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "10:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "21:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-dipole-rc-1",
@@ -584,6 +1089,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Dipôle RC » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « ثنائي القطب RC » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "10:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "20:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-dipole-rc-2",
@@ -595,6 +1110,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Dipôle RC » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « ثنائي القطب RC » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "14:00", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "28:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-dipole-rc-3",
@@ -606,6 +1131,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Dipôle RC.",
+      ar: "تمارين محلولة بالعربية حول: ثنائي القطب RC.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-dipole-rc-4",
@@ -617,6 +1152,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Dipôle RC.",
+      ar: "تمارين محلولة بالعربية حول: ثنائي القطب RC.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "17:10", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-dipole-rl-1",
@@ -628,6 +1173,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Dipôle RL » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « ثنائي القطب RL » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-dipole-rl-2",
@@ -639,6 +1194,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Dipôle RL » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « ثنائي القطب RL » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "19:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-dipole-rl-3",
@@ -650,6 +1215,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Dipôle RL.",
+      ar: "تمارين محلولة بالعربية حول: ثنائي القطب RL.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "10:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-dipole-rl-4",
@@ -661,6 +1236,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Dipôle RL.",
+      ar: "تمارين محلولة بالعربية حول: ثنائي القطب RL.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "19:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-oscillations-libres-dans-un-circuit-rlc-serie-1",
@@ -672,6 +1257,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Oscillations libres d'un circuit RLC série » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « التذبذبات الحرة لدارة RLC على التوالي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "17:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-oscillations-libres-dans-un-circuit-rlc-serie-2",
@@ -683,6 +1278,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Oscillations libres d'un circuit RLC série » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « التذبذبات الحرة لدارة RLC على التوالي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "13:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "26:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-oscillations-libres-dans-un-circuit-rlc-serie-3",
@@ -694,6 +1299,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Oscillations libres d'un circuit RLC série.",
+      ar: "تمارين محلولة بالعربية حول: التذبذبات الحرة لدارة RLC على التوالي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "19:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "39:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-oscillations-libres-dans-un-circuit-rlc-serie-4",
@@ -705,6 +1320,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Oscillations libres d'un circuit RLC série.",
+      ar: "تمارين محلولة بالعربية حول: التذبذبات الحرة لدارة RLC على التوالي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "21:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "43:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-2bac-mecanique-1",
@@ -716,6 +1341,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Lois de Newton et mouvements plans » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « قوانين نيوتن والحركات المستوية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "15:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "30:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-2bac-mecanique-2",
@@ -727,6 +1362,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Lois de Newton et mouvements plans » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « قوانين نيوتن والحركات المستوية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "15:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-2bac-mecanique-3",
@@ -738,6 +1383,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Lois de Newton et mouvements plans.",
+      ar: "تمارين محلولة بالعربية حول: قوانين نيوتن والحركات المستوية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "1:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "2:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-2bac-mecanique-4",
@@ -749,6 +1404,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Lois de Newton et mouvements plans.",
+      ar: "تمارين محلولة بالعربية حول: قوانين نيوتن والحركات المستوية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-oscillateurs-mecaniques-2bac-1",
@@ -760,6 +1425,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Oscillateurs mécaniques » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المذبذبات الميكانيكية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "12:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-oscillateurs-mecaniques-2bac-2",
@@ -771,6 +1446,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Oscillateurs mécaniques » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المذبذبات الميكانيكية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "23:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "46:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-oscillateurs-mecaniques-2bac-3",
@@ -782,6 +1467,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Oscillateurs mécaniques.",
+      ar: "تمارين محلولة بالعربية حول: المذبذبات الميكانيكية.",
+    },
   },
   {
     id: "vid-pc-oscillateurs-mecaniques-2bac-4",
@@ -793,6 +1483,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Oscillateurs mécaniques.",
+      ar: "تمارين محلولة بالعربية حول: المذبذبات الميكانيكية.",
+    },
   },
   {
     id: "vid-pc-cinetique-chimique-et-suivi-temporel-1",
@@ -804,6 +1499,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Cinétique chimique et suivi temporel » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الحركية الكيميائية والتتبع الزمني » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "12:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cinetique-chimique-et-suivi-temporel-2",
@@ -815,6 +1520,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Cinétique chimique et suivi temporel » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الحركية الكيميائية والتتبع الزمني » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "15:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "31:10", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cinetique-chimique-et-suivi-temporel-3",
@@ -826,6 +1541,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Cinétique chimique et suivi temporel.",
+      ar: "تمارين محلولة بالعربية حول: الحركية الكيميائية والتتبع الزمني.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "10:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "21:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cinetique-chimique-et-suivi-temporel-4",
@@ -837,6 +1562,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Cinétique chimique et suivi temporel.",
+      ar: "تمارين محلولة بالعربية حول: الحركية الكيميائية والتتبع الزمني.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "14:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "29:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-equilibre-chimique-et-reactions-acido-basiques-1",
@@ -848,6 +1583,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Équilibre chimique et réactions acido-basiques » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « التوازن الكيميائي والتفاعلات الحمضية القاعدية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "11:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-equilibre-chimique-et-reactions-acido-basiques-2",
@@ -859,6 +1604,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Équilibre chimique et réactions acido-basiques » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « التوازن الكيميائي والتفاعلات الحمضية القاعدية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "14:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "29:10", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-equilibre-chimique-et-reactions-acido-basiques-3",
@@ -870,6 +1625,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Équilibre chimique et réactions acido-basiques.",
+      ar: "تمارين محلولة بالعربية حول: التوازن الكيميائي والتفاعلات الحمضية القاعدية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:00", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-equilibre-chimique-et-reactions-acido-basiques-4",
@@ -881,6 +1646,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Équilibre chimique et réactions acido-basiques.",
+      ar: "تمارين محلولة بالعربية حول: التوازن الكيميائي والتفاعلات الحمضية القاعدية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "17:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-piles-et-electrolyse-1",
@@ -892,6 +1667,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Piles et électrolyse » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الأعمدة والتحليل الكهربائي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-piles-et-electrolyse-2",
@@ -903,6 +1688,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Piles et électrolyse » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الأعمدة والتحليل الكهربائي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "18:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-piles-et-electrolyse-3",
@@ -914,6 +1709,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Piles et électrolyse.",
+      ar: "تمارين محلولة بالعربية حول: الأعمدة والتحليل الكهربائي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-piles-et-electrolyse-4",
@@ -925,6 +1730,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Piles et électrolyse.",
+      ar: "تمارين محلولة بالعربية حول: الأعمدة والتحليل الكهربائي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "28:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "57:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-chimie-organique-2bac-1",
@@ -936,6 +1751,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Chimie organique : estérification et hydrolyse » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الكيمياء العضوية: الأسترة والحلمأة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "28:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "57:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-chimie-organique-2bac-2",
@@ -947,6 +1772,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Chimie organique : estérification et hydrolyse » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الكيمياء العضوية: الأسترة والحلمأة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "0:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "0:47", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-chimie-organique-2bac-3",
@@ -958,6 +1793,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Chimie organique : estérification et hydrolyse.",
+      ar: "تمارين محلولة بالعربية حول: الكيمياء العضوية: الأسترة والحلمأة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:00", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "6:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-chimie-organique-2bac-4",
@@ -969,6 +1814,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Chimie organique : estérification et hydrolyse.",
+      ar: "تمارين محلولة بالعربية حول: الكيمياء العضوية: الأسترة والحلمأة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "15:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-modulation-amplitude-1",
@@ -980,6 +1835,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Modulation d'amplitude » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « تضمين الوسع » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "17:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-modulation-amplitude-2",
@@ -991,6 +1856,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Modulation d'amplitude » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « تضمين الوسع » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "32:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "1:05:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-modulation-amplitude-3",
@@ -1002,6 +1877,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Modulation d'amplitude.",
+      ar: "تمارين محلولة بالعربية حول: تضمين الوسع.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "10:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "21:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-modulation-amplitude-4",
@@ -1013,6 +1898,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Modulation d'amplitude.",
+      ar: "تمارين محلولة بالعربية حول: تضمين الوسع.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "11:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-chute-frottements-champs-1",
@@ -1024,6 +1919,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Chute verticale avec frottements et mouvements dans un champ électrique/magnétique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « السقوط الرأسي باحتكاك وحركة جسيم مشحون في مجال كهربائي ومغناطيسي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:00", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "16:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-chute-frottements-champs-2",
@@ -1035,6 +1940,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Chute verticale avec frottements et mouvements dans un champ électrique/magnétique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « السقوط الرأسي باحتكاك وحركة جسيم مشحون في مجال كهربائي ومغناطيسي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:05", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "10:10", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-chute-frottements-champs-3",
@@ -1046,6 +1961,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Chute verticale avec frottements et mouvements dans un champ électrique/magnétique.",
+      ar: "تمارين محلولة بالعربية حول: السقوط الرأسي باحتكاك وحركة جسيم مشحون في مجال كهربائي ومغناطيسي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "11:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-chute-frottements-champs-4",
@@ -1057,6 +1982,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Chute verticale avec frottements et mouvements dans un champ électrique/magnétique.",
+      ar: "تمارين محلولة بالعربية حول: السقوط الرأسي باحتكاك وحركة جسيم مشحون في مجال كهربائي ومغناطيسي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-utilisation-matieres-2bac-1",
@@ -1068,6 +2003,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Consommation de la matière organique et flux d'énergie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « استهلاك المادة العضوية وتدفق الطاقة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "6:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-utilisation-matieres-2bac-2",
@@ -1079,6 +2024,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Consommation de la matière organique et flux d'énergie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « استهلاك المادة العضوية وتدفق الطاقة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "10:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "20:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-utilisation-matieres-2bac-3",
@@ -1090,6 +2045,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Consommation de la matière organique et flux d'énergie.",
+      ar: "تمارين محلولة بالعربية حول: استهلاك المادة العضوية وتدفق الطاقة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:00", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "5:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-utilisation-matieres-2bac-4",
@@ -1101,6 +2066,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Consommation de la matière organique et flux d'énergie.",
+      ar: "تمارين محلولة بالعربية حول: استهلاك المادة العضوية وتدفق الطاقة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-nature-et-expression-de-l-information-genetique-1",
@@ -1112,6 +2087,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Nature et expression de l'information génétique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « طبيعة المعلومة الوراثية والتعبير عنها » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:05", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "16:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-nature-et-expression-de-l-information-genetique-2",
@@ -1123,6 +2108,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Nature et expression de l'information génétique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « طبيعة المعلومة الوراثية والتعبير عنها » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "10:05", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "20:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-nature-et-expression-de-l-information-genetique-3",
@@ -1134,6 +2129,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Nature et expression de l'information génétique.",
+      ar: "تمارين محلولة بالعربية حول: طبيعة المعلومة الوراثية والتعبير عنها.",
+    },
   },
   {
     id: "vid-svt-nature-et-expression-de-l-information-genetique-4",
@@ -1145,6 +2145,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Nature et expression de l'information génétique.",
+      ar: "تمارين محلولة بالعربية حول: طبيعة المعلومة الوراثية والتعبير عنها.",
+    },
   },
   {
     id: "vid-svt-transmission-de-l-information-genetique-et-genie-genetique-1",
@@ -1156,6 +2161,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Transmission de l'information génétique et génie génétique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « نقل المعلومة الوراثية والهندسة الوراثية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-transmission-de-l-information-genetique-et-genie-genetique-2",
@@ -1167,6 +2182,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Transmission de l'information génétique et génie génétique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « نقل المعلومة الوراثية والهندسة الوراثية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "15:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "30:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-transmission-de-l-information-genetique-et-genie-genetique-3",
@@ -1178,6 +2203,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Transmission de l'information génétique et génie génétique.",
+      ar: "تمارين محلولة بالعربية حول: نقل المعلومة الوراثية والهندسة الوراثية.",
+    },
   },
   {
     id: "vid-svt-transmission-de-l-information-genetique-et-genie-genetique-4",
@@ -1189,6 +2219,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Transmission de l'information génétique et génie génétique.",
+      ar: "تمارين محلولة بالعربية حول: نقل المعلومة الوراثية والهندسة الوراثية.",
+    },
   },
   {
     id: "vid-svt-genetique-pop-1",
@@ -1200,6 +2235,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Génétique humaine et génétique des populations » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الوراثة البشرية ووراثة الساكنات » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "15:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-genetique-pop-2",
@@ -1211,6 +2256,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Génétique humaine et génétique des populations » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الوراثة البشرية ووراثة الساكنات » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "8:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-genetique-pop-3",
@@ -1222,6 +2277,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Génétique humaine et génétique des populations.",
+      ar: "تمارين محلولة بالعربية حول: الوراثة البشرية ووراثة الساكنات.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "11:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "22:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-genetique-pop-4",
@@ -1233,6 +2298,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Génétique humaine et génétique des populations.",
+      ar: "تمارين محلولة بالعربية حول: الوراثة البشرية ووراثة الساكنات.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:10", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-immunologie-1",
@@ -1244,6 +2319,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Immunologie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « علم المناعة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-immunologie-2",
@@ -1255,6 +2340,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Immunologie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « علم المناعة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "10:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "21:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-immunologie-3",
@@ -1266,6 +2361,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Immunologie.",
+      ar: "تمارين محلولة بالعربية حول: علم المناعة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "6:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-immunologie-4",
@@ -1277,6 +2382,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Immunologie.",
+      ar: "تمارين محلولة بالعربية حول: علم المناعة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "0:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "1:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-phenomenes-geologiques-internes-1",
@@ -1288,6 +2403,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Phénomènes géologiques internes » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الظواهر الجيولوجية الداخلية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "11:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "22:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-phenomenes-geologiques-internes-2",
@@ -1299,6 +2424,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Phénomènes géologiques internes » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الظواهر الجيولوجية الداخلية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "19:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-phenomenes-geologiques-internes-3",
@@ -1310,6 +2445,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Phénomènes géologiques internes.",
+      ar: "تمارين محلولة بالعربية حول: الظواهر الجيولوجية الداخلية.",
+    },
   },
   {
     id: "vid-svt-phenomenes-geologiques-internes-4",
@@ -1321,6 +2461,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Phénomènes géologiques internes.",
+      ar: "تمارين محلولة بالعربية حول: الظواهر الجيولوجية الداخلية.",
+    },
   },
   {
     id: "vid-svt-pollution-matieres-radioactives-1",
@@ -1332,6 +2477,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Utilisation des matières organiques et inorganiques (Pollution & matières… » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « استعمال المواد العضوية وغير العضوية (التلوث والمواد المشعة) » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "0:09", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "0:21", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-pollution-matieres-radioactives-2",
@@ -1343,6 +2498,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Utilisation des matières organiques et inorganiques (Pollution & matières… » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « استعمال المواد العضوية وغير العضوية (التلوث والمواد المشعة) » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-pollution-matieres-radioactives-3",
@@ -1354,6 +2519,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Utilisation des matières organiques et inorganiques (Pollution & matières radioactives).",
+      ar: "تمارين محلولة بالعربية حول: استعمال المواد العضوية وغير العضوية (التلوث والمواد المشعة).",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-pollution-matieres-radioactives-4",
@@ -1365,6 +2540,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Utilisation des matières organiques et inorganiques (Pollution & matières radioactives).",
+      ar: "تمارين محلولة بالعربية حول: استعمال المواد العضوية وغير العضوية (التلوث والمواد المشعة).",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "4:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-philo-1bac-personne-1",
@@ -1376,6 +2561,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الوضع البشري : الشخص — تمارين وحلول.",
+      ar: "تصحيح تمارين: الوضع البشري : الشخص — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "11:05", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "22:10", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-philo-1bac-personne-2",
@@ -1387,6 +2582,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الوضع البشري : الشخص — تمارين وحلول.",
+      ar: "تصحيح تمارين: الوضع البشري : الشخص — تمارين وحلول.",
+    },
   },
   {
     id: "vid-philo-1bac-personne-3",
@@ -1398,6 +2598,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الوضع البشري : الشخص — تمارين وحلول.",
+      ar: "تصحيح تمارين: الوضع البشري : الشخص — تمارين وحلول.",
+    },
   },
   {
     id: "vid-philo-1bac-autrui-1",
@@ -1409,6 +2614,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الوضع البشري : الغير — تمارين وحلول.",
+      ar: "تصحيح تمارين: الوضع البشري : الغير — تمارين وحلول.",
+    },
   },
   {
     id: "vid-philo-1bac-autrui-2",
@@ -1420,6 +2630,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الوضع البشري : الغير — تمارين وحلول.",
+      ar: "تصحيح تمارين: الوضع البشري : الغير — تمارين وحلول.",
+    },
   },
   {
     id: "vid-philo-1bac-autrui-3",
@@ -1431,6 +2646,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الوضع البشري : الغير — تمارين وحلول.",
+      ar: "تصحيح تمارين: الوضع البشري : الغير — تمارين وحلول.",
+    },
   },
   {
     id: "vid-philo-2bac-theorie-experience-1",
@@ -1442,6 +2662,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: المعرفة : النظرية والتجربة — تمارين وحلول.",
+      ar: "تصحيح تمارين: المعرفة : النظرية والتجربة — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "7:50", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "15:35", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-philo-2bac-theorie-experience-2",
@@ -1453,6 +2683,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: المعرفة : النظرية والتجربة — تمارين وحلول.",
+      ar: "تصحيح تمارين: المعرفة : النظرية والتجربة — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "21:55", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "43:50", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-philo-2bac-theorie-experience-3",
@@ -1464,6 +2704,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: المعرفة : النظرية والتجربة — تمارين وحلول.",
+      ar: "تصحيح تمارين: المعرفة : النظرية والتجربة — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "2:50", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "5:45", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-philo-lesson-4-1",
@@ -1475,6 +2725,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: المعرفة : الحقيقة — تمارين وحلول.",
+      ar: "تصحيح تمارين: المعرفة : الحقيقة — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "2:20", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "4:40", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-philo-lesson-4-2",
@@ -1486,6 +2746,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: المعرفة : الحقيقة — تمارين وحلول.",
+      ar: "تصحيح تمارين: المعرفة : الحقيقة — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "16:55", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "33:45", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-philo-lesson-5-1",
@@ -1497,6 +2767,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: السياسة : الدولة — تمارين وحلول.",
+      ar: "تصحيح تمارين: السياسة : الدولة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-philo-lesson-5-2",
@@ -1508,6 +2783,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: السياسة : الدولة — تمارين وحلول.",
+      ar: "تصحيح تمارين: السياسة : الدولة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-philo-lesson-5-3",
@@ -1519,6 +2799,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: السياسة : الدولة — تمارين وحلول.",
+      ar: "تصحيح تمارين: السياسة : الدولة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-philo-2bac-droit-justice-1",
@@ -1530,6 +2815,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: السياسة : الحق والعدالة — تمارين وحلول.",
+      ar: "تصحيح تمارين: السياسة : الحق والعدالة — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "5:00", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "9:55", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-philo-2bac-droit-justice-2",
@@ -1541,6 +2836,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: السياسة : الحق والعدالة — تمارين وحلول.",
+      ar: "تصحيح تمارين: السياسة : الحق والعدالة — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "3:45", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "7:30", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-philo-lesson-7-1",
@@ -1552,6 +2857,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأخلاق : الواجب — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأخلاق : الواجب — تمارين وحلول.",
+    },
   },
   {
     id: "vid-philo-lesson-7-2",
@@ -1563,6 +2873,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأخلاق : الواجب — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأخلاق : الواجب — تمارين وحلول.",
+    },
   },
   {
     id: "vid-philo-lesson-7-3",
@@ -1574,6 +2889,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأخلاق : الواجب — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأخلاق : الواجب — تمارين وحلول.",
+    },
   },
   {
     id: "vid-philo-lesson-8-1",
@@ -1585,6 +2905,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأخلاق : الحرية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأخلاق : الحرية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "2:55", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "5:55", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-philo-lesson-8-2",
@@ -1596,6 +2926,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأخلاق : الحرية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأخلاق : الحرية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "3:20", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "6:40", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit1-youth-1",
@@ -1607,6 +2947,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 1: Youth — Potential and Challenges » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 1: Youth — Potential and Challenges » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "11:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit1-youth-2",
@@ -1618,6 +2968,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 1: Youth — Potential and Challenges » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 1: Youth — Potential and Challenges » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit1-youth-3",
@@ -1629,6 +2989,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 1: Youth — Potential and Challenges » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 1: Youth — Potential and Challenges » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit2-humour-1",
@@ -1640,6 +3010,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 2: Humour » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 2: Humour » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit2-humour-2",
@@ -1651,6 +3031,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 2: Humour » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 2: Humour » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit2-humour-3",
@@ -1662,6 +3052,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 2: Humour » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 2: Humour » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "18:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit3-education-1",
@@ -1673,6 +3073,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 3: Education » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 3: Education » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "10:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit3-education-2",
@@ -1684,6 +3094,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 3: Education » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 3: Education » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:00", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "15:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit3-education-3",
@@ -1695,6 +3115,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 3: Education » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 3: Education » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "12:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit4-sustainable-1",
@@ -1706,6 +3136,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 4: Sustainable Development » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 4: Sustainable Development » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "10:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit4-sustainable-2",
@@ -1717,6 +3157,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 4: Sustainable Development » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 4: Sustainable Development » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit4-sustainable-3",
@@ -1728,6 +3178,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 4: Sustainable Development » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 4: Sustainable Development » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit5-women-1",
@@ -1739,6 +3199,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 5: Women and Power » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 5: Women and Power » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit5-women-2",
@@ -1750,6 +3220,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 5: Women and Power » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 5: Women and Power » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit5-women-3",
@@ -1761,6 +3241,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 5: Women and Power » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 5: Women and Power » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "10:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "20:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit6-culture-1",
@@ -1772,6 +3262,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 6: Culture » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 6: Culture » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "5:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit6-culture-2",
@@ -1783,6 +3283,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 6: Culture » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 6: Culture » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "8:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit6-culture-3",
@@ -1794,6 +3304,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 6: Culture » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 6: Culture » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "12:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit7-citizenship-1",
@@ -1805,6 +3325,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 7: Citizenship » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 7: Citizenship » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "5:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit7-citizenship-2",
@@ -1816,6 +3346,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 7: Citizenship » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 7: Citizenship » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "5:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit7-citizenship-3",
@@ -1827,6 +3367,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 7: Citizenship » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 7: Citizenship » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "8:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit8-organizations-1",
@@ -1838,6 +3388,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 8: International Organizations » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 8: International Organizations » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "6:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit8-organizations-2",
@@ -1849,6 +3409,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 8: International Organizations » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 8: International Organizations » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "5:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit8-organizations-3",
@@ -1860,6 +3430,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 8: International Organizations » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 8: International Organizations » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "10:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit9-science-1",
@@ -1871,6 +3451,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 9: Science and Technology » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 9: Science and Technology » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:00", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "6:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit9-science-2",
@@ -1882,6 +3472,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 9: Science and Technology » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 9: Science and Technology » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "8:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit9-science-3",
@@ -1893,6 +3493,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 9: Science and Technology » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 9: Science and Technology » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "6:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit10-braindrain-1",
@@ -1904,6 +3514,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 10: Brain Drain » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 10: Brain Drain » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "11:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit10-braindrain-2",
@@ -1915,6 +3535,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 10: Brain Drain » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 10: Brain Drain » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "10:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-en-2bac-unit10-braindrain-3",
@@ -1926,6 +3556,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "en",
     level: "2bac",
     focus: "Solved exercises",
+
+    takeaway: {
+      fr: "S'entraîner sur « Unit 10: Brain Drain » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Unit 10: Brain Drain » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "6:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-uvre-1-candide-voltaire-1",
@@ -1937,6 +3577,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Œuvre 1 : Candide (Voltaire) » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Œuvre 1 : Candide (Voltaire) » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-uvre-1-candide-voltaire-2",
@@ -1948,6 +3598,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Œuvre 1 : Candide (Voltaire) » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Œuvre 1 : Candide (Voltaire) » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-uvre-1-candide-voltaire-3",
@@ -1959,6 +3619,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Œuvre 1 : Candide (Voltaire) » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Œuvre 1 : Candide (Voltaire) » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:00", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "3:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-uvre-2-il-etait-une-fois-un-vieux-couple-heureux-1",
@@ -1970,6 +3640,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Œuvre 2 : Il était une fois un vieux couple heureux » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Œuvre 2 : Il était une fois un vieux couple heureux » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:05", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "6:10", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-uvre-2-il-etait-une-fois-un-vieux-couple-heureux-2",
@@ -1981,6 +3661,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Œuvre 2 : Il était une fois un vieux couple heureux » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Œuvre 2 : Il était une fois un vieux couple heureux » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "8:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-uvre-2-il-etait-une-fois-un-vieux-couple-heureux-3",
@@ -1992,6 +3682,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Œuvre 2 : Il était une fois un vieux couple heureux » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Œuvre 2 : Il était une fois un vieux couple heureux » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-uvre-3-le-pere-goriot-balzac-1",
@@ -2003,6 +3703,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Œuvre 3 : Le Père Goriot (Balzac) » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Œuvre 3 : Le Père Goriot (Balzac) » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "14:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "29:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-uvre-3-le-pere-goriot-balzac-2",
@@ -2014,6 +3724,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Œuvre 3 : Le Père Goriot (Balzac) » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Œuvre 3 : Le Père Goriot (Balzac) » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "12:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-uvre-3-le-pere-goriot-balzac-3",
@@ -2025,6 +3745,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Œuvre 3 : Le Père Goriot (Balzac) » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Œuvre 3 : Le Père Goriot (Balzac) » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-figures-1",
@@ -2036,6 +3766,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Les figures de style » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Les figures de style » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "5:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-figures-2",
@@ -2047,6 +3787,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Les figures de style » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Les figures de style » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "1:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "3:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-figures-3",
@@ -2058,6 +3808,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Les figures de style » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Les figures de style » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-langue-grammaire-temps-et-discours-1",
@@ -2069,6 +3829,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Langue : grammaire, temps et discours » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Langue : grammaire, temps et discours » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "17:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-langue-grammaire-temps-et-discours-2",
@@ -2080,6 +3850,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Langue : grammaire, temps et discours » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Langue : grammaire, temps et discours » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-langue-grammaire-temps-et-discours-3",
@@ -2091,6 +3871,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Langue : grammaire, temps et discours » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Langue : grammaire, temps et discours » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-argumentatif-1",
@@ -2102,6 +3892,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Production écrite : texte argumentatif » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Production écrite : texte argumentatif » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-argumentatif-2",
@@ -2113,6 +3913,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Production écrite : texte argumentatif » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Production écrite : texte argumentatif » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "8:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-argumentatif-3",
@@ -2124,6 +3934,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Production écrite : texte argumentatif » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « Production écrite : texte argumentatif » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-histgeo-lesson-1-1",
@@ -2135,6 +3955,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التحولات الاقتصادية والمالية والاجتماعية والفكرية — تمارين وحلول.",
+      ar: "تصحيح تمارين: التحولات الاقتصادية والمالية والاجتماعية والفكرية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "10:20", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "20:40", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-histgeo-lesson-1-2",
@@ -2146,6 +3976,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التحولات الاقتصادية والمالية والاجتماعية والفكرية — تمارين وحلول.",
+      ar: "تصحيح تمارين: التحولات الاقتصادية والمالية والاجتماعية والفكرية — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-1-3",
@@ -2157,6 +3992,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التحولات الاقتصادية والمالية والاجتماعية والفكرية — تمارين وحلول.",
+      ar: "تصحيح تمارين: التحولات الاقتصادية والمالية والاجتماعية والفكرية — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-2-1",
@@ -2168,6 +4008,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التنافس الإمبريالي واندلاع الحرب العالمية الأولى — تمارين وحلول.",
+      ar: "تصحيح تمارين: التنافس الإمبريالي واندلاع الحرب العالمية الأولى — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-2-2",
@@ -2179,6 +4024,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التنافس الإمبريالي واندلاع الحرب العالمية الأولى — تمارين وحلول.",
+      ar: "تصحيح تمارين: التنافس الإمبريالي واندلاع الحرب العالمية الأولى — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-2-3",
@@ -2190,6 +4040,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التنافس الإمبريالي واندلاع الحرب العالمية الأولى — تمارين وحلول.",
+      ar: "تصحيح تمارين: التنافس الإمبريالي واندلاع الحرب العالمية الأولى — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-1bac-monde-1",
@@ -2201,6 +4056,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: العالم من 1914 إلى 1945 — تمارين وحلول.",
+      ar: "تصحيح تمارين: العالم من 1914 إلى 1945 — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "1:02:40", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "2:05:15", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-histgeo-1bac-monde-2",
@@ -2212,6 +4077,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: العالم من 1914 إلى 1945 — تمارين وحلول.",
+      ar: "تصحيح تمارين: العالم من 1914 إلى 1945 — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-4-1",
@@ -2223,6 +4093,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الضغوط الاستعمارية على المغرب ومحاولات الإصلاح — تمارين وحلول.",
+      ar: "تصحيح تمارين: الضغوط الاستعمارية على المغرب ومحاولات الإصلاح — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-4-2",
@@ -2234,6 +4109,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الضغوط الاستعمارية على المغرب ومحاولات الإصلاح — تمارين وحلول.",
+      ar: "تصحيح تمارين: الضغوط الاستعمارية على المغرب ومحاولات الإصلاح — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-5-1",
@@ -2245,6 +4125,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: نظام الحماية بالمغرب والاستغلال الاستعماري — تمارين وحلول.",
+      ar: "تصحيح تمارين: نظام الحماية بالمغرب والاستغلال الاستعماري — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "2:55", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "5:50", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-histgeo-lesson-5-2",
@@ -2256,6 +4146,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: نظام الحماية بالمغرب والاستغلال الاستعماري — تمارين وحلول.",
+      ar: "تصحيح تمارين: نظام الحماية بالمغرب والاستغلال الاستعماري — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-5-3",
@@ -2267,6 +4162,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: نظام الحماية بالمغرب والاستغلال الاستعماري — تمارين وحلول.",
+      ar: "تصحيح تمارين: نظام الحماية بالمغرب والاستغلال الاستعماري — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-6-1",
@@ -2278,6 +4178,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: نضال المغرب من أجل تحقيق الاستقلال واستكمال الوحدة الترابية — تمارين وحلول.",
+      ar: "تصحيح تمارين: نضال المغرب من أجل تحقيق الاستقلال واستكمال الوحدة الترابية — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-6-2",
@@ -2289,6 +4194,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: نضال المغرب من أجل تحقيق الاستقلال واستكمال الوحدة الترابية — تمارين وحلول.",
+      ar: "تصحيح تمارين: نضال المغرب من أجل تحقيق الاستقلال واستكمال الوحدة الترابية — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-7-1",
@@ -2300,6 +4210,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مفهوم التنمية والمجال المغربي — تمارين وحلول.",
+      ar: "تصحيح تمارين: مفهوم التنمية والمجال المغربي — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-7-2",
@@ -2311,6 +4226,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مفهوم التنمية والمجال المغربي — تمارين وحلول.",
+      ar: "تصحيح تمارين: مفهوم التنمية والمجال المغربي — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-8-1",
@@ -2322,6 +4242,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الاختيارات الكبرى لسياسة إعداد التراب الوطني — تمارين وحلول.",
+      ar: "تصحيح تمارين: الاختيارات الكبرى لسياسة إعداد التراب الوطني — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-8-2",
@@ -2333,6 +4258,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الاختيارات الكبرى لسياسة إعداد التراب الوطني — تمارين وحلول.",
+      ar: "تصحيح تمارين: الاختيارات الكبرى لسياسة إعداد التراب الوطني — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-9-1",
@@ -2344,6 +4274,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: العالم العربي : مشكل الماء وظاهرة التصحر — تمارين وحلول.",
+      ar: "تصحيح تمارين: العالم العربي : مشكل الماء وظاهرة التصحر — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-lesson-9-2",
@@ -2355,6 +4290,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: العالم العربي : مشكل الماء وظاهرة التصحر — تمارين وحلول.",
+      ar: "تصحيح تمارين: العالم العربي : مشكل الماء وظاهرة التصحر — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-yassine-1-1",
@@ -2366,6 +4306,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يس : الجزء الأول (الآيات 1 – 11) — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يس : الجزء الأول (الآيات 1 – 11) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-yassine-1-2",
@@ -2377,6 +4322,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يس : الجزء الأول (الآيات 1 – 11) — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يس : الجزء الأول (الآيات 1 – 11) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-yassine-2-1",
@@ -2388,6 +4338,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يس : الجزء الثاني (الآيات 12 – 28) — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يس : الجزء الثاني (الآيات 12 – 28) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-yassine-2-2",
@@ -2399,6 +4354,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يس : الجزء الثاني (الآيات 12 – 28) — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يس : الجزء الثاني (الآيات 12 – 28) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-yassine-3-1",
@@ -2410,6 +4370,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يس : الجزء الثالث (الآيات 29 – 43) — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يس : الجزء الثالث (الآيات 29 – 43) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-yassine-3-2",
@@ -2421,6 +4386,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يس : الجزء الثالث (الآيات 29 – 43) — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يس : الجزء الثالث (الآيات 29 – 43) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-yassine-4-1",
@@ -2432,6 +4402,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يس : الجزء الرابع (الآيات 44 – 53) — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يس : الجزء الرابع (الآيات 44 – 53) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-yassine-4-2",
@@ -2443,6 +4418,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يس : الجزء الرابع (الآيات 44 – 53) — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يس : الجزء الرابع (الآيات 44 – 53) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-yassine-5-1",
@@ -2454,6 +4434,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يس : الجزء الخامس (الآيات 54 – 67) — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يس : الجزء الخامس (الآيات 54 – 67) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-yassine-5-2",
@@ -2465,6 +4450,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يس : الجزء الخامس (الآيات 54 – 67) — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يس : الجزء الخامس (الآيات 54 – 67) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-yassine-6-1",
@@ -2476,6 +4466,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يس : الجزء السادس (الآيات 68 – 82) — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يس : الجزء السادس (الآيات 68 – 82) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-yassine-6-2",
@@ -2487,6 +4482,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يس : الجزء السادس (الآيات 68 – 82) — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يس : الجزء السادس (الآيات 68 – 82) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-aqida-tawhid-1",
@@ -2498,6 +4498,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التوحيد والحرية — تمارين وحلول.",
+      ar: "تصحيح تمارين: التوحيد والحرية — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-aqida-tawhid-2",
@@ -2509,6 +4514,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التوحيد والحرية — تمارين وحلول.",
+      ar: "تصحيح تمارين: التوحيد والحرية — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-aqida-ilhad-1",
@@ -2520,6 +4530,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الإلحاد بين الوهم والحقيقة — تمارين وحلول.",
+      ar: "تصحيح تمارين: الإلحاد بين الوهم والحقيقة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-aqida-ilhad-2",
@@ -2531,6 +4546,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الإلحاد بين الوهم والحقيقة — تمارين وحلول.",
+      ar: "تصحيح تمارين: الإلحاد بين الوهم والحقيقة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-aqida-nazar-1",
@@ -2542,6 +4562,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: النظر والتفكر سبيل العلم والإيمان — تمارين وحلول.",
+      ar: "تصحيح تمارين: النظر والتفكر سبيل العلم والإيمان — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-aqida-nazar-2",
@@ -2553,6 +4578,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: النظر والتفكر سبيل العلم والإيمان — تمارين وحلول.",
+      ar: "تصحيح تمارين: النظر والتفكر سبيل العلم والإيمان — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-aqida-quran-1",
@@ -2564,6 +4594,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: القرآن الكريم منهج حياة — تمارين وحلول.",
+      ar: "تصحيح تمارين: القرآن الكريم منهج حياة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-aqida-quran-2",
@@ -2575,6 +4610,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: القرآن الكريم منهج حياة — تمارين وحلول.",
+      ar: "تصحيح تمارين: القرآن الكريم منهج حياة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-iqtida-ikmal-1",
@@ -2586,6 +4626,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: إكمال الدين ووفاة الرسول ﷺ — تمارين وحلول.",
+      ar: "تصحيح تمارين: إكمال الدين ووفاة الرسول ﷺ — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-iqtida-ikmal-2",
@@ -2597,6 +4642,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: إكمال الدين ووفاة الرسول ﷺ — تمارين وحلول.",
+      ar: "تصحيح تمارين: إكمال الدين ووفاة الرسول ﷺ — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-iqtida-kamal-1",
@@ -2608,6 +4658,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الرسول ﷺ نموذج الكمال البشري — تمارين وحلول.",
+      ar: "تصحيح تمارين: الرسول ﷺ نموذج الكمال البشري — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "3:10", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "6:20", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-islamique-2bac-iqtida-kamal-2",
@@ -2619,6 +4679,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الرسول ﷺ نموذج الكمال البشري — تمارين وحلول.",
+      ar: "تصحيح تمارين: الرسول ﷺ نموذج الكمال البشري — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "2:35", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "5:15", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-islamique-2bac-iqtida-ali-1",
@@ -2630,6 +4700,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: نماذج للتأسي : علي بن أبي طالب — تمارين وحلول.",
+      ar: "تصحيح تمارين: نماذج للتأسي : علي بن أبي طالب — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "33:45", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "1:07:30", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-islamique-2bac-iqtida-ali-2",
@@ -2641,6 +4721,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: نماذج للتأسي : علي بن أبي طالب — تمارين وحلول.",
+      ar: "تصحيح تمارين: نماذج للتأسي : علي بن أبي طالب — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "8:40", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "17:20", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-islamique-2bac-iqtida-wajib-1",
@@ -2652,6 +4742,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: واجبنا نحو الرسول ﷺ — تمارين وحلول.",
+      ar: "تصحيح تمارين: واجبنا نحو الرسول ﷺ — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-iqtida-wajib-2",
@@ -2663,6 +4758,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: واجبنا نحو الرسول ﷺ — تمارين وحلول.",
+      ar: "تصحيح تمارين: واجبنا نحو الرسول ﷺ — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-istijaba-khasais-1",
@@ -2674,6 +4774,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الخصائص العامة للشريعة الإسلامية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الخصائص العامة للشريعة الإسلامية — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-istijaba-khasais-2",
@@ -2685,6 +4790,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الخصائص العامة للشريعة الإسلامية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الخصائص العامة للشريعة الإسلامية — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-istijaba-maqasid-1",
@@ -2696,6 +4806,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مقاصد الشريعة الإسلامية — تمارين وحلول.",
+      ar: "تصحيح تمارين: مقاصد الشريعة الإسلامية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "0:45", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "1:30", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-islamique-2bac-istijaba-maqasid-2",
@@ -2707,6 +4827,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مقاصد الشريعة الإسلامية — تمارين وحلول.",
+      ar: "تصحيح تمارين: مقاصد الشريعة الإسلامية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "7:30", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "15:00", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-islamique-2bac-istijaba-ijtihad-1",
@@ -2718,6 +4848,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الاجتهاد والتجديد — تمارين وحلول.",
+      ar: "تصحيح تمارين: الاجتهاد والتجديد — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-istijaba-ijtihad-2",
@@ -2729,6 +4864,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الاجتهاد والتجديد — تمارين وحلول.",
+      ar: "تصحيح تمارين: الاجتهاد والتجديد — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-istijaba-nass-1",
@@ -2740,6 +4880,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: ضوابط فهم النص الشرعي — تمارين وحلول.",
+      ar: "تصحيح تمارين: ضوابط فهم النص الشرعي — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "3:35", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "7:05", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-islamique-2bac-istijaba-nass-2",
@@ -2751,6 +4901,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: ضوابط فهم النص الشرعي — تمارين وحلول.",
+      ar: "تصحيح تمارين: ضوابط فهم النص الشرعي — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-qist-allah-1",
@@ -2762,6 +4917,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: حق الله : الاعتزاز بالإسلام — تمارين وحلول.",
+      ar: "تصحيح تمارين: حق الله : الاعتزاز بالإسلام — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-qist-allah-2",
@@ -2773,6 +4933,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: حق الله : الاعتزاز بالإسلام — تمارين وحلول.",
+      ar: "تصحيح تمارين: حق الله : الاعتزاز بالإسلام — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-qist-nafs-1",
@@ -2784,6 +4949,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: حق النفس : التوسط والاعتدال — تمارين وحلول.",
+      ar: "تصحيح تمارين: حق النفس : التوسط والاعتدال — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-qist-nafs-2",
@@ -2795,6 +4965,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: حق النفس : التوسط والاعتدال — تمارين وحلول.",
+      ar: "تصحيح تمارين: حق النفس : التوسط والاعتدال — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-lesson-22-1",
@@ -2806,6 +4981,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: حق البيئة : التوسط والاعتدال في استغلال البيئة — تمارين وحلول.",
+      ar: "تصحيح تمارين: حق البيئة : التوسط والاعتدال في استغلال البيئة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-lesson-22-2",
@@ -2817,6 +4997,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: حق البيئة : التوسط والاعتدال في استغلال البيئة — تمارين وحلول.",
+      ar: "تصحيح تمارين: حق البيئة : التوسط والاعتدال في استغلال البيئة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-2bac-hikma-rahma-1",
@@ -2828,6 +5013,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التصوف : الرحمة والرفق — تمارين وحلول.",
+      ar: "تصحيح تمارين: التصوف : الرحمة والرفق — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "21:40", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "43:20", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-islamique-2bac-hikma-rahma-2",
@@ -2839,6 +5034,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التصوف : الرحمة والرفق — تمارين وحلول.",
+      ar: "تصحيح تمارين: التصوف : الرحمة والرفق — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "11:40", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "23:25", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-traduction-math-pc-svt-1",
@@ -2850,6 +5055,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: المصطلحات العلمية (رياضيات / فيزياء / علوم الحياة) — تمارين وحلول.",
+      ar: "تصحيح تمارين: المصطلحات العلمية (رياضيات / فيزياء / علوم الحياة) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-traduction-math-pc-svt-2",
@@ -2861,6 +5071,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: المصطلحات العلمية (رياضيات / فيزياء / علوم الحياة) — تمارين وحلول.",
+      ar: "تصحيح تمارين: المصطلحات العلمية (رياضيات / فيزياء / علوم الحياة) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-traduction-lesson-2-1",
@@ -2872,6 +5087,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: بنية الجملة العلمية وأدوات الربط — تمارين وحلول.",
+      ar: "تصحيح تمارين: بنية الجملة العلمية وأدوات الربط — تمارين وحلول.",
+    },
   },
   {
     id: "vid-traduction-lesson-2-2",
@@ -2883,6 +5103,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: بنية الجملة العلمية وأدوات الربط — تمارين وحلول.",
+      ar: "تصحيح تمارين: بنية الجملة العلمية وأدوات الربط — تمارين وحلول.",
+    },
   },
   {
     id: "vid-traduction-lesson-3-1",
@@ -2894,6 +5119,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: ترجمة نصوص علمية تطبيقية — تمارين وحلول.",
+      ar: "تصحيح تمارين: ترجمة نصوص علمية تطبيقية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "3:50", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "7:45", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-traduction-lesson-3-2",
@@ -2905,6 +5140,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: ترجمة نصوص علمية تطبيقية — تمارين وحلول.",
+      ar: "تصحيح تمارين: ترجمة نصوص علمية تطبيقية — تمارين وحلول.",
+    },
   },
   {
     id: "vid-sm-structures-algebriques-1",
@@ -2916,6 +5156,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Structures algébriques : groupes, anneaux, corps » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « البنى الجبرية: الزمر والحلقات والحقول » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "12:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-sm-structures-algebriques-2",
@@ -2927,6 +5177,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Structures algébriques : groupes, anneaux, corps » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « البنى الجبرية: الزمر والحلقات والحقول » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "13:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "27:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-sm-arithmetique-z-1",
@@ -2938,6 +5198,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Arithmétique dans Z » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الحسابيات في ℤ » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "10:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "20:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-sm-arithmetique-z-2",
@@ -2949,6 +5219,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Arithmétique dans Z » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الحسابيات في ℤ » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "12:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "24:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-sm-espaces-vectoriels-1",
@@ -2960,6 +5240,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Espaces vectoriels » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الفضاءات المتجهة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-sm-espaces-vectoriels-2",
@@ -2971,6 +5261,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Espaces vectoriels » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الفضاءات المتجهة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "10:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "20:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-sm-probabilites-avance-1",
@@ -2982,6 +5282,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Probabilités avancées (SM) » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الاحتمالات المتقدمة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:00", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "10:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-sm-probabilites-avance-2",
@@ -2993,6 +5303,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Probabilités avancées (SM) » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الاحتمالات المتقدمة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "40:00", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "1:20:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-si-analyse-fonctionnelle-1",
@@ -3004,6 +5324,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « SI — Analyse fonctionnelle » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « علوم المهندس: التحليل الوظيفي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "15:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "30:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-si-analyse-fonctionnelle-2",
@@ -3015,6 +5345,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « SI — Analyse fonctionnelle » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « علوم المهندس: التحليل الوظيفي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-si-analyse-fonctionnelle-3",
@@ -3026,6 +5366,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « SI — Analyse fonctionnelle » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « علوم المهندس: التحليل الوظيفي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-si-chaine-energie-1",
@@ -3037,6 +5387,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « SI — Chaîne d'énergie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « علوم المهندس: سلسلة الطاقة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "6:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-si-chaine-energie-2",
@@ -3048,6 +5408,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « SI — Chaîne d'énergie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « علوم المهندس: سلسلة الطاقة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "13:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "27:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-si-chaine-energie-3",
@@ -3059,6 +5429,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « SI — Chaîne d'énergie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « علوم المهندس: سلسلة الطاقة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "5:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-si-chaine-information-1",
@@ -3070,6 +5450,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « SI — Chaîne d'information » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « علوم المهندس: سلسلة الإخبار » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-si-chaine-information-2",
@@ -3081,6 +5466,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « SI — Chaîne d'information » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « علوم المهندس: سلسلة الإخبار » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-eco-agregats-comptabilite-nationale-1",
@@ -3092,6 +5482,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Agrégats de la comptabilité nationale » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « مجاميع المحاسبة الوطنية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-agregats-comptabilite-nationale-2",
@@ -3103,6 +5503,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Agrégats de la comptabilité nationale » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « مجاميع المحاسبة الوطنية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-agregats-comptabilite-nationale-3",
@@ -3114,6 +5524,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Agrégats de la comptabilité nationale » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « مجاميع المحاسبة الوطنية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "4:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-regulation-marche-1",
@@ -3125,6 +5545,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Régulation par le marché » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الضبط عبر السوق » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-regulation-marche-2",
@@ -3136,6 +5566,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Régulation par le marché » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الضبط عبر السوق » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "17:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "34:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-regulation-marche-3",
@@ -3147,6 +5587,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Régulation par le marché » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الضبط عبر السوق » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "4:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-monnaie-politique-monetaire-1",
@@ -3158,6 +5608,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Monnaie et politique monétaire » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « النقود والسياسة النقدية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-monnaie-politique-monetaire-2",
@@ -3169,6 +5629,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Monnaie et politique monétaire » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « النقود والسياسة النقدية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "5:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-monnaie-politique-monetaire-3",
@@ -3180,6 +5650,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Monnaie et politique monétaire » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « النقود والسياسة النقدية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-politique-budgetaire-1",
@@ -3191,6 +5671,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Politique budgétaire » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « السياسة الميزانية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "4:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-politique-budgetaire-2",
@@ -3202,6 +5692,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Politique budgétaire » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « السياسة الميزانية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "5:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-politique-budgetaire-3",
@@ -3213,6 +5713,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Politique budgétaire » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « السياسة الميزانية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "5:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-commerce-exterieur-developpement-1",
@@ -3224,6 +5734,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Commerce extérieur et développement » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « التجارة الخارجية والتنمية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "38:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "1:16:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-commerce-exterieur-developpement-2",
@@ -3235,6 +5755,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Commerce extérieur et développement » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « التجارة الخارجية والتنمية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "4:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-commerce-exterieur-developpement-3",
@@ -3246,6 +5776,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Commerce extérieur et développement » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « التجارة الخارجية والتنمية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "1:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "3:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-gestion-amortissements-provisions-1",
@@ -3257,6 +5797,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Amortissements et provisions » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الإهتلاكات والمؤونات » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "41:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "1:22:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-gestion-amortissements-provisions-2",
@@ -3268,6 +5818,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Amortissements et provisions » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الإهتلاكات والمؤونات » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-gestion-amortissements-provisions-3",
@@ -3279,6 +5839,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Amortissements et provisions » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الإهتلاكات والمؤونات » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "11:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "22:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-gestion-regularisation-analyse-financiere-1",
@@ -3290,6 +5860,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Régularisation des charges et produits · Analyse financière » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « تسوية الأعباء والمنتوجات والتحليل المالي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "38:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "1:17:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-gestion-regularisation-analyse-financiere-2",
@@ -3301,6 +5881,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Régularisation des charges et produits · Analyse financière » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « تسوية الأعباء والمنتوجات والتحليل المالي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "25:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "50:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-gestion-regularisation-analyse-financiere-3",
@@ -3312,6 +5902,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Régularisation des charges et produits · Analyse financière » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « تسوية الأعباء والمنتوجات والتحليل المالي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "19:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eoae-strategie-ressources-humaines-1",
@@ -3323,6 +5923,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « EOAE — Stratégie, croissance et GRH » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الاقتصاد والتنظيم الإداري للمقاولات: الاستراتيجية وتدبير الموارد البشرية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "18:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eoae-strategie-ressources-humaines-2",
@@ -3334,6 +5944,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « EOAE — Stratégie, croissance et GRH » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الاقتصاد والتنظيم الإداري للمقاولات: الاستراتيجية وتدبير الموارد البشرية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "15:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "30:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eoae-strategie-ressources-humaines-3",
@@ -3345,6 +5965,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "2bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « EOAE — Stratégie, croissance et GRH » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الاقتصاد والتنظيم الإداري للمقاولات: الاستراتيجية وتدبير الموارد البشرية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "13:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "26:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-adab-ihya-namudaj-1",
@@ -3356,6 +5986,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأدب العربي: إحياء النموذج — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأدب العربي: إحياء النموذج — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "6:45", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "13:30", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-adab-ihya-namudaj-2",
@@ -3367,6 +6007,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأدب العربي: إحياء النموذج — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأدب العربي: إحياء النموذج — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "6:10", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "12:15", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-adab-ihya-namudaj-3",
@@ -3378,6 +6028,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأدب العربي: إحياء النموذج — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأدب العربي: إحياء النموذج — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "9:30", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "19:05", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-adab-sual-dhat-taksir-1",
@@ -3389,6 +6049,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأدب العربي: سؤال الذات وتكسير البنية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأدب العربي: سؤال الذات وتكسير البنية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "2:25", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "4:50", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-adab-sual-dhat-taksir-2",
@@ -3400,6 +6070,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأدب العربي: سؤال الذات وتكسير البنية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأدب العربي: سؤال الذات وتكسير البنية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "4:10", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "8:15", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-adab-sual-dhat-taksir-3",
@@ -3411,6 +6091,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأدب العربي: سؤال الذات وتكسير البنية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأدب العربي: سؤال الذات وتكسير البنية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "8:25", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "16:50", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-adab-qissa-masrah-manhaj-1",
@@ -3422,6 +6112,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأدب العربي: القصة والمسرحية والمناهج — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأدب العربي: القصة والمسرحية والمناهج — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "28:55", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "57:50", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-adab-qissa-masrah-manhaj-2",
@@ -3433,6 +6133,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأدب العربي: القصة والمسرحية والمناهج — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأدب العربي: القصة والمسرحية والمناهج — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "20:20", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "40:45", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-adab-qissa-masrah-manhaj-3",
@@ -3444,6 +6154,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأدب العربي: القصة والمسرحية والمناهج — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأدب العربي: القصة والمسرحية والمناهج — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "23:30", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "47:00", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-hg-ola-harb-1",
@@ -3455,6 +6175,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التاريخ: العالم غداة الحرب العالمية الأولى — تمارين وحلول.",
+      ar: "تصحيح تمارين: التاريخ: العالم غداة الحرب العالمية الأولى — تمارين وحلول.",
+    },
   },
   {
     id: "vid-lsh-hg-ola-harb-2",
@@ -3466,6 +6191,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التاريخ: العالم غداة الحرب العالمية الأولى — تمارين وحلول.",
+      ar: "تصحيح تمارين: التاريخ: العالم غداة الحرب العالمية الأولى — تمارين وحلول.",
+    },
   },
   {
     id: "vid-lsh-hg-harba-barda-tasfiyya-1",
@@ -3477,6 +6207,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الحرب العالمية الثانية والقطبية الثنائية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الحرب العالمية الثانية والقطبية الثنائية — تمارين وحلول.",
+    },
   },
   {
     id: "vid-lsh-hg-harba-barda-tasfiyya-2",
@@ -3488,6 +6223,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الحرب العالمية الثانية والقطبية الثنائية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الحرب العالمية الثانية والقطبية الثنائية — تمارين وحلول.",
+    },
   },
   {
     id: "vid-lsh-hg-awlama-takattulat-1",
@@ -3499,6 +6239,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الجغرافيا: العولمة والتكتلات الاقتصادية الكبرى — تمارين وحلول.",
+      ar: "تصحيح تمارين: الجغرافيا: العولمة والتكتلات الاقتصادية الكبرى — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "25:35", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "51:10", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-hg-awlama-takattulat-2",
@@ -3510,6 +6260,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الجغرافيا: العولمة والتكتلات الاقتصادية الكبرى — تمارين وحلول.",
+      ar: "تصحيح تمارين: الجغرافيا: العولمة والتكتلات الاقتصادية الكبرى — تمارين وحلول.",
+    },
   },
   {
     id: "vid-lsh-philo-olum-insaniyya-1",
@@ -3521,6 +6276,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الفلسفة: مسألة العلمية في العلوم الإنسانية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الفلسفة: مسألة العلمية في العلوم الإنسانية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "3:25", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "6:55", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-philo-olum-insaniyya-2",
@@ -3532,6 +6297,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الفلسفة: مسألة العلمية في العلوم الإنسانية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الفلسفة: مسألة العلمية في العلوم الإنسانية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "4:35", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "9:10", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-philo-olum-insaniyya-3",
@@ -3543,6 +6318,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الفلسفة: مسألة العلمية في العلوم الإنسانية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الفلسفة: مسألة العلمية في العلوم الإنسانية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "12:05", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "24:10", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-philo-ilm-ijtimai-1",
@@ -3554,6 +6339,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الفلسفة: نموذج علم الاجتماع والنظريات والأنظمة السياسية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الفلسفة: نموذج علم الاجتماع والنظريات والأنظمة السياسية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "3:10", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "6:20", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-philo-ilm-ijtimai-2",
@@ -3565,6 +6360,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الفلسفة: نموذج علم الاجتماع والنظريات والأنظمة السياسية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الفلسفة: نموذج علم الاجتماع والنظريات والأنظمة السياسية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "3:10", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "6:25", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-philo-ilm-ijtimai-3",
@@ -3576,6 +6381,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الفلسفة: نموذج علم الاجتماع والنظريات والأنظمة السياسية — تمارين وحلول.",
+      ar: "تصحيح تمارين: الفلسفة: نموذج علم الاجتماع والنظريات والأنظمة السياسية — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "3:55:55", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "7:51:55", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-adab-muallafat-1",
@@ -3587,6 +6402,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأدب العربي: مؤلفا ظاهرة الشعر الحديث واللص والكلاب — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأدب العربي: مؤلفا ظاهرة الشعر الحديث واللص والكلاب — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "2:25", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "4:50", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-adab-muallafat-2",
@@ -3598,6 +6423,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأدب العربي: مؤلفا ظاهرة الشعر الحديث واللص والكلاب — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأدب العربي: مؤلفا ظاهرة الشعر الحديث واللص والكلاب — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "4:50", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "9:45", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-lsh-adab-muallafat-3",
@@ -3609,6 +6444,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الأدب العربي: مؤلفا ظاهرة الشعر الحديث واللص والكلاب — تمارين وحلول.",
+      ar: "تصحيح تمارين: الأدب العربي: مؤلفا ظاهرة الشعر الحديث واللص والكلاب — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "1:20", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "2:40", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-suites-1bac-1",
@@ -3620,6 +6465,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Les suites numériques » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المتتاليات العددية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-suites-1bac-2",
@@ -3631,6 +6486,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Les suites numériques.",
+      ar: "تمارين محلولة بالعربية حول: المتتاليات العددية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-suites-1bac-3",
@@ -3642,6 +6507,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Les suites numériques » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المتتاليات العددية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "12:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-suites-1bac-4",
@@ -3653,6 +6528,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Les suites numériques.",
+      ar: "تمارين محلولة بالعربية حول: المتتاليات العددية.",
+    },
   },
   {
     id: "vid-pc-mole-1",
@@ -3664,6 +6544,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « La mole et les concentrations » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المول والتراكيز » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:05", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:10", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-mole-2",
@@ -3675,6 +6565,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « La mole et les concentrations » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المول والتراكيز » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "1:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "2:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-mole-3",
@@ -3686,6 +6586,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur La mole et les concentrations.",
+      ar: "تمارين محلولة بالعربية حول: المول والتراكيز.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:10", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-mole-4",
@@ -3697,6 +6607,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur La mole et les concentrations.",
+      ar: "تمارين محلولة بالعربية حول: المول والتراكيز.",
+    },
   },
   {
     id: "vid-fr-argumentatif-1bac-1",
@@ -3708,6 +6623,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Le texte argumentatif » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « النص الحجاجي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "1:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "3:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-argumentatif-1bac-2",
@@ -3719,6 +6644,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Le texte argumentatif » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « النص الحجاجي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "6:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-argumentatif-1bac-3",
@@ -3730,6 +6665,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Le texte argumentatif » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « النص الحجاجي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-trigo-1",
@@ -3741,6 +6686,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Trigonométrie : cercle et formules » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « حساب المثلثات: الدائرة والصيغ » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-trigo-2",
@@ -3752,6 +6707,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Trigonométrie : cercle et formules » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « حساب المثلثات: الدائرة والصيغ » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-trigo-3",
@@ -3763,6 +6728,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Trigonométrie : cercle et formules.",
+      ar: "تمارين محلولة بالعربية حول: حساب المثلثات: الدائرة والصيغ.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-trigo-4",
@@ -3774,6 +6749,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Trigonométrie : cercle et formules.",
+      ar: "تمارين محلولة بالعربية حول: حساب المثلثات: الدائرة والصيغ.",
+    },
   },
   {
     id: "vid-math-statistiques-1",
@@ -3785,6 +6765,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Statistiques descriptives » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الإحصاء الوصفي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "11:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "23:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-statistiques-2",
@@ -3796,6 +6786,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Statistiques descriptives » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الإحصاء الوصفي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "11:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "23:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-statistiques-3",
@@ -3807,6 +6807,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Statistiques descriptives.",
+      ar: "تمارين محلولة بالعربية حول: الإحصاء الوصفي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "33:00", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "1:05:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-statistiques-4",
@@ -3818,6 +6828,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Statistiques descriptives.",
+      ar: "تمارين محلولة بالعربية حول: الإحصاء الوصفي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "23:00", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "46:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-philo-intro-1",
@@ -3829,6 +6849,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: ما هي الفلسفة؟ — تمارين وحلول.",
+      ar: "تصحيح تمارين: ما هي الفلسفة؟ — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "1:55", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "3:50", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-philo-intro-2",
@@ -3840,6 +6870,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: ما هي الفلسفة؟ — تمارين وحلول.",
+      ar: "تصحيح تمارين: ما هي الفلسفة؟ — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-1bac-maroc-bina-1",
@@ -3851,6 +6886,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: المغرب وبناء الدولة بعد الاستقلال — تمارين وحلول.",
+      ar: "تصحيح تمارين: المغرب وبناء الدولة بعد الاستقلال — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "2:30", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "4:55", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-histgeo-1bac-maroc-bina-2",
@@ -3862,6 +6907,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: المغرب وبناء الدولة بعد الاستقلال — تمارين وحلول.",
+      ar: "تصحيح تمارين: المغرب وبناء الدولة بعد الاستقلال — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-1bac-monde-froide-1",
@@ -3873,6 +6923,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: العالم بعد 1945: الحرب الباردة — تمارين وحلول.",
+      ar: "تصحيح تمارين: العالم بعد 1945: الحرب الباردة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-1bac-monde-froide-2",
@@ -3884,6 +6939,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: العالم بعد 1945: الحرب الباردة — تمارين وحلول.",
+      ar: "تصحيح تمارين: العالم بعد 1945: الحرب الباردة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-1bac-decolonisation-1",
@@ -3895,6 +6955,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التحرر من الاستعمار — تمارين وحلول.",
+      ar: "تصحيح تمارين: التحرر من الاستعمار — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "10:20", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "20:35", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-histgeo-1bac-decolonisation-2",
@@ -3906,6 +6976,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التحرر من الاستعمار — تمارين وحلول.",
+      ar: "تصحيح تمارين: التحرر من الاستعمار — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-1bac-maroc-geo-1",
@@ -3917,6 +6992,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: جغرافية المغرب — تمارين وحلول.",
+      ar: "تصحيح تمارين: جغرافية المغرب — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "2:45", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "5:30", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-histgeo-1bac-maroc-geo-2",
@@ -3928,6 +7013,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "2bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: جغرافية المغرب — تمارين وحلول.",
+      ar: "تصحيح تمارين: جغرافية المغرب — تمارين وحلول.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "مقدمة", ar: "مقدمة" } },
+      { time: "2:40", label: { fr: "نص التمرين والمنهجية", ar: "نص التمرين والمنهجية" } },
+      { time: "5:15", label: { fr: "التصحيح خطوة بخطوة", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-logique-1",
@@ -3939,6 +7034,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Logique mathématique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المنطق الرياضي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "15:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-logique-2",
@@ -3950,6 +7055,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Logique mathématique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المنطق الرياضي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "14:05", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "28:10", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-logique-3",
@@ -3961,6 +7076,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Logique mathématique.",
+      ar: "تمارين محلولة بالعربية حول: المنطق الرياضي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "10:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-logique-4",
@@ -3972,6 +7097,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Logique mathématique.",
+      ar: "تمارين محلولة بالعربية حول: المنطق الرياضي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "13:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "26:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-fonctions-1",
@@ -3983,6 +7118,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Généralités sur les fonctions » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « عموميات حول الدوال » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "17:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-fonctions-2",
@@ -3994,6 +7139,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Généralités sur les fonctions » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « عموميات حول الدوال » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "11:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "23:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-fonctions-3",
@@ -4005,6 +7160,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Généralités sur les fonctions.",
+      ar: "تمارين محلولة بالعربية حول: عموميات حول الدوال.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-fonctions-4",
@@ -4016,6 +7181,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Généralités sur les fonctions.",
+      ar: "تمارين محلولة بالعربية حول: عموميات حول الدوال.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-barycentre-scalaire-1",
@@ -4027,6 +7202,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Barycentre et produit scalaire » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « مركز الثقل والجداء السعلمي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "10:05", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "20:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-barycentre-scalaire-2",
@@ -4038,6 +7223,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Barycentre et produit scalaire » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « مركز الثقل والجداء السعلمي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-barycentre-scalaire-3",
@@ -4049,6 +7244,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Barycentre et produit scalaire.",
+      ar: "تمارين محلولة بالعربية حول: مركز الثقل والجداء السعلمي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "2:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "4:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-barycentre-scalaire-4",
@@ -4060,6 +7265,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Barycentre et produit scalaire.",
+      ar: "تمارين محلولة بالعربية حول: مركز الثقل والجداء السعلمي.",
+    },
   },
   {
     id: "vid-math-cc-limites-derivation-1",
@@ -4071,6 +7281,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Limites, dérivation et étude de fonctions » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « النهايات، الاشتقاق ودراسة الدوال » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "19:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "39:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-limites-derivation-2",
@@ -4082,6 +7302,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Limites, dérivation et étude de fonctions » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « النهايات، الاشتقاق ودراسة الدوال » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "19:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-limites-derivation-3",
@@ -4093,6 +7323,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Limites, dérivation et étude de fonctions.",
+      ar: "تمارين محلولة بالعربية حول: النهايات، الاشتقاق ودراسة الدوال.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-limites-derivation-4",
@@ -4104,6 +7344,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Limites, dérivation et étude de fonctions.",
+      ar: "تمارين محلولة بالعربية حول: النهايات، الاشتقاق ودراسة الدوال.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "19:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-denombrement-1",
@@ -4115,6 +7365,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Dénombrement (SM) » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « العد والترتيب (SM) » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "10:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "20:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-math-cc-denombrement-2",
@@ -4126,6 +7386,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Dénombrement (SM) » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « العد والترتيب (SM) » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-rotation-travail-1",
@@ -4137,6 +7407,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Rotation d'un solide et travail d'une force » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « دوران جسم صلب وشغل قوة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "12:00", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "24:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-rotation-travail-2",
@@ -4148,6 +7428,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Rotation d'un solide et travail d'une force » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « دوران جسم صلب وشغل قوة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-rotation-travail-3",
@@ -4159,6 +7449,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Rotation d'un solide et travail d'une force.",
+      ar: "تمارين محلولة بالعربية حول: دوران جسم صلب وشغل قوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "10:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-rotation-travail-4",
@@ -4170,6 +7470,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Rotation d'un solide et travail d'une force.",
+      ar: "تمارين محلولة بالعربية حول: دوران جسم صلب وشغل قوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:55", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "17:55", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-energie-1",
@@ -4181,6 +7491,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Travail et énergies cinétique, potentielle, mécanique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الشغل والطاقات: الحركية، الكامنة والميكانيكية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "19:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-energie-2",
@@ -4192,6 +7512,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Travail et énergies cinétique, potentielle, mécanique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الشغل والطاقات: الحركية، الكامنة والميكانيكية » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-energie-3",
@@ -4203,6 +7533,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Travail et énergies cinétique, potentielle, mécanique.",
+      ar: "تمارين محلولة بالعربية حول: الشغل والطاقات: الحركية، الكامنة والميكانيكية.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-energie-4",
@@ -4214,6 +7554,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Travail et énergies cinétique, potentielle, mécanique.",
+      ar: "تمارين محلولة بالعربية حول: الشغل والطاقات: الحركية، الكامنة والميكانيكية.",
+    },
   },
   {
     id: "vid-pc-cc-solutions-1",
@@ -4225,6 +7570,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Solutions électrolytiques et conductimétrie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المحاليل الكهرلية والقياس الموصلاتي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "10:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-solutions-2",
@@ -4236,6 +7591,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Solutions électrolytiques et conductimétrie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المحاليل الكهرلية والقياس الموصلاتي » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "16:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-solutions-3",
@@ -4247,6 +7612,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Solutions électrolytiques et conductimétrie.",
+      ar: "تمارين محلولة بالعربية حول: المحاليل الكهرلية والقياس الموصلاتي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "18:50", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-solutions-4",
@@ -4258,6 +7633,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Solutions électrolytiques et conductimétrie.",
+      ar: "تمارين محلولة بالعربية حول: المحاليل الكهرلية والقياس الموصلاتي.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-reactions-1",
@@ -4269,6 +7654,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Réactions acido-basiques et oxydo-réduction » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « تفاعلات حمض-قاعدة وأكسدة-اختزال » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "8:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-reactions-2",
@@ -4280,6 +7675,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Réactions acido-basiques et oxydo-réduction » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « تفاعلات حمض-قاعدة وأكسدة-اختزال » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:15", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-reactions-3",
@@ -4291,6 +7696,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Réactions acido-basiques et oxydo-réduction.",
+      ar: "تمارين محلولة بالعربية حول: تفاعلات حمض-قاعدة وأكسدة-اختزال.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-reactions-4",
@@ -4302,6 +7717,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Réactions acido-basiques et oxydo-réduction.",
+      ar: "تمارين محلولة بالعربية حول: تفاعلات حمض-قاعدة وأكسدة-اختزال.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:35", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-organique-1",
@@ -4313,6 +7738,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Chimie organique : alcanes, alcènes, alcools » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الكيمياء العضوية: ألكانات، ألكينات وكحولات » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "7:00", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "14:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-organique-2",
@@ -4324,6 +7759,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Chimie organique : alcanes, alcènes, alcools » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الكيمياء العضوية: ألكانات، ألكينات وكحولات » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:20", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "10:40", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-organique-3",
@@ -4335,6 +7780,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Chimie organique : alcanes, alcènes, alcools.",
+      ar: "تمارين محلولة بالعربية حول: الكيمياء العضوية: ألكانات، ألكينات وكحولات.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "15:05", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "30:05", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-pc-cc-organique-4",
@@ -4346,6 +7801,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Chimie organique : alcanes, alcènes, alcools.",
+      ar: "تمارين محلولة بالعربية حول: الكيمياء العضوية: ألكانات، ألكينات وكحولات.",
+    },
   },
   {
     id: "vid-svt-cc-geologie-externe-1",
@@ -4357,6 +7817,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Phénomènes géologiques externes : paléogéographie et stratigraphie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الظواهر الجيولوجية الخارجية: الجغرافيا القديمة وعلم الطبقات » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "8:15", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "16:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-cc-geologie-externe-2",
@@ -4368,6 +7838,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Phénomènes géologiques externes : paléogéographie et stratigraphie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الظواهر الجيولوجية الخارجية: الجغرافيا القديمة وعلم الطبقات » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-cc-geologie-externe-3",
@@ -4379,6 +7859,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Phénomènes géologiques externes : paléogéographie et stratigraphie.",
+      ar: "تمارين محلولة بالعربية حول: الظواهر الجيولوجية الخارجية: الجغرافيا القديمة وعلم الطبقات.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "9:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "18:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-cc-geologie-externe-4",
@@ -4390,6 +7880,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Phénomènes géologiques externes : paléogéographie et stratigraphie.",
+      ar: "تمارين محلولة بالعربية حول: الظواهر الجيولوجية الخارجية: الجغرافيا القديمة وعلم الطبقات.",
+    },
   },
   {
     id: "vid-svt-cc-matiere-organique-1",
@@ -4401,6 +7896,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Production de la matière organique et flux d'énergie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « إنتاج المادة العضوية وتدفق الطاقة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "4:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "9:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-cc-matiere-organique-2",
@@ -4412,6 +7917,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Production de la matière organique et flux d'énergie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « إنتاج المادة العضوية وتدفق الطاقة » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "11:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-cc-matiere-organique-3",
@@ -4423,6 +7938,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Production de la matière organique et flux d'énergie.",
+      ar: "تمارين محلولة بالعربية حول: إنتاج المادة العضوية وتدفق الطاقة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "6:30", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "13:00", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-svt-cc-matiere-organique-4",
@@ -4434,6 +7959,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Production de la matière organique et flux d'énergie.",
+      ar: "تمارين محلولة بالعربية حول: إنتاج المادة العضوية وتدفق الطاقة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:25", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "10:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-1bac-generale-1",
@@ -4445,6 +7980,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Économie générale : activité économique et agents » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الاقتصاد العام: النشاط الاقتصادي والفاعلون » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:20", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-1bac-generale-2",
@@ -4456,6 +8001,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Économie générale : activité économique et agents » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الاقتصاد العام: النشاط الاقتصادي والفاعلون » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "5:50", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "11:45", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-eco-1bac-generale-3",
@@ -4467,6 +8022,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Économie générale : activité économique et agents » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « الاقتصاد العام: النشاط الاقتصادي والفاعلون » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:40", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-gestion-1bac-comptabilite-1",
@@ -4478,6 +8043,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Comptabilité : bilan et compte de résultat » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المحاسبة: الميزانية وجدول النتائج » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "7:30", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-gestion-1bac-comptabilite-2",
@@ -4489,6 +8064,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Comptabilité : bilan et compte de résultat » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المحاسبة: الميزانية وجدول النتائج » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "1:45", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "3:35", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-gestion-1bac-comptabilite-3",
@@ -4500,6 +8085,16 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Comptabilité : bilan et compte de résultat » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المحاسبة: الميزانية وجدول النتائج » مع الحل خطوة بخطوة.",
+    },
+    timestamps: [
+      { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+      { time: "3:10", label: { fr: "Énoncé et méthode", ar: "نص التمرين والمنهجية" } },
+      { time: "6:25", label: { fr: "Correction pas à pas", ar: "التصحيح خطوة بخطوة" } },
+    ],
   },
   {
     id: "vid-fr-1bac-boite-a-merveilles-1",
@@ -4511,6 +8106,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « La Boîte à Merveilles — Ahmed Sefrioui » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « علبة العجائب — أحمد السفريوي » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-fr-1bac-boite-a-merveilles-2",
@@ -4522,6 +8122,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « La Boîte à Merveilles — Ahmed Sefrioui » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « علبة العجائب — أحمد السفريوي » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-fr-1bac-boite-a-merveilles-3",
@@ -4533,6 +8138,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « La Boîte à Merveilles — Ahmed Sefrioui » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « علبة العجائب — أحمد السفريوي » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-fr-1bac-antigone-1",
@@ -4544,6 +8154,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Antigone — Jean Anouilh » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « أنتيغون — جان أنويه » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-fr-1bac-antigone-2",
@@ -4555,6 +8170,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Antigone — Jean Anouilh » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « أنتيغون — جان أنويه » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-fr-1bac-antigone-3",
@@ -4566,6 +8186,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Antigone — Jean Anouilh » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « أنتيغون — جان أنويه » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-fr-1bac-dernier-jour-1",
@@ -4577,6 +8202,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Le Dernier Jour d'un Condamné — Victor Hugo » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « آخر يوم لمحكوم عليه بالإعدام — فيكتور هوغو » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-fr-1bac-dernier-jour-2",
@@ -4588,6 +8218,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Le Dernier Jour d'un Condamné — Victor Hugo » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « آخر يوم لمحكوم عليه بالإعدام — فيكتور هوغو » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-fr-1bac-dernier-jour-3",
@@ -4599,6 +8234,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Le Dernier Jour d'un Condamné — Victor Hugo » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « آخر يوم لمحكوم عليه بالإعدام — فيكتور هوغو » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-fr-1bac-langue-1",
@@ -4610,6 +8250,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Langue : figures de style, registres, discours rapporté et focalisation » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « اللغة: الصور البيانية، الأساليب، الكلام المنقول ووجهة النظر » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-fr-1bac-langue-2",
@@ -4621,6 +8266,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Langue : figures de style, registres, discours rapporté et focalisation » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « اللغة: الصور البيانية، الأساليب، الكلام المنقول ووجهة النظر » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-fr-1bac-langue-3",
@@ -4632,6 +8282,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Langue : figures de style, registres, discours rapporté et focalisation » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « اللغة: الصور البيانية، الأساليب، الكلام المنقول ووجهة النظر » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-islamique-1bac-yassine-1",
@@ -4643,6 +8298,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يوسف : المضامين والقيم والأحكام — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يوسف : المضامين والقيم والأحكام — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-yassine-2",
@@ -4654,6 +8314,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يوسف : المضامين والقيم والأحكام — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يوسف : المضامين والقيم والأحكام — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-yassine-3",
@@ -4665,6 +8330,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: سورة يوسف : المضامين والقيم والأحكام — تمارين وحلول.",
+      ar: "تصحيح تمارين: سورة يوسف : المضامين والقيم والأحكام — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-tazkiya-1",
@@ -4676,6 +8346,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل التزكية : الإيمان والغيب، العلم، الفلسفة، وعمارة الأرض — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل التزكية : الإيمان والغيب، العلم، الفلسفة، وعمارة الأرض — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-tazkiya-2",
@@ -4687,6 +8362,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل التزكية : الإيمان والغيب، العلم، الفلسفة، وعمارة الأرض — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل التزكية : الإيمان والغيب، العلم، الفلسفة، وعمارة الأرض — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-tazkiya-3",
@@ -4698,6 +8378,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل التزكية : الإيمان والغيب، العلم، الفلسفة، وعمارة الأرض — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل التزكية : الإيمان والغيب، العلم، الفلسفة، وعمارة الأرض — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-iqtida-1",
@@ -4709,6 +8394,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل الاقتداء : السيرة النبوية والنماذج للتأسي — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل الاقتداء : السيرة النبوية والنماذج للتأسي — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-iqtida-2",
@@ -4720,6 +8410,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل الاقتداء : السيرة النبوية والنماذج للتأسي — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل الاقتداء : السيرة النبوية والنماذج للتأسي — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-iqtida-3",
@@ -4731,6 +8426,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل الاقتداء : السيرة النبوية والنماذج للتأسي — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل الاقتداء : السيرة النبوية والنماذج للتأسي — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-istijaba-1",
@@ -4742,6 +8442,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل الاستجابة : فقه الأسرة — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل الاستجابة : فقه الأسرة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-istijaba-2",
@@ -4753,6 +8458,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل الاستجابة : فقه الأسرة — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل الاستجابة : فقه الأسرة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-istijaba-3",
@@ -4764,6 +8474,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل الاستجابة : فقه الأسرة — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل الاستجابة : فقه الأسرة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-qist-1",
@@ -4775,6 +8490,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل القسط : الحقوق الأربع — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل القسط : الحقوق الأربع — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-qist-2",
@@ -4786,6 +8506,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل القسط : الحقوق الأربع — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل القسط : الحقوق الأربع — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-qist-3",
@@ -4797,6 +8522,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل القسط : الحقوق الأربع — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل القسط : الحقوق الأربع — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-hikma-1",
@@ -4808,6 +8538,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل الحكمة : القيم الأخلاقية والاجتماعية — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل الحكمة : القيم الأخلاقية والاجتماعية — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-hikma-2",
@@ -4819,6 +8554,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل الحكمة : القيم الأخلاقية والاجتماعية — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل الحكمة : القيم الأخلاقية والاجتماعية — تمارين وحلول.",
+    },
   },
   {
     id: "vid-islamique-1bac-hikma-3",
@@ -4830,6 +8570,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مدخل الحكمة : القيم الأخلاقية والاجتماعية — تمارين وحلول.",
+      ar: "تصحيح تمارين: مدخل الحكمة : القيم الأخلاقية والاجتماعية — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-khitab-1",
@@ -4841,6 +8586,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مجزوءة أنواع الخطاب — تمارين وحلول.",
+      ar: "تصحيح تمارين: مجزوءة أنواع الخطاب — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-khitab-2",
@@ -4852,6 +8602,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مجزوءة أنواع الخطاب — تمارين وحلول.",
+      ar: "تصحيح تمارين: مجزوءة أنواع الخطاب — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-khitab-3",
@@ -4863,6 +8618,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مجزوءة أنواع الخطاب — تمارين وحلول.",
+      ar: "تصحيح تمارين: مجزوءة أنواع الخطاب — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-qadaya-1",
@@ -4874,6 +8634,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مجزوءة قضايا معاصرة — تمارين وحلول.",
+      ar: "تصحيح تمارين: مجزوءة قضايا معاصرة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-qadaya-2",
@@ -4885,6 +8650,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مجزوءة قضايا معاصرة — تمارين وحلول.",
+      ar: "تصحيح تمارين: مجزوءة قضايا معاصرة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-qadaya-3",
@@ -4896,6 +8666,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مجزوءة قضايا معاصرة — تمارين وحلول.",
+      ar: "تصحيح تمارين: مجزوءة قضايا معاصرة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-mafahim-1",
@@ -4907,6 +8682,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مجزوءة مفاهيم — تمارين وحلول.",
+      ar: "تصحيح تمارين: مجزوءة مفاهيم — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-mafahim-2",
@@ -4918,6 +8698,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مجزوءة مفاهيم — تمارين وحلول.",
+      ar: "تصحيح تمارين: مجزوءة مفاهيم — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-mafahim-3",
@@ -4929,6 +8714,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مجزوءة مفاهيم — تمارين وحلول.",
+      ar: "تصحيح تمارين: مجزوءة مفاهيم — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-qiyam-shiir-1",
@@ -4940,6 +8730,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مجزوءة القيم الإنسانية في الشعر العربي — تمارين وحلول.",
+      ar: "تصحيح تمارين: مجزوءة القيم الإنسانية في الشعر العربي — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-qiyam-shiir-2",
@@ -4951,6 +8746,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مجزوءة القيم الإنسانية في الشعر العربي — تمارين وحلول.",
+      ar: "تصحيح تمارين: مجزوءة القيم الإنسانية في الشعر العربي — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-qiyam-shiir-3",
@@ -4962,6 +8762,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: مجزوءة القيم الإنسانية في الشعر العربي — تمارين وحلول.",
+      ar: "تصحيح تمارين: مجزوءة القيم الإنسانية في الشعر العربي — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-ulum-lugha-1",
@@ -4973,6 +8778,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: علوم اللغة (الأولى باك) — تمارين وحلول.",
+      ar: "تصحيح تمارين: علوم اللغة (الأولى باك) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-ulum-lugha-2",
@@ -4984,6 +8794,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: علوم اللغة (الأولى باك) — تمارين وحلول.",
+      ar: "تصحيح تمارين: علوم اللغة (الأولى باك) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-ulum-lugha-3",
@@ -4995,6 +8810,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: علوم اللغة (الأولى باك) — تمارين وحلول.",
+      ar: "تصحيح تمارين: علوم اللغة (الأولى باك) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-taabir-1",
@@ -5006,6 +8826,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التعبير والإنشاء (الأولى باك) — تمارين وحلول.",
+      ar: "تصحيح تمارين: التعبير والإنشاء (الأولى باك) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-taabir-2",
@@ -5017,6 +8842,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التعبير والإنشاء (الأولى باك) — تمارين وحلول.",
+      ar: "تصحيح تمارين: التعبير والإنشاء (الأولى باك) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-ar-1bac-taabir-3",
@@ -5028,6 +8858,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: التعبير والإنشاء (الأولى باك) — تمارين وحلول.",
+      ar: "تصحيح تمارين: التعبير والإنشاء (الأولى باك) — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-1bac-usa-1",
@@ -5039,6 +8874,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الولايات المتحدة الأمريكية : قوة اقتصادية عظمى — تمارين وحلول.",
+      ar: "تصحيح تمارين: الولايات المتحدة الأمريكية : قوة اقتصادية عظمى — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-1bac-usa-2",
@@ -5050,6 +8890,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الولايات المتحدة الأمريكية : قوة اقتصادية عظمى — تمارين وحلول.",
+      ar: "تصحيح تمارين: الولايات المتحدة الأمريكية : قوة اقتصادية عظمى — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-1bac-eu-1",
@@ -5061,6 +8906,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الاتحاد الأوروبي : نحو اندماج شامل — تمارين وحلول.",
+      ar: "تصحيح تمارين: الاتحاد الأوروبي : نحو اندماج شامل — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-1bac-eu-2",
@@ -5072,6 +8922,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الاتحاد الأوروبي : نحو اندماج شامل — تمارين وحلول.",
+      ar: "تصحيح تمارين: الاتحاد الأوروبي : نحو اندماج شامل — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-1bac-china-1",
@@ -5083,6 +8938,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الصين : قوة اقتصادية صاعدة — تمارين وحلول.",
+      ar: "تصحيح تمارين: الصين : قوة اقتصادية صاعدة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-histgeo-1bac-china-2",
@@ -5094,6 +8954,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "تصحيح تمارين: الصين : قوة اقتصادية صاعدة — تمارين وحلول.",
+      ar: "تصحيح تمارين: الصين : قوة اقتصادية صاعدة — تمارين وحلول.",
+    },
   },
   {
     id: "vid-pc-cc-avancement-1",
@@ -5105,6 +8970,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Tableau d'avancement et suivi d'une transformation chimique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « جدول التقدم وتتبع تحول كيميائي » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-pc-cc-avancement-2",
@@ -5116,6 +8986,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Tableau d'avancement et suivi d'une transformation chimique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « جدول التقدم وتتبع تحول كيميائي » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-pc-cc-avancement-3",
@@ -5127,6 +9002,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Tableau d'avancement et suivi d'une transformation chimique.",
+      ar: "تمارين محلولة بالعربية حول: جدول التقدم وتتبع تحول كيميائي.",
+    },
   },
   {
     id: "vid-pc-cc-avancement-4",
@@ -5138,6 +9018,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Tableau d'avancement et suivi d'une transformation chimique.",
+      ar: "تمارين محلولة بالعربية حول: جدول التقدم وتتبع تحول كيميائي.",
+    },
   },
   {
     id: "vid-pc-cc-champ-electrostatique-1",
@@ -5149,6 +9034,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Champ électrostatique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المجال الكهربائي السكوني (الكهرساكن) » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-pc-cc-champ-electrostatique-2",
@@ -5160,6 +9050,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Champ électrostatique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المجال الكهربائي السكوني (الكهرساكن) » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-pc-cc-champ-electrostatique-3",
@@ -5171,6 +9066,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Champ électrostatique.",
+      ar: "تمارين محلولة بالعربية حول: المجال الكهربائي السكوني (الكهرساكن).",
+    },
   },
   {
     id: "vid-pc-cc-champ-electrostatique-4",
@@ -5182,6 +9082,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Champ électrostatique.",
+      ar: "تمارين محلولة بالعربية حول: المجال الكهربائي السكوني (الكهرساكن).",
+    },
   },
   {
     id: "vid-pc-cc-champ-magnetique-1",
@@ -5193,6 +9098,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Champ magnétique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المجال المغناطيسي » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-pc-cc-champ-magnetique-2",
@@ -5204,6 +9114,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Champ magnétique » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « المجال المغناطيسي » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-pc-cc-champ-magnetique-3",
@@ -5215,6 +9130,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Champ magnétique.",
+      ar: "تمارين محلولة بالعربية حول: المجال المغناطيسي.",
+    },
   },
   {
     id: "vid-pc-cc-champ-magnetique-4",
@@ -5226,6 +9146,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Champ magnétique.",
+      ar: "تمارين محلولة بالعربية حول: المجال المغناطيسي.",
+    },
   },
   {
     id: "vid-svt-cc-hormonale-1",
@@ -5237,6 +9162,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Communication hormonale : régulation de la glycémie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « التواصل الهرموني: تنظيم نسبة السكر في الدم » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-svt-cc-hormonale-2",
@@ -5248,6 +9178,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Communication hormonale : régulation de la glycémie » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « التواصل الهرموني: تنظيم نسبة السكر في الدم » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-svt-cc-hormonale-3",
@@ -5259,6 +9194,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Communication hormonale : régulation de la glycémie.",
+      ar: "تمارين محلولة بالعربية حول: التواصل الهرموني: تنظيم نسبة السكر في الدم.",
+    },
   },
   {
     id: "vid-svt-cc-hormonale-4",
@@ -5270,6 +9210,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Communication hormonale : régulation de la glycémie.",
+      ar: "تمارين محلولة بالعربية حول: التواصل الهرموني: تنظيم نسبة السكر في الدم.",
+    },
   },
   {
     id: "vid-svt-cc-nerveuse-1",
@@ -5281,6 +9226,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Communication nerveuse : neurone, potentiel d'action et synapse » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « التواصل العصبي: العصبون، كمون العمل والمشبك » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-svt-cc-nerveuse-2",
@@ -5292,6 +9242,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "fr",
     level: "1bac",
     focus: "Exercices corrigés",
+
+    takeaway: {
+      fr: "S'entraîner sur « Communication nerveuse : neurone, potentiel d'action et synapse » avec un corrigé expliqué pas à pas.",
+      ar: "تمارين حول « التواصل العصبي: العصبون، كمون العمل والمشبك » مع الحل خطوة بخطوة.",
+    },
   },
   {
     id: "vid-svt-cc-nerveuse-3",
@@ -5303,6 +9258,11 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Communication nerveuse : neurone, potentiel d'action et synapse.",
+      ar: "تمارين محلولة بالعربية حول: التواصل العصبي: العصبون، كمون العمل والمشبك.",
+    },
   },
   {
     id: "vid-svt-cc-nerveuse-4",
@@ -5314,5 +9274,10 @@ export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     lang: "ar",
     level: "1bac",
     focus: "تمارين وحلول",
+
+    takeaway: {
+      fr: "En arabe : exercices corrigés sur Communication nerveuse : neurone, potentiel d'action et synapse.",
+      ar: "تمارين محلولة بالعربية حول: التواصل العصبي: العصبون، كمون العمل والمشبك.",
+    },
   },
 ];

@@ -66,12 +66,24 @@ export type Chunk = {
   ar?: { title: string; body: string; checkpoint?: Question };
 };
 
+export type VideoTimestamp = {
+  /** Clock time inside the video, e.g. "04:20". */
+  time: string;
+  label: Localized;
+};
+
 export type LessonVideo = {
   title: string;
   titleAr?: string;
   channel: string;
   youtubeId: string;
   lang: "fr" | "ar" | "en";
+  /** Formatted video length, e.g. "12:40", when verified. */
+  duration?: string;
+  /** What the student will learn from this video (1-2 lines). */
+  takeaway?: Localized;
+  /** Clickable key moments inside the video. */
+  timestamps?: VideoTimestamp[];
 };
 
 /** Old content used a search URL. New media is normalized in content/index.ts. */
@@ -119,6 +131,10 @@ export type ExerciseVideoItem = {
   level: "1bac" | "2bac";
   focus: string;
   focusAr?: string;
+  /** What the student will learn from this video (1-2 lines). */
+  takeaway?: Localized;
+  /** Clickable key moments inside the video. */
+  timestamps?: VideoTimestamp[];
 };
 
 export type GraphExpression = {

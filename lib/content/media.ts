@@ -31,34 +31,10 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Beztam Maths",
         youtubeId: "xVbM20uFBKc",
         lang: "fr",
-      },
-    ],
-  },
-  "math-1bac-limites": {
-    videos: [
-      {
-        title: "Les limites — résumé complet 1ère Bac",
-        titleAr: "النهايات — ملخص شامل الأولى باك",
-        channel: "Driss DOTCOM",
-        youtubeId: "xMimSZ0hZX8",
-        lang: "fr",
-      },
-    ],
-    graphs: [
-      {
-        title: { fr: "Limite de sin(x)/x en 0", ar: "نهاية sin(x)/x عند 0" },
-        x: [-10, 10],
-        y: [-1, 2],
-        expressions: [
-          {
-            fn: "Math.sin(x)/x",
-            label: { fr: "f(x) = sin(x)/x", ar: "f(x) = sin(x)/x" },
-            color: "blue",
-          },
-        ],
-        note: {
-          fr: "Zoome sur 0 : la courbe semble passer par 1, mais f(0) n'existe pas.",
-          ar: "قرّب عند 0: المنحنى يبدو ماراً من 1، لكن f(0) غير معرّفة.",
+
+        takeaway: {
+          fr: "À retenir : Suites arithmétiques, géométriques, convergence et suites récurrentes.",
+          ar: "ملخص الدرس بالعربية: المتتاليات الحسابية والهندسية، التقارب والمتتاليات التراجعية.",
         },
       },
     ],
@@ -71,6 +47,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Driss DOTCOM",
         youtubeId: "CY4RtvBfq2Y",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Produit scalaire et vectoriel, équation cartésienne du plan et sphère.",
+          ar: "ملخص الدرس بالعربية: الجداء السلمي والمتّجهي، معادلة المستوى الديكارتية والكرة.",
+        },
       },
     ],
   },
@@ -82,6 +63,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Driss DOTCOM",
         youtubeId: "-R7z1VhdOzs",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Nombre dérivé, tangente, dérivabilité, variations et branches infinies.",
+          ar: "ملخص الدرس بالعربية: العدد المشتق، المماس، الاشتقاق، التغيرات والفروع اللانهائية.",
+        },
       },
     ],
     graphs: [
@@ -120,6 +106,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Math_houara",
         youtubeId: "6EXrIBnjTS4",
         lang: "ar",
+
+        takeaway: {
+          fr: "En arabe : Limites et continuité — explications, exemples et méthode de révision.",
+          ar: "شرح بالعربية: النهايات والاتصال مع أمثلة وتمارين تطبيقية.",
+        },
       },
       {
         title: "La continuité — cours complet 2ème Bac",
@@ -127,6 +118,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Math_houara",
         youtubeId: "-C8NBroUPNM",
         lang: "ar",
+
+        takeaway: {
+          fr: "En arabe : Limites et continuité — explications, exemples et méthode de révision.",
+          ar: "شرح بالعربية: النهايات والاتصال مع أمثلة وتمارين تطبيقية.",
+        },
       },
     ],
     graphs: [
@@ -151,48 +147,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
-  "math-integrales": {
-    videos: [
-      {
-        title: "Calcul intégral — cours complet 2ème Bac",
-        titleAr: "الحساب التكاملي — درس كامل الثانية باك",
-        channel: "Rabie Ghazouani",
-        youtubeId: "zD1iYK8M4mw",
-        lang: "ar",
-      },
-      {
-        title: "Primitives — cours complet 2ème Bac",
-        titleAr: "الأوليات — درس كامل الثانية باك",
-        channel: "Driss DOTCOM",
-        youtubeId: "hjnK-XNndJ4",
-        lang: "fr",
-      },
-    ],
-    graphs: [
-      {
-        title: { fr: "Fonction et primitive", ar: "الدالة والدالة الأصلية" },
-        x: [-3, 3],
-        y: [-6, 9],
-        expressions: [
-          {
-            fn: "x*x",
-            label: { fr: "f(x) = x²", ar: "f(x) = x²" },
-            color: "blue",
-          },
-          {
-            fn: "x*x*x/3",
-            label: { fr: "F(x) = x³/3", ar: "F(x) = x³/3" },
-            color: "violet",
-            dashed: true,
-          },
-        ],
-        note: {
-          fr: "La dérivée de F est f. L'aire sous f se lit avec F.",
-          ar: "مشتقة F هي f. المساحة تحت f تُحسب بواسطة F.",
-        },
-      },
-    ],
-  },
   "math-logarithme-2bac": {
     videos: [
       {
@@ -201,6 +155,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Rabie Ghazouani",
         youtubeId: "IWUcMDj0XhM",
         lang: "ar",
+
+        takeaway: {
+          fr: "En arabe : Fonctions exponentielles — explications, exemples et méthode de révision.",
+          ar: "شرح بالعربية: الدوال الأسية مع أمثلة وتمارين تطبيقية.",
+        },
       },
     ],
     graphs: [
@@ -222,57 +181,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
-  "math-trigonometrie-2bac": {
-    graphs: [
-      {
-        title: {
-          fr: "Fonctions sinus et cosinus",
-          ar: "الدالتان الجيب والجيب التمام",
-        },
-        x: [-2 * Math.PI, 2 * Math.PI],
-        y: [-1.5, 1.5],
-        expressions: [
-          {
-            fn: "Math.sin(x)",
-            label: { fr: "sin(x)", ar: "sin(x)" },
-            color: "blue",
-          },
-          {
-            fn: "Math.cos(x)",
-            label: { fr: "cos(x)", ar: "cos(x)" },
-            color: "orange",
-          },
-        ],
-        note: {
-          fr: "Période 2π. Déplace et zoome pour lire les valeurs remarquables.",
-          ar: "الدورة 2π. حرّك وقرّب لقراءة القيم الاعتيادية.",
-        },
-      },
-    ],
-  },
-  "math-2bac-probabilites": {
-    graphs: [
-      {
-        title: {
-          fr: "Courbe de Gauss (loi normale)",
-          ar: "منحنى غوص (القانون الطبيعي)",
-        },
-        x: [-4, 4],
-        y: [0, 0.5],
-        expressions: [
-          {
-            fn: "Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)",
-            label: { fr: "densité normale", ar: "الكثافة الطبيعية" },
-            color: "green",
-          },
-        ],
-        note: {
-          fr: "L'aire totale sous la courbe vaut 1.",
-          ar: "المساحة الكلية تحت المنحنى تساوي 1.",
-        },
-      },
-    ],
-  },
   "pc-dipole-rc": {
     videos: [
       {
@@ -281,6 +189,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "TOP PHYSIQUE CHIMIE",
         youtubeId: "sOQaDQkAY94",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Charge et décharge d'un condensateur, constante de temps τ et énergie.",
+          ar: "ملخص الدرس بالعربية: شحن المكثفة وتفريغها وثابت الزمن والطاقة المخزنة.",
+        },
       },
       {
         title: "Dipôle RC — décharge et équations (partie 2)",
@@ -288,6 +201,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "TOP PHYSIQUE CHIMIE",
         youtubeId: "1xgsRm7SQI8",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Charge et décharge d'un condensateur, constante de temps τ et énergie.",
+          ar: "ملخص الدرس بالعربية: شحن المكثفة وتفريغها وثابت الزمن والطاقة المخزنة.",
+        },
       },
     ],
     graphs: [
@@ -313,18 +231,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
     ],
     simulationUrl: phet("circuit-construction-kit-dc"),
   },
-  "pc-2bac-electricite-avancee": {
-    videos: [
-      {
-        title: "Circuit RLC — résonance et bande passante",
-        titleAr: "دارة RLC — الرنين وعرض النطاق",
-        channel: "BacVision Academy",
-        youtubeId: "TNDAkeLtQ3I",
-        lang: "fr",
-      },
-    ],
-    simulationUrl: phet("circuit-construction-kit-dc"),
-  },
   "pc-ondes": {
     videos: [
       {
@@ -333,6 +239,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "BacVision Academy",
         youtubeId: "1T9x_eFNdR8",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Ondes progressives, périodiques, célérité, longueur d'onde et diffraction.",
+          ar: "ملخص الدرس بالعربية: الموجات المتقدمة والدورية والسرعة وطول الموجة والحيود.",
+        },
       },
       {
         title: "Ondes mécaniques progressives — 2ème Bac",
@@ -340,6 +251,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Pr. BEN ALLA Abdelali",
         youtubeId: "muMU5CXbghM",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Ondes progressives, périodiques, célérité, longueur d'onde et diffraction.",
+          ar: "ملخص الدرس بالعربية: الموجات المتقدمة والدورية والسرعة وطول الموجة والحيود.",
+        },
       },
     ],
     graphs: [
@@ -368,82 +284,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
     ],
     simulationUrl: phet("wave-interference"),
   },
-  "pc-acide-base": {
-    videos: [
-      {
-        title: "Réactions acide-base — pH, pKa et prédominance",
-        titleAr: "تفاعلات حمض-قاعدة — pH و pKa والسيادة",
-        channel: "BacVision Academy",
-        youtubeId: "5ifXERHJZhQ",
-        lang: "fr",
-      },
-      {
-        title: "Exercice acide-base et constante d'acidité",
-        titleAr: "تمرين حمض-قاعدة وثابت الحموضة",
-        channel: "Physique-Chimie scolaire free",
-        youtubeId: "ByEKvCZAuI8",
-        lang: "fr",
-      },
-    ],
-    simulationUrl: phet("acid-base-solutions"),
-  },
-  "pc-mecanique": {
-    videos: [
-      {
-        title: "Les trois lois de Newton — animation 2ème Bac",
-        titleAr: "قوانين نيوتن الثلاثة — الثانية باك",
-        channel: "BacVision Academy",
-        youtubeId: "Lw6zjxO0oNk",
-        lang: "fr",
-      },
-    ],
-    graphs: [
-      {
-        title: {
-          fr: "Chute libre : y(t) = ½gt²",
-          ar: "السقوط الحر: y(t) = ½gt²",
-        },
-        x: [0, 3],
-        y: [0, 45],
-        expressions: [
-          {
-            fn: "0.5*9.81*x*x",
-            label: { fr: "y(t)", ar: "y(t)" },
-            color: "red",
-          },
-        ],
-        note: {
-          fr: "Avec g = 9,81 m·s⁻², la hauteur augmente comme t².",
-          ar: "مع g = 9,81 m·s⁻²، الارتفاع يزيد مثل t².",
-        },
-      },
-    ],
-    simulationUrl: phet("forces-and-motion-basics"),
-  },
-  "pc-cinematique-2bac": {
-    videos: [
-      {
-        title: "Les trois lois de Newton — physique 2ème Bac",
-        titleAr: "قوانين نيوتن الثلاثة — الثانية باك",
-        channel: "BacVision Academy",
-        youtubeId: "Lw6zjxO0oNk",
-        lang: "fr",
-      },
-    ],
-    simulationUrl: phet("forces-and-motion-basics"),
-  },
-  "pc-force-equilibre": {
-    videos: [
-      {
-        title: "Travail et énergie cinétique — 1ère Bac",
-        titleAr: "الشغل والطاقة الحركية — الأولى باك",
-        channel: "AdrarPhysic",
-        youtubeId: "IZ2iJiCrKhk",
-        lang: "fr",
-      },
-    ],
-    simulationUrl: phet("forces-and-motion-basics"),
-  },
   "pc-mole": {
     videos: [
       {
@@ -452,6 +292,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "1BAC CHIMIE",
         youtubeId: "dLQaMqfnjUg",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Quantité de matière, concentration et dilution.",
+          ar: "ملخص الدرس بالعربية: كمية المادة، التركيز والتخفيف.",
+        },
       },
     ],
   },
@@ -463,217 +308,14 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Pr. BEN ALLA Abdelali",
         youtubeId: "muMU5CXbghM",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Pendule élastique, pendule pesant, période propre et énergie mécanique.",
+          ar: "ملخص الدرس بالعربية: النواس المرن والنواس الثقلي والدور الخاص والطاقة الميكانيكية.",
+        },
       },
     ],
     simulationUrl: phet("energy-skate-park"),
-  },
-  "svt-genetique": {
-    videos: [
-      {
-        title: "Lois statistiques — monohybridisme (2ème Bac)",
-        titleAr: "القوانين الإحصائية — أحادية الهجين (الثانية باك)",
-        channel: "Prof. Faress",
-        youtubeId: "GmgH1iTg96c",
-        lang: "fr",
-      },
-      {
-        title: "Transmission de l'information génétique",
-        titleAr: "انتقال المعلومة الوراثية",
-        channel: "Prof. Faress",
-        youtubeId: "MxfASJ96Zls",
-        lang: "fr",
-      },
-      {
-        title: "Expression de l'information génétique",
-        titleAr: "تعبير المعلومة الوراثية",
-        channel: "Prof. Faress",
-        youtubeId: "lf6uPeEkpSY",
-        lang: "fr",
-      },
-    ],
-    diagram: {
-      title: { fr: "Du gène au caractère", ar: "من المورثة إلى الصفة" },
-      code: `flowchart TD
-  A[ADN] --> B[Transcription]
-  B --> C[ARN messager]
-  C --> D[Traduction]
-  D --> E[Protéine]
-  E --> F[Caractère visible]`,
-      codeAr: `flowchart TD
-  A[الحمض النووي ADN] --> B[النسخ]
-  B --> C[ARN رسول]
-  C --> D[الترجمة]
-  D --> E[بروتين]
-  E --> F[صفة ظاهرة]`,
-    },
-    simulationUrl: phet("gene-expression-essentials"),
-  },
-  "svt-2bac": {
-    videos: [
-      {
-        title: "ATP et muscle — 2ème Bac",
-        titleAr: "ATP والعضلة — الثانية باك",
-        channel: "Prof. Faress",
-        youtubeId: "6StiW84ervQ",
-        lang: "fr",
-      },
-      {
-        title: "Géologie — formation des chaînes de montagnes",
-        titleAr: "الجيولوجيا — تشكل السلاسل الجبلية",
-        channel: "Pr. AYYOUB LAMSAF",
-        youtubeId: "jrOjZt9M7bE",
-        lang: "fr",
-      },
-    ],
-    diagram: {
-      title: { fr: "Flux d'énergie cellulaire", ar: "تدفق الطاقة الخلوية" },
-      code: `flowchart LR
-  A[Glucose] --> B[Glycolyse]
-  B --> C[Respiration cellulaire]
-  C --> D[ATP]
-  D --> E[Travail musculaire]`,
-      codeAr: `flowchart LR
-  A[الغلوكوز] --> B[تحلل الغلوكوز]
-  B --> C[التنفس الخلوي]
-  C --> D[ATP]
-  D --> E[عمل عضلي]`,
-    },
-  },
-  "svt-geologie-interne-2bac": {
-    videos: [
-      {
-        title: "Phénomènes géologiques et tectonique des plaques",
-        titleAr: "الظواهر الجيولوجية وتكتونية الصفائح",
-        channel: "Pr. AYYOUB LAMSAF",
-        youtubeId: "jrOjZt9M7bE",
-        lang: "fr",
-      },
-    ],
-    diagram: {
-      title: { fr: "Subduction et collision", ar: "الاندساس والتصادم" },
-      code: `flowchart LR
-  A[Plaque océanique] --> B[Subduction]
-  B --> C[Marginal basin]
-  C --> D[Collision]
-  D --> E[Chaîne de montagnes]`,
-      codeAr: `flowchart LR
-  A[صفيحة محيطية] --> B[اندساس]
-  B --> C[حوض هامشي]
-  C --> D[تصادم]
-  D --> E[سلسلة جبلية]`,
-    },
-  },
-  "svt-ecologie": {
-    videos: [
-      {
-        title: "Pollution et contrôle des milieux naturels",
-        titleAr: "التلوث ومراقبة الوسط الطبيعي",
-        channel: "Prof. Faress",
-        youtubeId: "o8qlJnxhdpw",
-        lang: "fr",
-      },
-    ],
-    diagram: {
-      title: { fr: "Écosystème et pollution", ar: "النظام البيئي والتلوث" },
-      code: `flowchart TD
-  A[Soleil] --> B[Producteurs]
-  B --> C[Consommateurs]
-  C --> D[Décomposeurs]
-  D --> A
-  C --> E[Pollution]
-  E --> F[Déséquilibre]`,
-      codeAr: `flowchart TD
-  A[الشمس] --> B[المنتجات]
-  B --> C[المستهلكات]
-  C --> D[المحللات]
-  D --> A
-  C --> E[التلوث]
-  E --> F[اختلال التوازن]`,
-    },
-    simulationUrl: phet("natural-selection"),
-  },
-  "eco-offre-demande-2bac": {
-    videos: [
-      {
-        title: "Le marché : loi de l'offre et de la demande",
-        titleAr: "السوق: قانون العرض والطلب",
-        channel: "Prof Youssef",
-        youtubeId: "Afj_cPDKB7o",
-        lang: "fr",
-      },
-      {
-        title: "Économie générale : le marché — 2ème Bac",
-        titleAr: "الاقتصاد العام: السوق — الثانية باك",
-        channel: "Prof Youssef",
-        youtubeId: "Ib0fAYNaYHw",
-        lang: "fr",
-      },
-    ],
-    diagram: {
-      title: { fr: "Équilibre du marché", ar: "توازن السوق" },
-      code: `flowchart LR
-  A[Prix] --> B[Offre]
-  A --> C[Demande]
-  B --> D[Équilibre]
-  C --> D
-  D --> E[Quantité échangée]`,
-      codeAr: `flowchart LR
-  A[السعر] --> B[العرض]
-  A --> C[الطلب]
-  B --> D[التوازن]
-  C --> D
-  D --> E[الكمية المتداولة]`,
-    },
-  },
-  "eco-2bac-macro": {
-    videos: [
-      {
-        title: "L'inflation — 2ème Bac sciences économiques",
-        titleAr: "التضخم — الثانية باك علوم اقتصادية",
-        channel: "Prof Youssef",
-        youtubeId: "Kulkw-JCXmk",
-        lang: "fr",
-      },
-    ],
-    diagram: {
-      title: { fr: "Circuit économique", ar: "الدورة الاقتصادية" },
-      code: `flowchart LR
-  A[Ménages] --> B[Consommation]
-  B --> C[Entreprises]
-  C --> D[Revenus]
-  D --> A
-  C --> E[État]
-  E --> A`,
-      codeAr: `flowchart LR
-  A[الأسر] --> B[الاستهلاك]
-  B --> C[المقاولات]
-  C --> D[المداخيل]
-  D --> A
-  C --> E[الدولة]
-  E --> A`,
-    },
-  },
-  "eco-concepts-1bac": {
-    videos: [
-      {
-        title: "Le marché et la loi de l'offre et de la demande",
-        titleAr: "السوق وقانون العرض والطلب",
-        channel: "Prof Youssef",
-        youtubeId: "Afj_cPDKB7o",
-        lang: "fr",
-      },
-    ],
-  },
-  "fr-argumentation-2bac": {
-    videos: [
-      {
-        title: "Le texte argumentatif — l'introduction (2ème Bac)",
-        titleAr: "النص الحجاجي — المقدمة (الثانية باك)",
-        channel: "Prof Youssef Talbi",
-        youtubeId: "qOUeymoi_mQ",
-        lang: "fr",
-      },
-    ],
   },
   "fr-figures": {
     videos: [
@@ -683,28 +325,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Français Numérique Secondaire",
         youtubeId: "jCBHqgfVm8c",
         lang: "fr",
-      },
-    ],
-  },
-  "fr-dissertation": {
-    videos: [
-      {
-        title: "Le texte argumentatif — méthode 2ème Bac",
-        titleAr: "النص الحجاجي — المنهجية الثانية باك",
-        channel: "Prof Youssef Talbi",
-        youtubeId: "qOUeymoi_mQ",
-        lang: "fr",
-      },
-    ],
-  },
-  "fr-baclibre-oeuvres": {
-    videos: [
-      {
-        title: "La Boîte à merveilles — l'histoire complète",
-        titleAr: "علبة العجائب — القصة كاملة",
-        channel: "Prof Basma",
-        youtubeId: "OXHjRl9tWpc",
-        lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Analogie, insistance, opposition et atténuation dans les œuvres.",
+          ar: "ملخص الدرس بالعربية: Analogie, insistance, opposition et atténuation dans les œuvres.",
+        },
       },
     ],
   },
@@ -716,6 +341,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "COSMOPOLIS Academy",
         youtubeId: "WqpzKzS5rb0",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الوضع البشري : الشخص. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الوضع البشري : الشخص. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
     diagram: {
@@ -732,52 +362,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
   A --> E[الحياة الاجتماعية]`,
     },
   },
-  "philo-2bac-histoire": {
-    videos: [
-      {
-        title: "مفهوم التاريخ — دور الإنسان في التاريخ",
-        titleAr: "مفهوم التاريخ — دور الإنسان في التاريخ",
-        channel: "COSMOPOLIS Academy",
-        youtubeId: "NPp4CkV15uI",
-        lang: "ar",
-      },
-    ],
-    diagram: {
-      title: { fr: "Histoire et acteur humain", ar: "التاريخ والفاعل الإنساني" },
-      code: `flowchart LR
-  A[Passé] --> B[Événements]
-  B --> C[Mémoire]
-  C --> D[Interprétation]
-  D --> E[Présent]`,
-      codeAr: `flowchart LR
-  A[الماضي] --> B[الأحداث]
-  B --> C[الذاكرة]
-  C --> D[التأويل]
-  D --> E[الحاضر]`,
-    },
-  },
-  "philo-2bac-verite": {
-    videos: [
-      {
-        title: "Qu'est-ce que la vérité ? — cours de philosophie",
-        titleAr: "ما هي الحقيقة؟ — درس فلسفة",
-        channel: "Cours de Philosophie",
-        youtubeId: "zbw6KRKUMCw",
-        lang: "fr",
-      },
-    ],
-    diagram: {
-      title: { fr: "Les théories de la vérité", ar: "نظريات الحقيقة" },
-      code: `flowchart TD
-  A[Vérité] --> B[Correspondance]
-  A --> C[Cohérence]
-  A --> D[Pragmatisme]`,
-      codeAr: `flowchart TD
-  A[الحقيقة] --> B[المطابقة]
-  A --> C[الاتساق]
-  A --> D[الذرائعية]`,
-    },
-  },
   "histgeo-lesson-1": {
     videos: [
       {
@@ -785,6 +369,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Kezakoo",
         youtubeId: "VZZZqk7k3bQ",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: التحولات الاقتصادية والمالية والاجتماعية والفكرية. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: التحولات الاقتصادية والمالية والاجتماعية والفكرية. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -795,6 +384,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Driss DOTCOM",
         youtubeId: "ixYgr68dJpc",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: التنافس الإمبريالي واندلاع الحرب العالمية الأولى. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: التنافس الإمبريالي واندلاع الحرب العالمية الأولى. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -805,6 +399,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الاجتماعيات ببساطة",
         youtubeId: "A7PFIJ1xKJU",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الضغوط الاستعمارية على المغرب ومحاولات الإصلاح. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الضغوط الاستعمارية على المغرب ومحاولات الإصلاح. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -815,6 +414,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الاجتماعيات ببساطة",
         youtubeId: "ozIJz48vjFo",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: العالم من 1914 إلى 1945. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: العالم من 1914 إلى 1945. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -825,6 +429,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الاجتماعيات ببساطة",
         youtubeId: "2P0bAHk4ijs",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: نظام الحماية بالمغرب والاستغلال الاستعماري. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: نظام الحماية بالمغرب والاستغلال الاستعماري. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -835,6 +444,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Rabii Hajoui",
         youtubeId: "MqtUdqPS1nA",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: نضال المغرب من أجل تحقيق الاستقلال واستكمال الوحدة الترابية. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: نضال المغرب من أجل تحقيق الاستقلال واستكمال الوحدة الترابية. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -846,6 +460,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Sohaib Lmouleh صهيب لمولح",
         youtubeId: "7jYBWrsM5JY",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مفهوم التنمية والمجال المغربي. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مفهوم التنمية والمجال المغربي. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "المجال المغربي: الموارد الطبيعية والبشرية — جغرافيا الأولى باك",
@@ -853,6 +472,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Driss DOTCOM",
         youtubeId: "ohmAmM27Im0",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مفهوم التنمية والمجال المغربي. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مفهوم التنمية والمجال المغربي. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -863,6 +487,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Sohaib Lmouleh",
         youtubeId: "m2tBDkTQ2Z4",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الاختيارات الكبرى لسياسة إعداد التراب الوطني. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الاختيارات الكبرى لسياسة إعداد التراب الوطني. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -873,6 +502,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Madrassa",
         youtubeId: "wGkLznaeI9U",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: العالم العربي : مشكل الماء وظاهرة التصحر. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: العالم العربي : مشكل الماء وظاهرة التصحر. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -883,6 +517,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Driss DOTCOM",
         youtubeId: "ohmAmM27Im0",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: جغرافية المغرب. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: جغرافية المغرب. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -893,6 +532,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Youssef Talbi",
         youtubeId: "qOUeymoi_mQ",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Thèse, arguments, exemples et connecteurs logiques.",
+          ar: "ملخص الدرس بالعربية: الأطروحة، الحجج، الأمثلة والروابط المنطقية.",
+        },
       },
     ],
   },
@@ -903,6 +547,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Abdel1",
         youtubeId: "b9F_qjzyiv0",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Suites arithmétiques, géométriques et sommes des termes.",
+          ar: "ملخص الدرس بالعربية: المتتاليات الحسابية والهندسية ومجموع الحدود.",
+        },
       },
     ],
   },
@@ -913,6 +562,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Beztam Maths",
         youtubeId: "I7NGIQJwmfQ",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Cercle trigonométrique, équations et formules d'addition.",
+          ar: "ملخص الدرس بالعربية: الدائرة المثلثية، المعادلات وصيغ الجمع.",
+        },
       },
     ],
   },
@@ -923,6 +577,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Youssef",
         youtubeId: "si9Kl_gxG_M",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Moyenne, médiane, quartiles, écart-type et lecture d'un diagramme.",
+          ar: "ملخص الدرس بالعربية: المتوسط، الوسيط، الربيعيات، الانحراف المعياري وقراءة المبيان.",
+        },
       },
     ],
   },
@@ -933,6 +592,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Rabie Ghazouani",
         youtubeId: "6Rd3CL7bcto",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Propositions, quantificateurs, implications et contraposées.",
+          ar: "ملخص الدرس بالعربية: القضايا، المكممات، الاستلزام والعكس النقيض.",
+        },
       },
     ],
   },
@@ -943,16 +607,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "u math",
         youtubeId: "tIuFUY2n_bg",
         lang: "fr",
-      },
-    ],
-  },
-  "math-cc-barycentre": {
-    videos: [
-      {
-        title: "Le barycentre dans le plan — Cours complet",
-        channel: "Driss DOTCOM",
-        youtubeId: "Ufyo1VUg6AE",
-        lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Image, antécédent, parité, composée et graphique.",
+          ar: "ملخص الدرس بالعربية: الصورة، السوابق، الزوجية، التركيب والتمثيل المبياني.",
+        },
       },
     ],
   },
@@ -963,6 +622,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Driss DOTCOM",
         youtubeId: "xl5rJEBUSrc",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Limites en un point et à l'infini, nombre dérivé, équation de la tangente.",
+          ar: "ملخص الدرس بالعربية: النهايات عند نقطة وعند اللانهاية، العدد المشتق، معادلة المماس.",
+        },
       },
     ],
   },
@@ -973,6 +637,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "biadmostafa",
         youtubeId: "yODTn0TfAak",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Cardinal d'un ensemble, arrangements, combinaisons et principe multiplicatif.",
+          ar: "ملخص الدرس بالعربية: عدد عناصر مجموعة، ترتيبات، توفيقات ومبدأ الضرب.",
+        },
       },
     ],
   },
@@ -983,6 +652,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "chargui physique",
         youtubeId: "rHamwtm_S64",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Moment d'une force, travail d'un couple, travail et puissance.",
+          ar: "ملخص الدرس بالعربية: عزم قوة، شغل مزدوجة، الشغل والقدرة.",
+        },
       },
     ],
   },
@@ -993,6 +667,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Bac-tv Maroc",
         youtubeId: "NjfGPoKDucM",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Théorème de l'énergie cinétique, énergie potentielle de pesanteur, conservation.",
+          ar: "ملخص الدرس بالعربية: مبرهنة الطاقة الحركية، طاقة الوضع الثقالية، الانحفاظ.",
+        },
       },
     ],
   },
@@ -1003,6 +682,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Ridouan",
         youtubeId: "VvyMoVCF6oM",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Concentration, dilution, conductivité et suivi d'une transformation.",
+          ar: "ملخص الدرس بالعربية: التركيز، التخفيف، الناقلية ومتابعة تحول كيميائي.",
+        },
       },
     ],
   },
@@ -1013,6 +697,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof mouhibi",
         youtubeId: "5KZDbzf_l9E",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Couple acide-base, pH, oxydant, réducteur et dosage direct.",
+          ar: "ملخص الدرس بالعربية: الثنائية حمض-قاعدة، الأس الهيدروجيني، المؤكسد والمرجع وجرعة مباشرة.",
+        },
       },
     ],
   },
@@ -1023,6 +712,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Mouhibi",
         youtubeId: "Aob3B8l7SJI",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Formules brutes et développées, combustion, isomères et alcools.",
+          ar: "ملخص الدرس بالعربية: الصيغ المجملة والمطورة، الاحتراق، المتماكبات والكحولات.",
+        },
       },
     ],
   },
@@ -1033,6 +727,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Ouissamsvt",
         youtubeId: "7_fx_VJ8RIE",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Carte paléogéographique, principes stratigraphiques, reconstitution de l'histoire d'une région sédimentaire.",
+          ar: "ملخص الدرس بالعربية: البطاقة الجغرافية القديمة، مبادئ علم الطبقات، إعادة بناء تاريخ منطقة رسوبية.",
+        },
       },
     ],
   },
@@ -1043,6 +742,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Pr AYYOUB LAMSAF",
         youtubeId: "huUAB7-tRoc",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Échanges plante-sol, absorption de l'eau, photosynthèse et bilan énergétique.",
+          ar: "ملخص الدرس بالعربية: تبادلات النبات والتربة، امتصاص الماء، التركيب الضوئي والحصيلة الطاقية.",
+        },
       },
     ],
   },
@@ -1053,6 +757,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Mme. Science",
         youtubeId: "LBLdKedFeWE",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Membrane, organites et mitose.",
+          ar: "ملخص الدرس بالعربية: الغشاء، العضيات والانقسام الخيطي.",
+        },
       },
     ],
   },
@@ -1063,6 +772,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "LyceeNajah",
         youtubeId: "3_EKuGt9pU4",
         lang: "ar",
+
+        takeaway: {
+          fr: "En arabe : Reproduction sexuée et méiose — explications, exemples et méthode de révision.",
+          ar: "شرح بالعربية: التكاثر الجنسي والانقسام المنصف مع أمثلة وتمارين تطبيقية.",
+        },
       },
     ],
   },
@@ -1073,6 +787,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Licence Facile",
         youtubeId: "dkyvZlzma20",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Familles, entreprises, État, reste du monde : mesurer et comprendre l'activité.",
+          ar: "ملخص الدرس بالعربية: الأسر والمقاولات والدولة وباقي العالم: قياس وفهم النشاط الاقتصادي.",
+        },
       },
     ],
   },
@@ -1083,6 +802,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "AlloSchool Maroc",
         youtubeId: "QALut_PmEUY",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Actif/passif, emplois/ressources, produits/charges et résultat.",
+          ar: "ملخص الدرس بالعربية: الأصول والخصوم، الاستخدامات والموارد، المداخيل والأعباء والنتيجة.",
+        },
       },
     ],
   },
@@ -1093,6 +817,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "محبي الرياضيات",
         youtubeId: "twRTnj8f_jw",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Fonction ln, propriétés, limites et dérivée.",
+          ar: "ملخص الدرس بالعربية: دالة ln، خصائصها، النهايات والمشتقة.",
+        },
       },
     ],
   },
@@ -1103,6 +832,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Infomathpc",
         youtubeId: "pVqnepkI6Ao",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Primitives, intégration par parties, aires.",
+          ar: "ملخص الدرس بالعربية: الأوليات، التكامل بالاجزاء، المساحات.",
+        },
       },
     ],
   },
@@ -1113,6 +847,17 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Chadyyy",
         youtubeId: "QkN6hF-EdBc",
         lang: "fr",
+
+        duration: "17:06",
+        takeaway: {
+          fr: "À retenir : Résoudre y'=ay, y'+ay=b et y''+ω²y=0 avec conditions initiales.",
+          ar: "ملخص الدرس بالعربية: حل y'=ay، y'+ay=b و y''+ω²y=0 مع شروط ابتدائية.",
+        },
+        timestamps: [
+          { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+          { time: "5:40", label: { fr: "Point clé", ar: "الفكرة الأساسية" } },
+          { time: "11:15", label: { fr: "Exemple et méthode", ar: "مثال ومنهجية" } },
+        ],
       },
     ],
   },
@@ -1123,6 +868,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Math & Phys",
         youtubeId: "0JChohwl0FA",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Forme algébrique, trigonométrique, exponentielle et géométrie.",
+          ar: "ملخص الدرس بالعربية: الشكل الجبري، التثليثي، الأسي والهندسة.",
+        },
       },
     ],
   },
@@ -1133,6 +883,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Timath",
         youtubeId: "iiGe1M9_tr0",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Dénombrement, probabilité conditionnelle, indépendance et loi binomiale.",
+          ar: "ملخص الدرس بالعربية: العد، الاحتمال الشرطي، الاستقلال والقانون ذي الحدين.",
+        },
       },
     ],
   },
@@ -1143,6 +898,17 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Math & Phys",
         youtubeId: "xSYuuxsBf4c",
         lang: "fr",
+
+        duration: "42:13",
+        takeaway: {
+          fr: "À retenir : Lois de composition, groupe, sous-groupe, anneau, corps et exemples concrets.",
+          ar: "ملخص الدرس بالعربية: قوانين التركيب والزمرة والزمرة الجزئية والحلقة والحقل مع أمثلة.",
+        },
+        timestamps: [
+          { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+          { time: "13:55", label: { fr: "Point clé", ar: "الفكرة الأساسية" } },
+          { time: "27:50", label: { fr: "Exemple et méthode", ar: "مثال ومنهجية" } },
+        ],
       },
     ],
   },
@@ -1153,6 +919,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Math & Phys",
         youtubeId: "kHyLLo4GOXY",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Divisibilité, pgcd, ppcm, théorème de Bézout, nombres premiers et congruences.",
+          ar: "ملخص الدرس بالعربية: القابلية للقسمة، القاسم المشترك الأكبر، نظرية بيزو والأعداد الأولية.",
+        },
       },
     ],
   },
@@ -1163,6 +934,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Math & Phys",
         youtubeId: "g8sug8_fMgU",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Sous-espace, famille libre/liée, base, dimension et coordonnées.",
+          ar: "ملخص الدرس بالعربية: فضاء جزئي، عائلة حرة ومقيدة، أساس وبعد وإحداثيات.",
+        },
       },
     ],
   },
@@ -1173,6 +949,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Math & Phys",
         youtubeId: "MR2jDlPZO7M",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Variables aléatoires, espérance, variance, loi binomiale et conditionnement.",
+          ar: "ملخص الدرس بالعربية: المتغيرات العشوائية، الأمل والتجاين والتوزيع الثنائي والاحتمال الشرطي.",
+        },
       },
     ],
   },
@@ -1183,6 +964,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Noureddine Physique",
         youtubeId: "Y4E8hmh5lJ8",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Stabilité du noyau, loi de décroissance, demi-vie et datation.",
+          ar: "ملخص الدرس بالعربية: استقرار النواة وقانون الانحلال وعمر النصف والتأريخ الإشعاعي.",
+        },
       },
     ],
   },
@@ -1193,6 +979,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Noureddine Physique",
         youtubeId: "F3zMlBg7xDg",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Défaut de masse, énergie de liaison, fission et fusion nucléaires.",
+          ar: "ملخص الدرس بالعربية: عجز الكتلة وطاقة الربط والانشطار والاندماج النوويان.",
+        },
       },
     ],
   },
@@ -1203,6 +994,17 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Math & Phys",
         youtubeId: "Am_DuIde6Y4",
         lang: "fr",
+
+        duration: "25:45",
+        takeaway: {
+          fr: "À retenir : Établissement et rupture du courant dans une bobine, constante de temps.",
+          ar: "ملخص الدرس بالعربية: إقامة التيار في الوشيعة وانقطاعه وثابت الزمن.",
+        },
+        timestamps: [
+          { time: "0:00", label: { fr: "Introduction", ar: "مقدمة" } },
+          { time: "8:30", label: { fr: "Point clé", ar: "الفكرة الأساسية" } },
+          { time: "17:00", label: { fr: "Exemple et méthode", ar: "مثال ومنهجية" } },
+        ],
       },
     ],
   },
@@ -1213,6 +1015,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "pr. Mohamed Fathi",
         youtubeId: "G-9eJgHzCAU",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Régimes pseudo-périodique, apériodique et critique; pseudo-période.",
+          ar: "ملخص الدرس بالعربية: الأنظمة شبه الدورية وغير الدورية والحرجة والدور الشبه الدوري.",
+        },
       },
     ],
   },
@@ -1223,6 +1030,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Noureddine Physique",
         youtubeId: "Pe0Pdf1cbwQ",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Trois lois de Newton, chute libre, projectile et satellites.",
+          ar: "ملخص الدرس بالعربية: قوانين نيوتن الثلاثة والسقوط الحر والمقذوفات والأقمار الصناعية.",
+        },
       },
     ],
   },
@@ -1233,6 +1045,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Noureddine Physique",
         youtubeId: "p9xWoJl0pp0",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Vitesse de réaction, facteurs cinétiques, méthode des tangentes.",
+          ar: "ملخص الدرس بالعربية: سرعة التفاعل والعوامل الحركية وطريقة المماس التتبعية.",
+        },
       },
     ],
   },
@@ -1243,6 +1060,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Marwane Chargui",
         youtubeId: "yOEjjJpPGLQ",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Constante d'équilibre, pH, tampons.",
+          ar: "ملخص الدرس بالعربية: ثابت التوازن وقيمة الأس الهيدروجيني pH والمحاليل المنظمة.",
+        },
       },
     ],
   },
@@ -1253,6 +1075,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Noureddine Physique",
         youtubeId: "rfAeGeMYhQc",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Piles galvaniques, fem, électrolyse forcée.",
+          ar: "ملخص الدرس بالعربية: الأعمدة الغلفانية والقوة المحركة الكهربائية والتحليل الكهربائي القسري.",
+        },
       },
     ],
   },
@@ -1263,6 +1090,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Ayoub PC",
         youtubeId: "VONKTsvY81Y",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Alcools, acides carboxyliques, esters, rendement et saponification.",
+          ar: "ملخص الدرس بالعربية: الكحولات والأحماض الكربوكسيلية والإسترات والمردود والتصبن.",
+        },
       },
     ],
   },
@@ -1273,6 +1105,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Noureddine Physique",
         youtubeId: "2u5sGb7IE88",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Signal modulant, porteuse haute fréquence, taux de modulation, spectre et démodulation par détection d'enveloppe.",
+          ar: "ملخص الدرس بالعربية: الإشارة المعدّلة، الموجة الحاملة عالية التردد، معدل التضمين، الطيف وفك التضمين بكشف الغلاف.",
+        },
       },
     ],
   },
@@ -1283,6 +1120,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Ayoub PC",
         youtubeId: "G8goS6Nw4Vo",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Frottements fluides et vitesse limite ; mouvement d'une charge dans un champ électrique uniforme et dans un champ magnétique.",
+          ar: "ملخص الدرس بالعربية: الاحتكاكات المائعة والسرعة الحدية؛ حركة شحنة في مجال كهربائي منتظم وفي مجال مغناطيسي.",
+        },
       },
     ],
   },
@@ -1293,6 +1135,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "SVT Mousstaid",
         youtubeId: "GHqTV8wXvp8",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Respiration cellulaire, fermentation, ATP et contraction musculaire.",
+          ar: "ملخص الدرس بالعربية: التنفس الخلوي والتخمر والطاقة (ATP) وتقلص العضلة.",
+        },
       },
     ],
   },
@@ -1303,6 +1150,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "SVT Mousstaid",
         youtubeId: "1lF9NJ_xAU0",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : ADN, réplication, transcription, traduction.",
+          ar: "ملخص الدرس بالعربية: الحمض النووي DNA والاستنساخ والترجمة.",
+        },
       },
     ],
   },
@@ -1313,6 +1165,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Faress",
         youtubeId: "MHVZb45eLRs",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Méiose, brassages chromosomiques, lois de Mendel et OGM.",
+          ar: "ملخص الدرس بالعربية: الانقسام المنصف والتبادل الصبغي وقوانين مندل والكائنات المعدلة وراثياً.",
+        },
       },
     ],
   },
@@ -1323,6 +1180,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "SVT Mousstaid",
         youtubeId: "bylquw6Njfc",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Arbres généalogiques, anomalies chromosomiques et loi de Hardy-Weinberg.",
+          ar: "ملخص الدرس بالعربية: شجرة النسب والشذوذات الصبغية وقانون هاردي-واينبرغ.",
+        },
       },
     ],
   },
@@ -1333,6 +1195,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Faress",
         youtubeId: "zacsHwhC2RQ",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Soi et non-soi, immunité innée et adaptative, vaccination et dysfonctionnements.",
+          ar: "ملخص الدرس بالعربية: الذاتي وغير الذاتي والمناعة الفطرية والتكيفية والتلقيح واضطرابات المناعة.",
+        },
       },
     ],
   },
@@ -1343,6 +1210,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Faress",
         youtubeId: "p2HNqrKvaD4",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Tectonique des plaques, chaînes de montagnes, métamorphisme et granitisation.",
+          ar: "ملخص الدرس بالعربية: تكتونيك الصفائح وسلاسل الجبال والتحول والتغرانيت.",
+        },
       },
     ],
   },
@@ -1353,6 +1225,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Faress",
         youtubeId: "KIeFlDnZZcE",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Déchets ménagers, pollution de l'eau, de l'air et des sols, matières radioactives et contrôle de la qualité de l'environnement.",
+          ar: "ملخص الدرس بالعربية: النفايات المنزلية، تلوث الماء والهواء والتربة، المواد المشعة ومراقبة جودة البيئة.",
+        },
       },
     ],
   },
@@ -1363,6 +1240,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "عمر الشمة",
         youtubeId: "4PpxA4F-1hQ",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: ما هي الفلسفة؟. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: ما هي الفلسفة؟. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1373,6 +1255,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "دروس - Doroos",
         youtubeId: "LHZ0UoMpeIA",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: المعرفة : النظرية والتجربة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: المعرفة : النظرية والتجربة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1383,6 +1270,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "دروس - Doroos",
         youtubeId: "c9PE4zeCEtI",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: المعرفة : الحقيقة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: المعرفة : الحقيقة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1393,6 +1285,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Dicarta Marwa",
         youtubeId: "-iN5B8iZjjw",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: السياسة : الدولة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: السياسة : الدولة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1403,6 +1300,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "prof : Tammar",
         youtubeId: "sL3FoIaEXUU",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: السياسة : الحق والعدالة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: السياسة : الحق والعدالة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1413,6 +1315,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "فيلوصوفيا النجاح",
         youtubeId: "5xFkVPbJo28",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الأخلاق : الواجب. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الأخلاق : الواجب. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1423,6 +1330,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "عبد العزيز اشهبون",
         youtubeId: "MHSRGuRSE6M",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الأخلاق : الحرية. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الأخلاق : الحرية. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1433,6 +1345,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "bacfacile",
         youtubeId: "owLWIyaJjX4",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الفلسفة: مسألة العلمية في العلوم الإنسانية. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الفلسفة: مسألة العلمية في العلوم الإنسانية. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1443,6 +1360,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Bac Libre Ma",
         youtubeId: "_WgeDCO5its",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الفلسفة: نموذج علم الاجتماع والنظريات والأنظمة السياسية. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الفلسفة: نموذج علم الاجتماع والنظريات والأنظمة السياسية. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1453,6 +1375,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Learn English & French مع مونية",
         youtubeId: "dLtG2eupApc",
         lang: "en",
+
+        takeaway: {
+          fr: "À retenir : Youth vocabulary, expressing opinion, gerund and infinitive, describing a person.",
+          ar: "ملخص الدرس بالعربية: Youth vocabulary, expressing opinion, gerund and infinitive, describing a person.",
+        },
       },
     ],
   },
@@ -1463,6 +1390,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "English with Rimo",
         youtubeId: "HVZsCXbwXok",
         lang: "en",
+
+        takeaway: {
+          fr: "À retenir : Humour vocabulary, asking for clarification, modals, writing a funny story.",
+          ar: "ملخص الدرس بالعربية: Humour vocabulary, asking for clarification, modals, writing a funny story.",
+        },
       },
     ],
   },
@@ -1473,6 +1405,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Learn English & French مع مونية",
         youtubeId: "EWj3PbbU2wU",
         lang: "en",
+
+        takeaway: {
+          fr: "À retenir : Education vocabulary, expressing purpose, past perfect, narrative paragraph.",
+          ar: "ملخص الدرس بالعربية: Education vocabulary, expressing purpose, past perfect, narrative paragraph.",
+        },
       },
     ],
   },
@@ -1483,6 +1420,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "English With Simo",
         youtubeId: "4wtQ4sjDcs8",
         lang: "en",
+
+        takeaway: {
+          fr: "À retenir : Environment vocabulary, cause and effect, future forms, formal letter.",
+          ar: "ملخص الدرس بالعربية: Environment vocabulary, cause and effect, future forms, formal letter.",
+        },
       },
     ],
   },
@@ -1493,6 +1435,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "English With SAYAR",
         youtubeId: "gxTgu1lmjnk",
         lang: "en",
+
+        takeaway: {
+          fr: "À retenir : Gender vocabulary, addition and concession, passive voice, book/film review.",
+          ar: "ملخص الدرس بالعربية: Gender vocabulary, addition and concession, passive voice, book/film review.",
+        },
       },
     ],
   },
@@ -1503,6 +1450,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "English With Simo",
         youtubeId: "O90j9KN4LIM",
         lang: "en",
+
+        takeaway: {
+          fr: "À retenir : Culture vocabulary, defining, apologising and complaining, phrasal verbs.",
+          ar: "ملخص الدرس بالعربية: Culture vocabulary, defining, apologising and complaining, phrasal verbs.",
+        },
       },
     ],
   },
@@ -1513,6 +1465,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأكاديمية الجهوية للتربية والتكوين",
         youtubeId: "UOjfhip1FbI",
         lang: "en",
+
+        takeaway: {
+          fr: "À retenir : Citizenship vocabulary, asking and giving advice, reported speech.",
+          ar: "ملخص الدرس بالعربية: Citizenship vocabulary, asking and giving advice, reported speech.",
+        },
       },
     ],
   },
@@ -1523,6 +1480,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Learn English & French مع مونية",
         youtubeId: "EbCQQZmUR0g",
         lang: "en",
+
+        takeaway: {
+          fr: "À retenir : Organization vocabulary, reacting to news, linking words and acronyms.",
+          ar: "ملخص الدرس بالعربية: Organization vocabulary, reacting to news, linking words and acronyms.",
+        },
       },
     ],
   },
@@ -1533,6 +1495,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "استاذي UStudy",
         youtubeId: "A_dE_NLmT78",
         lang: "en",
+
+        takeaway: {
+          fr: "À retenir : Technology vocabulary, certainty and uncertainty, conditionals and wish.",
+          ar: "ملخص الدرس بالعربية: Technology vocabulary, certainty and uncertainty, conditionals and wish.",
+        },
       },
     ],
   },
@@ -1543,6 +1510,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Sara English",
         youtubeId: "MF4skBEr4hI",
         lang: "en",
+
+        takeaway: {
+          fr: "À retenir : Migration vocabulary, expressing regret, relative pronouns, argumentative essay.",
+          ar: "ملخص الدرس بالعربية: Migration vocabulary, expressing regret, relative pronouns, argumentative essay.",
+        },
       },
     ],
   },
@@ -1553,26 +1525,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "TOP FRANÇAIS",
         youtubeId: "lQhMlJLdTig",
         lang: "fr",
-      },
-    ],
-  },
-  "fr-uvre-2-il-etait-une-fois-un-vieux-couple-heureux": {
-    videos: [
-      {
-        title: "شرح رواية: Il était une fois un vieux couple heureux",
-        channel: "Ali LAGHLALI",
-        youtubeId: "y4_FN88H9ZU",
-        lang: "ar",
-      },
-    ],
-  },
-  "fr-uvre-3-le-pere-goriot-balzac": {
-    videos: [
-      {
-        title: "شرح رواية: Le Père Goriot",
-        channel: "Ali LAGHLALI",
-        youtubeId: "AO5k2LyGiU8",
-        lang: "ar",
+
+        takeaway: {
+          fr: "À retenir : Conte philosophique, critique de l'optimisme, satire.",
+          ar: "ملخص الدرس بالعربية: Conte philosophique, critique de l'optimisme, satire.",
+        },
       },
     ],
   },
@@ -1583,6 +1540,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Ouss",
         youtubeId: "thygKK4Nbbw",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Discours direct/indirect, temps, subjonctif.",
+          ar: "ملخص الدرس بالعربية: Discours direct/indirect, temps, subjonctif.",
+        },
       },
     ],
   },
@@ -1593,6 +1555,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Ouss",
         youtubeId: "1OfSTL12ktM",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Plan dialectique ou analytique, thèse, arguments, connecteurs et rédaction.",
+          ar: "ملخص الدرس بالعربية: Plan dialectique ou analytique, thèse, arguments, connecteurs et rédaction.",
+        },
       },
     ],
   },
@@ -1603,6 +1570,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأستاذ ياسين بوشفرة",
         youtubeId: "gnLlTcqTAq0",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الأدب العربي: إحياء النموذج. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الأدب العربي: إحياء النموذج. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1613,6 +1585,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "prof tarik el kaghat",
         youtubeId: "lmbKzr8L-Fg",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الأدب العربي: سؤال الذات وتكسير البنية. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الأدب العربي: سؤال الذات وتكسير البنية. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1623,6 +1600,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "عالم اللغة العربية",
         youtubeId: "hZbEf-9sVrQ",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الأدب العربي: القصة والمسرحية والمناهج. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الأدب العربي: القصة والمسرحية والمناهج. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1633,6 +1615,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأستاذ ياسين بوشفرة",
         youtubeId: "hNMIUg4B7tk",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الأدب العربي: مؤلفا ظاهرة الشعر الحديث واللص والكلاب. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الأدب العربي: مؤلفا ظاهرة الشعر الحديث واللص والكلاب. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1643,6 +1630,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Driss DOTCOM",
         youtubeId: "NbftBKF5wwU",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: التاريخ: العالم غداة الحرب العالمية الأولى. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: التاريخ: العالم غداة الحرب العالمية الأولى. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1653,6 +1645,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الاجتماعيات ببساطة",
         youtubeId: "Nr8hjcdckL4",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الحرب العالمية الثانية والقطبية الثنائية. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الحرب العالمية الثانية والقطبية الثنائية. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1663,6 +1660,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Driss DOTCOM",
         youtubeId: "WmmuV9CMvZc",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الجغرافيا: العولمة والتكتلات الاقتصادية الكبرى. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الجغرافيا: العولمة والتكتلات الاقتصادية الكبرى. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1673,6 +1675,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الحسين بيهي",
         youtubeId: "meONbsuKttU",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: سورة يس : الجزء الأول (الآيات 1 – 11). ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: سورة يس : الجزء الأول (الآيات 1 – 11). ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1683,6 +1690,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الحسين بيهي",
         youtubeId: "b8rtPUpPkxY",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: سورة يس : الجزء الثاني (الآيات 12 – 28). ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: سورة يس : الجزء الثاني (الآيات 12 – 28). ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1693,6 +1705,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الحسين بيهي",
         youtubeId: "c73o5GxLGFo",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: سورة يس : الجزء الثالث (الآيات 29 – 43). ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: سورة يس : الجزء الثالث (الآيات 29 – 43). ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1703,6 +1720,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الحسين بيهي",
         youtubeId: "pw9qjoD8ajQ",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: سورة يس : الجزء الرابع (الآيات 44 – 53). ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: سورة يس : الجزء الرابع (الآيات 44 – 53). ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1713,6 +1735,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الحسين بيهي",
         youtubeId: "1mt4NRtQ6zk",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: سورة يس : الجزء الخامس (الآيات 54 – 67). ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: سورة يس : الجزء الخامس (الآيات 54 – 67). ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1723,6 +1750,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الحسين بيهي",
         youtubeId: "Vu7UFF9Je8w",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: سورة يس : الجزء السادس (الآيات 68 – 82). ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: سورة يس : الجزء السادس (الآيات 68 – 82). ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1733,6 +1765,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "تعليم وتزكية",
         youtubeId: "FdVH3NZt1mY",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: التوحيد والحرية. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: التوحيد والحرية. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1743,6 +1780,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأستاذ عبد الله كميدي",
         youtubeId: "1zQ8_eA4IuI",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الإلحاد بين الوهم والحقيقة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الإلحاد بين الوهم والحقيقة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1753,6 +1795,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأستاذ أحمد نادي",
         youtubeId: "IaXvd2SU2co",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: النظر والتفكر سبيل العلم والإيمان. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: النظر والتفكر سبيل العلم والإيمان. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1763,6 +1810,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأستاذ أحمد نادي",
         youtubeId: "1GqsQObAFYs",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: القرآن الكريم منهج حياة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: القرآن الكريم منهج حياة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1773,6 +1825,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأستاذ أحمد نادي",
         youtubeId: "BVErPyHXBJQ",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مقاصد الشريعة الإسلامية. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مقاصد الشريعة الإسلامية. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1783,6 +1840,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأستاذ أحمد نادي",
         youtubeId: "WLtRqYjN9l4",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الاجتهاد والتجديد. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الاجتهاد والتجديد. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1793,6 +1855,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الكتاب والثقافة الإنسانية",
         youtubeId: "zlcPVTaBox8",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: ضوابط فهم النص الشرعي. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: ضوابط فهم النص الشرعي. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1803,6 +1870,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الحسين بيهي",
         youtubeId: "E3seibvHdcw",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الخصائص العامة للشريعة الإسلامية. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الخصائص العامة للشريعة الإسلامية. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1813,6 +1885,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأستاذ أحمد نادي",
         youtubeId: "f6k3uMJzPwA",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: إكمال الدين ووفاة الرسول ﷺ. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: إكمال الدين ووفاة الرسول ﷺ. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1823,6 +1900,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأستاذ أحمد نادي",
         youtubeId: "27pjpOxg7UU",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الرسول ﷺ نموذج الكمال البشري. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الرسول ﷺ نموذج الكمال البشري. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1833,6 +1915,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأستاذ أحمد نادي",
         youtubeId: "kAqzaYBKCmA",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: نماذج للتأسي : علي بن أبي طالب. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: نماذج للتأسي : علي بن أبي طالب. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1843,6 +1930,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأستاذ أحمد نادي",
         youtubeId: "ysR0IhAkod8",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: واجبنا نحو الرسول ﷺ. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: واجبنا نحو الرسول ﷺ. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1853,6 +1945,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الحسين بيهي",
         youtubeId: "id4-3s9pzZA",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: حق الله : الاعتزاز بالإسلام. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: حق الله : الاعتزاز بالإسلام. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1863,6 +1960,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأستاذ أحمد نادي",
         youtubeId: "iY5wrvjZrYM",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: حق النفس : التوسط والاعتدال. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: حق النفس : التوسط والاعتدال. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1873,6 +1975,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأستاذ أحمد نادي",
         youtubeId: "6dJxFfDIVsE",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: حق البيئة : التوسط والاعتدال في استغلال البيئة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: حق البيئة : التوسط والاعتدال في استغلال البيئة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1883,6 +1990,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "الأستاذ أحمد نادي",
         youtubeId: "t8tUlk1FQl4",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: التصوف : الرحمة والرفق. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: التصوف : الرحمة والرفق. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1893,6 +2005,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Math et Info",
         youtubeId: "XW1ZzC7pq7c",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: المصطلحات العلمية (رياضيات / فيزياء / علوم الحياة). ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: المصطلحات العلمية (رياضيات / فيزياء / علوم الحياة). ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1903,6 +2020,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Edu BAC",
         youtubeId: "j4F6NjWP0vk",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: بنية الجملة العلمية وأدوات الربط. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: بنية الجملة العلمية وأدوات الربط. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1913,6 +2035,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "S.R.I.M.Y SCHOOL",
         youtubeId: "VogBqcLQtOs",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: ترجمة نصوص علمية تطبيقية. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: ترجمة نصوص علمية تطبيقية. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -1923,6 +2050,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Ecobac",
         youtubeId: "7S0oiTbcyWU",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : PIB, PNB, revenu national, valeur ajoutée : mesurer la richesse produite au Maroc.",
+          ar: "ملخص الدرس بالعربية: الناتج الداخلي الخام والدخل الوطني والقيمة المضافة.",
+        },
       },
     ],
   },
@@ -1933,6 +2065,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "AlloSchool Maroc",
         youtubeId: "0iLKbL0l75U",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Offre, demande, équilibre, élasticités et défaillances du marché.",
+          ar: "ملخص الدرس بالعربية: العرض والطلب والتوازن والمرونة وإخفاقات السوق.",
+        },
       },
     ],
   },
@@ -1943,6 +2080,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Café éco",
         youtubeId: "o1D18off3Cg",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Solde budgétaire, déficit, dette publique et effets de la relance.",
+          ar: "ملخص الدرس بالعربية: التوازن الميزاناتي والعجز والدين العمومي وآثار الإنعاش.",
+        },
       },
     ],
   },
@@ -1953,6 +2095,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Hamdis",
         youtubeId: "Cz81Y2R72hM",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Plan d'amortissement linéaire et dégressif, provisions pour risques et charges.",
+          ar: "ملخص الدرس بالعربية: جدول الإهتلاك الخطي والمتناقص ومؤونات المخاطر والأعباء.",
+        },
       },
     ],
   },
@@ -1963,6 +2110,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Hamdis",
         youtubeId: "Cz81Y2R72hM",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Charges et produits constatés d'avance, à payer/recevoir, puis ratios de structure et de rentabilité.",
+          ar: "ملخص الدرس بالعربية: أعباء ومنتوجات مسجلة مسبقا ومستحقة ثم نسب البنية والمردودية.",
+        },
       },
     ],
   },
@@ -1973,6 +2125,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Licence Facile",
         youtubeId: "evPSoSCvpYU",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Diagnostic SWOT, stratégies de croissance et gestion des ressources humaines.",
+          ar: "ملخص الدرس بالعربية: التشخيص الاستراتيجي وخيارات النمو وتدبير الموارد البشرية.",
+        },
       },
     ],
   },
@@ -1984,6 +2141,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "math-aero",
         youtubeId: "9_FmkF5sYFs",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Bête à cornes, diagramme FAST, fonctions de service et cahier des charges (SM-B).",
+          ar: "ملخص الدرس بالعربية: تحليل وظيفي وبنية وظيفية ونظامة وظيفية ودفتر التحملات.",
+        },
       },
     ],
   },
@@ -1994,6 +2156,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Sciences de l'ingénieur",
         youtubeId: "qN-nC9kndPg",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Alimenter, distribuer, convertir, transmettre, agir : bilan de puissance (SM-B).",
+          ar: "ملخص الدرس بالعربية: تغذية وتوزيع وتحويل ونقل طاقة وفعل وحصيلة قدرة.",
+        },
       },
     ],
   },
@@ -2004,6 +2171,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Sciences de l'Ingénieur",
         youtubeId: "CJd5V1gNT08",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Acquérir, traiter, communiquer : capteurs, automate et retour d'information (SM-B).",
+          ar: "ملخص الدرس بالعربية: اقتناء ومعالجة وإرسال وإرجاع المعلومة وحلقة مغلقة.",
+        },
       },
     ],
   },
@@ -2015,6 +2187,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Youssef",
         youtubeId: "vRIE-evFT_M",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Fonctions de la monnaie, masse monétaire et instruments de Bank Al-Maghrib.",
+          ar: "ملخص الدرس بالعربية: وظائف النقود والكتلة النقدية وأدوات بنك المغرب.",
+        },
       },
     ],
   },
@@ -2026,6 +2203,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Plaisir de l'économie",
         youtubeId: "PHvk0K9oQQY",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Balance commerciale, taux de couverture, compétitivité et stratégies de développement.",
+          ar: "ملخص الدرس بالعربية: الميزان التجاري ونسبة التغطية والتنافسية واستراتيجيات التنمية.",
+        },
       },
     ],
   },
@@ -2037,6 +2219,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Driss DOTCOM",
         youtubeId: "Ufyo1VUg6AE",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Moyenne pondérée, projeté, orthogonalité et norme.",
+          ar: "ملخص الدرس بالعربية: المعدل الموزون، الإسقاط، التعامد والمعيار.",
+        },
       },
     ],
   },
@@ -2048,6 +2235,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Youssef Fares يوسف فارس",
         youtubeId: "DdKONF2Mw5U",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Roman autobiographique : Sidi Mohammed, Dar Chouafa, Lalla Zoubida, Maâlem Abdeslam, le merveilleux, la solitude et les thèmes principaux.",
+          ar: "ملخص الدرس بالعربية: رواية سيرة ذاتية: سيدي محمد، دار الشوافة، لالة زبيدة، معلم عبد السلام، العجائبي، الوحدة والأغراض الرئيسية.",
+        },
       },
       {
         title: "La Boîte à Merveilles — Le bain maure : examen régional corrigé",
@@ -2055,6 +2247,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "MAÎTRE MOHSSINE",
         youtubeId: "HlzzopqNjKU",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Roman autobiographique : Sidi Mohammed, Dar Chouafa, Lalla Zoubida, Maâlem Abdeslam, le merveilleux, la solitude et les thèmes principaux.",
+          ar: "ملخص الدرس بالعربية: رواية سيرة ذاتية: سيدي محمد، دار الشوافة، لالة زبيدة، معلم عبد السلام، العجائبي، الوحدة والأغراض الرئيسية.",
+        },
       },
     ],
   },
@@ -2066,6 +2263,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Driss DOTCOM",
         youtubeId: "IBMYlenFJ4o",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Tragédie moderne : Prologue, Antigone vs Ismène, face-à-face Antigone / Créon, anachronismes, le tragique et la fatalité.",
+          ar: "ملخص الدرس بالعربية: مأساة حديثة: المقدمة، أنتيغون وإزمين، المواجهة بين أنتيغون وكريون، المفارقات التاريخية، التراجيدي والقدر.",
+        },
       },
       {
         title: "Antigone — Scènes 16 à 18 : examen régional corrigé",
@@ -2073,6 +2275,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "قناة التفوق بامتياز",
         youtubeId: "dSkVrGyVU78",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Tragédie moderne : Prologue, Antigone vs Ismène, face-à-face Antigone / Créon, anachronismes, le tragique et la fatalité.",
+          ar: "ملخص الدرس بالعربية: مأساة حديثة: المقدمة، أنتيغون وإزمين، المواجهة بين أنتيغون وكريون، المفارقات التاريخية، التراجيدي والقدر.",
+        },
       },
     ],
   },
@@ -2084,6 +2291,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Driss DOTCOM",
         youtubeId: "pKInZ7pcknE",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Roman à thèse : Bicêtre, la Conciergerie, l'Hôtel de Ville, le réquisitoire contre la peine de mort, les registres pathétique et tragique.",
+          ar: "ملخص الدرس بالعربية: رواية أطروحة: بِسيتر، الكونسيرجري، بلدية المدينة، المرافعة ضد عقوبة الإعدام، الأسلوبان المرضي والتراجيدي.",
+        },
       },
       {
         title: "Le Dernier Jour d'un Condamné — examen régional corrigé",
@@ -2091,6 +2303,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Hamid",
         youtubeId: "XYFCM0l4O4s",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Roman à thèse : Bicêtre, la Conciergerie, l'Hôtel de Ville, le réquisitoire contre la peine de mort, les registres pathétique et tragique.",
+          ar: "ملخص الدرس بالعربية: رواية أطروحة: بِسيتر، الكونسيرجري، بلدية المدينة، المرافعة ضد عقوبة الإعدام، الأسلوبان المرضي والتراجيدي.",
+        },
       },
     ],
   },
@@ -2102,6 +2319,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "MAÎTRE MOHSSINE",
         youtubeId: "4MH3A9ky_i0",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Métaphore, comparaison, personnification, hyperbole, antithèse, litote ; discours direct, indirect et indirect libre ; points de vue…",
+          ar: "ملخص الدرس بالعربية: الاستعارة والتشبيه والتشخيص والمبالغة والطباق والكناية؛ الكلام المباشر وغير المباشر والحر؛ وجهة النظر الداخلية والخارجية والعالم بكل شيء…",
+        },
       },
       {
         title: "Discours direct et indirect — exercices corrigés",
@@ -2109,6 +2331,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Mouhcine",
         youtubeId: "iUxx2BxoFoI",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Métaphore, comparaison, personnification, hyperbole, antithèse, litote ; discours direct, indirect et indirect libre ; points de vue…",
+          ar: "ملخص الدرس بالعربية: الاستعارة والتشبيه والتشخيص والمبالغة والطباق والكناية؛ الكلام المباشر وغير المباشر والحر؛ وجهة النظر الداخلية والخارجية والعالم بكل شيء…",
+        },
       },
       {
         title: "La focalisation (point de vue) — exercices d'application",
@@ -2116,6 +2343,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "khadija Aamaliche",
         youtubeId: "Vr752I5G0Vk",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Métaphore, comparaison, personnification, hyperbole, antithèse, litote ; discours direct, indirect et indirect libre ; points de vue…",
+          ar: "ملخص الدرس بالعربية: الاستعارة والتشبيه والتشخيص والمبالغة والطباق والكناية؛ الكلام المباشر وغير المباشر والحر؛ وجهة النظر الداخلية والخارجية والعالم بكل شيء…",
+        },
       },
     ],
   },
@@ -2126,12 +2358,22 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Sohaib Lmouleh صهيب لمولح",
         youtubeId: "uReuYdhgujE",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: سورة يوسف : المضامين والقيم والأحكام. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: سورة يوسف : المضامين والقيم والأحكام. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "سورة يوسف الأولى باك: ملخص وتمارين محلولة",
         channel: "تلاوة مباركة",
         youtubeId: "_yB_65rPfOg",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: سورة يوسف : المضامين والقيم والأحكام. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: سورة يوسف : المضامين والقيم والأحكام. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2142,18 +2384,33 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
         youtubeId: "CpOkoqvq9cQ",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل التزكية : الإيمان والغيب، العلم، الفلسفة، وعمارة الأرض. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل التزكية : الإيمان والغيب، العلم، الفلسفة، وعمارة الأرض. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "الإيمان والعلم والفلسفة: مراجعة وأسئلة تطبيقية",
         channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
         youtubeId: "r3hb-TsCnig",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل التزكية : الإيمان والغيب، العلم، الفلسفة، وعمارة الأرض. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل التزكية : الإيمان والغيب، العلم، الفلسفة، وعمارة الأرض. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "مدخل التزكية: مراجعة سريعة وتطبيقات",
         channel: "Sohaib Lmouleh صهيب لمولح",
         youtubeId: "JzoZcPgea8I",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل التزكية : الإيمان والغيب، العلم، الفلسفة، وعمارة الأرض. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل التزكية : الإيمان والغيب، العلم، الفلسفة، وعمارة الأرض. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2164,18 +2421,33 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Sohaib Lmouleh صهيب لمولح",
         youtubeId: "T0hKWyMtRW4",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل الاقتداء : السيرة النبوية والنماذج للتأسي. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل الاقتداء : السيرة النبوية والنماذج للتأسي. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "صلح الحديبية وفتح مكة: دروس وعبر مع أسئلة تطبيقية",
         channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
         youtubeId: "mCtVUY3v7h4",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل الاقتداء : السيرة النبوية والنماذج للتأسي. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل الاقتداء : السيرة النبوية والنماذج للتأسي. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "عثمان بن عفان: قوة البذل والحياء مع أسئلة تطبيقية",
         channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
         youtubeId: "29AFAddnCjk",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل الاقتداء : السيرة النبوية والنماذج للتأسي. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل الاقتداء : السيرة النبوية والنماذج للتأسي. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2186,18 +2458,33 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "salah eddine Bannouri صلاح الدين بنوري",
         youtubeId: "VnQrnVPb6dI",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل الاستجابة : فقه الأسرة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل الاستجابة : فقه الأسرة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "مدخل الاستجابة: مراجعة سريعة وتطبيقات",
         channel: "Sohaib Lmouleh صهيب لمولح",
         youtubeId: "Q2LMa9fGfuM",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل الاستجابة : فقه الأسرة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل الاستجابة : فقه الأسرة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "رعاية الأطفال وحقوقهم: ملخص وأسئلة تطبيقية",
         channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
         youtubeId: "Za-b_s7Ytpk",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل الاستجابة : فقه الأسرة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل الاستجابة : فقه الأسرة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2208,18 +2495,33 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
         youtubeId: "cd4JFqLZoGo",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل القسط : الحقوق الأربع. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل القسط : الحقوق الأربع. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "حق الغير: العفة والحياء مع أسئلة تطبيقية",
         channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
         youtubeId: "Fehfxy467Bo",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل القسط : الحقوق الأربع. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل القسط : الحقوق الأربع. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "مدخل القسط: مراجعة سريعة وتطبيقات",
         channel: "Sohaib Lmouleh صهيب لمولح",
         youtubeId: "_Cu0lr-9C10",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل القسط : الحقوق الأربع. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل القسط : الحقوق الأربع. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2230,18 +2532,33 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
         youtubeId: "K3Y7b7q0sKk",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل الحكمة : القيم الأخلاقية والاجتماعية. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل الحكمة : القيم الأخلاقية والاجتماعية. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "العفو والتسامح: مراجعة وأسئلة تطبيقية",
         channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
         youtubeId: "B1bvRaVz88Q",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل الحكمة : القيم الأخلاقية والاجتماعية. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل الحكمة : القيم الأخلاقية والاجتماعية. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "مدخل الحكمة: مراجعة سريعة وتطبيقات",
         channel: "Sohaib Lmouleh صهيب لمولح",
         youtubeId: "pGPa0q0MOcE",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مدخل الحكمة : القيم الأخلاقية والاجتماعية. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مدخل الحكمة : القيم الأخلاقية والاجتماعية. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2252,18 +2569,33 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Tafassil 24 TV",
         youtubeId: "6QZplx_GvVI",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مجزوءة أنواع الخطاب. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مجزوءة أنواع الخطاب. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "الخطاب الصحفي: تصحيح الامتحان الجهوي",
         channel: "الأستاذة خديجة عزيزي",
         youtubeId: "VOXMhKCwv0U",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مجزوءة أنواع الخطاب. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مجزوءة أنواع الخطاب. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "الخطاب السياسي: تصحيح نموذج امتحان جهوي",
         channel: "Tafassil 24 TV",
         youtubeId: "zG5f_rpQBm4",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مجزوءة أنواع الخطاب. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مجزوءة أنواع الخطاب. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2274,18 +2606,33 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "موقع الدعم المدرسي",
         youtubeId: "G1IJf6WGpmo",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مجزوءة قضايا معاصرة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مجزوءة قضايا معاصرة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "الإنسان والتكنولوجيا: تمارين مع التصحيح",
         channel: "موقع الدعم المدرسي",
         youtubeId: "ATNygX_LWeU",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مجزوءة قضايا معاصرة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مجزوءة قضايا معاصرة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "الإنسان ومشاكل الهجرة: درس وتصحيح امتحان جهوي",
         channel: "قناة أبو ريحانة التعليمية",
         youtubeId: "JyrpYVyaUvc",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مجزوءة قضايا معاصرة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مجزوءة قضايا معاصرة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2296,18 +2643,33 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Fa'ida +",
         youtubeId: "rBP8S4WsxIw",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مجزوءة مفاهيم. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مجزوءة مفاهيم. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "مفهوم التواصل: تصحيح امتحان جهوي",
         channel: "Fa'ida +",
         youtubeId: "7HBvsfoGQTs",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مجزوءة مفاهيم. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مجزوءة مفاهيم. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "مفهوم الإبداع: درس وتصحيح امتحان جهوي",
         channel: "قناة أبو ريحانة التعليمية",
         youtubeId: "htab9Dacjq8",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مجزوءة مفاهيم. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مجزوءة مفاهيم. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2318,18 +2680,33 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "قناة أبو ريحانة التعليمية",
         youtubeId: "wSho20pMJi0",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مجزوءة القيم الإنسانية في الشعر العربي. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مجزوءة القيم الإنسانية في الشعر العربي. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "قيمة التسامح في الشعر العربي: درس وتصحيح",
         channel: "قناة أبو ريحانة التعليمية",
         youtubeId: "Roc2F3j0Ecs",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مجزوءة القيم الإنسانية في الشعر العربي. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مجزوءة القيم الإنسانية في الشعر العربي. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "الشعر في الامتحانات الجهوية: تصحيح نماذج",
         channel: "قناة اللغة العربية ذ أحمد دامو",
         youtubeId: "R85_gBw-mzY",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: مجزوءة القيم الإنسانية في الشعر العربي. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: مجزوءة القيم الإنسانية في الشعر العربي. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2340,18 +2717,33 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "mourad kamouss مراد كموس",
         youtubeId: "oKtdNn6n8QA",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: علوم اللغة (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: علوم اللغة (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "العدد: شرح الدرس وتمارين وامتحانات جهوية",
         channel: "mourad kamouss مراد كموس",
         youtubeId: "cGYz4_YzArw",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: علوم اللغة (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: علوم اللغة (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "علوم اللغة: تمارين تطبيقية للجهوي",
         channel: "لغة عربية وتوجيه الأستاذ محمد",
         youtubeId: "3uhHWQnZ_yE",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: علوم اللغة (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: علوم اللغة (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2362,18 +2754,33 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Kezakoo",
         youtubeId: "g3oBYSOEtMg",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: التعبير والإنشاء (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: التعبير والإنشاء (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "مهارة تحليل صورة: تمرين تطبيقي خطوة بخطوة",
         channel: "📚قناة الدعم بامتياز",
         youtubeId: "CDPhaQh-pqg",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: التعبير والإنشاء (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: التعبير والإنشاء (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "تحليل صورة في التعبير والإنشاء: الامتحان الجهوي",
         channel: "Driss DOTCOM",
         youtubeId: "87rLARDQK0I",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: التعبير والإنشاء (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: التعبير والإنشاء (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2384,12 +2791,22 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "said abouaanan",
         youtubeId: "Dft0dFDDxRk",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الولايات المتحدة الأمريكية : قوة اقتصادية عظمى. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الولايات المتحدة الأمريكية : قوة اقتصادية عظمى. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "الولايات المتحدة الأمريكية: تصحيح تمرين الجغرافيا",
         channel: "الإعداد في الاجتماعيات",
         youtubeId: "KfeUgaX1Luo",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الولايات المتحدة الأمريكية : قوة اقتصادية عظمى. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الولايات المتحدة الأمريكية : قوة اقتصادية عظمى. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2400,12 +2817,22 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "محمد جاد Med Jad",
         youtubeId: "K9YLexXp25M",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الاتحاد الأوروبي : نحو اندماج شامل. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الاتحاد الأوروبي : نحو اندماج شامل. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "الاتحاد الأوروبي نحو اندماج شامل: درس الامتحان الجهوي",
         channel: "حنان موكادور hanane mogador",
         youtubeId: "WTRo0Ejs5NE",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الاتحاد الأوروبي : نحو اندماج شامل. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الاتحاد الأوروبي : نحو اندماج شامل. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2416,12 +2843,22 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "AlloSchool Maroc",
         youtubeId: "6S5T-hC-2Qk",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الصين : قوة اقتصادية صاعدة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الصين : قوة اقتصادية صاعدة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
       {
         title: "الصين قوة اقتصادية صاعدة: جغرافيا الأولى باك",
         channel: "Driss DOTCOM",
         youtubeId: "_VJnCzJ3i10",
         lang: "ar",
+
+        takeaway: {
+          fr: "أهم أفكار الدرس: الصين : قوة اقتصادية صاعدة. ركّز على الأمثلة والتمارين في الفيديو.",
+          ar: "أهم أفكار الدرس: الصين : قوة اقتصادية صاعدة. ركّز على الأمثلة والتمارين في الفيديو.",
+        },
       },
     ],
   },
@@ -2433,6 +2870,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "TOP PHYSIQUE CHIMIE",
         youtubeId: "BpxIdvwQiXc",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Avancement x, réactif limitant, avancement maximal et bilan de matière.",
+          ar: "ملخص الدرس بالعربية: التقدم x، المتفاعل المحد، التقدم الأقصى والحصيلة المادية.",
+        },
       },
       {
         title: "Suivi d'une transformation chimique — exercice corrigé 1ère Bac",
@@ -2440,6 +2882,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Comprendre la physique-maria-",
         youtubeId: "5RxgnhbMZYI",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Avancement x, réactif limitant, avancement maximal et bilan de matière.",
+          ar: "ملخص الدرس بالعربية: التقدم x، المتفاعل المحد، التقدم الأقصى والحصيلة المادية.",
+        },
       },
       {
         title: "Tableau d'avancement — série d'exercices 1ère Bac",
@@ -2447,6 +2894,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "AdrarPhysic",
         youtubeId: "1KuXNmNhCq8",
         lang: "ar",
+
+        takeaway: {
+          fr: "En arabe : Tableau d'avancement et suivi d'une transformation chimique — explications, exemples et méthode de révision.",
+          ar: "شرح بالعربية: جدول التقدم وتتبع تحول كيميائي مع أمثلة وتمارين تطبيقية.",
+        },
       },
       {
         title: "Suivi d'une transformation chimique — correction d'exercice",
@@ -2454,6 +2906,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "PC au lycée",
         youtubeId: "Hh7kWAHYdKc",
         lang: "ar",
+
+        takeaway: {
+          fr: "En arabe : Tableau d'avancement et suivi d'une transformation chimique — explications, exemples et méthode de révision.",
+          ar: "شرح بالعربية: جدول التقدم وتتبع تحول كيميائي مع أمثلة وتمارين تطبيقية.",
+        },
       },
     ],
   },
@@ -2465,6 +2922,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Prof Ridouan",
         youtubeId: "pNg5cCv2sb4",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Loi de Coulomb, champ électrique créé par une charge et champ uniforme entre deux plaques.",
+          ar: "ملخص الدرس بالعربية: قانون كولوم، المجال الكهربائي الذي تُنشئه شحنة، والمجال المنتظم بين صفيحتين.",
+        },
       },
       {
         title: "Champ électrostatique — exercice corrigé 1ère Bac",
@@ -2472,6 +2934,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Comprendre la physique-maria-",
         youtubeId: "pskl4XAcnQU",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Loi de Coulomb, champ électrique créé par une charge et champ uniforme entre deux plaques.",
+          ar: "ملخص الدرس بالعربية: قانون كولوم، المجال الكهربائي الذي تُنشئه شحنة، والمجال المنتظم بين صفيحتين.",
+        },
       },
       {
         title: "Champ électrostatique — série d'exercices 1 (arabe)",
@@ -2479,6 +2946,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "AdrarPhysic",
         youtubeId: "WpNFjZa0iSA",
         lang: "ar",
+
+        takeaway: {
+          fr: "En arabe : Champ électrostatique — explications, exemples et méthode de révision.",
+          ar: "شرح بالعربية: المجال الكهربائي السكوني (الكهرساكن) مع أمثلة وتمارين تطبيقية.",
+        },
       },
       {
         title: "Champ électrostatique — série d'exercices 2 (arabe)",
@@ -2486,6 +2958,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "AdrarPhysic",
         youtubeId: "DKYQUnCPEj8",
         lang: "ar",
+
+        takeaway: {
+          fr: "En arabe : Champ électrostatique — explications, exemples et méthode de révision.",
+          ar: "شرح بالعربية: المجال الكهربائي السكوني (الكهرساكن) مع أمثلة وتمارين تطبيقية.",
+        },
       },
     ],
   },
@@ -2497,6 +2974,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "TOP PHYSIQUE CHIMIE",
         youtubeId: "2d1P5DOsxMk",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Champ créé par un courant, force magnétique et force de Laplace.",
+          ar: "ملخص الدرس بالعربية: المجال المغناطيسي المحدث من طرف تيار كهربائي، القوة المغناطيسية وقوة لابلاس.",
+        },
       },
       {
         title: "Force de Laplace — exercice corrigé 1ère Bac",
@@ -2504,6 +2986,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "pc with Yacine",
         youtubeId: "YSsYbvYVaxA",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Champ créé par un courant, force magnétique et force de Laplace.",
+          ar: "ملخص الدرس بالعربية: المجال المغناطيسي المحدث من طرف تيار كهربائي، القوة المغناطيسية وقوة لابلاس.",
+        },
       },
       {
         title: "Champ magnétique créé par un courant — correction d'exercice",
@@ -2511,6 +2998,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "PC au lycée",
         youtubeId: "MNcM8aBGBxw",
         lang: "ar",
+
+        takeaway: {
+          fr: "En arabe : Champ magnétique — explications, exemples et méthode de révision.",
+          ar: "شرح بالعربية: المجال المغناطيسي مع أمثلة وتمارين تطبيقية.",
+        },
       },
       {
         title: "Champ magnétique — exercices 1ère Bac (arabe)",
@@ -2518,6 +3010,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "PC au lycée",
         youtubeId: "jCY99P9kSII",
         lang: "ar",
+
+        takeaway: {
+          fr: "En arabe : Champ magnétique — explications, exemples et méthode de révision.",
+          ar: "شرح بالعربية: المجال المغناطيسي مع أمثلة وتمارين تطبيقية.",
+        },
       },
     ],
   },
@@ -2529,6 +3026,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Parcours International",
         youtubeId: "lVWhvVmjTPA",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Glycémie, îlots de Langerhans, insuline, glucagon, foie, muscles et rétrocontrôle.",
+          ar: "ملخص الدرس بالعربية: نسبة السكر في الدم، جزر لانجرهانز، الأنسولين، الغلوكاغون، الكبد، العضلات والتغذية الراجعة.",
+        },
       },
       {
         title: "Régulation de la glycémie — exercice corrigé",
@@ -2536,6 +3038,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "نور المعرفة SVT",
         youtubeId: "DhpPAc51IA4",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Glycémie, îlots de Langerhans, insuline, glucagon, foie, muscles et rétrocontrôle.",
+          ar: "ملخص الدرس بالعربية: نسبة السكر في الدم، جزر لانجرهانز، الأنسولين، الغلوكاغون، الكبد، العضلات والتغذية الراجعة.",
+        },
       },
       {
         title: "Communication hormonale — série d'exercices 1ère Bac",
@@ -2543,6 +3050,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "abdelilah dannoun svt",
         youtubeId: "Ge1gNJE_0VU",
         lang: "ar",
+
+        takeaway: {
+          fr: "En arabe : Communication hormonale : régulation de la glycémie — explications, exemples et méthode de révision.",
+          ar: "شرح بالعربية: التواصل الهرموني: تنظيم نسبة السكر في الدم مع أمثلة وتمارين تطبيقية.",
+        },
       },
       {
         title: "Communication hormonale — exercices corrigés 1ère Bac",
@@ -2550,6 +3062,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "abdltif Salim",
         youtubeId: "DbfwBnoNhO4",
         lang: "ar",
+
+        takeaway: {
+          fr: "En arabe : Communication hormonale : régulation de la glycémie — explications, exemples et méthode de révision.",
+          ar: "شرح بالعربية: التواصل الهرموني: تنظيم نسبة السكر في الدم مع أمثلة وتمارين تطبيقية.",
+        },
       },
     ],
   },
@@ -2561,6 +3078,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "svt internationale ozte",
         youtubeId: "U-VAB7aB0oQ",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Excitabilité, conductibilité, potentiel de repos et d'action, propagation et transmission synaptique.",
+          ar: "ملخص الدرس بالعربية: الاستثارة، التوصيل، كمون الراحة وكمون العمل، الانتشار والانتقال المشبكي.",
+        },
       },
       {
         title: "Potentiel d'action — correction détaillée",
@@ -2568,6 +3090,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "ÉCOLE DU FUTUR",
         youtubeId: "9xhUns17-8w",
         lang: "fr",
+
+        takeaway: {
+          fr: "À retenir : Excitabilité, conductibilité, potentiel de repos et d'action, propagation et transmission synaptique.",
+          ar: "ملخص الدرس بالعربية: الاستثارة، التوصيل، كمون الراحة وكمون العمل، الانتشار والانتقال المشبكي.",
+        },
       },
       {
         title: "Communication nerveuse — série d'exercices, exercice 1",
@@ -2575,6 +3102,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "DALAA للعلوم",
         youtubeId: "9fS-sICoEzI",
         lang: "ar",
+
+        takeaway: {
+          fr: "En arabe : Communication nerveuse : neurone, potentiel d'action et synapse — explications, exemples et méthode de révision.",
+          ar: "شرح بالعربية: التواصل العصبي: العصبون، كمون العمل والمشبك مع أمثلة وتمارين تطبيقية.",
+        },
       },
       {
         title: "Coordination neuro-hormonale — exercices et révision",
@@ -2582,6 +3114,11 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         channel: "Ikram science & إكرام للعلوم",
         youtubeId: "OQEVE3r76-M",
         lang: "ar",
+
+        takeaway: {
+          fr: "En arabe : Communication nerveuse : neurone, potentiel d'action et synapse — explications, exemples et méthode de révision.",
+          ar: "شرح بالعربية: التواصل العصبي: العصبون، كمون العمل والمشبك مع أمثلة وتمارين تطبيقية.",
+        },
       },
     ],
   },

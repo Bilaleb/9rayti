@@ -214,6 +214,52 @@ for (const lesson of ACTIVE_LESSONS) {
   }
 }
 
+// 7. Lesson-page videos: valid ids, language rules, takeaways, timestamps, no duplicates.
+function secondsOf(time: string): number {
+  const parts = time.split(':').map(Number);
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return -1;
+}
+function checkTimestamps(label: string, duration: string | undefined, timestamps: { time: string; label: { fr: string; ar: string } }[] | undefined) {
+  if (!timestamps) return;
+  if (!Array.isArray(timestamps)) { fail(`${label}: timestamps must be an array`); return; }
+  const total = duration ? secondsOf(duration) : -1;
+  let previous = -1;
+  for (const t of timestamps) {
+    if (!/^\d{1,2}:\d{2}(:\d{2})?$/.test(t.time || '')) { fail(`${label}: bad timestamp "${t.time}"`); continue; }
+    const sec = secondsOf(t.time);
+    if (sec < 0) fail(`${label}: bad timestamp "${t.time}"`);
+    if (sec < previous) fail(`${label}: timestamps not sorted ("${t.time}")`);
+    if (total >= 0 && sec > total) fail(`${label}: timestamp ${t.time} beyond duration ${duration}`);
+    previous = sec;
+    if (!t.label?.fr?.trim() || !t.label?.ar?.trim()) fail(`${label}: timestamp ${t.time} missing label`);
+  }
+}
+for (const lesson of ALL_LESSONS) {
+  const vids = (lesson.videos ?? []) as { youtubeId?: string; title?: string; lang?: string; duration?: string; takeaway?: { fr?: string; ar?: string }; timestamps?: { time: string; label: { fr: string; ar: string } }[] }[];
+  const seenLessonVideos = new Set<string>();
+  for (const v of vids) {
+    const tag = `Lesson ${lesson.slug} video ${v.youtubeId ?? '?'}`;
+    if (!v.youtubeId || !/^[A-Za-z0-9_-]{11}$/.test(v.youtubeId)) { fail(`${tag}: invalid YouTube id`); continue; }
+    if (seenLessonVideos.has(v.youtubeId)) fail(`${tag}: duplicate video in lesson`);
+    seenLessonVideos.add(v.youtubeId);
+    if (!v.title?.trim()) fail(`${tag}: missing title`);
+    if (ARABIC_SUBJECTS_SET.has(lesson.subject) && v.lang !== 'ar') fail(`${tag}: expected Arabic video`);
+    if (FRENCH_ONLY.has(lesson.subject) && v.lang !== 'fr') fail(`${tag}: expected French video`);
+    if (lesson.subject === 'en' && v.lang !== 'en') fail(`${tag}: expected English video`);
+    if (['math', 'pc', 'svt'].includes(lesson.subject) && !['fr', 'ar'].includes(v.lang || '')) fail(`${tag}: expected French or Arabic`);
+    if (!v.takeaway?.fr?.trim() || !v.takeaway?.ar?.trim()) fail(`${tag}: missing takeaway (fr/ar)`);
+    if (v.duration !== undefined && !/^\d+(?::\d{2}){1,2}$/.test(v.duration)) fail(`${tag}: bad duration ${v.duration}`);
+    checkTimestamps(tag, v.duration, v.timestamps);
+  }
+}
+for (const v of EXERCISE_VIDEOS) {
+  if (!v.takeaway?.fr?.trim() || !v.takeaway?.ar?.trim()) fail(`Video ${v.id}: missing takeaway (fr/ar)`);
+  if (v.duration && !/^\d+(?::\d{2}){1,2}$/.test(v.duration)) fail(`Video ${v.id}: bad duration ${v.duration}`);
+  checkTimestamps(`Video ${v.id}`, v.duration, v.timestamps);
+}
+
 if (errors.length) {
   console.error(`verify-content: ${errors.length} error(s):`);
   for (const e of errors.slice(0, 50)) console.error('  - ' + e);

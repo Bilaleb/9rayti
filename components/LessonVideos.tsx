@@ -1,142 +1,215 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDown, ExternalLink, Play, WifiOff, Youtube } from "lucide-react";
-import { useApp } from "@/lib/store";
-import type { LessonVideo, LessonVideoInput } from "@/lib/types";
+import { useEffect, useMemo, useState } from "react";
+import { ChevronDown, Languages, Youtube } from "lucide-react";
+import type { LessonVideo, LessonVideoInput, SubjectId } from "@/lib/types";
 import { normalizeVideos } from "@/lib/content/media";
 import { cn } from "@/lib/utils";
+import VideoPlayer from "./VideoPlayer";
+import VideoCard from "./VideoCard";
+import VideoKeyMoments from "./VideoKeyMoments";
+import {
+  filterPlayableVideos,
+  localizedText,
+  videoTitleFor,
+} from "@/lib/video-utils";
+import {
+  isVideoWatched,
+  recordVideoOpen,
+  setVideoWatched,
+  type VideoScope,
+} from "@/lib/video-analytics";
 
-function VideoCard({
-  video,
-  selected,
-  onSelect,
-}: {
-  video: LessonVideo;
-  selected: boolean;
-  onSelect: () => void;
-}) {
-  const { state, t, isOnline } = useApp();
-  return (
-    <button
-      onClick={onSelect}
-      className={cn(
-        "flex w-full items-center gap-2 rounded-xl border p-1.5 text-start transition",
-        selected
-          ? "border-orange bg-orange-soft dark:bg-orange-950/30"
-          : "border-slate-200 bg-white hover:border-orange/50 dark:border-slate-700 dark:bg-slate-800"
-      )}
-    >
-      <span className="relative h-14 w-24 shrink-0 overflow-hidden rounded-lg bg-gradient-to-br from-slate-800 to-navy">
-        {isOnline ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`}
-            alt=""
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <span className="grid h-full w-full place-items-center">
-            <Youtube className="h-6 w-6 text-rose-400" />
-          </span>
-        )}
-        <span className="absolute inset-0 grid place-items-center bg-black/25">
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-white/90 text-navy">
-            <Play className="ms-0.5 h-3.5 w-3.5 fill-current" />
-          </span>
-        </span>
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[11.5px] font-bold text-navy dark:text-slate-100">
-          {state.lang === "ar" ? video.titleAr ?? video.title : video.title}
-        </span>
-        <span className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-400 dark:text-slate-500">
-          <Youtube className="h-3 w-3 text-rose-500" />
-          {video.channel}
-          {video.lang === "ar" ? " · AR" : video.lang === "en" ? " · EN" : " · FR"}
-        </span>
-      </span>
-      <span className="sr-only">{t("lessons.videoPlay")}</span>
-    </button>
-  );
-}
+const FOCUS =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900";
 
+const TEXT = {
+  fr: {
+    title: "Vidéos explicatives",
+    onlyLang: "Langue du cours uniquement",
+    allLangs: "Afficher aussi les autres langues",
+  },
+  ar: {
+    title: "فيديوهات شرح",
+    onlyLang: "لغة الدرس فقط",
+    allLangs: "عرض اللغات الأخرى أيضاً",
+  },
+} as const;
+
+/**
+ * Curated lesson videos: language-matched to the lesson content, deduplicated,
+ * guarded against broken/placeholder entries, and tracked locally.
+ */
 export default function LessonVideos({
   videos: input,
+  lessonSlug,
+  subject,
+  lang,
+  videoLang,
+  level,
 }: {
   videos: LessonVideoInput[];
+  lessonSlug: string;
+  subject: SubjectId;
+  /** Content language from getLocalizedLesson ("fr" or "ar"). */
+  lang: "fr" | "ar";
+  /** Language required for this subject/track (FR BIOF, AR option, Arabic-taught...). */
+  videoLang: "fr" | "ar" | "en";
+  level: "1bac" | "2bac";
 }) {
-  const { state, t, isOnline } = useApp();
-  const videos = normalizeVideos(input);
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(0);
+  const ui: "fr" | "ar" = lang === "ar" ? "ar" : "fr";
+  const dir = ui === "ar" ? "rtl" : "ltr";
+  const T = TEXT[ui];
 
-  if (videos.length === 0) return null;
-  const current = videos[Math.min(active, videos.length - 1)];
+  const clean = useMemo(() => filterPlayableVideos(normalizeVideos(input)), [input]);
+  const matching = useMemo(() => clean.filter((v) => v.lang === videoLang), [clean, videoLang]);
+  const others = useMemo(() => clean.filter((v) => v.lang !== videoLang), [clean, videoLang]);
+
+  const [open, setOpen] = useState(true);
+  const [showAll, setShowAll] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [start, setStart] = useState(0);
+  const [seekToken, setSeekToken] = useState(0);
+  const [watched, setWatched] = useState<Record<string, boolean>>({});
+
+  // Strict language match: other languages appear only when the student asks.
+  const visible = useMemo<LessonVideo[]>(
+    () => (showAll ? [...matching, ...others] : matching),
+    [showAll, matching, others]
+  );
+  const current = visible.find((v) => v.youtubeId === activeId) ?? visible[0] ?? null;
+  const watchedKey = visible.map((v) => v.youtubeId).join("|");
+
+  // Hydrate watched flags from localStorage (client only).
+  useEffect(() => {
+    const next: Record<string, boolean> = {};
+    for (const video of visible) {
+      next[video.youtubeId] = isVideoWatched({ lessonSlug, videoId: video.youtubeId });
+    }
+    setWatched(next);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lessonSlug, watchedKey]);
+
+  // Keep the selected video valid when the language filter changes.
+  useEffect(() => {
+    if (visible.length > 0 && !visible.some((v) => v.youtubeId === activeId)) {
+      setActiveId(visible[0].youtubeId);
+      setStart(0);
+      setSeekToken(0);
+    }
+  }, [visible, activeId]);
+
+  const scopeFor = (video: LessonVideo): VideoScope => ({
+    videoId: video.youtubeId,
+    lessonSlug,
+    subject,
+    level,
+  });
+
+  const selectVideo = (video: LessonVideo) => {
+    if (video.youtubeId === current?.youtubeId) return;
+    setActiveId(video.youtubeId);
+    setStart(0);
+    setSeekToken(0);
+  };
+
+  const toggleWatched = (video: LessonVideo) => {
+    const next = !watched[video.youtubeId];
+    setVideoWatched(scopeFor(video), next);
+    setWatched((prev) => ({ ...prev, [video.youtubeId]: next }));
+  };
+
+  const seekTo = (seconds: number) => {
+    setStart(seconds);
+    setSeekToken((token) => token + 1);
+  };
+
+  // Hooks are all above this point; no verified video in the required
+  // language hides the card cleanly instead of showing a mismatched video.
+  if (clean.length === 0 || matching.length === 0 || !current) return null;
+
+  const canShowAll = others.length > 0;
+  const playerTitle = videoTitleFor(current, ui);
 
   return (
-    <section className="card overflow-hidden">
+    <section dir={dir} className="card min-w-0 overflow-hidden">
       <button
+        type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-2 px-4 py-3 text-start"
+        aria-controls="lesson-videos-panel"
+        className={cn(
+          "flex w-full items-center justify-between gap-2 px-3 py-3 text-start sm:px-4",
+          FOCUS
+        )}
       >
-        <span className="flex items-center gap-1.5 text-sm font-extrabold text-navy dark:text-slate-100">
-          <Youtube className="h-4 w-4 text-rose-500" />
-          {t("lessons.videoTitle")}
+        <span className="flex min-w-0 items-center gap-1.5 text-sm font-extrabold text-navy dark:text-slate-100">
+          <Youtube className="h-4 w-4 shrink-0 text-rose-500" aria-hidden="true" />
+          <span className="min-w-0 break-words">
+            {T.title} <span className="text-slate-400 dark:text-slate-500">({visible.length})</span>
+          </span>
         </span>
         <ChevronDown
           className={cn(
-            "h-4 w-4 text-slate-400 transition-transform",
+            "h-4 w-4 shrink-0 text-slate-400 transition-transform",
             open && "rotate-180"
           )}
+          aria-hidden="true"
         />
       </button>
 
       {open && (
-        <div className="space-y-2 px-3 pb-3">
-          {!isOnline ? (
-            <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-[11.5px] leading-snug text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-              <WifiOff className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>{t("lessons.videoOffline")}</span>
-            </div>
-          ) : (
-            <>
-              <div className="overflow-hidden rounded-xl bg-slate-950">
-                <iframe
-                  key={current.youtubeId}
-                  src={`https://www.youtube-nocookie.com/embed/${current.youtubeId}?rel=0&modestbranding=1`}
-                  title={
-                    state.lang === "ar" ? current.titleAr ?? current.title : current.title
-                  }
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  className="aspect-video w-full"
-                />
-              </div>
-              <a
-                href={`https://www.youtube.com/watch?v=${current.youtubeId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-400 hover:text-orange dark:text-slate-500"
-              >
-                <ExternalLink className="h-3 w-3" />
-                {t("lessons.videoOpen")}
-              </a>
-            </>
+        <div id="lesson-videos-panel" className="min-w-0 space-y-2 px-2.5 pb-3 sm:px-3">
+          <VideoPlayer
+            key={current.youtubeId}
+            youtubeId={current.youtubeId}
+            title={playerTitle}
+            duration={current.duration}
+            start={start}
+            seekToken={seekToken}
+            ui={ui}
+            onOpen={() => recordVideoOpen(scopeFor(current))}
+          />
+
+          <VideoKeyMoments
+            timestamps={current.timestamps}
+            ui={ui}
+            activeSeconds={start}
+            onSeek={seekTo}
+          />
+
+          {canShowAll && (
+            <button
+              type="button"
+              onClick={() => setShowAll((value) => !value)}
+              aria-pressed={showAll}
+              className={cn(
+                "inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10.5px] font-bold text-navy transition hover:border-orange/50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100",
+                FOCUS
+              )}
+            >
+              <Languages className="h-3.5 w-3.5 shrink-0 text-orange" aria-hidden="true" />
+              <span className="min-w-0 break-words">
+                {showAll ? T.onlyLang : `${T.allLangs} (${others.length})`}
+              </span>
+            </button>
           )}
 
-          <div className="space-y-1.5">
-            {videos.map((video, index) => (
+          <div className="min-w-0 space-y-1.5">
+            {visible.map((video) => (
               <VideoCard
-                key={`${video.youtubeId}-${index}`}
-                video={video}
-                selected={index === active}
-                onSelect={() => setActive(index)}
+                key={video.youtubeId}
+                youtubeId={video.youtubeId}
+                title={videoTitleFor(video, ui)}
+                channel={video.channel}
+                lang={video.lang}
+                duration={video.duration}
+                takeaway={localizedText(video.takeaway, ui)}
+                selected={video.youtubeId === current.youtubeId}
+                onSelect={() => selectVideo(video)}
+                watched={!!watched[video.youtubeId]}
+                onToggleWatched={() => toggleWatched(video)}
+                ui={ui}
               />
             ))}
           </div>

@@ -269,7 +269,6 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
       </div>
 
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-slate-400 dark:text-slate-500">
-        <span>{t("lessons.sourceNote")}</span>
         <Link
           href={reportHref({
             from: "lesson",
@@ -332,18 +331,6 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
                 <li key={i}>{useArabicChunk && c.ar ? c.ar.title : c.title}</li>
               ))}
             </ul>
-            <div className="mt-3 flex flex-wrap items-center gap-1 border-t border-slate-200 pt-2 text-[11px] text-slate-500 dark:border-slate-700 dark:text-slate-400">
-              <span className="font-bold">{t("lessons.source")} :</span>
-              <a
-                href="https://www.alloschool.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-orange-dark underline"
-              >
-                AlloSchool
-              </a>
-              <span>— alloschool.com</span>
-            </div>
           </section>
 
           <div className="flex gap-2">
@@ -498,7 +485,29 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
       )}
 
       {lesson.videos && lesson.videos.length > 0 && (
-        <LessonVideos videos={lesson.videos} />
+        <LessonVideos
+          videos={lesson.videos}
+          lessonSlug={lesson.slug}
+          subject={lesson.subject}
+          lang={contentLang}
+          videoLang={
+            isArabicSubject(lesson.subject)
+              ? "ar"
+              : lesson.subject === "en"
+                ? "en"
+                : lesson.subject === "fr" ||
+                    lesson.subject === "eco" ||
+                    lesson.subject === "gestion" ||
+                    lesson.subject === "si"
+                  ? "fr"
+                  : contentLang
+          }
+          level={
+            lesson.levels.includes("1bac") && !lesson.levels.includes("2bac")
+              ? "1bac"
+              : "2bac"
+          }
+        />
       )}
 
       {lesson.graphs && lesson.graphs.length > 0 && (
