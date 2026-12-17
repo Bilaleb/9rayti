@@ -4,11 +4,12 @@ export const LESSONS_HISTGEO_1BAC_EXTRA: Lesson[] = [
   {
     slug: "histgeo-1bac-maroc-bina",
     subject: "histgeo",
-    levels: ["1bac"],
+    levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
     title: { fr: "المغرب وبناء الدولة بعد الاستقلال", ar: "المغرب وبناء الدولة بعد الاستقلال", dar: "المغرب وبناء الدولة بعد الاستقلال" },
     summary: { fr: "الاستقلال، بناء الدولة، الإصلاحات، التحديات.", ar: "الاستقلال، بناء الدولة، الإصلاحات، التحديات.", dar: "الاستقلال، بناء الدولة، الإصلاحات، التحديات." },
     minutes: 6,
+    examTag: "National",
     module: "Maroc (المغرب)",
     fiche: { fr: String.raw`الاستقلال، بناء الدولة، الإصلاحات، التحديات.`, ar: String.raw`- الاستقلال (1956) : استعادة السيادة، إعادة توحيد التراب.
 - بناء الدولة : مؤسسات، دستور، إصلاحات.
@@ -66,11 +67,12 @@ export const LESSONS_HISTGEO_1BAC_EXTRA: Lesson[] = [
   {
     slug: "histgeo-1bac-monde-froide",
     subject: "histgeo",
-    levels: ["1bac"],
+    levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
     title: { fr: "العالم بعد 1945: الحرب الباردة", ar: "العالم بعد 1945: الحرب الباردة", dar: "العالم بعد 1945: الحرب الباردة" },
     summary: { fr: "قطبية ثنائية، أزمات، انفراج.", ar: "قطبية ثنائية، أزمات، انفراج.", dar: "قطبية ثنائية، أزمات، انفراج." },
     minutes: 6,
+    examTag: "National",
     module: "Monde (العالم)",
     fiche: { fr: String.raw`قطبية ثنائية، أزمات، انفراج.`, ar: String.raw`- القطبية الثنائية : الولايات المتحدة مقابل الاتحاد السوفيتي، حلف الناتو مقابل حلف وارسو.
 - الأزمات : برلين 1961، كوبا 1962.
@@ -128,11 +130,12 @@ export const LESSONS_HISTGEO_1BAC_EXTRA: Lesson[] = [
   {
     slug: "histgeo-1bac-decolonisation",
     subject: "histgeo",
-    levels: ["1bac"],
+    levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
     title: { fr: "التحرر من الاستعمار", ar: "التحرر من الاستعمار", dar: "التحرر من الاستعمار" },
     summary: { fr: "استقلالات، حروب تحرير، عالم ثالث.", ar: "استقلالات، حروب تحرير، عالم ثالث.", dar: "استقلالات، حروب تحرير، عالم ثالث." },
     minutes: 6,
+    examTag: "National",
     module: "Monde (العالم)",
     fiche: { fr: String.raw`استقلالات، حروب تحرير، عالم ثالث.`, ar: String.raw`- الاستقلالات : الهند (1947)، إفريقيا (الستينات).
 - حروب التحرير : الجزائر (1954-1962)، فيتنام.
@@ -190,11 +193,12 @@ export const LESSONS_HISTGEO_1BAC_EXTRA: Lesson[] = [
   {
     slug: "histgeo-1bac-maroc-geo",
     subject: "histgeo",
-    levels: ["1bac"],
+    levels: ["2bac"],
     tracks: ["sm", "pc", "svt", "eco", "lettres"],
     title: { fr: "جغرافية المغرب", ar: "جغرافية المغرب", dar: "جغرافية المغرب" },
     summary: { fr: "تراب، سكان، تنمية.", ar: "تراب، سكان، تنمية.", dar: "تراب، سكان، تنمية." },
     minutes: 6,
+    examTag: "National",
     module: "Maroc (المغرب)",
     fiche: { fr: String.raw`تراب، سكان، تنمية.`, ar: String.raw`- التراب : موقع، مناخ، تضاريس (أطلس، ريف، صحراء).
 - السكان : توزيع، نمو، تحضر.

@@ -2680,7 +2680,7 @@ export const VAULT: VaultCard[] = [
     ALL_TRACKS
   ),
   B(
-    "fr-1bac-oeuvres",
+    "fr-1bac-oeuvres-recap",
     "fr",
     "Œuvres 1ère Bac",
     "مؤلفات الأولى باك",
@@ -3984,7 +3984,7 @@ export const VAULT: VaultCard[] = [
     ALL_TRACKS
   ),
   A(
-    "islamique-1bac",
+    "islamique-1bac-recap",
     "islamique",
     "مراجعة الأولى باك",
     [

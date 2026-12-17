@@ -25,6 +25,10 @@ import { LESSONS_ISLAMIQUE } from "./lessons-islamique";
 import { LESSONS_BACLIBRE } from "./lessons-baclibre";
 import { LESSONS_OFFICIAL } from "@/src/data/lessons";
 import { LESSONS_HISTGEO_1BAC_EXTRA } from "./lessons-histgeo-1bac-extra";
+import { LESSONS_1BAC_HISTGEO_SPLIT } from "./lessons-1bac-histgeo-split";
+import { LESSONS_1BAC_ISLAMIQUE_SPLIT } from "./lessons-1bac-islamique-split";
+import { LESSONS_1BAC_FRANCAIS_SPLIT } from "./lessons-1bac-francais-split";
+import { LESSONS_1BAC_ARABE_SPLIT } from "./lessons-1bac-arabe-split";
 import { LESSONS_SI } from "./lessons-si";
 import { LESSONS_ECO_GESTION } from "./lessons-eco-gestion";
 import { LESSONS_COMPLETE } from "./lessons-complete";
@@ -82,9 +86,10 @@ const LESSON_POOL: Lesson[] = [
       : l
   ),
   ...LESSONS_HISTGEO_1BAC_EXTRA,
-  // 1ère Bac French works (La Boîte à Merveilles, Antigone, Le Dernier Jour d'un Condamné):
-  // the lesson sits in the disabled legacy pool, so pull out only this slug.
-  ...LESSONS_COMPLETE.filter((l) => l.slug === "fr-1bac-oeuvres"),
+  ...LESSONS_1BAC_HISTGEO_SPLIT,
+  ...LESSONS_1BAC_ISLAMIQUE_SPLIT,
+  ...LESSONS_1BAC_FRANCAIS_SPLIT,
+  ...LESSONS_1BAC_ARABE_SPLIT,
   ...LESSONS_1BAC_CC,
   ...LESSONS_1BAC_AR_ECO,
   /* legacy lesson arrays disabled for the official Bac Libre syllabus
@@ -274,9 +279,7 @@ export function lessonAllowedForProfile(lesson: Lesson, profile: Profile | null)
   if (profile.bacLibre) {
     if (lettresSubjects && !lettresSubjects.includes(lesson.subject)) return false;
     if (lesson.subject === "histgeo")
-      return lettresSubjects
-        ? lesson.levels.includes("1bac") || lesson.levels.includes("2bac")
-        : lesson.levels.includes("1bac");
+      return lesson.levels.includes("1bac") || lesson.levels.includes("2bac");
     return lesson.levels.includes("2bac") && lesson.tracks.some((t) => tracks.includes(t));
   }
   return (
@@ -329,7 +332,7 @@ export function vaultCardsFor(profile: Profile | null, topic?: string): VaultCar
     if (lettresSubjects && !lettresSubjects.includes(c.topic)) return false;
     // Bac Libre: 2ème Bac subjects plus the 1ère Bac History-Geography.
     if (profile.bacLibre) {
-      if (c.topic === "histgeo" && c.levels) return lettresSubjects ? (c.levels.includes("1bac") || c.levels.includes("2bac")) : c.levels.includes("1bac");
+      if (c.topic === "histgeo" && c.levels) return c.levels.includes("1bac") || c.levels.includes("2bac");
       if (c.levels && !c.levels.includes("2bac")) return false;
       if (c.tracks && !c.tracks.some((t) => tracks.includes(t))) return false;
       return true;

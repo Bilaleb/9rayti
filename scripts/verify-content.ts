@@ -150,13 +150,20 @@ const CHAPTER_RULES: Record<string, { must: RegExp; forbid?: RegExp }> = {
   'math-derivation': { must: /dériv|tangente|variation|polynôme|rationnelle/i },
   'pc-modulation-amplitude': { must: /modulation|démodulation|porteuse/i, forbid: /immun|génétique/i },
   'pc-chute-frottements-champs': { must: /chute|frottement|projectile|champ/i, forbid: /immun|génétique/i },
-  'pc-cc-champs': { must: /champ|électrique|magnétique|Laplace|particule/i, forbid: /satellite|orbite|gravitation/i },
+  'pc-cc-champ-electrostatique': { must: /champ|électrique|Coulomb|électrostatique|plaque/i, forbid: /satellite|orbite|gravitation|Laplace/i },
+  'pc-cc-champ-magnetique': { must: /magnétique|Laplace|tesla|courant|particule/i, forbid: /satellite|orbite|gravitation/i },
+  'pc-cc-avancement': { must: /avancement|réactif limitant|bilan de matière|x_?max/i, forbid: /champ|magnétique/i },
+  'svt-cc-hormonale': { must: /glycémie|insuline|glucagon|hormon/i },
+  'svt-cc-nerveuse': { must: /neurone|potentiel d'action|synapse|nerveu/i },
   'pc-cc-reactions': { must: /acide|base|pH|oxydo|réduction|dosage|titrage/i, forbid: /ammoniac|combustion/i },
   'pc-cc-organique': { must: /alcane|alcène|alcool|organique|éthanol|isomère|combustion/i, forbid: /estérification|ester/i },
   'svt-immunologie': { must: /immun|VIH|SIDA|antigène|anticorps|lymphocyte/i, forbid: /Hardy|allélique/i },
   'svt-genetique-pop': { must: /fréquence|allél|Hardy|généalogique|population/i, forbid: /immun|SIDA|VIH/i },
   'svt-pollution-matieres-radioactives': { must: /radioact|pollution|iode|césium|déchet/i },
-  'fr-1bac-oeuvres': { must: /Boîte à Merveilles|Antigone|Dernier Jour/i },
+  'fr-1bac-boite-a-merveilles': { must: /Boîte à Merveilles|Sefrioui|Sidi Mohammed|Dar Chouafa/i },
+  'fr-1bac-antigone': { must: /Antigone|Créon|Ismène/i },
+  'fr-1bac-dernier-jour': { must: /Dernier Jour|Condamné|Hugo|Bicêtre|Conciergerie/i },
+  'fr-1bac-langue': { must: /figure|métaphore|comparaison|discours|focalisation|registre/i },
 };
 for (const lesson of ACTIVE_LESSONS) {
   const rule = CHAPTER_RULES[lesson.slug];

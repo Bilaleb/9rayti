@@ -89,23 +89,31 @@ test("AlloSchool-verified track rules", () => {
   const sm2: Profile = { level: "2bac", track: "sm", name: "t", onboarded: true };
   const eco2: Profile = { level: "2bac", track: "eco", name: "t", onboarded: true };
 
-  // 1ère Bac Lettres Régional: French works are the three official works.
+  // 1ère Bac Lettres Régional: French split into 4 standalone literature/language cards + argumentatif.
   const frSlugs = lessonsFor(lettres1).filter((l) => l.subject === "fr").map((l) => l.slug);
-  assert.equal(frSlugs.includes("fr-1bac-oeuvres"), true);
-  const oeuvres = lessonsFor(lettres1).find((l) => l.slug === "fr-1bac-oeuvres")!;
-  const chunkTitles = oeuvres.chunks.map((c) => c.title).join(" | ");
-  assert.match(chunkTitles, /La Boîte à Merveilles/);
-  assert.match(chunkTitles, /Antigone/);
-  assert.match(chunkTitles, /Le Dernier Jour d'un Condamné/);
-
-  // 1ère Bac Lettres Régional: Islamic = Sourate Youssef + the 5 مداخل.
-  const isl = lessonsFor(lettres1).find((l) => l.subject === "islamique")!;
-  const islTitles = isl.chunks.map((c) => c.title).join(" | ");
-  assert.match(islTitles, /سورة يوسف/);
-  for (const m of ["التزكية", "الاقتداء", "الاستجابة", "القسط", "الحكمة"]) {
-    assert.match(islTitles, new RegExp(m));
+  for (const slug of ["fr-1bac-boite-a-merveilles", "fr-1bac-antigone", "fr-1bac-dernier-jour", "fr-1bac-langue", "fr-argumentatif-1bac"]) {
+    assert.equal(frSlugs.includes(slug), true, `missing 1BAC French card ${slug}`);
   }
-  assert.doesNotMatch(islTitles, /سورة يس/);
+  assert.equal(frSlugs.includes("fr-1bac-oeuvres"), false, "old French mega-card must be gone");
+  const frLessons = lessonsFor(lettres1).filter((l) => l.subject === "fr");
+  const frText = frLessons.map((l) => [l.title.fr, ...l.chunks.map((c) => c.title + " " + c.body)].join(" ")).join(" | ");
+  assert.match(frText, /La Boîte à Merveilles/);
+  assert.match(frText, /Antigone/);
+  assert.match(frText, /Le Dernier Jour d'un Condamné/);
+  assert.match(frText, /figures de style/i);
+
+  // 1ère Bac Lettres Régional: Islamic = 6 standalone cards (Sourate Youssef + the 5 مداخل).
+  const islLessons = lessonsFor(lettres1).filter((l) => l.subject === "islamique");
+  assert.deepEqual(
+    islLessons.map((l) => l.slug).sort(),
+    ["islamique-1bac-yassine", "islamique-1bac-tazkiya", "islamique-1bac-iqtida", "islamique-1bac-istijaba", "islamique-1bac-qist", "islamique-1bac-hikma"].sort(),
+  );
+  const islText = islLessons.map((l) => [l.title.ar, ...l.chunks.map((c) => c.title + " " + c.body)].join(" ")).join(" | ");
+  assert.match(islText, /سورة يوسف/);
+  for (const m of ["التزكية", "الاقتداء", "الاستجابة", "القسط", "الحكمة"]) {
+    assert.match(islText, new RegExp(m));
+  }
+  assert.doesNotMatch(islText, /سورة يس/);
 
   // 2ème Bac PC vs SVT: main-science chapters and exams do not cross.
   const pcLessonSlugs = new Set(lessonsFor(pc2).map((l) => l.slug));
@@ -221,9 +229,10 @@ test("1ère Bac: off-programme lessons hidden, stats kept, no SVT genetics vault
   }
   const sci: Profile = { level: "1bac", track: "sciExp", name: "t", onboarded: true };
   const sciSlugs = new Set(lessonsFor(sci).map((l) => l.slug));
-  for (const s of ["svt-cc-geologie-externe", "svt-cc-matiere-organique", "svt-cc-communications"]) {
+  for (const s of ["svt-cc-geologie-externe", "svt-cc-matiere-organique", "svt-cc-hormonale", "svt-cc-nerveuse"]) {
     assert.equal(sciSlugs.has(s), true, `missing official SVT unit ${s}`);
   }
+  assert.equal(sciSlugs.has("svt-cc-communications"), false, "old combined SVT card must be gone");
   const vaultIds = new Set(vaultCardsFor(sci).map((c) => c.id));
   for (const id of ["svt-1bac-genetique", "svt-1bac-meiose", "svt-1bac-cycle-developpement"]) {
     assert.equal(vaultIds.has(id), false, `off-programme ${id} in 1BAC vault`);
@@ -314,10 +323,11 @@ test("flashcards deck is restricted by level", async () => {
   assert.equal(FLASHCARDS.every((f) => Array.isArray(f.levels) && f.levels.length > 0), true);
 });
 
-test("removed lessons are gone and Arabic stubs deduped to ar-1bac-regional", () => {
+test("removed lessons are gone and Arabic split into 6 regional cards", () => {
   const removed = [
     "islamique-lesson-21",
     "islamique-lesson-24",
+    "ar-1bac-regional",
     ...Array.from({ length: 9 }, (_, i) => `ar-lesson-${i + 1}`),
   ];
   const profiles: Profile[] = [
@@ -336,19 +346,24 @@ test("removed lessons are gone and Arabic stubs deduped to ar-1bac-regional", ()
       assert.equal(lessonsFor(p).some((l) => l.slug === slug), false, `${slug} visible for ${p.level}/${p.track}`);
     }
   }
-  // The one strong 1BAC Arabic lesson stays, for 1BAC science/éco only.
-  const regional = findLesson("ar-1bac-regional")!;
-  assert.ok(regional, "ar-1bac-regional missing");
-  assert.deepEqual(regional.levels, ["1bac"]);
-  assert.equal(regional.tracks.includes("lettres"), false);
-  assert.equal(regional.examTag, "Régional");
-  assert.ok(regional.chunks.length >= 4);
-  assert.ok((regional.videos ?? []).length > 0);
-  for (const p of profiles) {
-    const visible = lessonsFor(p).some((l) => l.slug === "ar-1bac-regional");
-    const expected = p.level === "1bac" && ["sciExp", "eco", "sm"].includes(p.track);
-    assert.equal(visible, expected, `ar-1bac-regional for ${p.level}/${p.track}`);
-    assert.equal(lessonAllowedForProfile(regional, p), expected, `ar-1bac-regional gate ${p.level}/${p.track}`);
+  // The 6 standalone 1BAC Arabic cards stay, for 1BAC science/éco/SM only.
+  const arSlugs = [
+    "ar-1bac-khitab", "ar-1bac-qadaya", "ar-1bac-mafahim",
+    "ar-1bac-qiyam-shiir", "ar-1bac-ulum-lugha", "ar-1bac-taabir",
+  ];
+  for (const slug of arSlugs) {
+    const regional = findLesson(slug)!;
+    assert.ok(regional, `${slug} missing`);
+    assert.deepEqual(regional.levels, ["1bac"], `${slug} levels`);
+    assert.equal(regional.tracks.includes("lettres"), false, `${slug} tracks must exclude lettres`);
+    assert.equal(regional.examTag, "Régional", `${slug} examTag`);
+    assert.ok(regional.chunks.length >= 3, `${slug} needs >=3 chunks`);
+    for (const p of profiles) {
+      const visible = lessonsFor(p).some((l) => l.slug === slug);
+      const expected = p.level === "1bac" && ["sciExp", "eco", "sm"].includes(p.track);
+      assert.equal(visible, expected, `${slug} for ${p.level}/${p.track}`);
+      assert.equal(lessonAllowedForProfile(regional, p), expected, `${slug} gate ${p.level}/${p.track}`);
+    }
   }
   // Correct neighbours stay.
   assert.ok(findLesson("islamique-lesson-22"));

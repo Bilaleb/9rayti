@@ -15,11 +15,25 @@ test("2bac PC returns PC lessons only at 2bac level", () => {
   assert.ok(ls.every((l) => l.tracks.includes("pc")));
 });
 
-test("Bac Libre returns 2bac + histgeo 1bac", () => {
+test("Bac Libre returns 2bac + histgeo 1bac/2bac", () => {
   const p = profile("2bac", "pc", true);
   const ls = lessonsFor(p);
   assert.ok(ls.some((l) => l.subject === "histgeo" && l.levels.includes("1bac")));
-  assert.ok(ls.every((l) => l.subject === "histgeo" ? l.levels.includes("1bac") : l.levels.includes("2bac")));
+  assert.ok(ls.some((l) => l.slug === "histgeo-1bac-maroc-bina" && l.levels.includes("2bac")));
+  assert.ok(ls.every((l) => l.subject === "histgeo" ? (l.levels.includes("1bac") || l.levels.includes("2bac")) : l.levels.includes("2bac")));
+});
+
+test("misplaced 2bac histgeo cards stay out of 1ere Bac Regional", () => {
+  const misplaced = ["histgeo-1bac-maroc-bina", "histgeo-1bac-monde-froide", "histgeo-1bac-decolonisation", "histgeo-1bac-maroc-geo"];
+  for (const track of ["sciExp", "sm", "eco", "lettres"] as const) {
+    const ls = lessonsFor(profile("1bac", track));
+    for (const slug of misplaced) {
+      assert.equal(ls.some((l) => l.slug === slug), false, `${slug} leaked into 1bac ${track}`);
+    }
+    for (const slug of ["histgeo-1bac-usa", "histgeo-1bac-eu", "histgeo-1bac-china"]) {
+      assert.equal(ls.some((l) => l.slug === slug), true, `${slug} missing in 1bac ${track}`);
+    }
+  }
 });
 
 test("Bac Libre does not include 1bac non-histgeo lessons", () => {

@@ -1,4 +1,6 @@
 import type { Localized, SubjectId } from "../types";
+import { FLASHCARDS_1BAC_HUMANITIES_SPLIT } from "./flashcards-1bac-humanities-split";
+import { FLASHCARDS_1BAC_SCIENCE_SPLIT } from "./flashcards-1bac-science-split";
 
 export type DeckCard = {
   id: string;
@@ -287,4 +289,6 @@ export const FLASHCARDS: DeckCard[] = [
     answer: L("$U = R \\cdot I$.", "$U = R \\cdot I$."),
     explain: L("Tension = résistance × intensité.", "الجهد = المقاومة × الشدة."),
   },
+  ...FLASHCARDS_1BAC_HUMANITIES_SPLIT,
+  ...FLASHCARDS_1BAC_SCIENCE_SPLIT,
 ];

@@ -10,6 +10,11 @@ import { EXERCISES_PHILO } from "./exercises-philo";
 import { EXERCISES_HISTGEO } from "./exercises-histgeo";
 import { EXERCISES_ISLAMIQUE } from "./exercises-islamique";
 import { EXERCISES_REGIONAL } from "./exercises-regional";
+import { EXERCISES_1BAC_FR_SPLIT } from "./exercises-1bac-fr-split";
+import { EXERCISES_1BAC_AR_SPLIT } from "./exercises-1bac-ar-split";
+import { EXERCISES_1BAC_ISLAMIQUE_SPLIT } from "./exercises-1bac-islamique-split";
+import { EXERCISES_1BAC_GEO_SPLIT } from "./exercises-1bac-geo-split";
+import { EXERCISES_1BAC_PC_SVT_SPLIT } from "./exercises-1bac-pc-svt-split";
 import { EXERCISE_VIDEOS } from "./exercise-videos";
 
 export { EXERCISE_VIDEOS };
@@ -27,6 +32,11 @@ export const EXERCISES: ExerciseItem[] = [
   ...EXERCISES_HISTGEO,
   ...EXERCISES_ISLAMIQUE,
   ...EXERCISES_REGIONAL,
+  ...EXERCISES_1BAC_FR_SPLIT,
+  ...EXERCISES_1BAC_AR_SPLIT,
+  ...EXERCISES_1BAC_ISLAMIQUE_SPLIT,
+  ...EXERCISES_1BAC_GEO_SPLIT,
+  ...EXERCISES_1BAC_PC_SVT_SPLIT,
 ];
 
 export function exercisesForLesson(slug: string): ExerciseItem[] {

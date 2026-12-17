@@ -664,17 +664,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
-  "fr-1bac-oeuvres": {
-    videos: [
-      {
-        title: "La Boîte à merveilles — révision complète 1ère Bac",
-        titleAr: "علبة العجائب — مراجعة شاملة الأولى باك",
-        channel: "قناة التفوق بامتياز",
-        youtubeId: "bKpvxnHHcEo",
-        lang: "fr",
-      },
-    ],
-  },
   "fr-argumentation-2bac": {
     videos: [
       {
@@ -887,42 +876,12 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
-  "histgeo-lesson-10": {
-    videos: [
-      {
-        title: "الولايات المتحدة الأمريكية: قوة اقتصادية عظمى",
-        channel: "قناة تفوق",
-        youtubeId: "8VVhnuuFKos",
-        lang: "ar",
-      },
-    ],
-  },
   "histgeo-1bac-maroc-geo": {
     videos: [
       {
         title: "المجال المغربي — الموارد الطبيعية والبشرية",
         channel: "Driss DOTCOM",
         youtubeId: "ohmAmM27Im0",
-        lang: "ar",
-      },
-    ],
-  },
-  "islamique-1bac": {
-    videos: [
-      {
-        title: "شرح مبسط لسورة يوسف — الشطر الأول",
-        channel: "الأستاذ ياسين بوشفرة",
-        youtubeId: "7ZgyTFe8dFU",
-        lang: "ar",
-      },
-    ],
-  },
-  "ar-1bac-regional": {
-    videos: [
-      {
-        title: "شرح مجزوءة أنواع الخطاب — استعدادا للفرض الأول والجهوي",
-        channel: "سراديب عربية",
-        youtubeId: "cA-OeSKGA0g",
         lang: "ar",
       },
     ],
@@ -1037,16 +996,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
-  "pc-cc-champs": {
-    videos: [
-      {
-        title: "Champ électrostatique — Cours",
-        channel: "Hassan EL OMRANI",
-        youtubeId: "oI__hxyaco0",
-        lang: "fr",
-      },
-    ],
-  },
   "pc-cc-solutions": {
     videos: [
       {
@@ -1093,16 +1042,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         title: "Production de la matière organique — Unité 2",
         channel: "Pr AYYOUB LAMSAF",
         youtubeId: "huUAB7-tRoc",
-        lang: "fr",
-      },
-    ],
-  },
-  "svt-cc-communications": {
-    videos: [
-      {
-        title: "Les communications hormonales et nerveuses",
-        channel: "Pr AYYOUB LAMSAF",
-        youtubeId: "6K-5FgaH6lI",
         lang: "fr",
       },
     ],

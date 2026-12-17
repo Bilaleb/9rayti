@@ -59,6 +59,8 @@ const ACCEPTED_NON_EXERCISE_VIDEO_IDS = new Set([
   "vid-islamique-lesson-22-2",
   "vid-traduction-lesson-2-2",
   "vid-histgeo-1bac-monde-froide-2",
+  "vid-histgeo-1bac-china-2",
+  "vid-svt-cc-nerveuse-2",
 ]);
 const TITLE_STOP = new Set([
   "exercice", "exercices", "corrigé", "corrige", "correction", "serie", "série", "series", "exercise", "exercises", "lesson", "leçon", "cours", "chap", "chapitre", "bac", "2bac", "1bac", "pour", "avec", "dans", "les", "des", "une", "sur", "aux", "est", "par", "que", "qui", "plus", "tous", "toutes", "tout", "bien", "comment", "preparation", "préparation", "examen", "national", "regional", "régional", "controle", "contrôle", "devoir", "maths", "physique", "chimie", "svt", "francais", "français", "anglais", "arabe", "درس", "تمارين", "تمرين", "حلول", "محلولة", "محلول", "مصححة", "تصحيح", "سلسلة", "سلاسل", "الثانية", "الأولى", "باك", "أولى", "ثانية", "بكالوريا", "الوطني", "الجهوي", "فرض", "محروس", "نموذج", "مع", "على", "من", "في", "إلى", "عن", "هذا", "هذه", "جميع", "كل", "كيف", "طريقة", "شرح", "ملخص", "مراجعة", "أساسيات", "أهم", "أقوى", "أفضل", "تانية", "تالتة", "ثانوي", "ثانوية", "إعدادي", "اعدادي", "السنة", "الجزء", "المقطع", "مفهوم", "مفاهيم", "مجزوءة", "المادة", "مادة", "التربية", "الإسلامية", "le", "la", "les", "de", "du", "des", "un", "une", "et", "en", "a", "à", "au", "aux", "pour", "avec", "dans", "sur", "par", "que", "qui", "ce", "cette", "ces", "son", "sa", "ses", "mon", "ma", "mes", "ton", "ta", "tes", "notre", "nos", "votre", "vos", "leur", "leurs", "ne", "pas", "plus", "ou", "où", "mais", "donc", "or", "ni", "car", "si", "comme", "quand", "comment", "pourquoi", "quoi", "quel", "quelle", "quels", "quelles"
@@ -84,13 +86,20 @@ const CHAPTER_RULES: Record<string, { must: RegExp; forbid?: RegExp }> = {
   "math-derivation": { must: /dériv|tangente|variation|polynôme|rationnelle/i },
   "pc-modulation-amplitude": { must: /modulation|démodulation|porteuse/i, forbid: /immun|génétique/i },
   "pc-chute-frottements-champs": { must: /chute|frottement|projectile|champ/i, forbid: /immun|génétique/i },
-  "pc-cc-champs": { must: /champ|électrique|magnétique|Laplace|particule/i, forbid: /satellite|orbite|gravitation/i },
+  "pc-cc-champ-electrostatique": { must: /champ|électrique|Coulomb|électrostatique|plaque/i, forbid: /satellite|orbite|gravitation|Laplace/i },
+  "pc-cc-champ-magnetique": { must: /magnétique|Laplace|tesla|courant|particule/i, forbid: /satellite|orbite|gravitation/i },
+  "pc-cc-avancement": { must: /avancement|réactif limitant|bilan de matière|x_?max/i, forbid: /champ|magnétique/i },
+  "svt-cc-hormonale": { must: /glycémie|insuline|glucagon|hormon/i },
+  "svt-cc-nerveuse": { must: /neurone|potentiel d"action|synapse|nerveu/i },
   "pc-cc-reactions": { must: /acide|base|pH|oxydo|réduction|dosage|titrage/i, forbid: /ammoniac|combustion/i },
   "pc-cc-organique": { must: /alcane|alcène|alcool|organique|éthanol|isomère|combustion/i, forbid: /estérification|ester/i },
   "svt-immunologie": { must: /immun|VIH|SIDA|antigène|anticorps|lymphocyte/i, forbid: /Hardy|allélique/i },
   "svt-genetique-pop": { must: /fréquence|allél|Hardy|généalogique|population/i, forbid: /immun|SIDA|VIH/i },
   "svt-pollution-matieres-radioactives": { must: /radioact|pollution|iode|césium|déchet/i },
-  "fr-1bac-oeuvres": { must: /Boîte à Merveilles|Antigone|Dernier Jour/i },
+  "fr-1bac-boite-a-merveilles": { must: /Boîte à Merveilles|Sefrioui|Sidi Mohammed|Dar Chouafa/i },
+  "fr-1bac-antigone": { must: /Antigone|Créon|Ismène/i },
+  "fr-1bac-dernier-jour": { must: /Dernier Jour|Condamné|Hugo|Bicêtre|Conciergerie/i },
+  "fr-1bac-langue": { must: /figure|métaphore|comparaison|discours|focalisation|registre/i },
 };
 
 test("no exercise or video references a missing or hidden lesson", () => {
@@ -176,11 +185,24 @@ test("exercise topics match their chapter (guards on sensitive chapters)", () =>
       if (rule.forbid) assert.doesNotMatch(text, rule.forbid, `${ex.id}: off-chapter content in ${slug}`);
     }
   }
-  const islamique1 = exercisesForLesson("islamique-1bac");
-  assert.ok(islamique1.some((e) => /يوسف/.test(e.statement.ar + e.title.ar)), "islamique-1bac must cover سورة يوسف");
-  const oeuvres = exercisesForLesson("fr-1bac-oeuvres");
-  for (const work of ["Boîte à Merveilles", "Antigone"]) {
-    assert.ok(oeuvres.some((e) => (e.statement.fr + e.title.fr).includes(work)), `fr-1bac-oeuvres must cover ${work}`);
+  const islamiqueSlugs = [
+    "islamique-1bac-yassine", "islamique-1bac-tazkiya", "islamique-1bac-iqtida",
+    "islamique-1bac-istijaba", "islamique-1bac-qist", "islamique-1bac-hikma",
+  ];
+  for (const slug of islamiqueSlugs) {
+    assert.equal(exercisesForLesson(slug).length, 3, `${slug}: expected 3 exercises`);
+  }
+  const yassine = exercisesForLesson("islamique-1bac-yassine");
+  assert.ok(yassine.some((e) => /يوسف/.test(e.statement.ar + e.title.ar)), "islamique-1bac-yassine must cover سورة يوسف");
+  const works: Array<[string, string]> = [
+    ["fr-1bac-boite-a-merveilles", "Boîte à Merveilles"],
+    ["fr-1bac-antigone", "Antigone"],
+    ["fr-1bac-dernier-jour", "Dernier Jour"],
+  ];
+  for (const [slug, work] of works) {
+    const list = exercisesForLesson(slug);
+    assert.equal(list.length, 3, `${slug}: expected 3 exercises`);
+    assert.ok(list.some((e) => (e.statement.fr + e.title.fr).includes(work)), `${slug} must cover ${work}`);
   }
 });
 

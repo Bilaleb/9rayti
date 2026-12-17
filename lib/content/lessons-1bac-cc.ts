@@ -44,7 +44,7 @@ const SCI: Track[] = ["sm", "pc", "svt"];
 function L(
   slug: string, subject: Lesson["subject"], tracks: Track[],
   fr: string, ar: string, frSum: string, arSum: string, module: string, ficheFr: string, ficheAr: string,
-  chunks: Ch[], extra: Question[],
+  chunks: Ch[], extra: Question[], extraAr?: Question[],
 ): Lesson {
   return {
     slug, subject, levels: ["1bac"], tracks,
@@ -60,6 +60,7 @@ function L(
       },
     })),
     extra,
+    ...(extraAr ? { extraAr } : {}),
   };
 }
 
@@ -424,54 +425,268 @@ export const LESSONS_1BAC_CC: Lesson[] = [
     ],
   ),
   L(
-    "pc-cc-champs", "pc", SCI,
-    "Champ électrostatique et champ magnétique", "المجال الكهربائي السكوني والمجال المغناطيسي",
-    "Force électrique, champ E, force magnétique et force de Laplace.",
-    "القوة الكهربائية، المجال E، القوة المغناطيسية وقوة لابلاس.",
+    "pc-cc-champ-electrostatique", "pc", SCI,
+    "Champ électrostatique", "المجال الكهربائي السكوني (الكهرساكن)",
+    "Loi de Coulomb, champ électrique créé par une charge et champ uniforme entre deux plaques.",
+    "قانون كولوم، المجال الكهربائي الذي تُنشئه شحنة، والمجال المنتظم بين صفيحتين.",
     "Électricité",
-    String.raw`- **Force électrique** : $F = qE$ (N).\n- **Champ** entre plaques : $E = U/d$.\n- **Force magnétique** : $F = |q|vB\\sin\\theta$.\n- **Force de Laplace** : $F = BIL\\sin\\theta$.`,
-    String.raw`- **القوة الكهربائية**: $F = qE$ (N).\n- **المجال** بين صفيحتين: $E = U/d$.\n- **القوة المغناطيسية**: $F = |q|vB\\sin\\theta$.\n- **قوة لابلاس**: $F = BIL\\sin\\theta$.`,
+    String.raw`- **Loi de Coulomb** : $F = k\dfrac{|q_1 q_2|}{r^2}$.
+- **Champ électrostatique** : $\vec E = \dfrac{\vec F}{q}$.
+- **Charge ponctuelle** : $E = k\dfrac{|q|}{r^2}$.
+- **Champ uniforme** : $E = \dfrac{U}{d}$.`,
+    String.raw`- **قانون كولوم**: $F = k\dfrac{|q_1 q_2|}{r^2}$.
+- **المجال الكهربائي السكوني**: $\vec E = \dfrac{\vec F}{q}$.
+- **شحنة نقطية**: $E = k\dfrac{|q|}{r^2}$.
+- **مجال منتظم**: $E = \dfrac{U}{d}$.`,
     [
       c(
-        "Champ électrostatique",
-        String.raw`Une charge $q$ dans un champ $\\vec E$ subit :\n\n$$\\vec F = q\\,\\vec E$$\n\nEntre deux plaques parallèles distantes de $d$ et portées à la tension $U$ :\n\n$$E = \\frac{U}{d}$$\n\ndirigé de la plaque positive vers la plaque négative.\n\nUne charge positive est accélérée dans le sens de $\\vec E$.`,
-        "Entre des plaques distantes de $2\\\\,cm$ sous $10\\\\,V$, $E$ vaut :",
-        ["$5\\\\,V/m$", "$500\\\\,V/m$", "$20\\\\,V/m$", "$0{,}2\\\\,V/m$"],
-        1, "$E = U/d = 10/0{,}02 = 500\\\\,V/m$.",
-        "المجال الكهربائي السكوني",
-        String.raw`شحنة $q$ في مجال $\\vec E$ تتعرض لـ:\n\n$$\\vec F = q\\,\\vec E$$\n\nبين صفيحتين متوازيتين بمسافة $d$ وتحت توتر $U$:\n\n$$E = \\frac{U}{d}$$\n\nموجهاً من الصفيحة الموجبة نحو الصفيحة السالبة.\n\nالشحنة الموجبة تتسارع في اتجاه $\\vec E$.`,
-        "بين صفيحتين بمسافة $2\\\\,cm$ تحت $10\\\\,V$، قيمة $E$:",
-        ["$5\\\\,V/m$", "$500\\\\,V/m$", "$20\\\\,V/m$", "$0{,}2\\\\,V/m$"],
-        "$E = U/d = 10/0{,}02 = 500\\\\,V/m$.",
+        "Loi de Coulomb et force électrique",
+        String.raw`Deux charges ponctuelles $q_1$ et $q_2$ distantes de $r$ exercent l'une sur l'autre une force électrique :
+
+$$F = k\,\frac{|q_1 q_2|}{r^2} \qquad k = 9{,}0\times10^9\ \mathrm{N\,m^2/C^2}$$
+
+La force est **répulsive** si les charges ont le même signe, **attractive** si elles sont de signes opposés. Elle est dirigée selon la droite qui joint les deux charges.`,
+        "Deux charges de même signe exercent l'une sur l'autre une force :",
+        ["attractive", "répulsive", "nulle", "parallèle à la distance"],
+        1,
+        "Charges de même signe se repoussent ; de signes opposés s'attirent.",
+        "قانون كولوم والقوة الكهربائية",
+        String.raw`شحنتان نقطيتان $q_1$ و$q_2$ تفصل بينهما مسافة $r$ تؤثر كل منهما على الأخرى بقوة كهربائية:
+
+$$F = k\,\frac{|q_1 q_2|}{r^2} \qquad k = 9{,}0\times10^9\ \mathrm{N\,m^2/C^2}$$
+
+القوة **تنافرية** إذا كانت للشحنتين نفس الإشارة، و**تجاذبية** إذا اختلفت إشارتاهما، وتوجهها مستقيم الواصل بينهما.`,
+        "شحنتان لهما نفس الإشارة تؤثر إحداهما على الأخرى بقوة:",
+        ["تجاذبية", "تنافرية", "معدومة", "موازية للمسافة"],
+        "الشحنتان المتماثلتان تتنافران والمختلفتان تتجاذبان."
       ),
       c(
-        "Champ magnétique et force magnétique",
-        String.raw`Une particule de charge $q$, vitesse $\\vec v$, dans un champ $\\vec B$ :\n\n$$F = |q|\\,v\\,B\\,\\sin\\theta$$\n\n$\\theta$ : angle entre $\\vec v$ et $\\vec B$. La force est **perpendiculaire** à $\\vec v$ : la vitesse change de direction, pas de norme (trajectoire circulaire dans un champ uniforme perpendiculaire).\n\nUn aimant crée un champ dont les lignes sortent du pôle nord.`,
-        "La force magnétique est toujours :",
-        ["parallèle à $\\vec v$", "perpendiculaire à $\\vec v$", "nulle si $B\\ne0$", "dans le sens de $\\vec B$"],
-        1, "Perpendiculaire au plan $(\vec v, \vec B)$ : elle ne travaille pas.",
-        "المجال المغناطيسي والقوة المغناطيسية",
-        String.raw`جسيم شحنته $q$ وسرعته $\\vec v$ في مجال $\\vec B$:\n\n$$F = |q|\\,v\\,B\\,\\sin\\theta$$\n\nحيث $\\theta$ زاوية $\\vec v$ مع $\\vec B$. القوة **عمودية** على $\\vec v$: تتغير السرعة اتجاهاً لا قيمة (مسار دائري في مجال منتظم عمودي).\n\nالمغناطيس يخلق مجالاً تخرج خطوطه من القطب الشمال.`,
-        "القوة المغناطيسية دائماً:",
-        ["موازية لـ $\\vec v$", "عمودية على $\\vec v$", "معدومة إذا $B\\ne0$", "في اتجاه $\\vec B$"],
-        "عمودية على المستوى $(\\vec v, \\vec B)$: لا تبذل شغلاً.",
+        "Champ électrostatique créé par une charge",
+        String.raw`Une charge $q$ placée dans une région de l'espace modifie cette région en créant un **champ électrostatique** $\vec E$. Une charge d'essai $q_0$ y subit :
+
+$$\vec F = q_0\,\vec E \qquad \Rightarrow \qquad \vec E = \frac{\vec F}{q_0}$$
+
+Le champ créé par une charge ponctuelle $q$ à une distance $r$ vaut :
+
+$$E = k\,\frac{|q|}{r^2}$$
+
+Il est dirigé vers l'extérieur si $q > 0$, vers la charge si $q < 0$.`,
+        "L'unité du champ électrique dans le système international est :",
+        ["le newton (N)", "le volt par mètre (V/m)", "le coulomb (C)", "le joule (J)"],
+        1,
+        "$E = F/q$ : newton par coulomb, ce qui équivaut à volt par mètre.",
+        "المجال الكهربائي السكوني لشحنة نقطية",
+        String.raw`الشحنة $q$ تغير المجال المحيط بها بإحداث **مجال كهربائي سكوني** $\vec E$. شحنة اختبار $q_0$ تخضع فيه إلى:
+
+$$\vec F = q_0\,\vec E \qquad \Rightarrow \qquad \vec E = \frac{\vec F}{q_0}$$
+
+المجال الذي تُنشئه شحنة نقطية $q$ على مسافة $r$ هو:
+
+$$E = k\,\frac{|q|}{r^2}$$
+
+يتجه نحو الخارج إذا $q > 0$ ونحو الشحنة إذا $q < 0$.`,
+        "وحدة شدة المجال الكهربائي في النظام الدولي هي:",
+        ["النيوتن", "فولت لكل متر", "الكولوم", "الجول"],
+        "$E = F/q$: نيوتن لكل كولوم وتكافئ فولت لكل متر."
       ),
       c(
-        "Force de Laplace",
-        String.raw`Un conducteur parcouru par un courant $I$, de longueur $L$, dans un champ $\\vec B$ :\n\n$$F = B\\,I\\,L\\,\\sin\\theta$$\n\n$\\theta$ : angle entre le conducteur et $\\vec B$. Maximum quand ils sont perpendiculaires.\n\nC'est le principe des moteurs électriques : la force fait tourner la bobine.`,
-        "La force de Laplace est maximale quand conducteur et champ sont :",
-        ["parallèles", "perpendiculaires", "de même sens seulement", "absents"],
-        1, "$\\sin 90° = 1$ : maximum à angle droit.",
-        "قوة لابلاس",
-        String.raw`ناقل يمر فيه تيار $I$ طوله $L$ في مجال $\\vec B$:\n\n$$F = B\\,I\\,L\\,\\sin\\theta$$\n\nحيث $\\theta$ زاوية الناقل مع $\\vec B$. أقصى عندما يتعامدان.\n\nهذا مبدأ المحركات الكهربائية: القوة تدير الملف.`,
-        "قوة لابلاس أعظمية عندما يكون الناقل والمجال:",
-        ["متوازيين", "متعامدين", "في نفس الاتجاه فقط", "غائبين"],
-        "$\\sin 90° = 1$: أعظمية عند زاوية قائمة.",
+        "Champ uniforme et lignes de champ",
+        String.raw`Entre deux plaques parallèles distantes de $d$ et portées à la tension $U$, le champ est **uniforme** :
+
+$$E = \frac{U}{d}$$
+
+Il est dirigé de la plaque positive vers la plaque négative. Les **lignes de champ** sont parallèles et équidistantes entre les plaques. Une charge positive est accélérée dans le sens de $\vec E$, une charge négative dans le sens opposé.`,
+        "Entre deux plaques distantes de $2\ \mathrm{cm}$ sous $10\ \mathrm{V}$, $E$ vaut :",
+        ["$5\ \mathrm{V/m}$", "$500\ \mathrm{V/m}$", "$20\ \mathrm{V/m}$", "$0{,}2\ \mathrm{V/m}$"],
+        1,
+        "$E = U/d = 10/0{,}02 = 500\ \mathrm{V/m}$.",
+        "المجال المنتظم وخطوط المجال",
+        String.raw`بين صفيحتين متوازيتين بمسافة $d$ وتحت توتر $U$ يكون المجال **منتظماً**:
+
+$$E = \frac{U}{d}$$
+
+يتجه من الصفيحة الموجبة نحو الصفيحة السالبة، وخطوط المجال متوازية ومتساوية التباعد بين الصفيحتين. الشحنة الموجبة تتسارع في اتجاه $\vec E$ والسالبة في الاتجاه المعاكس.`,
+        "بين صفيحتين بمسافة $2\ \mathrm{cm}$ تحت $10\ \mathrm{V}$، قيمة $E$:",
+        ["$5\ \mathrm{V/m}$", "$500\ \mathrm{V/m}$", "$20\ \mathrm{V/m}$", "$0{,}2\ \mathrm{V/m}$"],
+        "$E = U/d = 10/0{,}02 = 500\ \mathrm{V/m}$."
       ),
     ],
     [
-      xtra("Une charge positive dans $\\vec E$ se déplace :", ["à l'opposé de $\\vec E$", "dans le sens de $\\vec E$", "perpendiculairement", "au hasard"], 1, "$\\vec F = q\\vec E$ : même sens pour $q > 0$."),
-      xtra("La force magnétique ne change pas :", ["la direction de $\\vec v$", "la norme de $\\vec v$", "la charge", "la masse"], 1, "Perpendiculaire à $\\vec v$, elle courbe la trajectoire sans changer $|v|$."),
+      xtra("La force entre deux charges de signes opposés est :", ["répulsive", "attractive", "nulle", "parallèle au champ"], 1, "De signes opposés : attraction électrostatique."),
+      xtra("Les lignes de champ entre deux plaques parallèles sont :", ["parallèles et équidistantes", "circulaires", "divergentes", "aléatoires"], 0, "Le champ est uniforme entre les plaques."),
+    ],
+    [
+      xtra("القوة بين شحنتين مختلفتي الإشارة هي:", ["تنافرية", "تجاذبية", "معدومة", "موازية للمجال"], 1, "الشحنتان المختلفتان تتجاذبان."),
+      xtra("خطوط المجال بين صفيحتين متوازيتين تكون:", ["متوازية ومتساوية التباعد", "دائرية", "متباعدة", "عشوائية"], 0, "المجال منتظم بين الصفيحتين."),
+    ],
+  ),
+  L(
+    "pc-cc-champ-magnetique", "pc", SCI,
+    "Champ magnétique", "المجال المغناطيسي",
+    "Champ créé par un courant, force magnétique et force de Laplace.",
+    "المجال المغناطيسي المحدث من طرف تيار كهربائي، القوة المغناطيسية وقوة لابلاس.",
+    "Électricité",
+    String.raw`- **Champ magnétique** $\vec B$ : créé par un aimant ou un courant, en tesla (T).
+- **Force magnétique** : $F = |q|\,v\,B\sin\theta$.
+- **Force de Laplace** : $F = B\,I\,L\sin\theta$.
+- **Lignes de champ** : sortent du pôle nord et entrent par le pôle sud.`,
+    String.raw`- **المجال المغناطيسي** $\vec B$: ينشئه مغناطيس أو تيار كهربائي، وحدته التسلا.
+- **القوة المغناطيسية**: $F = |q|\,v\,B\sin\theta$.
+- **قوة لابلاس**: $F = B\,I\,L\sin\theta$.
+- **خطوط المجال**: تخرج من القطب الشمالي وتدخل من القطب الجنوبي.`,
+    [
+      c(
+        "Champ magnétique créé par un courant",
+        String.raw`Un courant électrique crée un **champ magnétique** $\vec B$ autour de lui. Autour d'un fil rectiligne parcouru par un courant $I$, à une distance $r$ :
+
+$$B = \frac{\mu_0\,I}{2\pi r}$$
+
+Les lignes de champ sont des cercles centrés sur le fil. Dans un solénoïde, le champ est uniforme à l'intérieur et ses lignes sont parallèles à l'axe. L'unité du champ magnétique est le tesla (T).`,
+        "L'unité du champ magnétique est :",
+        ["le volt (V)", "le tesla (T)", "le farad (F)", "l'ohm (Ω)"],
+        1,
+        "Le champ magnétique se mesure en tesla.",
+        "المجال المغناطيسي المحدث من طرف تيار كهربائي",
+        String.raw`التيار الكهربائي يُنشئ **مجالاً مغناطيسياً** $\vec B$ حوله. حول سلك مستقيم يمر فيه تيار $I$ وعلى مسافة $r$:
+
+$$B = \frac{\mu_0\,I}{2\pi r}$$
+
+خطوط المجال دوائر مركزها السلك. وفي الملف اللولبي يكون المجال منتظماً داخله وخطوطه موازية للمحور. وحدة المجال المغناطيسي هي التسلا.`,
+        "وحدة المجال المغناطيسي هي:",
+        ["الفولت", "التسلا", "الفاراد", "الأوم"],
+        "يقاس المجال المغناطيسي بالتسلا."
+      ),
+      c(
+        "Force magnétique sur une particule chargée",
+        String.raw`Une particule de charge $q$ et de vitesse $\vec v$ dans un champ magnétique $\vec B$ subit la force magnétique :
+
+$$F = |q|\,v\,B\,\sin\theta$$
+
+où $\theta$ est l'angle entre $\vec v$ et $\vec B$. Cette force est **perpendiculaire** à $\vec v$ : elle ne change pas la norme de la vitesse, mais sa direction. Dans un champ uniforme perpendiculaire, la trajectoire est un cercle.`,
+        "La force magnétique sur une particule chargée est toujours :",
+        ["parallèle à $\\vec v$", "perpendiculaire à $\\vec v$", "nulle si $B\\ne0$", "dirigée selon $\\vec B$"],
+        1,
+        "La force est perpendiculaire au plan formé par $\\vec v$ et $\\vec B$.",
+        "القوة المغناطيسية على جسيم مشحون",
+        String.raw`جسيم شحنته $q$ وسرعته $\vec v$ في مجال مغناطيسي $\vec B$ يتعرض لقوة مغناطيسية:
+
+$$F = |q|\,v\,B\,\sin\theta$$
+
+حيث $\theta$ الزاوية بين $\vec v$ و$\vec B$. هذه القوة **عمودية** على $\vec v$: لا تغير قيمة السرعة بل اتجاهها. وفي مجال منتظم عمودي يكون المسار دائرياً.`,
+        "القوة المغناطيسية على جسيم مشحون تكون دائماً:",
+        ["موازية لـ $\\vec v$", "عمودية على $\\vec v$", "معدومة إذا $B\\ne0$", "في اتجاه $\\vec B$"],
+        "القوة عمودية على المستوى الذي يحدده $\\vec v$ و$\\vec B$."
+      ),
+      c(
+        "Force de Laplace",
+        String.raw`Un conducteur rectiligne parcouru par un courant $I$, de longueur $L$, placé dans un champ magnétique $\vec B$ subit la **force de Laplace** :
+
+$$F = B\,I\,L\,\sin\theta$$
+
+où $\theta$ est l'angle entre le conducteur et $\vec B$. La force est maximale quand le conducteur est perpendiculaire au champ ($\sin90°=1$). C'est le principe de fonctionnement des moteurs électriques et des haut-parleurs.`,
+        "La force de Laplace est maximale quand le conducteur et le champ sont :",
+        ["parallèles", "perpendiculaires", "de même sens", "absents"],
+        1,
+        "$\\sin90° = 1$ : la force est maximale à angle droit.",
+        "قوة لابلاس",
+        String.raw`ناقل مستقيم يمر فيه تيار $I$ وطوله $L$ في مجال مغناطيسي $\vec B$ يتعرض لـ**قوة لابلاس**:
+
+$$F = B\,I\,L\,\sin\theta$$
+
+حيث $\theta$ الزاوية بين الناقل و$\vec B$. تكون القوة أعظمية عندما يكون الناقل عمودياً على المجال. وهذا هو مبدأ عمل المحركات الكهربائية ومكبرات الصوت.`,
+        "قوة لابلاس تكون أعظمية عندما يكون الناقل والمجال:",
+        ["متوازيين", "متعامدين", "في نفس الاتجاه", "غائبين"],
+        "$\\sin90° = 1$: القوة أعظمية عند الزاوية القائمة."
+      ),
+    ],
+    [
+      xtra("Autour d'un fil rectiligne parcouru par un courant, les lignes de champ sont :", ["droites", "des cercles centrés sur le fil", "des carrés", "absentes"], 1, "Les lignes de champ entourent le fil en cercles."),
+      xtra("La force de Laplace est perpendiculaire :", ["au conducteur et au champ", "au conducteur seulement", "au champ seulement", "à la gravité"], 0, "Elle est perpendiculaire au plan du conducteur et du champ."),
+    ],
+    [
+      xtra("حول سلك مستقيم يمر فيه تيار، تكون خطوط المجال المغناطيسي:", ["مستقيمة", "دوائر مركزها السلك", "مربعات", "غائبة"], 1, "خطوط المجال تحيط بالسلك على شكل دوائر."),
+      xtra("قوة لابلاس عمودية على:", ["الناقل والمجال معاً", "الناقل فقط", "المجال فقط", "الثقالة"], 0, "عمودية على مستوى الناقل والمجال."),
+    ],
+  ),
+  L(
+    "pc-cc-avancement", "pc", SCI,
+    "Tableau d'avancement et suivi d'une transformation chimique",
+    "جدول التقدم وتتبع تحول كيميائي",
+    "Avancement x, réactif limitant, avancement maximal et bilan de matière.",
+    "التقدم x، المتفاعل المحد، التقدم الأقصى والحصيلة المادية.",
+    "Chimie",
+    String.raw`- **Tableau d'avancement** : décrit l'évolution des quantités de matière.
+- **Avancement** $x$ : en mol, état du système à un instant donné.
+- **Réactif limitant** : réactif qui s'épuise le premier ; son avancement est $x_{\max}$.
+- **Bilan de matière** : quantités finales obtenues à $x = x_{\max}$.`,
+    String.raw`- **جدول التقدم**: يصف تطور كميات المادة.
+- **التقدم** $x$: بالمول، حالة النظام في لحظة معينة.
+- **المتفاعل المحد**: المتفاعل الذي ينفد أولاً ويحدد التقدم الأقصى.
+- **الحصيلة المادية**: كميات المادة النهائية عند التقدم الأقصى.`,
+    [
+      c(
+        "Transformation chimique et tableau d'avancement",
+        String.raw`Une **transformation chimique** modélisée par l'équation $aA + bB \rightarrow cC + dD$ est suivie par un **tableau d'avancement**. On y indique l'état du système à l'état initial, en cours de transformation et à l'état final. L'**avancement** $x$ (en mol) mesure la progression de la réaction : il augmente au cours du temps et permet de calculer les quantités de matière à chaque instant.`,
+        "Dans un tableau d'avancement, l'avancement $x$ s'exprime en :",
+        ["grammes", "moles", "litres", "secondes"],
+        1,
+        "L'avancement est une quantité de matière, exprimée en moles.",
+        "التحول الكيميائي وجدول التقدم",
+        String.raw`نمذج **التحول الكيميائي** بالمعادلة $aA + bB \rightarrow cC + dD$ ونتتبع تطوره بـ**جدول التقدم**. يبيّن الجدول حالة النظام في الحالة الابتدائية وأثناء التحول والحالة النهائية. **التقدم** $x$ (بالمول) يقيس تقدم التفاعل ويزداد مع الزمن، ويتيح حساب كميات المادة في كل لحظة.`,
+        "في جدول التقدم يُعبَّر عن التقدم $x$ بوحدة:",
+        ["الغرام", "المول", "اللتر", "الثانية"],
+        "التقدم كمية مادة ووحدته المول."
+      ),
+      c(
+        "Réactif limitant et avancement maximal",
+        String.raw`Le **réactif limitant** est le réactif qui disparaît complètement le premier. Quand il est totalement consommé, la transformation s'arrête et l'avancement atteint sa valeur maximale $x_{\max}$. Pour le déterminer, on calcule les deux rapports :
+
+$$x_{\max} = \min\left(\frac{n_i(A)}{a},\ \frac{n_i(B)}{b}\right)$$
+
+Le réactif qui donne le plus petit rapport est le réactif limitant ; l'autre est en excès.`,
+        "Le réactif limitant d'une transformation est :",
+        ["celui qui reste en excès", "celui qui est totalement consommé le premier", "toujours le premier produit", "l'eau"],
+        1,
+        "Le réactif limitant s'épuise le premier et fixe $x_{\\max}$.",
+        "المتفاعل المحد والتقدم الأقصى",
+        String.raw`**المتفاعل المحد** هو المتفاعل الذي ينفد أولاً. عند استهلاكه كاملاً يتوقف التحول ويبلغ التقدم قيمته القصوى $x_{\max}$. لتحديده نحسب النسبتين:
+
+$$x_{\max} = \min\left(\frac{n_i(A)}{a},\ \frac{n_i(B)}{b}\right)$$
+
+المتفاعل الذي يعطي أصغر نسبة هو المتفاعل المحد، والآخر يكون زائداً.`,
+        "المتفاعل المحد في تحول كيميائي هو:",
+        ["الذي يبقى زائداً", "الذي يُستهلك كلياً أولاً", "دائماً المتفاعل الأول", "الماء"],
+        "المتفاعل المحد ينفد أولاً ويحدد $x_{\\max}$."
+      ),
+      c(
+        "Bilan de matière",
+        String.raw`Le **bilan de matière** donne les quantités de matière obtenues à l'état final, pour $x = x_{\max}$. Par exemple pour $A + B \rightarrow C$ :
+
+$$n_f(A) = n_i(A) - x_{\max}, \quad n_f(B) = n_i(B) - x_{\max}, \quad n_f(C) = n_i(C) + x_{\max}$$
+
+Si le réactif limitant est $A$, alors $n_f(A) = 0$. On peut ensuite calculer masses, volumes ou concentrations finales.`,
+        "À l'état final, si $A$ est le réactif limitant, alors :",
+        ["$n_f(A) = n_i(A)$", "$n_f(A) = 0$", "$n_f(A) = x_{\\max}$", "$n_f(A) = n_i(B)$"],
+        1,
+        "Le réactif limitant est entièrement consommé à l'état final.",
+        "الحصيلة المادية",
+        String.raw`**الحصيلة المادية** تعطي كميات المادة عند الحالة النهائية عند $x = x_{\max}$. مثلاً للتحول $A + B \rightarrow C$:
+
+$$n_f(A) = n_i(A) - x_{\max}, \quad n_f(B) = n_i(B) - x_{\max}, \quad n_f(C) = n_i(C) + x_{\max}$$
+
+إذا كان $A$ هو المتفاعل المحد فإن $n_f(A) = 0$. ثم نحسب الكتل والحجوم والتراكيز النهائية.`,
+        "في الحالة النهائية، إذا كان $A$ هو المتفاعل المحد فإن:",
+        ["$n_f(A) = n_i(A)$", "$n_f(A) = 0$", "$n_f(A) = x_{\\max}$", "$n_f(A) = n_i(B)$"],
+        "المتفاعل المحد يُستهلك كلياً عند الحالة النهائية."
+      ),
+    ],
+    [
+      xtra("Le tableau d'avancement permet de :", ["suivre l'évolution des quantités de matière", "mesurer la température", "calculer le poids", "dessiner un circuit"], 0, "Il décrit l'état du système à chaque avancement."),
+      xtra("Si les réactifs sont dans les proportions stœchiométriques :", ["$x_{\\max}$ est nul", "aucun réactif n'est en excès à la fin", "un réactif reste toujours en excès", "la réaction ne démarre pas"], 1, "Les deux réactifs sont entièrement consommés."),
+    ],
+    [
+      xtra("يتيح جدول التقدم:", ["تتبع تطور كميات المادة", "قياس درجة الحرارة", "حساب الوزن", "رسم دارة كهربائية"], 0, "يصف حالة النظام عند كل تقدم."),
+      xtra("إذا كان المتفاعلان بنسب ستوكيومترية فإن:", ["$x_{\\max}$ معدوم", "لا يبقى أي متفاعل زائد في النهاية", "يبقى متفاعل زائد دائماً", "يتوقف التفاعل قبل بدايته"], 1, "يُستهلك المتفاعلان كلياً."),
     ],
   ),
   L(
@@ -732,54 +947,137 @@ export const LESSONS_1BAC_CC: Lesson[] = [
     ],
   ),
   L(
-    "svt-cc-communications", "svt", SCI,
-    "Communications hormonale (glycémie) et nerveuse", "التواصل الهرموني (تنظيم السكر) والعصبي",
-    "Régulation de la glycémie par l'insuline et le glucagon, neurone et synapse.",
-    "تنظيم نسبة السكر بالأنسولين والغلوكاغون، العصبون والمشبك.",
+    "svt-cc-hormonale", "svt", SCI,
+    "Communication hormonale : régulation de la glycémie",
+    "التواصل الهرموني : تنظيم نسبة السكر في الدم",
+    "Glycémie, îlots de Langerhans, insuline, glucagon, foie, muscles et rétrocontrôle.",
+    "نسبة السكر في الدم، جزر لانجرهانز، الأنسولين، الغلوكاغون، الكبد، العضلات والتغذية الراجعة.",
     "Physiologie",
-    String.raw`- **Glycémie** : ~1 g/L, régulée par insuline/glucagon.\n- **Insuline** : baisse la glycémie (stockage).\n- **Glucagon** : l'augmente (libération).\n- **Synapse** : transmission chimique du message nerveux.`,
-    String.raw`- **نسبة السكر في الدم**: ~1 g/L، تنظمها الأنسولين والغلوكاغون.\n- **الأنسولين**: يخفض السكر (تخزين).\n- **الغلوكاغون**: يرفعه (تحرير).\n- **المشبك**: نقل كيميائي للرسالة العصبية.`,
+    String.raw`- **Glycémie** : environ 1 g/L, maintenue constante.
+- **Pancréas endocrine** : îlots de Langerhans (cellules $\alpha$ et $\beta$).
+- **Insuline** : hypoglycémiante, favorise le stockage du glucose.
+- **Glucagon** : hyperglycémiant, libère le glucose hépatique.
+- **Régulation** : rétrocontrôle négatif.`,
+    String.raw`- **نسبة السكر في الدم**: حوالي 1 غ/ل وتبقى ثابتة.
+- **البنكرياس الصماء**: جزر لانجرهانز (خلايا ألفا وبيتا).
+- **الأنسولين**: مخفض للسكر ويحفز تخزينه.
+- **الغلوكاغون**: رافع للسكر ويحرر الغلوكوز الكبدي.
+- **التنظيم**: تغذية راجعة سالبة.`,
     [
       c(
-        "La régulation de la glycémie",
-        String.raw`La **glycémie** (taux de glucose sanguin, ~1 g/L) est régulée par deux hormones du pancréas :\n\n- l'**insuline** (cellules $\\beta$) : elle fait baisser la glycémie (stockage en glycogène, entrée du glucose dans les cellules) ;\n- le **glucagon** (cellules $\\alpha$) : il l'augmente (libération du glucose hépatique).\n\nC'est une **régulation hormonale** en rétrocontrôle négatif : l'écart est détecté et corrigé.`,
-        "Quelle hormone fait baisser la glycémie ?",
-        ["le glucagon", "l'insuline", "l'adrénaline seule", "la thyroxine"],
-        1, "L'insuline ($\\beta$ pancréatique) stimule le stockage du glucose.",
-        "تنظيم نسبة السكر في الدم (الغليسيمية)",
-        String.raw`**نسبة السكر في الدم** (حوالي 1 g/L) تنظمها هرمونات البنكرياس:\n\n- **الأنسولين** (خلايا $\\beta$): يخفضها (تخزين على شكل غليكوجين ودخول الغلوكوز للخلايا)؛\n- **الغلوكاغون** (خلايا $\\alpha$): يرفعها (تحرير الغلوكوز الكبدي).\n\nإنه **تنظيم هرموني** بتغذية راجعة سلبية: يُكشف الانحراف ويُصحح.`,
-        "أي هرمون يخفض نسبة السكر؟",
-        ["الغلوكاغون", "الأنسولين", "الأدرينالين وحدها", "الثيروكسين"],
-        "الأنسولين (خلايا $\\beta$ البنكرياسية) يحفز تخزين الغلوكوز.",
+        "La glycémie et le pancréas endocrine",
+        String.raw`La **glycémie** est la concentration de glucose dans le sang, maintenue autour de $1\ \mathrm{g/L}$ chez une personne saine. Le **pancréas** est une glande mixte : sa partie endocrine, les **îlots de Langerhans**, contient des cellules $\beta$ qui sécrètent l'**insuline** et des cellules $\alpha$ qui sécrètent le **glucagon**. Ces deux hormones sont déversées dans le sang et agissent sur des organes cibles comme le foie et les muscles.`,
+        "Les cellules qui sécrètent l'insuline sont :",
+        ["les cellules $\\alpha$ des îlots de Langerhans", "les cellules $\\beta$ des îlots de Langerhans", "les cellules du foie", "les globules rouges"],
+        1,
+        "L'insuline est produite par les cellules $\\beta$ du pancréas endocrine.",
+        "نسبة السكر في الدم والبنكرياس الصماء",
+        String.raw`**نسبة السكر في الدم** هي تركيز الغلوكوز في الدم وتبقى حوالي $1\ \mathrm{g/L}$ عند الشخص السليم. **البنكرياس** غدة مختلطة: جزؤه الصماء، أي **جزر لانجرهانز**، يحتوي على خلايا $\beta$ المفرزة للأنسولين وخلايا $\alpha$ المفرزة للغلوكاغون. يدخل الهرمونان إلى الدم ويؤثران على أعضاء مستهدفة مثل الكبد والعضلات.`,
+        "الخلايا التي تفرز الأنسولين هي:",
+        ["خلايا ألفا في جزر لانجرهانز", "خلايا بيتا في جزر لانجرهانز", "خلايا الكبد", "الكريات الحمراء"],
+        "الأنسولين يفرزه البنكرياس الصماء عن طريق خلايا بيتا."
       ),
       c(
-        "Le neurone et le message nerveux",
-        String.raw`Le **neurone** reçoit, conduit et transmet le message nerveux.\n\nLe potentiel d'action se propage le long de l'axone (dépolarisation qui se régénère).\n\nÀ la **synapse**, la fibre présynaptique libère des **neurotransmetteurs** (ex. acétylcholine) dans la fente : ils déclenchent (ou inhibent) l'activité du neurone suivant.`,
-        "Au niveau d'une synapse chimique, le message passe grâce à :",
-        ["un courant électrique direct", "des neurotransmetteurs", "le sang", "des hormones"],
-        1, "Les neurotransmetteurs traversent la fente synaptique.",
-        "العصبون والرسالة العصبية",
-        String.raw`**العصبون** يستقبل وينقل ويرسل الرسالة العصبية.\n\nينتشر جهد الفعل على طول المحور (زوال استقطاب يتجدد ذاتياً).\n\nوعند **المشبك**، تطلق الليفة قبل المشبكية **ناقلاً عصبية** (مثل الأستيل كولين) في الشق: فتثير (أو تثبط) نشاط العصبون الموالي.`,
-        "عند المشبك الكيميائي، تمر الرسالة بفضل:",
-        ["تيار كهربائي مباشر", "ناقلاً عصبية", "الدم", "هرمونات"],
-        "الناقلاً العصبية تعبر الشق المشبكي.",
+        "Effets de l'insuline et du glucagon",
+        String.raw`L'**insuline** abaisse la glycémie : elle favorise l'entrée du glucose dans les cellules (muscles, tissu adipeux) et son stockage dans le foie sous forme de **glycogène** (glycogenèse). Le **glucagon** élève la glycémie : il déclenche dans le foie la **glycogénolyse**, c'est-à-dire la transformation du glycogène en glucose libéré dans le sang. Insuline et glucagon sont donc **antagonistes**.`,
+        "Le glucagon agit sur le foie en provoquant :",
+        ["la synthèse du glycogène", "la glycogénolyse (libération du glucose)", "la destruction de l'insuline", "la production d'urine"],
+        1,
+        "Le glucagon libère le glucose à partir du glycogène hépatique.",
+        "مفعول الأنسولين والغلوكاغون",
+        String.raw`**الأنسولين** يخفض نسبة السكر في الدم: يحفز دخول الغلوكوز إلى الخلايا (العضلات والنسيج الشحمي) وتخزينه في الكبد على شكل **غليكوجين** (تكوين الغليكوجين). **الغلوكاغون** يرفع نسبة السكر: يحفز في الكبد **تحلل الغليكوجين** إلى غلوكوز يتحرر في الدم. إذن الهرمونان **متضادان** في المفعول.`,
+        "يعمل الغلوكاغون على الكبد محدثاً:",
+        ["تركيب الغليكوجين", "تحلل الغليكوجين وتحرير الغلوكوز", "تدمير الأنسولين", "إنتاج البول"],
+        "الغلوكاغون يحرر الغلوكوز من الغليكوجين الكبدي."
       ),
       c(
-        "Intégration neuro-hormonale",
-        String.raw`Le système nerveux agit **vite et brièvement** (secondes) ; le système hormonal agit **plus lentement mais plus durablement**.\n\nLes deux sont intégrés : l'hypothalamus commande l'hypophyse, qui commande les glandes périphériques.\n\nExemple : le stress déclenche d'abord la voie nerveuse (adrénaline), puis la voie hormonale durable.`,
-        "La communication nerveuse est, par rapport à l'hormonale :",
-        ["plus lente et durable", "plus rapide et brève", "identique", "inexistante"],
-        1, "Nerveuse : rapide et brève ; hormonale : lente et durable.",
-        "التكامل العصبي-الهرموني",
-        String.raw`الجهاز العصبي يعمل **بسرعة وباختصار** (ثوانٍ)؛ والجهاز الهرموني يعمل **ببطء أكبر لكن ببقاء أطول**.\n\nوالاثنان متكاملان: الوطاء يتحكم في النخامى التي تتحكم في الغدد المحيطية.\n\nمثال: التوتر يُطلق أولاً الطريق العصبي (الأدرينالين) ثم الطريق الهرموني الدائم.`,
-        "التواصل العصبي مقارنة بالهرموني:",
-        ["أبطأ وأدوم", "أسرع وأقصر", "متماثل", "منعدم"],
-        "العصبي: سريع وقصير؛ الهرموني: بطيء ودائم.",
+        "Rétrocontrôle et régulation de la glycémie",
+        String.raw`La glycémie est régulée par un **rétrocontrôle négatif** : quand elle augmente (après un repas), le pancréas sécrète plus d'insuline et la glycémie baisse ; quand elle diminue (à jeun), le pancréas sécrète plus de glucagon et la glycémie remonte. Cette boucle ramène toujours la glycémie vers sa valeur de consigne. Une dérégulation peut provoquer le **diabète** : glycémie à jeun trop élevée et présence de glucose dans les urines.`,
+        "Le mécanisme qui ramène la glycémie à sa valeur normale s'appelle :",
+        ["rétrocontrôle positif", "rétrocontrôle négatif", "digestion", "excrétion"],
+        1,
+        "La réponse hormonale s'oppose à la variation : rétrocontrôle négatif.",
+        "التغذية الراجعة وتنظيم نسبة السكر",
+        String.raw`تُنظم نسبة السكر في الدم بـ**تغذية راجعة سالبة**: عند ارتفاعها (بعد وجبة) يفرز البنكرياس أنسولين أكثر فتنخفض، وعند انخفاضها (في الصيام) يفرز غلوكاغون أكثر فترتفع. تعيد هذه الحلقة القيمة دائماً إلى قيمتها المرجعية. واختلال التنظيم قد يسبب **داء السكري**: ارتفاع السكر عند الصيام وظهوره في البول.`,
+        "الآلية التي تعيد نسبة السكر إلى قيمتها العادية تسمى:",
+        ["تغذية راجعة موجبة", "تغذية راجعة سالبة", "الهضم", "الإطراح"],
+        "الاستجابة الهرمونية تعاكس التغير: تغذية راجعة سالبة."
       ),
     ],
     [
-      xtra("Le glucagon :", ["fait baisser la glycémie", "augmente la glycémie", "est produit par le foie", "est une enzyme"], 1, "Le glucagon libère le glucose hépatique : glycémie en hausse."),
-      xtra("L'acétylcholine est :", ["une hormone digestive", "un neurotransmetteur", "une vitamine", "un gaz respiratoire"], 1, "C'est un neurotransmetteur des synapses."),
+      xtra("L'hormone hypoglycémiante du pancréas est :", ["le glucagon", "l'insuline", "l'adrénaline", "la thyroxine"], 1, "L'insuline fait baisser la glycémie."),
+      xtra("À jeun, la glycémie normale est d'environ :", ["0,9 g/L", "3 g/L", "0,1 g/L", "10 g/L"], 0, "La valeur de consigne est proche de 0,9-1,0 g/L."),
+    ],
+    [
+      xtra("الهرمون المخفض لنسبة السكر في الدم هو:", ["الغلوكاغون", "الأنسولين", "الأدرينالين", "الثيروكسين"], 1, "الأنسولين يخفض نسبة السكر."),
+      xtra("في الصيام تكون نسبة السكر العادية حوالي:", ["0,9 غ/ل", "3 غ/ل", "0,1 غ/ل", "10 غ/ل"], 0, "القيمة المرجعية قريبة من 0,9-1,0 غ/ل."),
+    ],
+  ),
+  L(
+    "svt-cc-nerveuse", "svt", SCI,
+    "Communication nerveuse : neurone, potentiel d'action et synapse",
+    "التواصل العصبي : العصبون، كمون العمل والمشبك",
+    "Excitabilité, conductibilité, potentiel de repos et d'action, propagation et transmission synaptique.",
+    "الاستثارة، التوصيل، كمون الراحة وكمون العمل، الانتشار والانتقال المشبكي.",
+    "Physiologie",
+    String.raw`- **Neurone** : corps cellulaire, dendrites, axone.
+- **Potentiel de repos** : environ $-70\ \mathrm{mV}$.
+- **Potentiel d'action** : dépolarisation puis repolarisation, loi du tout ou rien.
+- **Synapse** : neurotransmetteurs dans la fente synaptique.
+- **Intégration neuro-hormonale** : système nerveux rapide, système hormonal lent et durable.`,
+    String.raw`- **العصبون**: جسم خلوي، تشعبات، محور.
+- **كمون الراحة**: حوالي $-70\ \mathrm{mV}$.
+- **كمون العمل**: زوال الاستقطاب ثم إعادة الاستقطاب، وقانون الكل أو لا شيء.
+- **المشبك**: ناقلات عصبية في الشق المشبكي.
+- **التنسيق العصبي الهرموني**: الجهاز العصبي سريع والهرموني بطيء ودائم.`,
+    [
+      c(
+        "Le neurone et le potentiel d'action",
+        String.raw`Le **neurone** est l'unité fonctionnelle du système nerveux : il reçoit, intègre et transmet le message nerveux. Il possède des **dendrites**, un **corps cellulaire** et un **axone**. La membrane est **excitable** : au repos, elle présente un **potentiel de repos** d'environ $-70\ \mathrm{mV}$. Une stimulation suffisante déclenche un **potentiel d'action** : dépolarisation rapide (entrée de $Na^+$), puis repolarisation (sortie de $K^+$).`,
+        "Le potentiel de repos d'un neurone est d'environ :",
+        ["$+40\\ \\mathrm{mV}$", "$-70\\ \\mathrm{mV}$", "$0\\ \\mathrm{mV}$", "$-200\\ \\mathrm{mV}$"],
+        1,
+        "La membrane au repos est polarisée à environ $-70\\ \\mathrm{mV}$.",
+        "العصبون وكمون العمل",
+        String.raw`**العصبون** هو الوحدة الوظيفية للجهاز العصبي: يستقبل الرسالة العصبية ويعالجها وينقلها. يتكون من **التشعبات** و**الجسم الخلوي** و**المحور**. الغشاء **قابل للاستثارة**: في الراحة يظهر **كمون الراحة** حوالي $-70\ \mathrm{mV}$، والتنبيه الكافي يولد **كمون عمل**: زوال استقطاب سريع (دخول $Na^+$) ثم إعادة استقطاب (خروج $K^+$).`,
+        "كمون الراحة عند العصبون يقارب:",
+        ["$+40\\ \\mathrm{mV}$", "$-70\\ \\mathrm{mV}$", "$0\\ \\mathrm{mV}$", "$-200\\ \\mathrm{mV}$"],
+        "الغشاء في الراحة مستقطب بحوالي $-70\\ \\mathrm{mV}$."
+      ),
+      c(
+        "Propagation du potentiel d'action",
+        String.raw`Le potentiel d'action se **propage** le long de l'axone sans perte d'amplitude : la membrane se dépolarise de proche en proche. Dans les fibres myélinisées, la conduction est **saltatoire** (de nœud de Ranvier en nœud de Ranvier) et plus rapide. Le potentiel d'action obéit à la **loi du tout ou rien** : soit la stimulation est suffisante et le potentiel d'action est complet, soit elle est insuffisante et aucune réponse n'apparaît. L'intensité du stimulus est codée par la **fréquence** des potentiels d'action.`,
+        "La loi du tout ou rien signifie que :",
+        ["le potentiel d'action varie toujours en amplitude", "un stimulus suffisant déclenche un potentiel d'action complet", "aucun stimulus ne produit de réponse", "la vitesse est toujours nulle"],
+        1,
+        "Le potentiel d'action est soit complet, soit absent : tout ou rien.",
+        "انتشار كمون العمل",
+        String.raw`ينتشر **كمون العمل** على طول المحور دون فقدان شدته: يزول استقطاب الغشاء تدريجياً من نقطة إلى أخرى. وفي الألياف ذات الغمد المياليني يكون التوصيل **قافزاً** (من عقدة رانفييه إلى التالية) وأسرع. ويخضع كمون العمل لـ**قانون الكل أو لا شيء**: إما أن يكون التنبيه كافياً فيكون كمون العمل كاملاً، وإما أن يكون غير كافٍ فلا تظهر استجابة. وتُرمّز شدة التنبيه بـ**تواتر** كمونات العمل.`,
+        "معنى قانون الكل أو لا شيء أن:",
+        ["كمون العمل يتغير دائماً في الشدة", "التنبيه الكافي يولد كمون عمل كاملاً", "أي تنبيه لا يولد استجابة", "السرعة معدومة دائماً"],
+        "كمون العمل إما كامل أو غائب: الكل أو لا شيء."
+      ),
+      c(
+        "La synapse et la transmission du message nerveux",
+        String.raw`La **synapse** est la zone de contact entre deux neurones ou entre un neurone et une cellule effectrice. Quand le potentiel d'action arrive au bouton synaptique, il déclenche l'entrée de $Ca^{2+}$ et la libération de **neurotransmetteurs** (par exemple l'acétylcholine) dans la **fente synaptique**. Ils se fixent sur les récepteurs postsynaptiques et provoquent une réponse excitatrice ou inhibitrice. La transmission est **unidirectionnelle** et présente un **délai synaptique**. Le système nerveux (rapide, bref) est intégré au système hormonal (lent, durable) : c'est le **traitement neuro-hormonal** ou **la coordination neuro-endocrine**.`,
+        "Au niveau d'une synapse chimique, le message est transmis par :",
+        ["un courant électrique direct", "des neurotransmetteurs", "le sang", "des hormones digestives"],
+        1,
+        "Les neurotransmetteurs traversent la fente synaptique et excitent ou inhibent le neurone suivant.",
+        "المشبك وانتقال الرسالة العصبية",
+        String.raw`**المشبك** منطقة اتصال بين عصبونين أو بين عصبون وخلية منفذة. عند وصول كمون العمل إلى النهاية قبل المشبكية يدخل $Ca^{2+}$ وتتحرر **الناقلات العصبية** (مثل الأستيل كولين) في **الشق المشبكي**، فتثبت على المستقبلات بعد المشبكية وتحدث استجابة مثيرة أو مثبطة. الانتقال **أحادي الاتجاه** وله **تأخر مشبكي**. والجهاز العصبي (سريع وقصير) يتكامل مع الجهاز الهرموني (بطيء ودائم) في **التنسيق العصبي الهرموني**.`,
+        "عند المشبك الكيميائي تنتقل الرسالة بواسطة:",
+        ["تيار كهربائي مباشر", "ناقلات عصبية", "الدم", "هرمونات هضمية"],
+        "الناقلات العصبية تعبر الشق المشبكي وتثير أو تثبط العصبون الموالي."
+      ),
+    ],
+    [
+      xtra("La transmission synaptique est unidirectionnelle parce que :", ["les récepteurs sont sur la membrane postsynaptique", "la fente est vide", "le neurone n'a pas d'axone", "le potentiel d'action est nul"], 0, "Les neurotransmetteurs sont libérés côté présynaptique et agissent sur les récepteurs postsynaptiques."),
+      xtra("La conduction saltatoire a lieu dans :", ["les fibres myélinisées", "les fibres sans myéline", "le sang", "les muscles lisses"], 0, "La gaine de myéline permet le saut de nœud en nœud."),
+    ],
+    [
+      xtra("انتقال الرسالة عبر المشبك أحادي الاتجاه لأن:", ["المستقبلات توجد على الغشاء بعد المشبكي", "الشق فارغ", "العصبون دون محور", "كمون العمل معدوم"], 0, "الناقلات تتحرر من الجهة قبل المشبكية وتؤثر على مستقبلات الجهة بعد المشبكية."),
+      xtra("التوصيل القافز يحدث في:", ["الألياف ذات الغمد المياليني", "الألياف بدون ميالين", "الدم", "العضلات الملساء"], 0, "الغمد المياليني يسمح بالقفز من عقدة إلى أخرى."),
     ],
   ),
 ];
