@@ -2040,6 +2040,551 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
+  "fr-1bac-boite-a-merveilles": {
+    videos: [
+      {
+        title: "La Boîte à Merveilles — Chapitre 2 : questions corrigées",
+        titleAr: "علبة العجائب — الفصل الثاني: أسئلة مصححة",
+        channel: "Youssef Fares يوسف فارس",
+        youtubeId: "DdKONF2Mw5U",
+        lang: "fr",
+      },
+      {
+        title: "La Boîte à Merveilles — Le bain maure : examen régional corrigé",
+        titleAr: "علبة العجائب — الحمام: امتحان جهوي مصحح",
+        channel: "MAÎTRE MOHSSINE",
+        youtubeId: "HlzzopqNjKU",
+        lang: "fr",
+      },
+    ],
+  },
+  "fr-1bac-antigone": {
+    videos: [
+      {
+        title: "Antigone — Questions et réponses 1ère Bac",
+        titleAr: "أنتيغون — أسئلة وأجوبة الأولى باك",
+        channel: "Driss DOTCOM",
+        youtubeId: "IBMYlenFJ4o",
+        lang: "fr",
+      },
+      {
+        title: "Antigone — Scènes 16 à 18 : examen régional corrigé",
+        titleAr: "أنتيغون — المشاهد 16 إلى 18: امتحان جهوي مصحح",
+        channel: "قناة التفوق بامتياز",
+        youtubeId: "dSkVrGyVU78",
+        lang: "fr",
+      },
+    ],
+  },
+  "fr-1bac-dernier-jour": {
+    videos: [
+      {
+        title: "Le Dernier Jour d'un Condamné — Questions et réponses",
+        titleAr: "آخر يوم لمحكوم عليه بالإعدام — أسئلة وأجوبة",
+        channel: "Driss DOTCOM",
+        youtubeId: "pKInZ7pcknE",
+        lang: "fr",
+      },
+      {
+        title: "Le Dernier Jour d'un Condamné — examen régional corrigé",
+        titleAr: "آخر يوم لمحكوم عليه بالإعدام — امتحان جهوي مصحح",
+        channel: "Prof Hamid",
+        youtubeId: "XYFCM0l4O4s",
+        lang: "fr",
+      },
+    ],
+  },
+  "fr-1bac-langue": {
+    videos: [
+      {
+        title: "Les figures de style — cours et exercice",
+        titleAr: "الصور البلاغية — درس وتمرين",
+        channel: "MAÎTRE MOHSSINE",
+        youtubeId: "4MH3A9ky_i0",
+        lang: "fr",
+      },
+      {
+        title: "Discours direct et indirect — exercices corrigés",
+        titleAr: "الخطاب المباشر وغير المباشر — تمارين مصححة",
+        channel: "Prof Mouhcine",
+        youtubeId: "iUxx2BxoFoI",
+        lang: "fr",
+      },
+      {
+        title: "La focalisation (point de vue) — exercices d'application",
+        titleAr: "وجهة النظر السردية — تمارين تطبيقية",
+        channel: "khadija Aamaliche",
+        youtubeId: "Vr752I5G0Vk",
+        lang: "fr",
+      },
+    ],
+  },
+  "islamique-1bac-yassine": {
+    videos: [
+      {
+        title: "سورة يوسف: تصحيح تمارين مع منهجية الأجوبة",
+        channel: "Sohaib Lmouleh صهيب لمولح",
+        youtubeId: "uReuYdhgujE",
+        lang: "ar",
+      },
+      {
+        title: "سورة يوسف الأولى باك: ملخص وتمارين محلولة",
+        channel: "تلاوة مباركة",
+        youtubeId: "_yB_65rPfOg",
+        lang: "ar",
+      },
+    ],
+  },
+  "islamique-1bac-tazkiya": {
+    videos: [
+      {
+        title: "الإيمان والغيب: مراجعة وتطبيقات من الامتحانات الجهوية",
+        channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
+        youtubeId: "CpOkoqvq9cQ",
+        lang: "ar",
+      },
+      {
+        title: "الإيمان والعلم والفلسفة: مراجعة وأسئلة تطبيقية",
+        channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
+        youtubeId: "r3hb-TsCnig",
+        lang: "ar",
+      },
+      {
+        title: "مدخل التزكية: مراجعة سريعة وتطبيقات",
+        channel: "Sohaib Lmouleh صهيب لمولح",
+        youtubeId: "JzoZcPgea8I",
+        lang: "ar",
+      },
+    ],
+  },
+  "islamique-1bac-iqtida": {
+    videos: [
+      {
+        title: "مدخل الاقتداء: تصحيح تمارين",
+        channel: "Sohaib Lmouleh صهيب لمولح",
+        youtubeId: "T0hKWyMtRW4",
+        lang: "ar",
+      },
+      {
+        title: "صلح الحديبية وفتح مكة: دروس وعبر مع أسئلة تطبيقية",
+        channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
+        youtubeId: "mCtVUY3v7h4",
+        lang: "ar",
+      },
+      {
+        title: "عثمان بن عفان: قوة البذل والحياء مع أسئلة تطبيقية",
+        channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
+        youtubeId: "29AFAddnCjk",
+        lang: "ar",
+      },
+    ],
+  },
+  "islamique-1bac-istijaba": {
+    videos: [
+      {
+        title: "فقه الأسرة: وضعيات الزواج والطلاق",
+        channel: "salah eddine Bannouri صلاح الدين بنوري",
+        youtubeId: "VnQrnVPb6dI",
+        lang: "ar",
+      },
+      {
+        title: "مدخل الاستجابة: مراجعة سريعة وتطبيقات",
+        channel: "Sohaib Lmouleh صهيب لمولح",
+        youtubeId: "Q2LMa9fGfuM",
+        lang: "ar",
+      },
+      {
+        title: "رعاية الأطفال وحقوقهم: ملخص وأسئلة تطبيقية",
+        channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
+        youtubeId: "Za-b_s7Ytpk",
+        lang: "ar",
+      },
+    ],
+  },
+  "islamique-1bac-qist": {
+    videos: [
+      {
+        title: "حق النفس: الصبر واليقين مع أسئلة تطبيقية",
+        channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
+        youtubeId: "cd4JFqLZoGo",
+        lang: "ar",
+      },
+      {
+        title: "حق الغير: العفة والحياء مع أسئلة تطبيقية",
+        channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
+        youtubeId: "Fehfxy467Bo",
+        lang: "ar",
+      },
+      {
+        title: "مدخل القسط: مراجعة سريعة وتطبيقات",
+        channel: "Sohaib Lmouleh صهيب لمولح",
+        youtubeId: "_Cu0lr-9C10",
+        lang: "ar",
+      },
+    ],
+  },
+  "islamique-1bac-hikma": {
+    videos: [
+      {
+        title: "الكفاءة والاستحقاق أساس التكليف: مراجعة وأسئلة",
+        channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
+        youtubeId: "K3Y7b7q0sKk",
+        lang: "ar",
+      },
+      {
+        title: "العفو والتسامح: مراجعة وأسئلة تطبيقية",
+        channel: "قناة سلم النجاح التعليمية (Sullam El najah channel)",
+        youtubeId: "B1bvRaVz88Q",
+        lang: "ar",
+      },
+      {
+        title: "مدخل الحكمة: مراجعة سريعة وتطبيقات",
+        channel: "Sohaib Lmouleh صهيب لمولح",
+        youtubeId: "pGPa0q0MOcE",
+        lang: "ar",
+      },
+    ],
+  },
+  "ar-1bac-khitab": {
+    videos: [
+      {
+        title: "الخطاب الإشهاري: تصحيح نموذج امتحان جهوي",
+        channel: "Tafassil 24 TV",
+        youtubeId: "6QZplx_GvVI",
+        lang: "ar",
+      },
+      {
+        title: "الخطاب الصحفي: تصحيح الامتحان الجهوي",
+        channel: "الأستاذة خديجة عزيزي",
+        youtubeId: "VOXMhKCwv0U",
+        lang: "ar",
+      },
+      {
+        title: "الخطاب السياسي: تصحيح نموذج امتحان جهوي",
+        channel: "Tafassil 24 TV",
+        youtubeId: "zG5f_rpQBm4",
+        lang: "ar",
+      },
+    ],
+  },
+  "ar-1bac-qadaya": {
+    videos: [
+      {
+        title: "الإنسان والتنمية: تمارين مع التصحيح",
+        channel: "موقع الدعم المدرسي",
+        youtubeId: "G1IJf6WGpmo",
+        lang: "ar",
+      },
+      {
+        title: "الإنسان والتكنولوجيا: تمارين مع التصحيح",
+        channel: "موقع الدعم المدرسي",
+        youtubeId: "ATNygX_LWeU",
+        lang: "ar",
+      },
+      {
+        title: "الإنسان ومشاكل الهجرة: درس وتصحيح امتحان جهوي",
+        channel: "قناة أبو ريحانة التعليمية",
+        youtubeId: "JyrpYVyaUvc",
+        lang: "ar",
+      },
+    ],
+  },
+  "ar-1bac-mafahim": {
+    videos: [
+      {
+        title: "مفهوم الحداثة: تصحيح امتحان جهوي",
+        channel: "Fa'ida +",
+        youtubeId: "rBP8S4WsxIw",
+        lang: "ar",
+      },
+      {
+        title: "مفهوم التواصل: تصحيح امتحان جهوي",
+        channel: "Fa'ida +",
+        youtubeId: "7HBvsfoGQTs",
+        lang: "ar",
+      },
+      {
+        title: "مفهوم الإبداع: درس وتصحيح امتحان جهوي",
+        channel: "قناة أبو ريحانة التعليمية",
+        youtubeId: "htab9Dacjq8",
+        lang: "ar",
+      },
+    ],
+  },
+  "ar-1bac-qiyam-shiir": {
+    videos: [
+      {
+        title: "قيمة التضامن في الشعر العربي: درس وتصحيح",
+        channel: "قناة أبو ريحانة التعليمية",
+        youtubeId: "wSho20pMJi0",
+        lang: "ar",
+      },
+      {
+        title: "قيمة التسامح في الشعر العربي: درس وتصحيح",
+        channel: "قناة أبو ريحانة التعليمية",
+        youtubeId: "Roc2F3j0Ecs",
+        lang: "ar",
+      },
+      {
+        title: "الشعر في الامتحانات الجهوية: تصحيح نماذج",
+        channel: "قناة اللغة العربية ذ أحمد دامو",
+        youtubeId: "R85_gBw-mzY",
+        lang: "ar",
+      },
+    ],
+  },
+  "ar-1bac-ulum-lugha": {
+    videos: [
+      {
+        title: "التمييز: شرح الدرس وتمارين وامتحانات جهوية",
+        channel: "mourad kamouss مراد كموس",
+        youtubeId: "oKtdNn6n8QA",
+        lang: "ar",
+      },
+      {
+        title: "العدد: شرح الدرس وتمارين وامتحانات جهوية",
+        channel: "mourad kamouss مراد كموس",
+        youtubeId: "cGYz4_YzArw",
+        lang: "ar",
+      },
+      {
+        title: "علوم اللغة: تمارين تطبيقية للجهوي",
+        channel: "لغة عربية وتوجيه الأستاذ محمد",
+        youtubeId: "3uhHWQnZ_yE",
+        lang: "ar",
+      },
+    ],
+  },
+  "ar-1bac-taabir": {
+    videos: [
+      {
+        title: "مهارة توسيع فكرة: تصحيح امتحان جهوي",
+        channel: "Kezakoo",
+        youtubeId: "g3oBYSOEtMg",
+        lang: "ar",
+      },
+      {
+        title: "مهارة تحليل صورة: تمرين تطبيقي خطوة بخطوة",
+        channel: "📚قناة الدعم بامتياز",
+        youtubeId: "CDPhaQh-pqg",
+        lang: "ar",
+      },
+      {
+        title: "تحليل صورة في التعبير والإنشاء: الامتحان الجهوي",
+        channel: "Driss DOTCOM",
+        youtubeId: "87rLARDQK0I",
+        lang: "ar",
+      },
+    ],
+  },
+  "histgeo-1bac-usa": {
+    videos: [
+      {
+        title: "الولايات المتحدة الأمريكية: تصحيح موضوع مقالي",
+        channel: "said abouaanan",
+        youtubeId: "Dft0dFDDxRk",
+        lang: "ar",
+      },
+      {
+        title: "الولايات المتحدة الأمريكية: تصحيح تمرين الجغرافيا",
+        channel: "الإعداد في الاجتماعيات",
+        youtubeId: "KfeUgaX1Luo",
+        lang: "ar",
+      },
+    ],
+  },
+  "histgeo-1bac-eu": {
+    videos: [
+      {
+        title: "الاتحاد الأوروبي نحو اندماج شامل: مراجعة ونقط مضمونة",
+        channel: "محمد جاد Med Jad",
+        youtubeId: "K9YLexXp25M",
+        lang: "ar",
+      },
+      {
+        title: "الاتحاد الأوروبي نحو اندماج شامل: درس الامتحان الجهوي",
+        channel: "حنان موكادور hanane mogador",
+        youtubeId: "WTRo0Ejs5NE",
+        lang: "ar",
+      },
+    ],
+  },
+  "histgeo-1bac-china": {
+    videos: [
+      {
+        title: "الصين قوة اقتصادية صاعدة: التمارين",
+        channel: "AlloSchool Maroc",
+        youtubeId: "6S5T-hC-2Qk",
+        lang: "ar",
+      },
+      {
+        title: "الصين قوة اقتصادية صاعدة: جغرافيا الأولى باك",
+        channel: "Driss DOTCOM",
+        youtubeId: "_VJnCzJ3i10",
+        lang: "ar",
+      },
+    ],
+  },
+  "pc-cc-avancement": {
+    videos: [
+      {
+        title: "Tableau d'avancement — exercices sur le suivi d'une transformation chimique",
+        titleAr: "جدول التقدم — تمارين تتبع تحول كيميائي",
+        channel: "TOP PHYSIQUE CHIMIE",
+        youtubeId: "BpxIdvwQiXc",
+        lang: "fr",
+      },
+      {
+        title: "Suivi d'une transformation chimique — exercice corrigé 1ère Bac",
+        titleAr: "تتبع تحول كيميائي — تمرين مصحح الأولى باك",
+        channel: "Comprendre la physique-maria-",
+        youtubeId: "5RxgnhbMZYI",
+        lang: "fr",
+      },
+      {
+        title: "Tableau d'avancement — série d'exercices 1ère Bac",
+        titleAr: "جدول التقدم — سلسلة تمارين الأولى باك",
+        channel: "AdrarPhysic",
+        youtubeId: "1KuXNmNhCq8",
+        lang: "ar",
+      },
+      {
+        title: "Suivi d'une transformation chimique — correction d'exercice",
+        titleAr: "تتبع تحول كيميائي — تصحيح تمرين",
+        channel: "PC au lycée",
+        youtubeId: "Hh7kWAHYdKc",
+        lang: "ar",
+      },
+    ],
+  },
+  "pc-cc-champ-electrostatique": {
+    videos: [
+      {
+        title: "Champ électrostatique — série d'exercices 1ère Bac",
+        titleAr: "المجال الكهربائي السكوني — سلسلة تمارين الأولى باك",
+        channel: "Prof Ridouan",
+        youtubeId: "pNg5cCv2sb4",
+        lang: "fr",
+      },
+      {
+        title: "Champ électrostatique — exercice corrigé 1ère Bac",
+        titleAr: "المجال الكهربائي السكوني — تمرين مصحح الأولى باك",
+        channel: "Comprendre la physique-maria-",
+        youtubeId: "pskl4XAcnQU",
+        lang: "fr",
+      },
+      {
+        title: "Champ électrostatique — série d'exercices 1 (arabe)",
+        titleAr: "المجال الكهرساكن — سلسلة تمارين 1",
+        channel: "AdrarPhysic",
+        youtubeId: "WpNFjZa0iSA",
+        lang: "ar",
+      },
+      {
+        title: "Champ électrostatique — série d'exercices 2 (arabe)",
+        titleAr: "المجال الكهرساكن — سلسلة تمارين 2",
+        channel: "AdrarPhysic",
+        youtubeId: "DKYQUnCPEj8",
+        lang: "ar",
+      },
+    ],
+  },
+  "pc-cc-champ-magnetique": {
+    videos: [
+      {
+        title: "Champ magnétique — série d'exercices 1ère Bac",
+        titleAr: "المجال المغناطيسي — سلسلة تمارين الأولى باك",
+        channel: "TOP PHYSIQUE CHIMIE",
+        youtubeId: "2d1P5DOsxMk",
+        lang: "fr",
+      },
+      {
+        title: "Force de Laplace — exercice corrigé 1ère Bac",
+        titleAr: "قوة لابلاس — تمرين مصحح الأولى باك",
+        channel: "pc with Yacine",
+        youtubeId: "YSsYbvYVaxA",
+        lang: "fr",
+      },
+      {
+        title: "Champ magnétique créé par un courant — correction d'exercice",
+        titleAr: "المجال المغناطيسي المحدث من طرف تيار كهربائي — تصحيح تمرين",
+        channel: "PC au lycée",
+        youtubeId: "MNcM8aBGBxw",
+        lang: "ar",
+      },
+      {
+        title: "Champ magnétique — exercices 1ère Bac (arabe)",
+        titleAr: "المجال المغناطيسي — تمارين الأولى باك",
+        channel: "PC au lycée",
+        youtubeId: "jCY99P9kSII",
+        lang: "ar",
+      },
+    ],
+  },
+  "svt-cc-hormonale": {
+    videos: [
+      {
+        title: "Régulation de la glycémie — exercices 1ère Bac",
+        titleAr: "تنظيم نسبة السكر في الدم — تمارين الأولى باك",
+        channel: "Parcours International",
+        youtubeId: "lVWhvVmjTPA",
+        lang: "fr",
+      },
+      {
+        title: "Régulation de la glycémie — exercice corrigé",
+        titleAr: "تنظيم نسبة السكر في الدم — تمرين مصحح",
+        channel: "نور المعرفة SVT",
+        youtubeId: "DhpPAc51IA4",
+        lang: "fr",
+      },
+      {
+        title: "Communication hormonale — série d'exercices 1ère Bac",
+        titleAr: "التواصل الهرموني — سلسلة تمارين الأولى باك",
+        channel: "abdelilah dannoun svt",
+        youtubeId: "Ge1gNJE_0VU",
+        lang: "ar",
+      },
+      {
+        title: "Communication hormonale — exercices corrigés 1ère Bac",
+        titleAr: "التواصل الهرموني — تمارين محلولة الأولى باك",
+        channel: "abdltif Salim",
+        youtubeId: "DbfwBnoNhO4",
+        lang: "ar",
+      },
+    ],
+  },
+  "svt-cc-nerveuse": {
+    videos: [
+      {
+        title: "Communication nerveuse — exercices d'application",
+        titleAr: "التواصل العصبي — تمارين تطبيقية",
+        channel: "svt internationale ozte",
+        youtubeId: "U-VAB7aB0oQ",
+        lang: "fr",
+      },
+      {
+        title: "Potentiel d'action — correction détaillée",
+        titleAr: "كمون العمل — تصحيح مفصل",
+        channel: "ÉCOLE DU FUTUR",
+        youtubeId: "9xhUns17-8w",
+        lang: "fr",
+      },
+      {
+        title: "Communication nerveuse — série d'exercices, exercice 1",
+        titleAr: "التواصل العصبي — سلسلة تمارين، تمرين 1",
+        channel: "DALAA للعلوم",
+        youtubeId: "9fS-sICoEzI",
+        lang: "ar",
+      },
+      {
+        title: "Coordination neuro-hormonale — exercices et révision",
+        titleAr: "التنسيق العصبي الهرموني — تمارين ومراجعة",
+        channel: "Ikram science & إكرام للعلوم",
+        youtubeId: "OQEVE3r76-M",
+        lang: "ar",
+      },
+    ],
+  },
 };
 
 export function normalizeVideos(
