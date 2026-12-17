@@ -23,53 +23,7 @@ const phet = (sim: string) => ({
  * youtube-nocookie.com.
  */
 export const LESSON_MEDIA: Record<string, LessonMedia> = {
-  "math-suites": {
-    videos: [
-      {
-        title: "Suites arithmétiques et géométriques — 1ère Bac",
-        titleAr: "المتتاليات الحسابية والهندسية — الأولى باك",
-        channel: "Beztam Maths",
-        youtubeId: "xVbM20uFBKc",
-        lang: "fr",
-
-        takeaway: {
-          fr: "À retenir : Suites arithmétiques, géométriques, convergence et suites récurrentes.",
-          ar: "ملخص الدرس بالعربية: المتتاليات الحسابية والهندسية، التقارب والمتتاليات التراجعية.",
-        },
-      },
-    ],
-  },
-  "math-geometrie-1bac": {
-    videos: [
-      {
-        title: "Produit scalaire — exercice corrigé 1ère Bac",
-        titleAr: "الجداء السلمي — تمرين مصحح الأولى باك",
-        channel: "Driss DOTCOM",
-        youtubeId: "CY4RtvBfq2Y",
-        lang: "fr",
-
-        takeaway: {
-          fr: "À retenir : Produit scalaire et vectoriel, équation cartésienne du plan et sphère.",
-          ar: "ملخص الدرس بالعربية: الجداء السلمي والمتّجهي، معادلة المستوى الديكارتية والكرة.",
-        },
-      },
-    ],
-  },
   "math-derivation": {
-    videos: [
-      {
-        title: "La dérivation — résumé complet 1ère Bac",
-        titleAr: "الاشتقاق — ملخص شامل الأولى باك",
-        channel: "Driss DOTCOM",
-        youtubeId: "-R7z1VhdOzs",
-        lang: "fr",
-
-        takeaway: {
-          fr: "À retenir : Nombre dérivé, tangente, dérivabilité, variations et branches infinies.",
-          ar: "ملخص الدرس بالعربية: العدد المشتق، المماس، الاشتقاق، التغيرات والفروع اللانهائية.",
-        },
-      },
-    ],
     graphs: [
       {
         title: {
@@ -377,21 +331,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
-  "histgeo-lesson-2": {
-    videos: [
-      {
-        title: "التنافس الإمبريالي واندلاع الحرب العالمية الأولى",
-        channel: "Driss DOTCOM",
-        youtubeId: "ixYgr68dJpc",
-        lang: "ar",
-
-        takeaway: {
-          fr: "أهم أفكار الدرس: التنافس الإمبريالي واندلاع الحرب العالمية الأولى. ركّز على الأمثلة والتمارين في الفيديو.",
-          ar: "أهم أفكار الدرس: التنافس الإمبريالي واندلاع الحرب العالمية الأولى. ركّز على الأمثلة والتمارين في الفيديو.",
-        },
-      },
-    ],
-  },
   "histgeo-lesson-4": {
     videos: [
       {
@@ -466,18 +405,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
           ar: "أهم أفكار الدرس: مفهوم التنمية والمجال المغربي. ركّز على الأمثلة والتمارين في الفيديو.",
         },
       },
-      {
-        title: "المجال المغربي: الموارد الطبيعية والبشرية — جغرافيا الأولى باك",
-        titleAr: "المجال المغربي: الموارد الطبيعية والبشرية — جغرافيا الأولى باك",
-        channel: "Driss DOTCOM",
-        youtubeId: "ohmAmM27Im0",
-        lang: "ar",
-
-        takeaway: {
-          fr: "أهم أفكار الدرس: مفهوم التنمية والمجال المغربي. ركّز على الأمثلة والتمارين في الفيديو.",
-          ar: "أهم أفكار الدرس: مفهوم التنمية والمجال المغربي. ركّز على الأمثلة والتمارين في الفيديو.",
-        },
-      },
     ],
   },
   "histgeo-lesson-8": {
@@ -506,21 +433,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         takeaway: {
           fr: "أهم أفكار الدرس: العالم العربي : مشكل الماء وظاهرة التصحر. ركّز على الأمثلة والتمارين في الفيديو.",
           ar: "أهم أفكار الدرس: العالم العربي : مشكل الماء وظاهرة التصحر. ركّز على الأمثلة والتمارين في الفيديو.",
-        },
-      },
-    ],
-  },
-  "histgeo-1bac-maroc-geo": {
-    videos: [
-      {
-        title: "المجال المغربي — الموارد الطبيعية والبشرية",
-        channel: "Driss DOTCOM",
-        youtubeId: "ohmAmM27Im0",
-        lang: "ar",
-
-        takeaway: {
-          fr: "أهم أفكار الدرس: جغرافية المغرب. ركّز على الأمثلة والتمارين في الفيديو.",
-          ar: "أهم أفكار الدرس: جغرافية المغرب. ركّز على الأمثلة والتمارين في الفيديو.",
         },
       },
     ],
@@ -611,21 +523,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         takeaway: {
           fr: "À retenir : Image, antécédent, parité, composée et graphique.",
           ar: "ملخص الدرس بالعربية: الصورة، السوابق، الزوجية، التركيب والتمثيل المبياني.",
-        },
-      },
-    ],
-  },
-  "math-cc-limites-derivation": {
-    videos: [
-      {
-        title: "La dérivation — Résumé complet",
-        channel: "Driss DOTCOM",
-        youtubeId: "xl5rJEBUSrc",
-        lang: "fr",
-
-        takeaway: {
-          fr: "À retenir : Limites en un point et à l'infini, nombre dérivé, équation de la tangente.",
-          ar: "ملخص الدرس بالعربية: النهايات عند نقطة وعند اللانهاية، العدد المشتق، معادلة المماس.",
         },
       },
     ],
@@ -776,21 +673,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         takeaway: {
           fr: "En arabe : Reproduction sexuée et méiose — explications, exemples et méthode de révision.",
           ar: "شرح بالعربية: التكاثر الجنسي والانقسام المنصف مع أمثلة وتمارين تطبيقية.",
-        },
-      },
-    ],
-  },
-  "eco-1bac-generale": {
-    videos: [
-      {
-        title: "Économie générale : l'activité économique et les agents économiques",
-        channel: "Licence Facile",
-        youtubeId: "dkyvZlzma20",
-        lang: "fr",
-
-        takeaway: {
-          fr: "À retenir : Familles, entreprises, État, reste du monde : mesurer et comprendre l'activité.",
-          ar: "ملخص الدرس بالعربية: الأسر والمقاولات والدولة وباقي العالم: قياس وفهم النشاط الاقتصادي.",
         },
       },
     ],
@@ -1623,21 +1505,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
-  "lsh-hg-ola-harb": {
-    videos: [
-      {
-        title: "العالم غداة الحرب العظمى",
-        channel: "Driss DOTCOM",
-        youtubeId: "NbftBKF5wwU",
-        lang: "ar",
-
-        takeaway: {
-          fr: "أهم أفكار الدرس: التاريخ: العالم غداة الحرب العالمية الأولى. ركّز على الأمثلة والتمارين في الفيديو.",
-          ar: "أهم أفكار الدرس: التاريخ: العالم غداة الحرب العالمية الأولى. ركّز على الأمثلة والتمارين في الفيديو.",
-        },
-      },
-    ],
-  },
   "lsh-hg-harba-barda-tasfiyya": {
     videos: [
       {
@@ -1649,21 +1516,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         takeaway: {
           fr: "أهم أفكار الدرس: الحرب العالمية الثانية والقطبية الثنائية. ركّز على الأمثلة والتمارين في الفيديو.",
           ar: "أهم أفكار الدرس: الحرب العالمية الثانية والقطبية الثنائية. ركّز على الأمثلة والتمارين في الفيديو.",
-        },
-      },
-    ],
-  },
-  "lsh-hg-awlama-takattulat": {
-    videos: [
-      {
-        title: "العولمة: المفهوم والآليات والفاعلون",
-        channel: "Driss DOTCOM",
-        youtubeId: "WmmuV9CMvZc",
-        lang: "ar",
-
-        takeaway: {
-          fr: "أهم أفكار الدرس: الجغرافيا: العولمة والتكتلات الاقتصادية الكبرى. ركّز على الأمثلة والتمارين في الفيديو.",
-          ar: "أهم أفكار الدرس: الجغرافيا: العولمة والتكتلات الاقتصادية الكبرى. ركّز على الأمثلة والتمارين في الفيديو.",
         },
       },
     ],
@@ -2118,21 +1970,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
-  "eoae-strategie-ressources-humaines": {
-    videos: [
-      {
-        title: "Résumé : gestion des ressources humaines (GRH)",
-        channel: "Licence Facile",
-        youtubeId: "evPSoSCvpYU",
-        lang: "fr",
-
-        takeaway: {
-          fr: "À retenir : Diagnostic SWOT, stratégies de croissance et gestion des ressources humaines.",
-          ar: "ملخص الدرس بالعربية: التشخيص الاستراتيجي وخيارات النمو وتدبير الموارد البشرية.",
-        },
-      },
-    ],
-  },
   "si-analyse-fonctionnelle": {
     videos: [
       {
@@ -2211,22 +2048,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
       },
     ],
   },
-  "math-cc-barycentre-scalaire": {
-    videos: [
-      {
-        title: "Le barycentre dans le plan — Cours complet 1 Bac",
-        titleAr: "مركز الثقل في المستوى — درس كامل الأولى باك",
-        channel: "Driss DOTCOM",
-        youtubeId: "Ufyo1VUg6AE",
-        lang: "fr",
-
-        takeaway: {
-          fr: "À retenir : Moyenne pondérée, projeté, orthogonalité et norme.",
-          ar: "ملخص الدرس بالعربية: المعدل الموزون، الإسقاط، التعامد والمعيار.",
-        },
-      },
-    ],
-  },
   "fr-1bac-boite-a-merveilles": {
     videos: [
       {
@@ -2258,18 +2079,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
   "fr-1bac-antigone": {
     videos: [
       {
-        title: "Antigone — Questions et réponses 1ère Bac",
-        titleAr: "أنتيغون — أسئلة وأجوبة الأولى باك",
-        channel: "Driss DOTCOM",
-        youtubeId: "IBMYlenFJ4o",
-        lang: "fr",
-
-        takeaway: {
-          fr: "À retenir : Tragédie moderne : Prologue, Antigone vs Ismène, face-à-face Antigone / Créon, anachronismes, le tragique et la fatalité.",
-          ar: "ملخص الدرس بالعربية: مأساة حديثة: المقدمة، أنتيغون وإزمين، المواجهة بين أنتيغون وكريون، المفارقات التاريخية، التراجيدي والقدر.",
-        },
-      },
-      {
         title: "Antigone — Scènes 16 à 18 : examen régional corrigé",
         titleAr: "أنتيغون — المشاهد 16 إلى 18: امتحان جهوي مصحح",
         channel: "قناة التفوق بامتياز",
@@ -2285,18 +2094,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
   },
   "fr-1bac-dernier-jour": {
     videos: [
-      {
-        title: "Le Dernier Jour d'un Condamné — Questions et réponses",
-        titleAr: "آخر يوم لمحكوم عليه بالإعدام — أسئلة وأجوبة",
-        channel: "Driss DOTCOM",
-        youtubeId: "pKInZ7pcknE",
-        lang: "fr",
-
-        takeaway: {
-          fr: "À retenir : Roman à thèse : Bicêtre, la Conciergerie, l'Hôtel de Ville, le réquisitoire contre la peine de mort, les registres pathétique et tragique.",
-          ar: "ملخص الدرس بالعربية: رواية أطروحة: بِسيتر، الكونسيرجري، بلدية المدينة، المرافعة ضد عقوبة الإعدام، الأسلوبان المرضي والتراجيدي.",
-        },
-      },
       {
         title: "Le Dernier Jour d'un Condamné — examen régional corrigé",
         titleAr: "آخر يوم لمحكوم عليه بالإعدام — امتحان جهوي مصحح",
@@ -2771,17 +2568,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
           ar: "أهم أفكار الدرس: التعبير والإنشاء (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
         },
       },
-      {
-        title: "تحليل صورة في التعبير والإنشاء: الامتحان الجهوي",
-        channel: "Driss DOTCOM",
-        youtubeId: "87rLARDQK0I",
-        lang: "ar",
-
-        takeaway: {
-          fr: "أهم أفكار الدرس: التعبير والإنشاء (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
-          ar: "أهم أفكار الدرس: التعبير والإنشاء (الأولى باك). ركّز على الأمثلة والتمارين في الفيديو.",
-        },
-      },
     ],
   },
   "histgeo-1bac-usa": {
@@ -2849,17 +2635,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
           ar: "أهم أفكار الدرس: الصين : قوة اقتصادية صاعدة. ركّز على الأمثلة والتمارين في الفيديو.",
         },
       },
-      {
-        title: "الصين قوة اقتصادية صاعدة: جغرافيا الأولى باك",
-        channel: "Driss DOTCOM",
-        youtubeId: "_VJnCzJ3i10",
-        lang: "ar",
-
-        takeaway: {
-          fr: "أهم أفكار الدرس: الصين : قوة اقتصادية صاعدة. ركّز على الأمثلة والتمارين في الفيديو.",
-          ar: "أهم أفكار الدرس: الصين : قوة اقتصادية صاعدة. ركّز على الأمثلة والتمارين في الفيديو.",
-        },
-      },
     ],
   },
   "pc-cc-avancement": {
@@ -2869,18 +2644,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         titleAr: "جدول التقدم — تمارين تتبع تحول كيميائي",
         channel: "TOP PHYSIQUE CHIMIE",
         youtubeId: "BpxIdvwQiXc",
-        lang: "fr",
-
-        takeaway: {
-          fr: "À retenir : Avancement x, réactif limitant, avancement maximal et bilan de matière.",
-          ar: "ملخص الدرس بالعربية: التقدم x، المتفاعل المحد، التقدم الأقصى والحصيلة المادية.",
-        },
-      },
-      {
-        title: "Suivi d'une transformation chimique — exercice corrigé 1ère Bac",
-        titleAr: "تتبع تحول كيميائي — تمرين مصحح الأولى باك",
-        channel: "Comprendre la physique-maria-",
-        youtubeId: "5RxgnhbMZYI",
         lang: "fr",
 
         takeaway: {
@@ -2921,18 +2684,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
         titleAr: "المجال الكهربائي السكوني — سلسلة تمارين الأولى باك",
         channel: "Prof Ridouan",
         youtubeId: "pNg5cCv2sb4",
-        lang: "fr",
-
-        takeaway: {
-          fr: "À retenir : Loi de Coulomb, champ électrique créé par une charge et champ uniforme entre deux plaques.",
-          ar: "ملخص الدرس بالعربية: قانون كولوم، المجال الكهربائي الذي تُنشئه شحنة، والمجال المنتظم بين صفيحتين.",
-        },
-      },
-      {
-        title: "Champ électrostatique — exercice corrigé 1ère Bac",
-        titleAr: "المجال الكهربائي السكوني — تمرين مصحح الأولى باك",
-        channel: "Comprendre la physique-maria-",
-        youtubeId: "pskl4XAcnQU",
         lang: "fr",
 
         takeaway: {
@@ -3020,18 +2771,6 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
   },
   "svt-cc-hormonale": {
     videos: [
-      {
-        title: "Régulation de la glycémie — exercices 1ère Bac",
-        titleAr: "تنظيم نسبة السكر في الدم — تمارين الأولى باك",
-        channel: "Parcours International",
-        youtubeId: "lVWhvVmjTPA",
-        lang: "fr",
-
-        takeaway: {
-          fr: "À retenir : Glycémie, îlots de Langerhans, insuline, glucagon, foie, muscles et rétrocontrôle.",
-          ar: "ملخص الدرس بالعربية: نسبة السكر في الدم، جزر لانجرهانز، الأنسولين، الغلوكاغون، الكبد، العضلات والتغذية الراجعة.",
-        },
-      },
       {
         title: "Régulation de la glycémie — exercice corrigé",
         titleAr: "تنظيم نسبة السكر في الدم — تمرين مصحح",
