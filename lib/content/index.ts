@@ -48,6 +48,7 @@ import { VAULT } from "./vault";
 import { EXAMS } from "./exams";
 import { SUBJECTS } from "./subjects";
 import { LESSON_MEDIA, normalizeVideos } from "./media";
+import { CURATED_LESSON_MEDIA } from "./curated-videos";
 
 export const ALL_EXAMS: MockExam[] = EXAMS;
 
@@ -141,7 +142,9 @@ export const ALL_LESSONS: Lesson[] = Array.from(bySlug.values());
 // Attach curated videos, interactive graphs, Mermaid diagrams and PhET labs.
 for (const lesson of ALL_LESSONS) {
   const media = LESSON_MEDIA[lesson.slug];
-  if (media?.videos) lesson.videos = media.videos;
+  const curated = CURATED_LESSON_MEDIA[lesson.slug];
+  if (curated?.length) lesson.videos = curated;
+  else if (media?.videos) lesson.videos = media.videos;
   if (media?.graphs) lesson.graphs = media.graphs;
   if (media?.diagram) lesson.diagram = media.diagram;
   if (media?.simulationUrl) lesson.simulationUrl = media.simulationUrl;

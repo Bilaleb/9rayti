@@ -97,9 +97,13 @@ export default function VideoCard({
             {title}
           </span>
           {(channel || lang) && (
-            <span className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1 gap-y-0.5 text-[10px] text-slate-500 dark:text-slate-400">
+            <span className="mt-1 flex min-w-0 flex-wrap items-center gap-x-1 gap-y-0.5 text-[10px] text-slate-500 dark:text-slate-400">
               <Youtube className="h-3 w-3 shrink-0 text-rose-500" aria-hidden="true" />
-              {channel && <span className="min-w-0 truncate">{channel}</span>}
+              {channel && (
+                <span className="inline-flex min-w-0 items-center gap-1 rounded-full bg-rose-50 px-1.5 py-0.5 font-bold text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">
+                  <span className="min-w-0 max-w-[180px] truncate">{channel}</span>
+                </span>
+              )}
               <span className="shrink-0 font-bold">· {VIDEO_LANG_LABEL[lang]}</span>
             </span>
           )}

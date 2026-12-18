@@ -237,7 +237,7 @@ function checkTimestamps(label: string, duration: string | undefined, timestamps
   }
 }
 for (const lesson of ALL_LESSONS) {
-  const vids = (lesson.videos ?? []) as { youtubeId?: string; title?: string; lang?: string; duration?: string; takeaway?: { fr?: string; ar?: string }; timestamps?: { time: string; label: { fr: string; ar: string } }[] }[];
+  const vids = (lesson.videos ?? []) as { youtubeId?: string; title?: string; channel?: string; lang?: string; level?: string; focus?: string; duration?: string; takeaway?: { fr?: string; ar?: string }; timestamps?: { time: string; label: { fr: string; ar: string } }[] }[];
   const seenLessonVideos = new Set<string>();
   for (const v of vids) {
     const tag = `Lesson ${lesson.slug} video ${v.youtubeId ?? '?'}`;
@@ -245,6 +245,9 @@ for (const lesson of ALL_LESSONS) {
     if (seenLessonVideos.has(v.youtubeId)) fail(`${tag}: duplicate video in lesson`);
     seenLessonVideos.add(v.youtubeId);
     if (!v.title?.trim()) fail(`${tag}: missing title`);
+    if (!v.channel?.trim()) fail(`${tag}: missing channel`);
+    if (v.level && lesson.levels.length === 1 && v.level !== lesson.levels[0] && v.level !== 'both') fail(`${tag}: level ${v.level} contradicts lesson [${lesson.levels.join(',')}]`);
+    if (v.focus && !['Cours', 'Exercices corrigés', 'Examen National / Régional'].includes(v.focus)) fail(`${tag}: bad focus ${v.focus}`);
     if (ARABIC_SUBJECTS_SET.has(lesson.subject) && v.lang !== 'ar') fail(`${tag}: expected Arabic video`);
     if (FRENCH_ONLY.has(lesson.subject) && v.lang !== 'fr') fail(`${tag}: expected French video`);
     if (lesson.subject === 'en' && v.lang !== 'en') fail(`${tag}: expected English video`);

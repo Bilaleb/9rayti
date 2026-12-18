@@ -80,6 +80,11 @@ export type LessonVideo = {
   lang: "fr" | "ar" | "en";
   /** Formatted video length, e.g. "12:40", when verified. */
   duration?: string;
+  /** Bac level this video is intended for. */
+  level?: "1bac" | "2bac" | "both";
+  /** Course, solved exercises or exam preparation. */
+  focus?: string;
+  focusAr?: string;
   /** What the student will learn from this video (1-2 lines). */
   takeaway?: Localized;
   /** Clickable key moments inside the video. */

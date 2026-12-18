@@ -205,6 +205,10 @@ export default function LessonVideos({
                 lang={video.lang}
                 duration={video.duration}
                 takeaway={localizedText(video.takeaway, ui)}
+                badgeText={
+                  (ui === "ar" ? video.focusAr ?? video.focus : video.focus) ??
+                  (video.level === "both" ? "1BAC / 2BAC" : video.level?.toUpperCase())
+                }
                 selected={video.youtubeId === current.youtubeId}
                 onSelect={() => selectVideo(video)}
                 watched={!!watched[video.youtubeId]}

@@ -15,9 +15,14 @@ import { EXERCISES_1BAC_AR_SPLIT } from "./exercises-1bac-ar-split";
 import { EXERCISES_1BAC_ISLAMIQUE_SPLIT } from "./exercises-1bac-islamique-split";
 import { EXERCISES_1BAC_GEO_SPLIT } from "./exercises-1bac-geo-split";
 import { EXERCISES_1BAC_PC_SVT_SPLIT } from "./exercises-1bac-pc-svt-split";
-import { EXERCISE_VIDEOS } from "./exercise-videos";
+import { EXERCISE_VIDEOS as BASE_EXERCISE_VIDEOS } from "./exercise-videos";
+import { CURATED_EXERCISE_VIDEOS } from "./curated-videos";
 
-export { EXERCISE_VIDEOS };
+const curatedById = new Map(CURATED_EXERCISE_VIDEOS.map((v) => [v.id, v]));
+/** Base catalog with verified approved-channel replacements applied by slot id. */
+export const EXERCISE_VIDEOS: ExerciseVideoItem[] = BASE_EXERCISE_VIDEOS.map(
+  (v) => curatedById.get(v.id) ?? v
+);
 
 /** All exercises for all 146 lessons (3 per lesson: easy, medium, hard). */
 export const EXERCISES: ExerciseItem[] = [
