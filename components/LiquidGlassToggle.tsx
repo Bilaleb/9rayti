@@ -358,7 +358,7 @@ export default function LiquidGlassToggle() {
           margin: 0;
           padding: 8px 4px;
           border-radius: 0;
-          background: #131622;
+          background: transparent;
           border: none;
           backdrop-filter: none;
           -webkit-backdrop-filter: none;
@@ -374,6 +374,10 @@ export default function LiquidGlassToggle() {
           left: 0;
           height: calc(100% - 12px);
           border-radius: 10px;
+          background: rgba(0, 0, 0, 0.05);
+          border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        .dark .indicator {
           background: rgba(255, 255, 255, 0.06);
           border: 1px solid rgba(255, 255, 255, 0.1);
           box-shadow: none;
@@ -407,7 +411,7 @@ export default function LiquidGlassToggle() {
           .indicator { transition: transform 0.01s linear, width 0.01s linear; }
         }
       `}</style>
-      <nav className="fixed inset-x-0 bottom-0 z-30 bg-[#131622] border-t border-white/10 pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 bg-white dark:bg-[#131622] border-t border-slate-200 dark:border-white/10 pb-[env(safe-area-inset-bottom)] lg:hidden">
         <div className="mx-auto w-full">
           <div
             className="segmented"
