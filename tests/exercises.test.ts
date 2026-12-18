@@ -36,6 +36,21 @@ const EXERCISE_TOKEN = /(exercic|corrig|série|serie|examen|contrôle|controle|d
 // Videos that are on-chapter lesson videos kept because no verified solved-exercise
 // Arabic candidate was found. Documented in docs/accepted-lesson-videos.md.
 const ACCEPTED_NON_EXERCISE_VIDEO_IDS = new Set([
+  "vid-lsh-hg-harba-barda-tasfiyya-2",
+  "vid-islamique-2bac-aqida-nazar-1",
+  "vid-islamique-2bac-aqida-nazar-2",
+  "vid-islamique-2bac-iqtida-ali-2",
+  "vid-islamique-2bac-istijaba-ijtihad-1",
+  "vid-islamique-2bac-istijaba-ijtihad-2",
+  "vid-islamique-2bac-hikma-rahma-2",
+  "vid-lsh-hg-awlama-takattulat-1",
+  "vid-histgeo-1bac-decolonisation-1",
+  "vid-histgeo-1bac-decolonisation-2",
+  "vid-math-statistiques-2",
+  "vid-math-statistiques-3",
+  "vid-math-statistiques-4",
+  "vid-svt-cc-nerveuse-4",
+
   "vid-en-2bac-unit2-humour-1",
   "vid-en-2bac-unit2-humour-2",
   "vid-en-2bac-unit2-humour-3",
