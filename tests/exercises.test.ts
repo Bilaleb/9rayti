@@ -36,6 +36,11 @@ const EXERCISE_TOKEN = /(exercic|corrig|série|serie|examen|contrôle|controle|d
 // Videos that are on-chapter lesson videos kept because no verified solved-exercise
 // Arabic candidate was found. Documented in docs/accepted-lesson-videos.md.
 const ACCEPTED_NON_EXERCISE_VIDEO_IDS = new Set([
+  "vid-eco-commerce-exterieur-developpement-2",
+  "vid-si-analyse-fonctionnelle-2",
+  "vid-traduction-lesson-2-1",
+  "vid-traduction-math-pc-svt-2",
+  "vid-traduction-math-pc-svt-1",
   "vid-lsh-hg-harba-barda-tasfiyya-2",
   "vid-islamique-2bac-aqida-nazar-1",
   "vid-islamique-2bac-aqida-nazar-2",

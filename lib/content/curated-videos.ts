@@ -6267,12 +6267,12 @@ export const CURATED_LESSON_MEDIA: Record<string, LessonVideo[]> = {
       }
     },
     {
-      "title": "Analyse fonctionnelle cours sciences de l'ingénieur SM-B (partie 1)",
-      "titleAr": "Analyse fonctionnelle cours sciences de l'ingénieur SM-B (partie 1)",
-      "channel": "Sciences de l’ingénieur",
-      "youtubeId": "1wD-1cp2zQM",
+      "title": "Analyse Fonctionnelle : Diagramme FAST",
+      "titleAr": "Analyse Fonctionnelle : Diagramme FAST",
+      "channel": "Sciences de l'Ingénieur",
+      "youtubeId": "_-eQ99R7sPE",
       "lang": "fr",
-      "duration": "1:42:50",
+      "duration": "10:30",
       "level": "2bac",
       "focus": "Cours",
       "focusAr": "درس",
@@ -6478,8 +6478,8 @@ export const CURATED_LESSON_MEDIA: Record<string, LessonVideo[]> = {
       }
     },
     {
-      "title": "Commerce extérieur — 2BAC Economie générale : Les échanges extérieures (part 1)",
-      "titleAr": "Commerce extérieur — 2BAC Economie générale : Les échanges extérieures (part 1)",
+      "title": "2BAC Economie générale : Les échanges extérieures (part 1)",
+      "titleAr": "2BAC Economie générale : Les échanges extérieures (part 1)",
       "channel": "Prof Youssef",
       "youtubeId": "fPXjnf3F7A0",
       "lang": "fr",
@@ -6663,8 +6663,8 @@ export const CURATED_LESSON_MEDIA: Record<string, LessonVideo[]> = {
       "titleAr": "مصطلحات علمية خاصة بمادة الفيزياء لمادة الترجمة"
     },
     {
-      "title": "فيديو 1 : المصطلحات الخاصة بمادة الترجمة (باك حر)",
-      "titleAr": "فيديو 1 : المصطلحات الخاصة بمادة الترجمة (باك حر)",
+      "title": "فيديو 1  : المصطلحات الخاصة بمادة الترجمة   (باك حر )",
+      "titleAr": "فيديو 1  : المصطلحات الخاصة بمادة الترجمة   (باك حر )",
       "channel": "Math et Info",
       "youtubeId": "S6ex56zRMUk",
       "lang": "ar",
@@ -6678,8 +6678,8 @@ export const CURATED_LESSON_MEDIA: Record<string, LessonVideo[]> = {
       }
     },
     {
-      "title": "مصطلحات علمية خاصة بمادة علوم الحياة والأرض مادة الترجمة باك حر الجزء الثاني",
-      "titleAr": "مصطلحات علمية خاصة بمادة علوم الحياة والأرض مادة الترجمة باك حر الجزء الثاني",
+      "title": "مصطلحات علمية خاصة بمادة علوم الحياة والارض مادة الترجمة باك حر الجزء الثاني",
+      "titleAr": "مصطلحات علمية خاصة بمادة علوم الحياة والارض مادة الترجمة باك حر الجزء الثاني",
       "channel": "Math et Info",
       "youtubeId": "4CCVqZEszxQ",
       "lang": "ar",
@@ -7959,7 +7959,7 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     "id": "vid-pc-dipole-rl-3",
     "lessonSlug": "pc-dipole-rl",
     "youtubeId": "oRe2Eql8bGA",
-    "title": "Exercice N°3: Dipôle RL التمرين الثالث ثنائي القطب RL",
+    "title": "Exercice N°3: Dipôle RL التمرين الثالث ثناءي القطب RL",
     "channel": "Moncif Maths et PC",
     "duration": "8:00",
     "lang": "ar",
@@ -12825,75 +12825,75 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     "id": "vid-traduction-math-pc-svt-1",
     "lessonSlug": "traduction-math-pc-svt",
     "youtubeId": "S6ex56zRMUk",
-    "title": "المصطلحات العلمية — تمارين المصطلحات الخاصة بمادة الترجمة (باك حر)",
+    "title": "فيديو 1  : المصطلحات الخاصة بمادة الترجمة   (باك حر )",
     "channel": "Math et Info",
     "duration": "9:36",
     "lang": "ar",
     "level": "2bac",
-    "focus": "Exercices corrigés",
+    "focus": "Cours",
     "takeaway": {
       "fr": "تصحيح تمارين: المصطلحات العلمية (رياضيات / فيزياء / علوم الحياة) — تمارين وحلول.",
       "ar": "تصحيح تمارين: المصطلحات العلمية (رياضيات / فيزياء / علوم الحياة) — تمارين وحلول."
     },
-    "titleAr": "المصطلحات العلمية — تمارين المصطلحات الخاصة بمادة الترجمة (باك حر)",
-    "focusAr": "تمارين وحلول"
+    "titleAr": "فيديو 1  : المصطلحات الخاصة بمادة الترجمة   (باك حر )",
+    "focusAr": "درس"
   },
   {
     "id": "vid-traduction-math-pc-svt-2",
     "lessonSlug": "traduction-math-pc-svt",
     "youtubeId": "4CCVqZEszxQ",
-    "title": "المصطلحات العلمية — تمارين مصطلحات علوم الحياة والأرض مادة الترجمة باك حر الجزء الثاني",
+    "title": "مصطلحات علمية خاصة بمادة علوم الحياة والارض مادة الترجمة باك حر الجزء الثاني",
     "channel": "Math et Info",
     "duration": "34:11",
     "lang": "ar",
     "level": "2bac",
-    "focus": "Exercices corrigés",
+    "focus": "Cours",
     "takeaway": {
       "fr": "تصحيح تمارين: المصطلحات العلمية (رياضيات / فيزياء / علوم الحياة) — تمارين وحلول.",
       "ar": "تصحيح تمارين: المصطلحات العلمية (رياضيات / فيزياء / علوم الحياة) — تمارين وحلول."
     },
-    "titleAr": "المصطلحات العلمية — تمارين مصطلحات علوم الحياة والأرض مادة الترجمة باك حر الجزء الثاني",
-    "focusAr": "تمارين وحلول"
+    "titleAr": "مصطلحات علمية خاصة بمادة علوم الحياة والارض مادة الترجمة باك حر الجزء الثاني",
+    "focusAr": "درس"
   },
   {
     "id": "vid-traduction-lesson-2-1",
     "lessonSlug": "traduction-lesson-2",
     "youtubeId": "5hWA5mjiq6k",
-    "title": "بنية الجملة العلمية وأدوات الربط — تمارين الترجمة باك حر",
+    "title": "الترجمة باك حر",
     "channel": "Math et Info",
     "duration": "9:34",
     "lang": "ar",
     "level": "2bac",
-    "focus": "Exercices corrigés",
+    "focus": "Cours",
     "takeaway": {
       "fr": "تصحيح تمارين: بنية الجملة العلمية وأدوات الربط — تمارين وحلول.",
       "ar": "تصحيح تمارين: بنية الجملة العلمية وأدوات الربط — تمارين وحلول."
     },
-    "titleAr": "بنية الجملة العلمية وأدوات الربط — تمارين الترجمة باك حر",
-    "focusAr": "تمارين وحلول"
+    "titleAr": "الترجمة باك حر",
+    "focusAr": "درس"
   },
   {
     "id": "vid-traduction-lesson-2-2",
     "lessonSlug": "traduction-lesson-2",
     "youtubeId": "PBFQ6rOG0ig",
-    "title": "بنية الجملة العلمية وأدوات الربط — تمارين ترجمة نص مادة الترجمة باك حر الجزء الثاني",
+    "title": "ترجمة نص مادة الترجمة باك حر الجزء الثاني",
     "channel": "Math et Info",
     "duration": "14:46",
     "lang": "ar",
     "level": "2bac",
-    "focus": "Exercices corrigés",
+    "focus": "Cours",
     "takeaway": {
       "fr": "تصحيح تمارين: بنية الجملة العلمية وأدوات الربط — تمارين وحلول.",
       "ar": "تصحيح تمارين: بنية الجملة العلمية وأدوات الربط — تمارين وحلول."
     },
-    "titleAr": "بنية الجملة العلمية وأدوات الربط — تمارين ترجمة نص مادة الترجمة باك حر الجزء الثاني",
-    "focusAr": "تمارين وحلول"
+    "titleAr": "ترجمة نص مادة الترجمة باك حر الجزء الثاني",
+    "focusAr": "درس"
   },
   {
     "id": "vid-traduction-lesson-3-1",
     "lessonSlug": "traduction-lesson-3",
     "youtubeId": "a1oMJY60C4c",
-    "title": "ترجمة نصوص علمية تطبيقية — باك حر 2022 : تمارين من امتحانات مادة الترجمة الجزء 1",
+    "title": "باك حر 2022 : تمارين من امتحانات مادة الترجمة الجزء 1",
     "channel": "Math et Info",
     "duration": "2:26",
     "lang": "ar",
@@ -12903,14 +12903,14 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "تصحيح تمارين: ترجمة نصوص علمية تطبيقية — تمارين وحلول.",
       "ar": "تصحيح تمارين: ترجمة نصوص علمية تطبيقية — تمارين وحلول."
     },
-    "titleAr": "ترجمة نصوص علمية تطبيقية — باك حر 2022 : تمارين من امتحانات مادة الترجمة الجزء 1",
+    "titleAr": "باك حر 2022 : تمارين من امتحانات مادة الترجمة الجزء 1",
     "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-traduction-lesson-3-2",
     "lessonSlug": "traduction-lesson-3",
     "youtubeId": "d1lzLVZWsAA",
-    "title": "ترجمة نصوص علمية تطبيقية — باك حر 2022 : تمارين من امتحانات مادة الترجمة الجزء 2",
+    "title": "باك حر 2022 : تمارين من امتحانات مادة الترجمة الجزء 2",
     "channel": "Math et Info",
     "duration": "3:15",
     "lang": "ar",
@@ -12920,7 +12920,7 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "تصحيح تمارين: ترجمة نصوص علمية تطبيقية — تمارين وحلول.",
       "ar": "تصحيح تمارين: ترجمة نصوص علمية تطبيقية — تمارين وحلول."
     },
-    "titleAr": "ترجمة نصوص علمية تطبيقية — باك حر 2022 : تمارين من امتحانات مادة الترجمة الجزء 2",
+    "titleAr": "باك حر 2022 : تمارين من امتحانات مادة الترجمة الجزء 2",
     "focusAr": "تمارين وحلول"
   },
   {
@@ -13185,7 +13185,7 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     "id": "vid-si-analyse-fonctionnelle-2",
     "lessonSlug": "si-analyse-fonctionnelle",
     "youtubeId": "OuvWSPuSYQY",
-    "title": "Exercices corrigés — Correction Exam 2017 RATT Part 2 Analyse fonctionnelle",
+    "title": "Correction Exam 2017_RATT_PART 2_Analyse fonctionnelle",
     "channel": "قسم التميز / Class of Excellence",
     "duration": "13:27",
     "lang": "fr",
@@ -13195,7 +13195,7 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « SI — Analyse fonctionnelle » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « علوم المهندس: التحليل الوظيفي » مع الحل خطوة بخطوة."
     },
-    "titleAr": "Exercices corrigés — Correction Exam 2017 RATT Part 2 Analyse fonctionnelle",
+    "titleAr": "Correction Exam 2017_RATT_PART 2_Analyse fonctionnelle",
     "focusAr": "تمارين وحلول"
   },
   {
@@ -13839,10 +13839,10 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-eco-commerce-exterieur-developpement-1",
     "lessonSlug": "eco-commerce-exterieur-developpement",
-    "youtubeId": "O5YSD1EL3_4",
-    "title": "Exercices corrigés — Commerce extérieur : Échanges Extérieurs 2 BAC Sciences Économiques",
-    "channel": "Prof MJID - Bac Eco",
-    "duration": "13:55",
+    "youtubeId": "q1qtBkP2iG0",
+    "title": "Exercices sur le développement et la mondialisation",
+    "channel": "LAF ECO",
+    "duration": "16:20",
     "lang": "fr",
     "level": "2bac",
     "focus": "Exercices corrigés",
@@ -13850,33 +13850,33 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « Commerce extérieur et développement » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « التجارة الخارجية والتنمية » مع الحل خطوة بخطوة."
     },
-    "titleAr": "Exercices corrigés — Commerce extérieur : Échanges Extérieurs 2 BAC Sciences Économiques",
+    "titleAr": "Exercices sur le développement et la mondialisation",
     "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-eco-commerce-exterieur-developpement-2",
     "lessonSlug": "eco-commerce-exterieur-developpement",
-    "youtubeId": "BYk3RaDN3fY",
-    "title": "Commerce extérieur — 2BAC Exercice corrigé # Les échanges extérieurs",
-    "channel": "Prof Youssef",
-    "duration": "4:48",
+    "youtubeId": "jFt1NtrULEc",
+    "title": "Indicateurs du commerce extérieur",
+    "channel": "LAF ECO",
+    "duration": "17:02",
     "lang": "fr",
     "level": "2bac",
-    "focus": "Exercices corrigés",
+    "focus": "Cours",
     "takeaway": {
       "fr": "S'entraîner sur « Commerce extérieur et développement » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « التجارة الخارجية والتنمية » مع الحل خطوة بخطوة."
     },
-    "titleAr": "Cours et exercices — Les indicateurs du commerce extérieur | Économie Générale 2BAC SE / SGC",
-    "focusAr": "تمارين وحلول"
+    "titleAr": "Indicateurs du commerce extérieur",
+    "focusAr": "درس"
   },
   {
     "id": "vid-eco-commerce-exterieur-developpement-3",
     "lessonSlug": "eco-commerce-exterieur-developpement",
-    "youtubeId": "BZ2f4Ek3lgQ",
-    "title": "Commerce extérieur — exercices corrigés sur les échanges extérieurs",
+    "youtubeId": "pAukCNar93U",
+    "title": "Balance des paiements marocaine composition et exercice d'application",
     "channel": "LAF ECO",
-    "duration": "11:19",
+    "duration": "25:47",
     "lang": "fr",
     "level": "2bac",
     "focus": "Exercices corrigés",
@@ -13884,7 +13884,7 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « Commerce extérieur et développement » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « التجارة الخارجية والتنمية » مع الحل خطوة بخطوة."
     },
-    "titleAr": "Cours et exercices — Le libre-échange | Économie Générale 2BAC SE",
+    "titleAr": "Balance des paiements marocaine composition et exercice d'application",
     "focusAr": "تمارين وحلول"
   },
   {
@@ -17592,10 +17592,10 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-svt-cc-nerveuse-4",
     "lessonSlug": "svt-cc-nerveuse",
-    "youtubeId": "JGa8vK3k97U",
-    "title": "La communication nerveuse 1ère bac Partie 1 شرح بالدارجة",
-    "channel": "Parcours International",
-    "duration": "28:49",
+    "youtubeId": "x7CaiyqI46k",
+    "title": "SVT : 1ére BAC Sc ex Option Fr : la communication nerveuse - partie 1 -",
+    "channel": "Association parents Oulad hriz ouest",
+    "duration": "26:06",
     "lang": "ar",
     "level": "1bac",
     "focus": "Exercices corrigés",
