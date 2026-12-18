@@ -9622,10 +9622,10 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-svt-pollution-matieres-radioactives-2",
     "lessonSlug": "svt-pollution-matieres-radioactives",
-    "youtubeId": "Fltp_ZTJ3pU",
-    "title": "3 Pollution : controle de la qualite et de salubrite des milieux naturels",
-    "channel": "Prof El Boukhari",
-    "duration": "8:59",
+    "youtubeId": "hlAKPL9qIHI",
+    "title": "Correction national 2022 partie pollution (riziculture et effet de serre) méthode de réponse",
+    "channel": "Prof Faress",
+    "duration": "45:00",
     "lang": "fr",
     "level": "2bac",
     "focus": "Exercices corrigés",
@@ -9633,7 +9633,7 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « Utilisation des matières organiques et inorganiques (Pollution & matières radioactives) » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين محلولة حول « استعمال المواد العضوية وغير العضوية (التلوث والمواد المشعة) » مع الحل خطوة بخطوة."
     },
-    "titleAr": "3 Pollution : controle de la qualite et de salubrite des milieux naturels",
+    "titleAr": "Correction national 2022 partie pollution (riziculture et effet de serre) méthode de réponse",
     "focusAr": "تمارين وحلول"
   },
   {
@@ -9677,10 +9677,10 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-svt-pollution-matieres-radioactives-4",
     "lessonSlug": "svt-pollution-matieres-radioactives",
-    "youtubeId": "ZO6zwM8DOrU",
-    "title": "Les matières radioactives et l'énergie nucléaire المواد المشعة والطاقة النووية [شرح مبسط للدرس كامل]",
-    "channel": "Rim SVT (lycée)",
-    "duration": "7:21",
+    "youtubeId": "tIjcgyFpnIE",
+    "title": "التلوث pollution تمارين exercices 🔥",
+    "channel": "Bac Maroc",
+    "duration": "1:10:58",
     "lang": "ar",
     "level": "2bac",
     "focus": "تمارين وحلول",
@@ -9688,29 +9688,8 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "En arabe : exercices corrigés sur Utilisation des matières organiques et inorganiques (Pollution & matières radioactives).",
       "ar": "تمارين محلولة بالعربية حول: استعمال المواد العضوية وغير العضوية (التلوث والمواد المشعة)."
     },
-    "timestamps": [
-      {
-        "time": "0:00",
-        "label": {
-          "fr": "Introduction",
-          "ar": "مقدمة"
-        }
-      },
-      {
-        "time": "2:25",
-        "label": {
-          "fr": "Énoncé et méthode",
-          "ar": "نص التمرين والمنهجية"
-        }
-      },
-      {
-        "time": "4:50",
-        "label": {
-          "fr": "Correction pas à pas",
-          "ar": "التصحيح خطوة بخطوة"
-        }
-      }
-    ]
+    "titleAr": "التلوث pollution تمارين exercices 🔥",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-philo-1bac-personne-1",
@@ -10273,95 +10252,53 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-en-2bac-unit2-humour-1",
     "lessonSlug": "en-2bac-unit2-humour",
-    "youtubeId": "qMIC-mSjDos",
-    "title": "Ticket 2 English 2Bac Unit 6 (Defining Concepts + How to Apologize) Page 85 Exercise Solutions",
+    "youtubeId": "KKqa-OIbB_E",
+    "title": "Unit2: Humour تمارين مع الحلول",
     "channel": "Sara English",
-    "duration": "12:55",
-    "lang": "en",
-    "level": "2bac",
-    "focus": "Exercices corrigés",
-    "takeaway": {
-      "fr": "S'entraîner sur « Unit 2: Humour » avec un corrigé expliqué pas à pas.",
-      "ar": "تمارين محلولة حول « Unit 2: Humour » مع الحل خطوة بخطوة."
-    },
-    "titleAr": "Ticket 2 English 2Bac Unit 6 (Defining Concepts + How to Apologize) Page 85 Exercise Solutions",
-    "focusAr": "تمارين وحلول"
-  },
-  {
-    "id": "vid-en-2bac-unit2-humour-2",
-    "lessonSlug": "en-2bac-unit2-humour",
-    "youtubeId": "mrEs1dHzurw",
-    "title": "Unit2: Humour مراجعة شاملة",
-    "channel": "Sara English",
-    "duration": "14:56",
-    "lang": "en",
-    "level": "2bac",
-    "focus": "Solved exercises",
-    "takeaway": {
-      "fr": "S'entraîner sur « Unit 2: Humour » avec un corrigé expliqué pas à pas.",
-      "ar": "تمارين حول « Unit 2: Humour » مع الحل خطوة بخطوة."
-    },
-    "timestamps": [
-      {
-        "time": "0:00",
-        "label": {
-          "fr": "Introduction",
-          "ar": "مقدمة"
-        }
-      },
-      {
-        "time": "4:55",
-        "label": {
-          "fr": "Énoncé et méthode",
-          "ar": "نص التمرين والمنهجية"
-        }
-      },
-      {
-        "time": "9:50",
-        "label": {
-          "fr": "Correction pas à pas",
-          "ar": "التصحيح خطوة بخطوة"
-        }
-      }
-    ]
-  },
-  {
-    "id": "vid-en-2bac-unit2-humour-3",
-    "lessonSlug": "en-2bac-unit2-humour",
-    "youtubeId": "TubnXQjtzrU",
-    "title": "2 Bac - Unit 2 Humour - Vocabulary | الثانية باك - اللغة الإنجليزية",
-    "channel": "English with Hamza",
     "duration": "27:56",
     "lang": "en",
     "level": "2bac",
     "focus": "Solved exercises",
     "takeaway": {
       "fr": "S'entraîner sur « Unit 2: Humour » avec un corrigé expliqué pas à pas.",
+      "ar": "تمارين محلولة حول « Unit 2: Humour » مع الحل خطوة بخطوة."
+    },
+    "titleAr": "Unit2: Humour تمارين مع الحلول",
+    "focusAr": "تمارين وحلول"
+  },
+  {
+    "id": "vid-en-2bac-unit2-humour-2",
+    "lessonSlug": "en-2bac-unit2-humour",
+    "youtubeId": "v4wpmHTtSBk",
+    "title": "humour 2- functions مراجعة و تمارين مكثفة",
+    "channel": "Sara English",
+    "duration": "11:26",
+    "lang": "en",
+    "level": "2bac",
+    "focus": "Solved exercises",
+    "takeaway": {
+      "fr": "S'entraîner sur « Unit 2: Humour » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « Unit 2: Humour » مع الحل خطوة بخطوة."
     },
-    "timestamps": [
-      {
-        "time": "0:00",
-        "label": {
-          "fr": "Introduction",
-          "ar": "مقدمة"
-        }
-      },
-      {
-        "time": "9:15",
-        "label": {
-          "fr": "Énoncé et méthode",
-          "ar": "نص التمرين والمنهجية"
-        }
-      },
-      {
-        "time": "18:25",
-        "label": {
-          "fr": "Correction pas à pas",
-          "ar": "التصحيح خطوة بخطوة"
-        }
-      }
-    ]
+    "titleAr": "humour 2- functions مراجعة و تمارين مكثفة",
+    "focusAr": "تمارين وحلول"
+  },
+  {
+    "id": "vid-en-2bac-unit2-humour-3",
+    "lessonSlug": "en-2bac-unit2-humour",
+    "youtubeId": "piYLgxJ6Xz4",
+    "title": "ticket 2english 2bac page 22_23 ( humour vocabulary) تصحيح تمارين  صفحة",
+    "channel": "Sara English",
+    "duration": "13:45",
+    "lang": "en",
+    "level": "2bac",
+    "focus": "Solved exercises",
+    "takeaway": {
+      "fr": "S'entraîner sur « Unit 2: Humour » avec un corrigé expliqué pas à pas.",
+      "ar": "تمارين حول « Unit 2: Humour » مع الحل خطوة بخطوة."
+    },
+    "titleAr": "ticket 2english 2bac page 22_23 ( humour vocabulary) تصحيح تمارين  صفحة",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-en-2bac-unit3-education-1",
@@ -10459,10 +10396,10 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-en-2bac-unit4-sustainable-1",
     "lessonSlug": "en-2bac-unit4-sustainable",
-    "youtubeId": "WJOG9lKqWrE",
-    "title": "Unit 4 (Sustainable Development) Comprehensive and Concise Review",
+    "youtubeId": "Pd83tKW3arw",
+    "title": "ticket 2english 2bac unit 4 page 56-57(reading) شرح نص و تصحيح تمارين صفحة",
     "channel": "Sara English",
-    "duration": "16:10",
+    "duration": "23:26",
     "lang": "en",
     "level": "2bac",
     "focus": "Solved exercises",
@@ -10470,53 +10407,32 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « Unit 4: Sustainable Development » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « Unit 4: Sustainable Development » مع الحل خطوة بخطوة."
     },
-    "timestamps": [
-      {
-        "time": "0:00",
-        "label": {
-          "fr": "Introduction",
-          "ar": "مقدمة"
-        }
-      },
-      {
-        "time": "5:20",
-        "label": {
-          "fr": "Énoncé et méthode",
-          "ar": "نص التمرين والمنهجية"
-        }
-      },
-      {
-        "time": "10:40",
-        "label": {
-          "fr": "Correction pas à pas",
-          "ar": "التصحيح خطوة بخطوة"
-        }
-      }
-    ]
+    "titleAr": "ticket 2english 2bac unit 4 page 56-57(reading) شرح نص و تصحيح تمارين صفحة",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-en-2bac-unit4-sustainable-2",
     "lessonSlug": "en-2bac-unit4-sustainable",
-    "youtubeId": "qMIC-mSjDos",
-    "title": "Ticket 2 English 2Bac Unit 6 (Defining Concepts + How to Apologize) Page 85 Exercise Solutions",
+    "youtubeId": "DSJ7GK6Ab0I",
+    "title": "ticket 2english 2bac unit4 page 58-59(future perfect) تصحيح تمارين صفحة  part 1",
     "channel": "Sara English",
-    "duration": "12:55",
+    "duration": "19:50",
     "lang": "en",
     "level": "2bac",
-    "focus": "Exercices corrigés",
+    "focus": "Solved exercises",
     "takeaway": {
       "fr": "S'entraîner sur « Unit 4: Sustainable Development » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين محلولة حول « Unit 4: Sustainable Development » مع الحل خطوة بخطوة."
     },
-    "titleAr": "Ticket 2 English 2Bac Unit 6 (Defining Concepts + How to Apologize) Page 85 Exercise Solutions",
+    "titleAr": "ticket 2english 2bac unit4 page 58-59(future perfect) تصحيح تمارين صفحة  part 1",
     "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-en-2bac-unit4-sustainable-3",
     "lessonSlug": "en-2bac-unit4-sustainable",
-    "youtubeId": "VYq8T-Z72Zk",
-    "title": "Sustainable Development التنمية المستدامة درس الثانية باكالوريا",
-    "channel": "English With Simo",
+    "youtubeId": "6pHQ3gvNg2o",
+    "title": "Vocabulary unit4 sustainable development+ تمرين 26",
+    "channel": "Sara English",
     "duration": "10:44",
     "lang": "en",
     "level": "2bac",
@@ -10525,29 +10441,8 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « Unit 4: Sustainable Development » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « Unit 4: Sustainable Development » مع الحل خطوة بخطوة."
     },
-    "timestamps": [
-      {
-        "time": "0:00",
-        "label": {
-          "fr": "Introduction",
-          "ar": "مقدمة"
-        }
-      },
-      {
-        "time": "3:35",
-        "label": {
-          "fr": "Énoncé et méthode",
-          "ar": "نص التمرين والمنهجية"
-        }
-      },
-      {
-        "time": "7:05",
-        "label": {
-          "fr": "Correction pas à pas",
-          "ar": "التصحيح خطوة بخطوة"
-        }
-      }
-    ]
+    "titleAr": "Vocabulary unit4 sustainable development+ تمرين 26",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-en-2bac-unit5-women-1",
@@ -11520,10 +11415,10 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-fr-langue-grammaire-temps-et-discours-2",
     "lessonSlug": "fr-langue-grammaire-temps-et-discours",
-    "youtubeId": "WuofP4UCt8k",
-    "title": "🔥 L'Examen Régional#la Boîte à Merveilles#révision#cours de langue#figures de style#discours D et IN",
+    "youtubeId": "dzztxu0Rp78",
+    "title": "exercices-correction#le discours direct et indirect#تمارين مع التصحيح #langue# التذكير بجميع القواعد",
     "channel": "At-Tafawouk bi Imtiaz",
-    "duration": "9:36",
+    "duration": "21:58",
     "lang": "fr",
     "level": "2bac",
     "focus": "Exercices corrigés",
@@ -11531,16 +11426,16 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « Langue : grammaire, temps et discours » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين محلولة حول « Langue : grammaire, temps et discours » مع الحل خطوة بخطوة."
     },
-    "titleAr": "🔥 L'Examen Régional#la Boîte à Merveilles#révision#cours de langue#figures de style#discours D et IN",
+    "titleAr": "exercices-correction#le discours direct et indirect#تمارين مع التصحيح #langue# التذكير بجميع القواعد",
     "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-fr-langue-grammaire-temps-et-discours-3",
     "lessonSlug": "fr-langue-grammaire-temps-et-discours",
-    "youtubeId": "vAP-RzFGotY",
-    "title": "Discours direct et indirect",
+    "youtubeId": "rW6OFvMdD5s",
+    "title": "le discours direct et indirect#exercice avec correction#partie1#la Boîte à Merveilles#مراجعة القواعد",
     "channel": "At-Tafawouk bi Imtiaz",
-    "duration": "11:23",
+    "duration": "8:40",
     "lang": "fr",
     "level": "2bac",
     "focus": "Exercices corrigés",
@@ -11548,37 +11443,16 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « Langue : grammaire, temps et discours » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « Langue : grammaire, temps et discours » مع الحل خطوة بخطوة."
     },
-    "timestamps": [
-      {
-        "time": "0:00",
-        "label": {
-          "fr": "Introduction",
-          "ar": "مقدمة"
-        }
-      },
-      {
-        "time": "3:45",
-        "label": {
-          "fr": "Énoncé et méthode",
-          "ar": "نص التمرين والمنهجية"
-        }
-      },
-      {
-        "time": "7:30",
-        "label": {
-          "fr": "Correction pas à pas",
-          "ar": "التصحيح خطوة بخطوة"
-        }
-      }
-    ]
+    "titleAr": "le discours direct et indirect#exercice avec correction#partie1#la Boîte à Merveilles#مراجعة القواعد",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-fr-argumentatif-1",
     "lessonSlug": "fr-argumentatif",
-    "youtubeId": "wZqqLK7VHHQ",
-    "title": "🔥 Production Écrite : Quel Plan Choisir le Jour de l’Examen ? (Dialectique, Thématique, Concessif…)",
+    "youtubeId": "aTOmfxM-a-0",
+    "title": "Production écrite # Travail en groupe ou individuel ? Texte argumentatif corrigé {موضوع جاهز}",
     "channel": "At-Tafawouk bi Imtiaz",
-    "duration": "4:51",
+    "duration": "9:21",
     "lang": "fr",
     "level": "2bac",
     "focus": "Exercices corrigés",
@@ -11586,7 +11460,7 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « Production écrite : texte argumentatif » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين محلولة حول « Production écrite : texte argumentatif » مع الحل خطوة بخطوة."
     },
-    "titleAr": "🔥 Production Écrite : Quel Plan Choisir le Jour de l’Examen ? (Dialectique, Thématique, Concessif…)",
+    "titleAr": "Production écrite # Travail en groupe ou individuel ? Texte argumentatif corrigé {موضوع جاهز}",
     "focusAr": "تمارين وحلول"
   },
   {
@@ -11609,9 +11483,9 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-fr-argumentatif-3",
     "lessonSlug": "fr-argumentatif",
-    "youtubeId": "1gvz9A-lSNY",
-    "title": "Le texte argumentatif : 2- comment rédiger le développement",
-    "channel": "Bac-up français",
+    "youtubeId": "D_BJsc6COic",
+    "title": "Production écrite #Le recours aux voyantes et sorciers|Texte argumentatif corrigé {موضوع جاهز}",
+    "channel": "At-Tafawouk bi Imtiaz",
     "duration": "11:44",
     "lang": "fr",
     "level": "2bac",
@@ -11620,29 +11494,8 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « Production écrite : texte argumentatif » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « Production écrite : texte argumentatif » مع الحل خطوة بخطوة."
     },
-    "timestamps": [
-      {
-        "time": "0:00",
-        "label": {
-          "fr": "Introduction",
-          "ar": "مقدمة"
-        }
-      },
-      {
-        "time": "3:50",
-        "label": {
-          "fr": "Énoncé et méthode",
-          "ar": "نص التمرين والمنهجية"
-        }
-      },
-      {
-        "time": "7:45",
-        "label": {
-          "fr": "Correction pas à pas",
-          "ar": "التصحيح خطوة بخطوة"
-        }
-      }
-    ]
+    "titleAr": "Production écrite #Le recours aux voyantes et sorciers|Texte argumentatif corrigé {موضوع جاهز}",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-histgeo-lesson-1-1",
@@ -11732,35 +11585,35 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-histgeo-lesson-2-2",
     "lessonSlug": "histgeo-lesson-2",
-    "youtubeId": "xquOQr150D4",
-    "title": "ماجبتيش مزيان فالفرض الأول؟ دير هادشي قبل الفرض الجاي (أولى باك)",
+    "youtubeId": "cWncalRRr8I",
+    "title": "الفرض 1 الدورة 1 الاجتماعيات أولى باك 2027 | النموذج 5 مع التصحيح الكامل ✅ (جميع الشعب العلمية)",
     "channel": "Prof Mouad ED",
-    "duration": "3:25",
+    "duration": "49:32",
     "lang": "ar",
     "level": "1bac",
-    "focus": "Exercices corrigés",
+    "focus": "تمارين وحلول",
     "takeaway": {
       "fr": "S'entraîner sur « التنافس الإمبريالي واندلاع الحرب العالمية الأولى » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين محلولة حول « التنافس الإمبريالي واندلاع الحرب العالمية الأولى » مع الحل خطوة بخطوة."
     },
-    "titleAr": "ماجبتيش مزيان فالفرض الأول؟ دير هادشي قبل الفرض الجاي (أولى باك)",
+    "titleAr": "الفرض 1 الدورة 1 الاجتماعيات أولى باك 2027 | النموذج 5 مع التصحيح الكامل ✅ (جميع الشعب العلمية)",
     "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-histgeo-lesson-2-3",
     "lessonSlug": "histgeo-lesson-2",
-    "youtubeId": "a54dC58NyBk",
-    "title": "الفرض 1 الدورة 1 التربية الإسلامية أولى باك جميع الشعب العلمية 2027 نموذج 2",
+    "youtubeId": "lReKO6LUY0E",
+    "title": "الفرض 2 الدورة 1 نموذج 1 الاجتماعيات أولى باك جميع الشعب العلمية 2026",
     "channel": "Prof Mouad ED",
-    "duration": "58:53",
+    "duration": "31:18",
     "lang": "ar",
     "level": "1bac",
-    "focus": "Exercices corrigés",
+    "focus": "تمارين وحلول",
     "takeaway": {
       "fr": "S'entraîner sur « التنافس الإمبريالي واندلاع الحرب العالمية الأولى » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين محلولة حول « التنافس الإمبريالي واندلاع الحرب العالمية الأولى » مع الحل خطوة بخطوة."
     },
-    "titleAr": "الفرض 1 الدورة 1 التربية الإسلامية أولى باك جميع الشعب العلمية 2027 نموذج 2",
+    "titleAr": "الفرض 2 الدورة 1 نموذج 1 الاجتماعيات أولى باك جميع الشعب العلمية 2026",
     "focusAr": "تمارين وحلول"
   },
   {
@@ -11804,17 +11657,19 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-histgeo-1bac-monde-2",
     "lessonSlug": "histgeo-1bac-monde",
-    "youtubeId": "JOIknFfAC84",
-    "title": "التحولات الاقتصادية والمالية والاجتماعية والفكرية في القرن 19",
-    "channel": "قناة تفوق",
-    "duration": "",
+    "youtubeId": "EriDCd1H8Qk",
+    "title": "تصحيح الفرض 2، الاجتماعيات، الدورة الأولى، النموذج 1، أولى باك علوم، الموسم الدراسي 2021-2022",
+    "channel": "said abouaanan",
+    "duration": "10:46",
     "lang": "ar",
     "level": "1bac",
     "focus": "تمارين وحلول",
     "takeaway": {
       "fr": "تصحيح تمارين: العالم من 1914 إلى 1945 — تمارين وحلول.",
       "ar": "تصحيح تمارين: العالم من 1914 إلى 1945 — تمارين وحلول."
-    }
+    },
+    "titleAr": "تصحيح الفرض 2، الاجتماعيات، الدورة الأولى، النموذج 1، أولى باك علوم، الموسم الدراسي 2021-2022",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-histgeo-lesson-4-1",
@@ -12143,103 +11998,103 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-islamique-2bac-yassine-4-1",
     "lessonSlug": "islamique-2bac-yassine-4",
-    "youtubeId": "3dsZIhvZ7hY",
-    "title": "تشويقة سلسلة قناديل القرآن 🌙 آيات وهدايات 🌙",
-    "channel": "Prof Souhaib Moullah",
-    "duration": "2:26",
+    "youtubeId": "56cYgLWDKW0",
+    "title": "سورة يس | المقطع الرابع حسب الإطار المرجعي | التربية الإسلامية بكالوريا جميع الشعب .",
+    "channel": "منصة النجاح للدعم المدرسي | Ennajah Education",
+    "duration": "17:05",
     "lang": "ar",
     "level": "2bac",
-    "focus": "Exercices corrigés",
+    "focus": "Cours",
     "takeaway": {
       "fr": "S'entraîner sur « سورة يس : الجزء الرابع (الآيات 44 – 53) » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين محلولة حول « سورة يس : الجزء الرابع (الآيات 44 – 53) » مع الحل خطوة بخطوة."
     },
-    "titleAr": "تشويقة سلسلة قناديل القرآن 🌙 آيات وهدايات 🌙",
+    "titleAr": "سورة يس | المقطع الرابع حسب الإطار المرجعي | التربية الإسلامية بكالوريا جميع الشعب .",
     "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-islamique-2bac-yassine-4-2",
     "lessonSlug": "islamique-2bac-yassine-4",
-    "youtubeId": "uReuYdhgujE",
-    "title": "تصحيح تمارين سورة يوسف ومدخل التزكية مع منهجية الأجوبة .. أجي تنجح 🌟👨‍🎓",
-    "channel": "Prof Souhaib Moullah",
-    "duration": "19:00",
+    "youtubeId": "jpqnzCh6sz0",
+    "title": "المقطع الرابع من سورة يس (2باك أحرار)",
+    "channel": "الأستاذ أحمد نادي prof ahmed nadi",
+    "duration": "28:32",
     "lang": "ar",
     "level": "2bac",
-    "focus": "Exercices corrigés",
+    "focus": "Cours",
     "takeaway": {
       "fr": "S'entraîner sur « سورة يس : الجزء الرابع (الآيات 44 – 53) » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين محلولة حول « سورة يس : الجزء الرابع (الآيات 44 – 53) » مع الحل خطوة بخطوة."
     },
-    "titleAr": "تصحيح تمارين سورة يوسف ومدخل التزكية مع منهجية الأجوبة .. أجي تنجح 🌟👨‍🎓",
+    "titleAr": "المقطع الرابع من سورة يس (2باك أحرار)",
     "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-islamique-2bac-yassine-5-1",
     "lessonSlug": "islamique-2bac-yassine-5",
-    "youtubeId": "3dsZIhvZ7hY",
-    "title": "تشويقة سلسلة قناديل القرآن 🌙 آيات وهدايات 🌙",
-    "channel": "Prof Souhaib Moullah",
-    "duration": "2:26",
+    "youtubeId": "sNDCGxT4XrY",
+    "title": "سورة يس | المقطع الخامس حسب الإطار المرجعي | التربية الإسلامية بكالوريا جميع الشعب .",
+    "channel": "منصة النجاح للدعم المدرسي | Ennajah Education",
+    "duration": "18:09",
     "lang": "ar",
     "level": "2bac",
-    "focus": "Exercices corrigés",
+    "focus": "Cours",
     "takeaway": {
       "fr": "S'entraîner sur « سورة يس : الجزء الخامس (الآيات 54 – 67) » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين محلولة حول « سورة يس : الجزء الخامس (الآيات 54 – 67) » مع الحل خطوة بخطوة."
     },
-    "titleAr": "تشويقة سلسلة قناديل القرآن 🌙 آيات وهدايات 🌙",
+    "titleAr": "سورة يس | المقطع الخامس حسب الإطار المرجعي | التربية الإسلامية بكالوريا جميع الشعب .",
     "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-islamique-2bac-yassine-5-2",
     "lessonSlug": "islamique-2bac-yassine-5",
-    "youtubeId": "uReuYdhgujE",
-    "title": "تصحيح تمارين سورة يوسف ومدخل التزكية مع منهجية الأجوبة .. أجي تنجح 🌟👨‍🎓",
-    "channel": "Prof Souhaib Moullah",
-    "duration": "19:00",
+    "youtubeId": "ek6QgG3TwTo",
+    "title": "شرح كامل لكل مقاطع سورة يس 2باك أحرار",
+    "channel": "الأستاذ أحمد نادي prof ahmed nadi",
+    "duration": "1:19:22",
     "lang": "ar",
     "level": "2bac",
-    "focus": "Exercices corrigés",
+    "focus": "Cours",
     "takeaway": {
       "fr": "S'entraîner sur « سورة يس : الجزء الخامس (الآيات 54 – 67) » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين محلولة حول « سورة يس : الجزء الخامس (الآيات 54 – 67) » مع الحل خطوة بخطوة."
     },
-    "titleAr": "تصحيح تمارين سورة يوسف ومدخل التزكية مع منهجية الأجوبة .. أجي تنجح 🌟👨‍🎓",
+    "titleAr": "شرح كامل لكل مقاطع سورة يس 2باك أحرار",
     "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-islamique-2bac-yassine-6-1",
     "lessonSlug": "islamique-2bac-yassine-6",
-    "youtubeId": "3dsZIhvZ7hY",
-    "title": "تشويقة سلسلة قناديل القرآن 🌙 آيات وهدايات 🌙",
-    "channel": "Prof Souhaib Moullah",
-    "duration": "2:26",
+    "youtubeId": "z9iblAyj7hQ",
+    "title": "سورة يس | المقطع السادس حسب الإطار المرجعي | التربية الإسلامية بكالوريا جميع الشعب .",
+    "channel": "منصة النجاح للدعم المدرسي | Ennajah Education",
+    "duration": "17:49",
     "lang": "ar",
     "level": "2bac",
-    "focus": "Exercices corrigés",
+    "focus": "Cours",
     "takeaway": {
       "fr": "S'entraîner sur « سورة يس : الجزء السادس (الآيات 68 – 82) » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين محلولة حول « سورة يس : الجزء السادس (الآيات 68 – 82) » مع الحل خطوة بخطوة."
     },
-    "titleAr": "تشويقة سلسلة قناديل القرآن 🌙 آيات وهدايات 🌙",
+    "titleAr": "سورة يس | المقطع السادس حسب الإطار المرجعي | التربية الإسلامية بكالوريا جميع الشعب .",
     "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-islamique-2bac-yassine-6-2",
     "lessonSlug": "islamique-2bac-yassine-6",
-    "youtubeId": "uReuYdhgujE",
-    "title": "تصحيح تمارين سورة يوسف ومدخل التزكية مع منهجية الأجوبة .. أجي تنجح 🌟👨‍🎓",
-    "channel": "Prof Souhaib Moullah",
-    "duration": "19:00",
+    "youtubeId": "iMCOmmptRX8",
+    "title": "(مدخل التزكية  )   مدارسة المقطع الأخير من سورة يس من الآية  68  82   B2",
+    "channel": "Maktabafull",
+    "duration": "13:58",
     "lang": "ar",
     "level": "2bac",
-    "focus": "Exercices corrigés",
+    "focus": "Cours",
     "takeaway": {
       "fr": "S'entraîner sur « سورة يس : الجزء السادس (الآيات 68 – 82) » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين محلولة حول « سورة يس : الجزء السادس (الآيات 68 – 82) » مع الحل خطوة بخطوة."
     },
-    "titleAr": "تصحيح تمارين سورة يوسف ومدخل التزكية مع منهجية الأجوبة .. أجي تنجح 🌟👨‍🎓",
+    "titleAr": "(مدخل التزكية  )   مدارسة المقطع الأخير من سورة يس من الآية  68  82   B2",
     "focusAr": "تمارين وحلول"
   },
   {
@@ -12824,19 +12679,19 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-traduction-math-pc-svt-1",
     "lessonSlug": "traduction-math-pc-svt",
-    "youtubeId": "S6ex56zRMUk",
-    "title": "فيديو 1  : المصطلحات الخاصة بمادة الترجمة   (باك حر )",
-    "channel": "Math et Info",
-    "duration": "9:36",
+    "youtubeId": "gHPs3QbF_JQ",
+    "title": "لنتعلم الترجمة 2 المصطلحات العلمية تمرين الترجمة,الاعداد الصحيحة الطبيعية,الثانوي الاعدادي والتأهيلي",
+    "channel": "madrassati مدرستي",
+    "duration": "8:40",
     "lang": "ar",
     "level": "2bac",
-    "focus": "Cours",
+    "focus": "تمارين وحلول",
     "takeaway": {
       "fr": "تصحيح تمارين: المصطلحات العلمية (رياضيات / فيزياء / علوم الحياة) — تمارين وحلول.",
       "ar": "تصحيح تمارين: المصطلحات العلمية (رياضيات / فيزياء / علوم الحياة) — تمارين وحلول."
     },
-    "titleAr": "فيديو 1  : المصطلحات الخاصة بمادة الترجمة   (باك حر )",
-    "focusAr": "درس"
+    "titleAr": "لنتعلم الترجمة 2 المصطلحات العلمية تمرين الترجمة,الاعداد الصحيحة الطبيعية,الثانوي الاعدادي والتأهيلي",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-traduction-math-pc-svt-2",
@@ -12858,36 +12713,36 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-traduction-lesson-2-1",
     "lessonSlug": "traduction-lesson-2",
-    "youtubeId": "5hWA5mjiq6k",
-    "title": "الترجمة باك حر",
+    "youtubeId": "KkbhIaIR0Kc",
+    "title": "تصحيح امتحان الترجمة",
     "channel": "Math et Info",
-    "duration": "9:34",
+    "duration": "34:45",
     "lang": "ar",
     "level": "2bac",
-    "focus": "Cours",
+    "focus": "تمارين وحلول",
     "takeaway": {
       "fr": "تصحيح تمارين: بنية الجملة العلمية وأدوات الربط — تمارين وحلول.",
       "ar": "تصحيح تمارين: بنية الجملة العلمية وأدوات الربط — تمارين وحلول."
     },
-    "titleAr": "الترجمة باك حر",
-    "focusAr": "درس"
+    "titleAr": "تصحيح امتحان الترجمة",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-traduction-lesson-2-2",
     "lessonSlug": "traduction-lesson-2",
-    "youtubeId": "PBFQ6rOG0ig",
-    "title": "ترجمة نص مادة الترجمة باك حر الجزء الثاني",
+    "youtubeId": "5M3MhikCKlY",
+    "title": "تصحيح مادة الترجمة الجزء 2",
     "channel": "Math et Info",
-    "duration": "14:46",
+    "duration": "48:13",
     "lang": "ar",
     "level": "2bac",
-    "focus": "Cours",
+    "focus": "تمارين وحلول",
     "takeaway": {
       "fr": "تصحيح تمارين: بنية الجملة العلمية وأدوات الربط — تمارين وحلول.",
       "ar": "تصحيح تمارين: بنية الجملة العلمية وأدوات الربط — تمارين وحلول."
     },
-    "titleAr": "ترجمة نص مادة الترجمة باك حر الجزء الثاني",
-    "focusAr": "درس"
+    "titleAr": "تصحيح مادة الترجمة الجزء 2",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-traduction-lesson-3-1",
@@ -13095,10 +12950,10 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-sm-espaces-vectoriels-2",
     "lessonSlug": "sm-espaces-vectoriels",
-    "youtubeId": "Gm7NIeoLHHA",
-    "title": "Correction || Examen national 2023 || La géométrie dans l'espace",
-    "channel": "Mustapha Aderdour",
-    "duration": "47:46",
+    "youtubeId": "dFV0kybvzpU",
+    "title": "Les Espaces Vectoriels - Bases et Dimension d'un Espace Vectoriel - 2 Bac SM - [Exercice 3]",
+    "channel": "Math & Phys",
+    "duration": "33:18",
     "lang": "fr",
     "level": "2bac",
     "focus": "Exercices corrigés",
@@ -13106,7 +12961,7 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « Espaces vectoriels » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين محلولة حول « الفضاءات المتجهة » مع الحل خطوة بخطوة."
     },
-    "titleAr": "Correction || Examen national 2023 || La géométrie dans l'espace",
+    "titleAr": "Les Espaces Vectoriels - Bases et Dimension d'un Espace Vectoriel - 2 Bac SM - [Exercice 3]",
     "focusAr": "تمارين وحلول"
   },
   {
@@ -13277,9 +13132,9 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-si-chaine-energie-2",
     "lessonSlug": "si-chaine-energie",
-    "youtubeId": "9p3BgON0jjE",
-    "title": "Chaine Energie : La fonction Transmettre, partie 1/2",
-    "channel": "SI Faciles",
+    "youtubeId": "DIAUcE2t8eE",
+    "title": "Chaine Energie | Alimenter : Cours et Exercices d'application",
+    "channel": "Sciences de l'Ingénieur",
     "duration": "41:28",
     "lang": "fr",
     "level": "2bac",
@@ -13288,37 +13143,16 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « SI — Chaîne d'énergie » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « علوم المهندس: سلسلة الطاقة » مع الحل خطوة بخطوة."
     },
-    "timestamps": [
-      {
-        "time": "0:00",
-        "label": {
-          "fr": "Introduction",
-          "ar": "مقدمة"
-        }
-      },
-      {
-        "time": "13:40",
-        "label": {
-          "fr": "Énoncé et méthode",
-          "ar": "نص التمرين والمنهجية"
-        }
-      },
-      {
-        "time": "27:20",
-        "label": {
-          "fr": "Correction pas à pas",
-          "ar": "التصحيح خطوة بخطوة"
-        }
-      }
-    ]
+    "titleAr": "Chaine Energie | Alimenter : Cours et Exercices d'application",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-si-chaine-energie-3",
     "lessonSlug": "si-chaine-energie",
-    "youtubeId": "qN-nC9kndPg",
-    "title": "Fonction Alimenter cours sciences de l'ingénieur SM-B (partie 1)",
-    "channel": "Sciences de l'ingénieur (@SI_2bac)",
-    "duration": "8:43",
+    "youtubeId": "y35uHShGmgw",
+    "title": "Chaine Energie | Fonction Convertir : Cours Complet + Exercices",
+    "channel": "Sciences de l'Ingénieur",
+    "duration": "1:14:20",
     "lang": "fr",
     "level": "2bac",
     "focus": "Exercices corrigés",
@@ -13326,29 +13160,8 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « SI — Chaîne d'énergie » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « علوم المهندس: سلسلة الطاقة » مع الحل خطوة بخطوة."
     },
-    "timestamps": [
-      {
-        "time": "0:00",
-        "label": {
-          "fr": "Introduction",
-          "ar": "مقدمة"
-        }
-      },
-      {
-        "time": "2:55",
-        "label": {
-          "fr": "Énoncé et méthode",
-          "ar": "نص التمرين والمنهجية"
-        }
-      },
-      {
-        "time": "5:45",
-        "label": {
-          "fr": "Correction pas à pas",
-          "ar": "التصحيح خطوة بخطوة"
-        }
-      }
-    ]
+    "titleAr": "Chaine Energie | Fonction Convertir : Cours Complet + Exercices",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-si-chaine-information-1",
@@ -13856,19 +13669,19 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-eco-commerce-exterieur-developpement-2",
     "lessonSlug": "eco-commerce-exterieur-developpement",
-    "youtubeId": "jFt1NtrULEc",
-    "title": "Indicateurs du commerce extérieur",
-    "channel": "LAF ECO",
-    "duration": "17:02",
+    "youtubeId": "DEn6qEKUbSE",
+    "title": "2BAC Économie générale : Les échanges extérieurs ( Exercice Corrigé )",
+    "channel": "Prof Youssef",
+    "duration": "6:56",
     "lang": "fr",
     "level": "2bac",
-    "focus": "Cours",
+    "focus": "Exercices corrigés",
     "takeaway": {
       "fr": "S'entraîner sur « Commerce extérieur et développement » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « التجارة الخارجية والتنمية » مع الحل خطوة بخطوة."
     },
-    "titleAr": "Indicateurs du commerce extérieur",
-    "focusAr": "درس"
+    "titleAr": "2BAC Économie générale : Les échanges extérieurs ( Exercice Corrigé )",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-eco-commerce-exterieur-developpement-3",
@@ -14840,10 +14653,10 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-fr-argumentatif-1bac-3",
     "lessonSlug": "fr-argumentatif-1bac",
-    "youtubeId": "xxDNsj7op5w",
-    "title": "جدع مشترك, 1bac et 2bac rédiger un texte argumentatif le plan simple أحسن منهجية",
-    "channel": "قناة المعرفة والعلم",
-    "duration": "22:08",
+    "youtubeId": "D_BJsc6COic",
+    "title": "Production écrite #Le recours aux voyantes et sorciers|Texte argumentatif corrigé {موضوع جاهز}",
+    "channel": "At-Tafawouk bi Imtiaz",
+    "duration": "11:44",
     "lang": "fr",
     "level": "1bac",
     "focus": "Exercices corrigés",
@@ -14851,29 +14664,8 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « Le texte argumentatif » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « النص الحجاجي » مع الحل خطوة بخطوة."
     },
-    "timestamps": [
-      {
-        "time": "0:00",
-        "label": {
-          "fr": "Introduction",
-          "ar": "مقدمة"
-        }
-      },
-      {
-        "time": "7:20",
-        "label": {
-          "fr": "Énoncé et méthode",
-          "ar": "نص التمرين والمنهجية"
-        }
-      },
-      {
-        "time": "14:35",
-        "label": {
-          "fr": "Correction pas à pas",
-          "ar": "التصحيح خطوة بخطوة"
-        }
-      }
-    ]
+    "titleAr": "Production écrite #Le recours aux voyantes et sorciers|Texte argumentatif corrigé {موضوع جاهز}",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-math-trigo-1",
@@ -14967,13 +14759,13 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     "duration": "13:59",
     "lang": "fr",
     "level": "1bac",
-    "focus": "Exercices corrigés",
+    "focus": "Cours",
     "takeaway": {
       "fr": "S'entraîner sur « Statistiques descriptives » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين محلولة حول « الإحصاء الوصفي » مع الحل خطوة بخطوة."
     },
     "titleAr": "1BAC STATISTIQUES : La médiane",
-    "focusAr": "تمارين وحلول"
+    "focusAr": "درس"
   },
   {
     "id": "vid-math-statistiques-3",
@@ -17592,18 +17384,18 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-svt-cc-nerveuse-4",
     "lessonSlug": "svt-cc-nerveuse",
-    "youtubeId": "x7CaiyqI46k",
-    "title": "SVT : 1ére BAC Sc ex Option Fr : la communication nerveuse - partie 1 -",
-    "channel": "Association parents Oulad hriz ouest",
-    "duration": "26:06",
+    "youtubeId": "oPdyTd98Sc8",
+    "title": "سلسلة تمارين التواصل العصبي تمرين 3 سؤال 1",
+    "channel": "DALAA للعلوم",
+    "duration": "5:59",
     "lang": "ar",
     "level": "1bac",
-    "focus": "Exercices corrigés",
+    "focus": "تمارين وحلول",
     "takeaway": {
       "fr": "En arabe : exercices corrigés sur Communication nerveuse : neurone, potentiel d'action et synapse.",
       "ar": "تمارين محلولة بالعربية حول: التواصل العصبي: العصبون، كمون العمل والمشبك."
     },
-    "titleAr": "La communication nerveuse 1ère bac Partie 1 شرح بالدارجة",
+    "titleAr": "سلسلة تمارين التواصل العصبي تمرين 3 سؤال 1",
     "focusAr": "تمارين وحلول"
   },
   {
@@ -17740,10 +17532,10 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
   {
     "id": "vid-gestion-1bac-comptabilite-2",
     "lessonSlug": "gestion-1bac-comptabilite",
-    "youtubeId": "WXtaUN0YdfY",
-    "title": "1BAC Comptabilité générale : la notion de l'entreprise الحصة الأولى",
-    "channel": "Prof Youssef",
-    "duration": "5:25",
+    "youtubeId": "1105P8g8-1c",
+    "title": "Exercice bilan calcul du capital présentation du bilan",
+    "channel": "Majda Eco",
+    "duration": "6:52",
     "lang": "fr",
     "level": "1bac",
     "focus": "Exercices corrigés",
@@ -17751,37 +17543,16 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « Comptabilité : bilan et compte de résultat » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « المحاسبة: الميزانية وجدول النتائج » مع الحل خطوة بخطوة."
     },
-    "timestamps": [
-      {
-        "time": "0:00",
-        "label": {
-          "fr": "Introduction",
-          "ar": "مقدمة"
-        }
-      },
-      {
-        "time": "1:45",
-        "label": {
-          "fr": "Énoncé et méthode",
-          "ar": "نص التمرين والمنهجية"
-        }
-      },
-      {
-        "time": "3:35",
-        "label": {
-          "fr": "Correction pas à pas",
-          "ar": "التصحيح خطوة بخطوة"
-        }
-      }
-    ]
+    "titleAr": "Exercice bilan calcul du capital présentation du bilan",
+    "focusAr": "تمارين وحلول"
   },
   {
     "id": "vid-gestion-1bac-comptabilite-3",
     "lessonSlug": "gestion-1bac-comptabilite",
-    "youtubeId": "snWb37f-b5s",
-    "title": "Comptabilité et MF 1èr BAC \"SEG\" - Chapitre 1: Introduction à la comptabilité générale \"Partie 1\"",
-    "channel": "FATHI ECO",
-    "duration": "9:41",
+    "youtubeId": "Udlfg-jsDmQ",
+    "title": "Le Bilan (Darija) || Exercice 1",
+    "channel": "FPTaroudant",
+    "duration": "13:15",
     "lang": "fr",
     "level": "1bac",
     "focus": "Exercices corrigés",
@@ -17789,28 +17560,7 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
       "fr": "S'entraîner sur « Comptabilité : bilan et compte de résultat » avec un corrigé expliqué pas à pas.",
       "ar": "تمارين حول « المحاسبة: الميزانية وجدول النتائج » مع الحل خطوة بخطوة."
     },
-    "timestamps": [
-      {
-        "time": "0:00",
-        "label": {
-          "fr": "Introduction",
-          "ar": "مقدمة"
-        }
-      },
-      {
-        "time": "3:10",
-        "label": {
-          "fr": "Énoncé et méthode",
-          "ar": "نص التمرين والمنهجية"
-        }
-      },
-      {
-        "time": "6:25",
-        "label": {
-          "fr": "Correction pas à pas",
-          "ar": "التصحيح خطوة بخطوة"
-        }
-      }
-    ]
+    "titleAr": "Le Bilan (Darija) || Exercice 1",
+    "focusAr": "تمارين وحلول"
   }
 ];

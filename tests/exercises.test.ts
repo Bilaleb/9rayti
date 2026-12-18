@@ -32,15 +32,11 @@ function filiereAllowed(f: ExerciseFiliere, lesson: Lesson): boolean {
 }
 import type { Track } from "../lib/types";
 
-const EXERCISE_TOKEN = /(exercic|corrig|série|serie|examen|contrôle|controle|devoir|quiz|test|تمرين|تمارين|تصحيح|محلول|محلولة|حلول|سلسلة|سلاسل|فرض|امتحان|امتحانات|نموذج|تطبيقات|أنشطة|نشاط|solution|solved|practice)/i;
+const EXERCISE_TOKEN = /(exercic|corrig|correction|série|serie|examen|contrôle|controle|devoir|quiz|test|تمرين|تمارين|تصحيح|محلول|محلولة|حلول|سلسلة|سلاسل|فرض|امتحان|امتحانات|نموذج|تطبيقات|أنشطة|نشاط|solution|solved|practice)/i;
 // Videos that are on-chapter lesson videos kept because no verified solved-exercise
 // Arabic candidate was found. Documented in docs/accepted-lesson-videos.md.
 const ACCEPTED_NON_EXERCISE_VIDEO_IDS = new Set([
-  "vid-eco-commerce-exterieur-developpement-2",
-  "vid-si-analyse-fonctionnelle-2",
-  "vid-traduction-lesson-2-1",
   "vid-traduction-math-pc-svt-2",
-  "vid-traduction-math-pc-svt-1",
   "vid-lsh-hg-harba-barda-tasfiyya-2",
   "vid-islamique-2bac-aqida-nazar-1",
   "vid-islamique-2bac-aqida-nazar-2",
@@ -54,28 +50,8 @@ const ACCEPTED_NON_EXERCISE_VIDEO_IDS = new Set([
   "vid-math-statistiques-2",
   "vid-math-statistiques-3",
   "vid-math-statistiques-4",
-  "vid-svt-cc-nerveuse-4",
-
-  "vid-en-2bac-unit2-humour-1",
-  "vid-en-2bac-unit2-humour-2",
-  "vid-en-2bac-unit2-humour-3",
-  "vid-en-2bac-unit4-sustainable-1",
-  "vid-en-2bac-unit4-sustainable-2",
-  "vid-en-2bac-unit4-sustainable-3",
-  "vid-fr-argumentatif-1",
-  "vid-fr-argumentatif-1bac-2",
-  "vid-fr-argumentatif-1bac-3",
-  "vid-fr-argumentatif-2",
-  "vid-fr-argumentatif-3",
-  "vid-fr-langue-grammaire-temps-et-discours-2",
-  "vid-fr-langue-grammaire-temps-et-discours-3",
-  "vid-gestion-1bac-comptabilite-2",
-  "vid-gestion-1bac-comptabilite-3",
   "vid-histgeo-1bac-china-2",
-  "vid-histgeo-1bac-monde-2",
   "vid-histgeo-1bac-monde-froide-2",
-  "vid-histgeo-lesson-2-2",
-  "vid-histgeo-lesson-2-3",
   "vid-islamique-2bac-aqida-tawhid-1",
   "vid-islamique-2bac-aqida-tawhid-2",
   "vid-islamique-2bac-aqida-ilhad-1",
@@ -95,13 +71,6 @@ const ACCEPTED_NON_EXERCISE_VIDEO_IDS = new Set([
   "vid-islamique-lesson-22-1",
   "vid-islamique-lesson-22-2",
   "vid-lsh-hg-ola-harb-2",
-  "vid-si-chaine-energie-2",
-  "vid-si-chaine-energie-3",
-  "vid-sm-espaces-vectoriels-2",
-  "vid-svt-cc-nerveuse-2",
-  "vid-svt-pollution-matieres-radioactives-2",
-  "vid-svt-pollution-matieres-radioactives-4",
-  "vid-traduction-lesson-2-2",
 ]);
 const TITLE_STOP = new Set([
   "exercice", "exercices", "corrigé", "corrige", "correction", "serie", "série", "series", "exercise", "exercises", "lesson", "leçon", "cours", "chap", "chapitre", "bac", "2bac", "1bac", "pour", "avec", "dans", "les", "des", "une", "sur", "aux", "est", "par", "que", "qui", "plus", "tous", "toutes", "tout", "bien", "comment", "preparation", "préparation", "examen", "national", "regional", "régional", "controle", "contrôle", "devoir", "maths", "physique", "chimie", "svt", "francais", "français", "anglais", "arabe", "درس", "تمارين", "تمرين", "حلول", "محلولة", "محلول", "مصححة", "تصحيح", "سلسلة", "سلاسل", "الثانية", "الأولى", "باك", "أولى", "ثانية", "بكالوريا", "الوطني", "الجهوي", "فرض", "محروس", "نموذج", "مع", "على", "من", "في", "إلى", "عن", "هذا", "هذه", "جميع", "كل", "كيف", "طريقة", "شرح", "ملخص", "مراجعة", "أساسيات", "أهم", "أقوى", "أفضل", "تانية", "تالتة", "ثانوي", "ثانوية", "إعدادي", "اعدادي", "السنة", "الجزء", "المقطع", "مفهوم", "مفاهيم", "مجزوءة", "المادة", "مادة", "التربية", "الإسلامية", "le", "la", "les", "de", "du", "des", "un", "une", "et", "en", "a", "à", "au", "aux", "pour", "avec", "dans", "sur", "par", "que", "qui", "ce", "cette", "ces", "son", "sa", "ses", "mon", "ma", "mes", "ton", "ta", "tes", "notre", "nos", "votre", "vos", "leur", "leurs", "ne", "pas", "plus", "ou", "où", "mais", "donc", "or", "ni", "car", "si", "comme", "quand", "comment", "pourquoi", "quoi", "quel", "quelle", "quels", "quelles"
