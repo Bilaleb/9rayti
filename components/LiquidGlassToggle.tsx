@@ -2,13 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { Home, MessageCircle, BookOpen, Timer, LayoutGrid } from "lucide-react";
 
 const TABS = [
-  { value: "Accueil", emoji: "🏠", label: "Accueil", href: "/" },
-  { value: "9ray AI", emoji: "🤖", label: "9ray AI", href: "/chat" },
-  { value: "Lecons", emoji: "📚", label: "Lecons", href: "/lessons" },
-  { value: "Bac Blanc", emoji: "📝", label: "Bac Blanc", href: "/exam" },
-  { value: "Plus", emoji: "➕", label: "Plus", href: "/more" },
+  { value: "Accueil", label: "Accueil", href: "/", icon: Home },
+  { value: "9ray AI", label: "9ray AI", href: "/chat", icon: MessageCircle },
+  { value: "Lecons", label: "Leçons", href: "/lessons", icon: BookOpen },
+  { value: "Bac blanc", label: "Bac blanc", href: "/exam", icon: Timer },
+  { value: "Plus", label: "Plus", href: "/more", icon: LayoutGrid },
 ];
 
 function indexFromPath(pathname: string | null): number {
@@ -353,15 +354,15 @@ export default function LiquidGlassToggle() {
           position: relative;
           display: grid;
           grid-template-columns: repeat(5, 1fr);
-          width: min(420px, 100%);
-          margin: 0 auto;
-          padding: 4px;
-          border-radius: 999px;
-          background: rgba(255, 255, 255, 0.18);
-          border: 1px solid rgba(255, 255, 255, 0.35);
-          backdrop-filter: blur(18px) saturate(1.4);
-          -webkit-backdrop-filter: blur(18px) saturate(1.4);
-          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+          width: 100%;
+          margin: 0;
+          padding: 8px 4px;
+          border-radius: 0;
+          background: #131622;
+          border: none;
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+          box-shadow: none;
           overflow: hidden;
           touch-action: pan-y;
           user-select: none;
@@ -369,65 +370,45 @@ export default function LiquidGlassToggle() {
         .segmented.dragging { cursor: grabbing; }
         .indicator {
           position: absolute;
-          top: 4px;
+          top: 6px;
           left: 0;
-          height: calc(100% - 8px);
-          border-radius: 999px;
-          background: rgba(255, 255, 255, 0.55);
-          border: 1px solid rgba(255, 255, 255, 0.6);
-          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+          height: calc(100% - 12px);
+          border-radius: 10px;
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          box-shadow: none;
           pointer-events: none;
           z-index: 0;
           transform-origin: center center;
           will-change: transform, width;
         }
-        .segmented.dragging .indicator::after {
-          content: "";
-          position: absolute;
-          inset: 0;
-          border-radius: inherit;
-          background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35), transparent 70%);
-          animation: pulse 0.6s ease-out;
-        }
-        @keyframes pulse {
-          0% { opacity: 0.8; transform: scale(0.9); }
-          100% { opacity: 0; transform: scale(1.3); }
-        }
+        .segmented.dragging .indicator::after { display: none; }
         .option {
           position: relative;
           z-index: 1;
           display: flex;
+          flex-direction: column;
           align-items: center;
           justify-content: center;
-          gap: 6px;
-          padding: 10px 8px;
+          gap: 4px;
+          padding: 6px 4px;
           border: none;
           background: transparent;
-          color: rgba(15, 23, 42, 0.75);
-          font-size: 0.85rem;
-          font-weight: 600;
+          color: #94A3B8;
+          font-size: 11px;
+          font-weight: 500;
           cursor: pointer;
-          border-radius: 999px;
+          border-radius: 10px;
           transition: color 0.2s ease;
         }
-        .option.active { color: #0f172a; }
-        .option .emoji { font-size: 1rem; line-height: 1; }
-        .option .label-text { white-space: nowrap; }
-        @supports not (backdrop-filter: blur(1px)) {
-          .segmented { background: rgba(255, 255, 255, 0.92); }
-        }
-        @media (max-width: 480px) {
-          .segmented { width: 100%; }
-          .option { padding: 8px 4px; font-size: 0.78rem; gap: 4px; }
-          .option .label-text { display: none; }
-        }
+        .option.active { color: #FF7A00; }
+        .option .label-text { white-space: nowrap; line-height: 1; }
         @media (prefers-reduced-motion: reduce) {
-          .indicator { transition: transform 0.15s ease, width 0.15s ease; }
-          .segmented.dragging .indicator::after { animation: none; }
+          .indicator { transition: transform 0.01s linear, width 0.01s linear; }
         }
       `}</style>
-      <nav className="liquid-glass-nav fixed inset-x-0 bottom-0 z-30 pb-[env(safe-area-inset-bottom)]">
-        <div className="mx-auto w-full max-w-2xl px-4 lg:max-w-5xl">
+      <nav className="fixed inset-x-0 bottom-0 z-30 bg-[#131622] border-t border-white/10 pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <div className="mx-auto w-full">
           <div
             className="segmented"
             ref={toggleRef}
@@ -448,7 +429,7 @@ export default function LiquidGlassToggle() {
                 aria-selected={index === 0}
                 tabIndex={index === 0 ? 0 : -1}
               >
-                <span className="emoji">{tab.emoji}</span>
+                <tab.icon className="h-5 w-5" strokeWidth={2} />
                 <span className="label-text">{tab.label}</span>
               </button>
             ))}
