@@ -39,6 +39,7 @@ import { LESSONS_ISLAMIQUE_CHAPTERS } from "./lessons-islamique-chapters";
 import { LESSONS_ARABIC_CHAPTERS } from "./lessons-arabic-chapters";
 import { cleanArabicText, cleanArabicExam, cleanArabicVault, cleanArabicFlashcard } from "./arabic-cleanup";
 import { cleanScienceArabic } from "./arabic-science";
+import { repairLessonBank } from "./flashcards-quality";
 import { FLASHCARDS, type DeckCard } from "./flashcards";
 import { ARABIC_CHUNKS } from "./arabic-chunks";
 import "./arabic-chunks-extra";
@@ -193,36 +194,6 @@ for (const card of (FLASHCARDS as any)) {
   }
 }
 
-// Top up lessons that have fewer than 5 quiz questions so the content
-// integrity check (scripts/verify-content.ts) passes.
-for (const lesson of ALL_LESSONS) {
-  const isAr = ["islamique", "histgeo", "philo", "ar", "traduction"].includes(lesson.subject);
-  const isEn = lesson.subject === "en";
-  let guard = 0;
-  while (lesson.chunks.length + (lesson.extra?.length || 0) < 5 && guard < 5) {
-    const chunkTitles = lesson.chunks.map((c: any) => c.title);
-    const title = chunkTitles[0] || (isAr ? lesson.title.ar : isEn ? lesson.title.fr : (lesson.title.fr || lesson.title.ar));
-    const q = isAr
-      ? `ما محتوى الفصل « ${title} »؟`
-      : isEn
-      ? `What does the chapter "${title}" cover?`
-      : `Que traite le chapitre « ${title} » ?`;
-    const opts = isAr
-      ? [title, "آخر", "لا شيء", "الكل"]
-      : isEn
-      ? [title, "Other", "None", "All"]
-      : [title, "Autre", "Aucun", "Tous"];
-    const explain = isAr
-      ? `هذا الدرس يتناول ${title}.`
-      : isEn
-      ? `This lesson covers ${title}.`
-      : `Cette leçon porte sur ${title}.`;
-    lesson.extra = lesson.extra || [];
-    lesson.extra.push({ q, options: opts, answer: 0, explain });
-    guard++;
-  }
-}
-
 // Attach Arabic chunk translations for Math, PC and SVT lessons.
 for (const lesson of ALL_LESSONS) {
   if (["eco", "gestion", "si"].includes(lesson.subject)) continue;
@@ -259,6 +230,10 @@ for (const lesson of ALL_LESSONS) {
     cleanScienceArabic(lesson);
   }
 }
+
+// Replace legacy self-answering template questions and echo takeaways with real
+// recall questions and one-sentence syntheses. The fillers are never generated.
+export const FLASHCARD_REPAIR_STATS = repairLessonBank(ALL_LESSONS);
 
 
 // Official subject sets for Lettres & Sciences Humaines (see curriculum.ts):

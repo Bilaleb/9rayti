@@ -1,5 +1,8 @@
-import { ALL_LESSONS, EXAMS, VAULT, FLASHCARDS, HIDDEN_LESSON_SLUGS } from '../lib/content/index';
+import { ALL_LESSONS, EXAMS, VAULT, FLASHCARDS, HIDDEN_LESSON_SLUGS, FLASHCARD_REPAIR_STATS } from '../lib/content/index';
 import { EXERCISES, EXERCISE_VIDEOS, exercisesForLesson, exerciseVideosForLesson } from '../lib/content/exercises';
+import { buildStudyCards } from '../lib/content/flashcards-build';
+import { answerTypeOf, buildChoices, hasBadUnicode, isNearDuplicate, normalizeForCompare, normalizeOption, textMatchesLang } from '../lib/content/flashcards-engine';
+import { isBadConclusion, isTemplateExplanation, isTemplateQuestion, isUsableFlashcardQuestion } from '../lib/content/flashcards-quality';
 
 const ARABIC_SUBJECTS = new Set(['philo', 'ar', 'histgeo', 'islamique', 'traduction']);
 const LATIN = /[A-Za-z]/;
@@ -75,11 +78,19 @@ for (const card of VAULT) {
   }
 }
 
-// 4. Flashcards: Arabic-only no Latin; every card has a conclusion in both languages.
+// 4. Flashcards: Arabic-only no Latin; every card has a real conclusion in both languages.
 for (const card of (FLASHCARDS as any)) {
   for (const k of ['q', 'answer', 'explain']) {
     if (!card[k]?.fr?.trim()) fail(`Flashcard ${card.id}: empty ${k} (fr)`);
     if (!card[k]?.ar?.trim()) fail(`Flashcard ${card.id}: empty ${k} (ar)`);
+  }
+  for (const lang of ['fr', 'ar'] as const) {
+    const q = card.q?.[lang] || '';
+    const answer = card.answer?.[lang] || '';
+    const explain = card.explain?.[lang] || '';
+    if (isTemplateQuestion(q) || isTemplateExplanation(explain)) fail(`Flashcard ${card.id} (${lang}): template question/conclusion`);
+    if (isBadConclusion(explain, answer)) fail(`Flashcard ${card.id} (${lang}): empty, echo or placeholder conclusion`);
+    if (hasBadUnicode(q, answer, explain)) fail(`Flashcard ${card.id} (${lang}): corrupted Unicode character`);
   }
   if (ARABIC_SUBJECTS.has(card.subject)) {
     const fields: string[] = [];
@@ -88,6 +99,121 @@ for (const card of (FLASHCARDS as any)) {
     }
     for (const f of fields) {
       if (LATIN.test(f)) { fail(`Flashcard ${card.id}: Latin char in Arabic content: ${f.slice(0, 60)}`); break; }
+    }
+  }
+}
+
+// 4b. Lesson banks feeding /flashcards: every question must be usable and non-circular.
+function quotedTitleIsAnswer(question: string, answer: string): boolean {
+  const answerNorm = normalizeForCompare(answer);
+  if (!answerNorm) return false;
+  const quotes = [...question.matchAll(/[«"]([^»"]+)[»"]/g)].map((m) => normalizeForCompare(m[1]));
+  return quotes.some((quote) => quote === answerNorm);
+}
+
+for (const lesson of ALL_LESSONS) {
+  const questions: { id: string; q: string; options: string[]; answer: number; explain: string }[] = [];
+  lesson.chunks.forEach((chunk, index) => {
+    questions.push({ id: `${lesson.slug}:c${index}`, ...chunk.checkpoint });
+    if (chunk.ar?.checkpoint) questions.push({ id: `${lesson.slug}:c${index}:ar`, ...chunk.ar.checkpoint });
+  });
+  (lesson.extra || []).forEach((question, index) => questions.push({ id: `${lesson.slug}:e${index}`, ...question }));
+  (lesson.extraAr || []).forEach((question, index) => questions.push({ id: `${lesson.slug}:ea${index}`, ...question }));
+
+  for (const question of questions) {
+    const correct = question.options?.[question.answer] || '';
+    if (!isUsableFlashcardQuestion(question as any)) {
+      fail(`Flashcard question ${question.id}: fails quality guard (template, echo/placeholder conclusion, bad shape or Unicode)`);
+    }
+    if (isTemplateQuestion(question.q) || isTemplateExplanation(question.explain)) {
+      fail(`Flashcard question ${question.id}: circular template question/conclusion`);
+    }
+    if (isBadConclusion(question.explain, correct)) {
+      fail(`Flashcard question ${question.id}: empty, echo or placeholder conclusion`);
+    }
+    if (hasBadUnicode(question.q, question.explain, ...(question.options || []))) {
+      fail(`Flashcard question ${question.id}: corrupted Unicode character`);
+    }
+    if (quotedTitleIsAnswer(question.q, correct)) {
+      fail(`Flashcard question ${question.id}: self-answering question (answer repeats quoted title)`);
+    }
+    const normalized = (question.options || []).map(normalizeOption);
+    if (new Set(normalized).size !== normalized.length) {
+      fail(`Flashcard question ${question.id}: duplicate options after normalization`);
+    }
+    if (answerTypeOf(correct, question.q) === 'year' && !(question.options || []).every((option) => /^\d{4}$/.test(option.trim()))) {
+      fail(`Flashcard question ${question.id}: year answer with non-year distractors`);
+    }
+  }
+}
+
+// 4c. Built /flashcards deck for every level, filière and language option.
+const VERIFY_PROFILES = [
+  { level: '1bac', track: 'sciExp' },
+  { level: '1bac', track: 'sciExp', arabicOption: true },
+  { level: '1bac', track: 'sm' },
+  { level: '1bac', track: 'eco' },
+  { level: '1bac', track: 'lettres' },
+  { level: '2bac', track: 'pc' },
+  { level: '2bac', track: 'pc', arabicOption: true },
+  { level: '2bac', track: 'svt' },
+  { level: '2bac', track: 'svt', arabicOption: true },
+  { level: '2bac', track: 'sm' },
+  { level: '2bac', track: 'eco' },
+  { level: '2bac', track: 'lettres' },
+  { level: '2bac', track: 'pc', bacLibre: true },
+  { level: '2bac', track: 'lettres', bacLibre: true },
+] as const;
+
+let builtCardsChecked = 0;
+for (const rawProfile of VERIFY_PROFILES) {
+  const profile = { name: 'verify', onboarded: true, ...rawProfile } as any;
+  const cards = buildStudyCards(profile, 'ar');
+  for (const card of cards) {
+    builtCardsChecked++;
+    if (isBadConclusion(card.explain, card.answer) || isTemplateQuestion(card.q)) {
+      fail(`Built flashcard ${card.id}: template question or bad conclusion`);
+    }
+    if (hasBadUnicode(card.q, card.answer, card.explain, ...(card.rawOptions || []))) {
+      fail(`Built flashcard ${card.id}: corrupted Unicode character`);
+    }
+    if (quotedTitleIsAnswer(card.q, card.answer)) {
+      fail(`Built flashcard ${card.id}: self-answering question`);
+    }
+    let choices;
+    try {
+      choices = buildChoices(card, cards);
+    } catch (error: any) {
+      fail(`Built flashcard ${card.id}: ${error?.message || error}`);
+      continue;
+    }
+    const again = buildChoices(card, cards);
+    if (JSON.stringify(choices) !== JSON.stringify(again)) {
+      fail(`Built flashcard ${card.id}: non-deterministic choice order`);
+    }
+    if (choices.options.length !== 4 || choices.options[choices.correctIndex] !== card.answer) {
+      fail(`Built flashcard ${card.id}: bad choice set or correct index`);
+    }
+    for (let i = 0; i < choices.options.length; i++) {
+      const option = choices.options[i];
+      if (!textMatchesLang(option, card.lang, card.subject)) {
+        fail(`Built flashcard ${card.id}: cross-language option "${option.slice(0, 40)}"`);
+      }
+      for (let j = i + 1; j < choices.options.length; j++) {
+        if (isNearDuplicate(option, choices.options[j])) {
+          fail(`Built flashcard ${card.id}: near-duplicate options "${option}" / "${choices.options[j]}"`);
+        }
+      }
+    }
+    const type = answerTypeOf(card.answer, card.q);
+    if (type === 'year' && !choices.options.every((option) => answerTypeOf(option, card.q) === 'year')) {
+      fail(`Built flashcard ${card.id}: year answer with non-year distractor`);
+    }
+    if (type === 'number' && !choices.options.every((option) => answerTypeOf(option, card.q) === 'number')) {
+      fail(`Built flashcard ${card.id}: numeric answer with non-numeric distractor`);
+    }
+    if (type === 'person' && !choices.options.every((option) => answerTypeOf(option, card.q) === 'person')) {
+      fail(`Built flashcard ${card.id}: person answer with non-person distractor`);
     }
   }
 }
@@ -268,4 +394,6 @@ if (errors.length) {
   for (const e of errors.slice(0, 50)) console.error('  - ' + e);
   process.exit(1);
 }
-console.log('verify-content: OK');
+console.log(
+  `verify-content: OK | flashcards: ${builtCardsChecked} built checks, ${FLASHCARD_REPAIR_STATS.templateQuestionsReplaced} template questions replaced, ${FLASHCARD_REPAIR_STATS.takeawaysRewritten} takeaways rewritten, ${FLASHCARD_REPAIR_STATS.textArtifactsFixed} artifacts fixed`
+);

@@ -79,7 +79,7 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/70 dark:border-slate-700/70 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0f172a]">
       <div className="mx-auto w-full max-w-2xl px-4 pb-2.5 pt-3 lg:max-w-5xl lg:px-6">
         <div className="flex items-center justify-between gap-2">
           <Link href="/" className="flex items-center gap-2">

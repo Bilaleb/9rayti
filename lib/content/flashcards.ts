@@ -39,7 +39,7 @@ export const FLASHCARDS: DeckCard[] = [
     subject: "si",
     q: L("Que décrit le diagramme pieuvre ?", "ماذا يصف مخطط الأخطبوط؟"),
     answer: L("Les fonctions du système et leurs liens.", "وظائف النظام والعلاقات بينها."),
-    explain: L("Il relie le besoin aux contraintes.", "يربط الحاجة بالقيد."),
+    explain: L("Il relie les fonctions du système aux contraintes et précise leurs liens.", "خلاصة: يربط مخطط الأخطبوط وظائف النظام بالقيود المفروضة عليه ويحدد العلاقات بينها."),
   },
   {
     id: "si-pid",
@@ -79,14 +79,14 @@ export const FLASHCARDS: DeckCard[] = [
     subject: "gestion",
     q: L("Comment calculer le résultat ?", "كيف نحسب النتيجة؟"),
     answer: L("Produits - Charges.", "الإيرادات - المصاريف."),
-    explain: L("Résultat positif = bénéfice.", "نتيجة موجبة = ربح."),
+    explain: L("Résultat = produits − charges ; il est positif quand l'entreprise réalise un bénéfice.", "خلاصة: النتيجة = الإيرادات − المصاريف، وتكون موجبة عند تحقيق الربح."),
   },
   {
     id: "histgeo-guerre-froide",
     levels: ["2bac"],
     subject: "histgeo",
     q: AR("متى سقط جدار برلين؟"),
-    answer: AR("سنة 1989."),
+    answer: AR("1989"),
     explain: AR("كان ذلك علامة على نهاية الحرب الباردة."),
   },
   {
@@ -119,15 +119,15 @@ export const FLASHCARDS: DeckCard[] = [
     subject: "fr",
     q: L("Qui a écrit Candide ?", "من كتب كانديد؟"),
     answer: L("Voltaire.", "فولتير."),
-    explain: L("C'est un conte philosophique.", "هي قصة فلسفية."),
+    explain: L("Candide est un conte philosophique de Voltaire qui critique l'optimisme de Leibniz.", "خلاصة: كانديد قصة فلسفية كتبها فولتير للسخرية من التفاؤل المطلق."),
   },
   {
     id: "fr-baclibre-traduction",
     levels: ["2bac"],
     subject: "fr",
-    q: L("Comment traduire « cellule » en arabe ?", "كيف نترجم « cellule » إلى العربية؟"),
-    answer: L("خلية.", "خلية."),
-    explain: L("Terme de SVT.", "مصطلح في علوم الحياة والأرض."),
+    q: L("Quel est le terme français qui désigne l'unité structurale et fonctionnelle du vivant ?", "ما المصطلح الذي يدل على الوحدة البنيوية والوظيفية للكائن الحي؟"),
+    answer: L("La cellule.", "الخلية."),
+    explain: L("Terme de SVT : la cellule est l'unité structurale et fonctionnelle de tout être vivant.", "خلاصة: الخلية هي الوحدة البنيوية والوظيفية لكل كائن حي، وهي مصطلح من علوم الحياة والأرض."),
   },
   {
     id: "eco-croissance",
@@ -151,7 +151,7 @@ export const FLASHCARDS: DeckCard[] = [
     subject: "eco",
     q: L("Qui mène la politique monétaire au Maroc ?", "من يقود السياسة النقدية في المغرب؟"),
     answer: L("Bank Al-Maghrib.", "بنك المغرب."),
-    explain: L("C'est la banque centrale.", "إنه البنك المركزي."),
+    explain: L("Bank Al-Maghrib est la banque centrale : elle conduit la politique monétaire et émet la monnaie.", "خلاصة: بنك المغرب هو البنك المركزي الذي يقود السياسة النقدية ويصدر النقود."),
   },
   {
     id: "eco-statistiques",
@@ -199,7 +199,7 @@ export const FLASHCARDS: DeckCard[] = [
     subject: "gestion",
     q: L("Taux linéaire sur 5 ans :", "المعدل الخطي على 5 سنوات:"),
     answer: L("20 %.", "20 %."),
-    explain: L("$100 / 5 = 20$.", "$100 / 5 = 20$."),
+    explain: L("Le taux linéaire annuel vaut 100 ÷ durée d'utilisation = 100 ÷ 5 = 20 %.", "خلاصة: معدل الاهتلاك الخطي = 100 ÷ مدة الاستعمال = 100 ÷ 5 = 20 %."),
   },
   {
     id: "fr-comprehension",
@@ -223,7 +223,7 @@ export const FLASHCARDS: DeckCard[] = [
     subject: "fr",
     q: L("Qui a écrit Antigone ?", "من كتب أنتيغون؟"),
     answer: L("Jean Anouilh.", "جان أنويه."),
-    explain: L("Tragédie moderne, 1944.", "مأساة حديثة، 1944."),
+    explain: L("Antigone est une tragédie moderne de Jean Anouilh (1944) qui réécrit le mythe de Sophocle.", "خلاصة: أنتيغون مأساة حديثة كتبها جان أنويه سنة 1944 وأعادت صياغة أسطورة سوفوكل."),
   },
   {
     id: "fr-boite-merveilles",
@@ -271,7 +271,7 @@ export const FLASHCARDS: DeckCard[] = [
     subject: "math",
     q: L("$(uv)' = $ ?", "$(uv)' = $ ؟"),
     answer: L("$u'v + uv'$.", "$u'v + uv'$."),
-    explain: L("Règle du produit.", "قاعدة الجداء."),
+    explain: L("À retenir : la dérivée d'un produit est (uv)' = u'v + uv'.", "خلاصة: مشتقة جداء دالتين هي (uv)' = u'v + uv'."),
   },
   {
     id: "math-integrale",
