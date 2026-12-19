@@ -45,11 +45,17 @@ export default function LiquidGlassToggle() {
 
     buttons.forEach((btn, i) => {
       const handler = () => {
-        if (i === currentIndexRef.current) return;
+        const href = TABS[i].href;
+        const path = window.location.pathname;
+        const alreadyThere = path === href;
+        // A page outside the tabs (for example /stats or /lessons/slug)
+        // can map to the same index as the tab. Still navigate when the
+        // real path differs, so the tap is never ignored.
+        if (i === currentIndexRef.current && alreadyThere) return;
         currentIndexRef.current = i;
         setActive(i, false);
         snapTo(i);
-        if (TABS[i].href !== window.location.pathname) router.push(TABS[i].href);
+        if (!alreadyThere) router.push(href);
       };
       btn.addEventListener("click", handler);
       buttonClickHandlers.push({ btn, handler });

@@ -107,6 +107,22 @@ for (const dir of ['ltr', 'rtl'] as const) {
   });
 }
 
+test('tabs still route from a page outside the tab routes', async ({ page }) => {
+  await openApp(page, 'ltr');
+  await page.goto('/stats');
+  await expect(page.getByRole('tab', { name: 'Accueil', exact: true })).toHaveAttribute(
+    'aria-selected',
+    'true'
+  );
+
+  // /stats maps to the home index but is not the home route.
+  // Tapping Accueil must still go to /.
+  await page.getByRole('tab', { name: 'Accueil', exact: true }).click();
+  await expect
+    .poll(() => new URL(page.url()).pathname, { timeout: 20_000 })
+    .toBe('/');
+});
+
 test('switches from French to Arabic at runtime and updates labels and pill', async ({
   page,
 }) => {
