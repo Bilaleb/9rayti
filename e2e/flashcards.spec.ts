@@ -14,7 +14,7 @@ const ANSWERS: Record<string, string> = {
   'النازية نظام': 'شمولي',
 };
 
-async function openLastQcmCard(page: Page) {
+async function openLessonCards(page: Page, mode: 'choice' | 'flip') {
   await page.addInitScript(
     ({ stateKey, srsKey }: { stateKey: string; srsKey: string }) => {
       localStorage.setItem(
@@ -50,8 +50,12 @@ async function openLastQcmCard(page: Page) {
     content: 'nextjs-portal { display: none !important; }',
   });
 
-  await page.getByRole('button', { name: 'اختيار متعدد' }).click();
-  await expect(page.locator('main .card button').filter({ hasText: /^A/ })).toBeVisible();
+  if (mode === 'choice') {
+    await page.getByRole('button', { name: 'اختيار متعدد' }).click();
+    await expect(page.locator('main .card button').filter({ hasText: /^A/ })).toBeVisible();
+  } else {
+    await expect(page.getByRole('button', { name: 'عرض الجواب' })).toBeVisible();
+  }
 }
 
 async function getQuestion(page: Page): Promise<string> {
@@ -81,7 +85,7 @@ for (const outcome of ['correct', 'wrong'] as const) {
   test(`last due QCM card keeps ${outcome} feedback and خلاصة visible until Next`, async ({
     page,
   }) => {
-    await openLastQcmCard(page);
+    await openLessonCards(page, 'choice');
 
     for (let step = 1; step <= 5; step++) {
       await expect(page.locator('main .card')).toContainText(`${step} / 5`);
@@ -135,3 +139,43 @@ for (const outcome of ['correct', 'wrong'] as const) {
     }
   });
 }
+
+test('last due flip card keeps answer visible until rating, then shows all done', async ({
+  page,
+}) => {
+  await openLessonCards(page, 'flip');
+
+  for (let step = 1; step <= 5; step++) {
+    await expect(page.locator('main .card')).toContainText(`${step} / 5`);
+
+    const question = await getQuestion(page);
+    const answer = Object.entries(ANSWERS).find(([key]) => question.includes(key))?.[1];
+    expect(answer, `known answer for: ${question}`).toBeTruthy();
+
+    await page.getByRole('button', { name: 'عرض الجواب' }).click();
+
+    const card = page.locator('main .card');
+    await expect(card).toContainText('الظهر');
+    await expect(card.locator('.bg-emerald-50')).toContainText(answer as string);
+    await expect(card.getByText('خلاصة', { exact: true })).toBeVisible();
+    await expect(card.locator('.bg-amber-50')).not.toBeEmpty();
+    await expect(page.getByRole('button', { name: 'أعد المراجعة 1ي' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'جيد 3ي' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'سهل 7ي' })).toBeVisible();
+
+    if (step < 5) {
+      await page.getByRole('button', { name: 'جيد 3ي' }).click();
+      continue;
+    }
+
+    // Last due card: the revealed answer must stay on screen until rating.
+    await expect(page.locator('main')).not.toContainText('كل شيء محدّث');
+    await page.waitForTimeout(500);
+    await expect(card.locator('.bg-emerald-50')).toContainText(answer as string);
+    await expect(card.getByText('خلاصة', { exact: true })).toBeVisible();
+    await expect(page.locator('main')).not.toContainText('كل شيء محدّث');
+
+    await page.getByRole('button', { name: 'جيد 3ي' }).click();
+    await expect(page.locator('main')).toContainText('كل شيء محدّث');
+  }
+});
