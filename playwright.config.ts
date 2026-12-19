@@ -10,6 +10,10 @@ export default defineConfig({
     viewport: { width: 390, height: 844 },
     reducedMotion: 'no-preference',
   },
+  projects: [
+    { name: 'chromium', use: { browserName: 'chromium' } },
+    { name: 'webkit', use: { browserName: 'webkit' } },
+  ],
   webServer: {
     command: 'npm run dev',
     url: 'http://localhost:3000',
