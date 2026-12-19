@@ -177,5 +177,23 @@ test('last due flip card keeps answer visible until rating, then shows all done'
 
     await page.getByRole('button', { name: 'جيد 3ي' }).click();
     await expect(page.locator('main')).toContainText('كل شيء محدّث');
+    if (step === 5) {
+      // Last due card: all three rating buttons must be present.
+      await expect(page.getByRole('button', { name: 'أعد المراجعة 1ي' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'جيد 3ي' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'سهل 7ي' })).toBeVisible();
+
+      // Again button.
+      await page.getByRole('button', { name: 'أعد المراجعة 1ي' }).click();
+      await expect(page.locator('main')).not.toContainText('كل شيء محدّث');
+      await page.waitForTimeout(500);
+      await expect(page.locator('main')).toContainText('كل شيء محدّث');
+
+      // Easy button.
+      await page.getByRole('button', { name: 'سهل 7ي' }).click();
+      await expect(page.locator('main')).not.toContainText('كل شيء محدّث');
+      await page.waitForTimeout(500);
+      await expect(page.locator('main')).toContainText('كل شيء محدّث');
+    }
   }
 });
