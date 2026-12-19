@@ -7,7 +7,8 @@
     "build": "tsx scripts/verify-content.ts && next build",
     "start": "next start -H 0.0.0.0 -p 3000",
     "lint": "next lint",
-    "test": "tsx --test tests/*.test.ts && tsx scripts/verify-content.ts"
+    "test": "tsx --test tests/*.test.ts && tsx scripts/verify-content.ts",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.4",
@@ -24,6 +25,7 @@
     "remark-math": "^6.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/katex": "^0.16.7",
     "@types/node": "^22.7.5",
     "@types/react": "^19.0.0",

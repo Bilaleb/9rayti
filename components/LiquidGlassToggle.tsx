@@ -3,13 +3,14 @@
 import { useEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { Home, MessageCircle, BookOpen, Timer, LayoutGrid } from "lucide-react";
+import { useApp } from "@/lib/store";
 
 const TABS = [
-  { value: "Accueil", label: "Accueil", href: "/", icon: Home },
-  { value: "9ray AI", label: "9ray AI", href: "/chat", icon: MessageCircle },
-  { value: "Lecons", label: "Leçons", href: "/lessons", icon: BookOpen },
-  { value: "Bac blanc", label: "Bac blanc", href: "/exam", icon: Timer },
-  { value: "Plus", label: "Plus", href: "/more", icon: LayoutGrid },
+  { value: "Accueil", labelKey: "nav.home", href: "/", icon: Home },
+  { value: "9ray AI", labelKey: "nav.chat", href: "/chat", icon: MessageCircle },
+  { value: "Lecons", labelKey: "nav.lessons", href: "/lessons", icon: BookOpen },
+  { value: "Bac blanc", labelKey: "nav.exam", href: "/exam", icon: Timer },
+  { value: "Plus", labelKey: "nav.more", href: "/more", icon: LayoutGrid },
 ];
 
 function indexFromPath(pathname: string | null): number {
@@ -25,6 +26,7 @@ function indexFromPath(pathname: string | null): number {
 export default function LiquidGlassToggle() {
   const router = useRouter();
   const pathname = usePathname();
+  const { t } = useApp();
   const toggleRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLDivElement>(null);
   const buttonsRef = useRef<HTMLButtonElement[]>([]);
@@ -39,15 +41,18 @@ export default function LiquidGlassToggle() {
     const indicator = indicatorEl as HTMLDivElement;
 
     const buttons = buttonsRef.current;
+    const buttonClickHandlers: { btn: HTMLButtonElement; handler: () => void }[] = [];
 
     buttons.forEach((btn, i) => {
-      btn.addEventListener("click", () => {
+      const handler = () => {
         if (i === currentIndexRef.current) return;
         currentIndexRef.current = i;
         setActive(i, false);
         snapTo(i);
         if (TABS[i].href !== window.location.pathname) router.push(TABS[i].href);
-      });
+      };
+      btn.addEventListener("click", handler);
+      buttonClickHandlers.push({ btn, handler });
     });
 
     const STIFFNESS = 0.16;
@@ -77,11 +82,13 @@ export default function LiquidGlassToggle() {
     let pointerStartX = 0;
     let pointerStartY = 0;
     let pointerActive = false;
+    let dragged = false;
     let dragStartX = 0;
     let dragStartY = 0;
     let rafId: number | null = null;
     let lastTime = 0;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
 
     function setActive(index: number, moveFocus: boolean) {
       buttons.forEach((btn, i) => {
@@ -142,6 +149,8 @@ export default function LiquidGlassToggle() {
     }
 
     function snapTo(index: number) {
+      // Read fresh positions so an RTL/LTR flip can never leave a stale target.
+      readPositions();
       const pos = positions[index];
       if (!pos) return;
       if (reducedMotion.matches) {
@@ -172,7 +181,7 @@ export default function LiquidGlassToggle() {
       startLoop();
     }
 
-    function measure() {
+    function readPositions() {
       const toggleRect = toggle.getBoundingClientRect();
       const borderLeft = parseFloat(getComputedStyle(toggle).borderLeftWidth) || 0;
       const borderTop = parseFloat(getComputedStyle(toggle).borderTopWidth) || 0;
@@ -188,6 +197,10 @@ export default function LiquidGlassToggle() {
           height: r.height,
         });
       });
+    }
+
+    function measure() {
+      readPositions();
       const idx = currentIndexRef.current;
       if (positions[idx]) {
         state.x = positions[idx].left;
@@ -221,11 +234,12 @@ export default function LiquidGlassToggle() {
       if (reducedMotion.matches) return;
       pointerId = e.pointerId;
       pointerActive = true;
+      dragged = false;
       pointerStartX = e.clientX;
       pointerStartY = e.clientY;
+      readPositions();
       dragStartX = state.x;
       dragStartY = state.y;
-      toggle.setPointerCapture?.(e.pointerId);
       state.dragging = true;
       toggle.classList.add("dragging");
       startLoop();
@@ -235,19 +249,25 @@ export default function LiquidGlassToggle() {
       if (!pointerActive || e.pointerId !== pointerId) return;
       const dx = e.clientX - pointerStartX;
       const dy = e.clientY - pointerStartY;
+      if (!dragged && Math.abs(dx) >= 5) {
+        // Capture only after real movement. A tap keeps its normal click target
+        // so the tab button handles it in every browser, including Safari.
+        dragged = true;
+        toggle.setPointerCapture?.(e.pointerId);
+      }
       const newX = dragStartX + dx;
-      const first = positions[0];
-      const last = positions[positions.length - 1];
-      const minX = first.left;
-      const maxX = last.left;
+      const minPos = positions.reduce((a, b) => (a.left < b.left ? a : b));
+      const maxPos = positions.reduce((a, b) => (a.left > b.left ? a : b));
+      const minX = minPos.left;
+      const maxX = maxPos.left;
       const clampedX = Math.max(minX, Math.min(maxX, newX));
       state.x = clampedX;
       state.y = dragStartY + dy * 0.15;
       state.vx = 0;
       state.vy = 0;
       const progress = (clampedX - minX) / (maxX - minX || 1);
-      state.width = first.width + (last.width - first.width) * progress;
-      state.height = first.height;
+      state.width = minPos.width + (maxPos.width - minPos.width) * progress;
+      state.height = minPos.height;
       const stretch = Math.min(Math.abs(dx) / 200, MAX_STRETCH);
       state.scaleX = 1 + stretch;
       state.skew = dx * SKEW_FACTOR;
@@ -264,11 +284,13 @@ export default function LiquidGlassToggle() {
       toggle.classList.remove("dragging");
       toggle.releasePointerCapture?.(pointerId);
       pointerId = null;
-      if (Math.abs(dx) < 5) {
-        // Tap: let the click handler finish the navigation.
+      if (!dragged) {
+        // Tap: no capture was taken, so let the button click handler navigate.
         snapTo(currentIndexRef.current);
         return;
       }
+      dragged = false;
+      readPositions();
       const direction = dx > 5 ? -1 : dx < -5 ? 1 : 0;
       const idx = nearestIndex(state.x + state.width / 2, direction);
       currentIndexRef.current = idx;
@@ -280,8 +302,10 @@ export default function LiquidGlassToggle() {
     function handlePointerCancel(e: PointerEvent) {
       if (e.pointerId !== pointerId) return;
       pointerActive = false;
+      dragged = false;
       state.dragging = false;
       toggle.classList.remove("dragging");
+      toggle.releasePointerCapture?.(pointerId);
       pointerId = null;
       snapTo(currentIndexRef.current);
     }
@@ -289,16 +313,22 @@ export default function LiquidGlassToggle() {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Home" && e.key !== "End") return;
       e.preventDefault();
+      // In RTL the first tab is on the right, so the visual arrow keys flip.
+      const rtl = getComputedStyle(toggle).direction === "rtl";
       let next = currentIndexRef.current;
-      if (e.key === "ArrowRight") next = Math.min(buttons.length - 1, next + 1);
-      if (e.key === "ArrowLeft") next = Math.max(0, next - 1);
+      if (e.key === "ArrowRight") {
+        next = rtl ? Math.max(0, next - 1) : Math.min(buttons.length - 1, next + 1);
+      }
+      if (e.key === "ArrowLeft") {
+        next = rtl ? Math.min(buttons.length - 1, next + 1) : Math.max(0, next - 1);
+      }
       if (e.key === "Home") next = 0;
       if (e.key === "End") next = buttons.length - 1;
       if (next === currentIndexRef.current) return;
       currentIndexRef.current = next;
       setActive(next, true);
       snapTo(next);
-      if (TABS[next].href !== pathname) router.push(TABS[next].href);
+      if (TABS[next].href !== window.location.pathname) router.push(TABS[next].href);
     }
 
     document.addEventListener("pointermove", handlePointerMove);
@@ -309,6 +339,15 @@ export default function LiquidGlassToggle() {
 
     const ro = new ResizeObserver(() => measure());
     ro.observe(toggle);
+    buttons.forEach((btn) => ro.observe(btn));
+    // The app sets dir="rtl" after mount when Arabic is saved, and the language
+    // can change at runtime. A direction flip moves the tabs without changing
+    // the toggle's size, so ResizeObserver does not fire. Re-measure on dir changes.
+    const dirObserver = new MutationObserver(() => measure());
+    dirObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["dir"],
+    });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => measure());
     }
@@ -327,7 +366,11 @@ export default function LiquidGlassToggle() {
       document.removeEventListener("pointercancel", handlePointerCancel);
       toggle.removeEventListener("pointerdown", handlePointerDown);
       toggle.removeEventListener("keydown", handleKeyDown);
+      buttonClickHandlers.forEach(({ btn, handler }) =>
+        btn.removeEventListener("click", handler)
+      );
       ro.disconnect();
+      dirObserver.disconnect();
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, []);
@@ -434,7 +477,7 @@ export default function LiquidGlassToggle() {
                 tabIndex={index === 0 ? 0 : -1}
               >
                 <tab.icon className="h-5 w-5" strokeWidth={2} />
-                <span className="label-text">{tab.label}</span>
+                <span className="label-text">{t(tab.labelKey)}</span>
               </button>
             ))}
           </div>
