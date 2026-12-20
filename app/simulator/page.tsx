@@ -13,6 +13,7 @@ import type { Track } from "@/lib/types";
 import {
   averageOf,
   filledCount,
+  initialSimLevel,
   leverageFor,
   mentionFor,
   projectedAverage,
@@ -25,7 +26,6 @@ import {
 import { cn } from "@/lib/utils";
 
 const LEVELS: { id: SimLevel; label: { fr: string; ar: string } }[] = [
-  { id: "1bac", label: { fr: "1ère Bac", ar: "الأولى باك" } },
   { id: "2bac", label: { fr: "2ème Bac (Scolarisé)", ar: "الثانية باك (متمدرس)" } },
   { id: "baclibre", label: { fr: "Bac Libre", ar: "الباك الحر" } },
 ];
@@ -79,8 +79,8 @@ function ScoreRow({
 
 export default function SimulatorPage() {
   const { state, t, ready } = useApp();
-  const [level, setLevel] = useState<SimLevel>(
-    state.profile?.bacLibre ? "baclibre" : state.profile?.level ?? "2bac"
+  const [level, setLevel] = useState<SimLevel>(() =>
+    initialSimLevel(state.profile)
   );
   const [track, setTrack] = useState<Track>(state.profile?.track ?? "pc");
   const [cc, setCc] = useState("10");
@@ -143,7 +143,7 @@ export default function SimulatorPage() {
           <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             {t("sim.level")}
           </p>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             {LEVELS.map((item) => (
               <button
                 key={item.id}
@@ -159,6 +159,11 @@ export default function SimulatorPage() {
               </button>
             ))}
           </div>
+          {level === "2bac" && (
+            <p className="mt-2 text-[10px] leading-snug text-slate-400 dark:text-slate-500">
+              {t("sim.regionalNote")}
+            </p>
+          )}
         </div>
 
         <div>
@@ -184,21 +189,27 @@ export default function SimulatorPage() {
         </div>
 
         <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-50 px-3 py-2 text-[10.5px] font-semibold text-slate-500 dark:bg-slate-900 dark:text-slate-400">
-          <span>{t("sim.weights")}:</span>
-          {weights.cc > 0 && (
-            <span className="rounded-full bg-white px-2 py-0.5 dark:bg-slate-800">
-              {t("sim.cc")} {Math.round(weights.cc * 100)}%
-            </span>
-          )}
-          {weights.regional > 0 && (
-            <span className="rounded-full bg-white px-2 py-0.5 dark:bg-slate-800">
-              {t("sim.regional")} {Math.round(weights.regional * 100)}%
-            </span>
-          )}
-          {weights.national > 0 && (
-            <span className="rounded-full bg-white px-2 py-0.5 dark:bg-slate-800">
-              {t("sim.national")} {Math.round(weights.national * 100)}%
-            </span>
+          {level === "baclibre" ? (
+            <span>{t("sim.directBacLibre")}</span>
+          ) : (
+            <>
+              <span>{t("sim.weights")}:</span>
+              {weights.cc > 0 && (
+                <span className="rounded-full bg-white px-2 py-0.5 dark:bg-slate-800">
+                  {t("sim.cc")} {Math.round(weights.cc * 100)}%
+                </span>
+              )}
+              {weights.regional > 0 && (
+                <span className="rounded-full bg-white px-2 py-0.5 dark:bg-slate-800">
+                  {t("sim.regional")} {Math.round(weights.regional * 100)}%
+                </span>
+              )}
+              {weights.national > 0 && (
+                <span className="rounded-full bg-white px-2 py-0.5 dark:bg-slate-800">
+                  {t("sim.national")} {Math.round(weights.national * 100)}%
+                </span>
+              )}
+            </>
           )}
         </div>
       </section>
@@ -224,7 +235,7 @@ export default function SimulatorPage() {
             </div>
           )}
 
-          {tc && weights.regional > 0 && (
+          {tc && (level === "baclibre" || weights.regional > 0) && (
             <div className="mb-3">
               <p className="mb-1 flex items-center justify-between text-xs font-bold text-navy dark:text-slate-100">
                 {t("sim.regional")}
@@ -253,7 +264,7 @@ export default function SimulatorPage() {
             </div>
           )}
 
-          {tc && weights.national > 0 && (
+          {tc && (level === "baclibre" || weights.national > 0) && (
             <div>
               <p className="mb-1 flex items-center justify-between text-xs font-bold text-navy dark:text-slate-100">
                 {t("sim.national")}
@@ -297,13 +308,20 @@ export default function SimulatorPage() {
                 {mentionLabel}
               </p>
             </div>
-            <div className="grid grid-cols-3 gap-1 p-3 text-center text-[10px] font-semibold text-slate-500 dark:text-slate-400">
-              <div>
-                <p className="text-sm font-black text-navy dark:text-slate-100">
-                  {cc ? Number(cc).toFixed(1) : "—"}
-                </p>
-                CC
-              </div>
+            <div
+              className={cn(
+                "grid gap-1 p-3 text-center text-[10px] font-semibold text-slate-500 dark:text-slate-400",
+                weights.cc > 0 ? "grid-cols-3" : "grid-cols-2"
+              )}
+            >
+              {weights.cc > 0 && (
+                <div>
+                  <p className="text-sm font-black text-navy dark:text-slate-100">
+                    {cc ? Number(cc).toFixed(1) : "—"}
+                  </p>
+                  CC
+                </div>
+              )}
               <div>
                 <p className="text-sm font-black text-navy dark:text-slate-100">
                   {regionalAvg === null || regionalFilled === 0

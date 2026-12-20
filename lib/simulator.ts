@@ -2,9 +2,10 @@ import type { Track } from "./types";
 import {
   coefficientsForTrack,
   type CoeffRow,
+  type TrackCoefficients,
 } from "./content/curriculum";
 
-export type SimLevel = "1bac" | "2bac" | "baclibre";
+export type SimLevel = "2bac" | "baclibre";
 
 export type SimWeights = {
   cc: number;
@@ -13,15 +14,23 @@ export type SimWeights = {
 };
 
 /**
- * Moroccan weighting used by the simulator.
- * - 1ère Bac: 25 % contrôle continu + 75 % régional.
+ * Moroccan stage weighting used by the simulator.
  * - 2ème Bac: 25 % contrôle continu + 25 % régional + 50 % national.
- * - Bac Libre: 50 % régional + 50 % national.
+ * - Bac Libre: no stage weighting; direct weighted average by coefficients.
  */
 export function weightsFor(level: SimLevel): SimWeights {
-  if (level === "1bac") return { cc: 0.25, regional: 0.75, national: 0 };
-  if (level === "baclibre") return { cc: 0, regional: 0.5, national: 0.5 };
+  if (level === "baclibre") return { cc: 0, regional: 0, national: 0 };
   return { cc: 0.25, regional: 0.25, national: 0.5 };
+}
+
+/**
+ * 1ère Bac has no annual average in this simulator: its regional exam only
+ * counts later as 25 % of the 2ème Bac average, so fall back to 2ème Bac.
+ */
+export function initialSimLevel(
+  profile?: { level?: string; bacLibre?: boolean } | null
+): SimLevel {
+  return profile?.bacLibre ? "baclibre" : "2bac";
 }
 
 export function rowKey(row: CoeffRow, index: number): string {
@@ -56,6 +65,27 @@ export function filledCount(rows: CoeffRow[], scores: Scores): number {
     .length;
 }
 
+/** Direct weighted average across all regional and national subjects. */
+function directAverage(
+  tc: TrackCoefficients,
+  regional: Scores,
+  national: Scores
+): number {
+  let sum = 0;
+  let coeffs = 0;
+  const add = (rows: CoeffRow[], scores: Scores) => {
+    rows.forEach((row, index) => {
+      // Missing grades count as 10/20 in the projection.
+      const value = toNumber(scores[rowKey(row, index)]) ?? 10;
+      sum += value * row.coeff;
+      coeffs += row.coeff;
+    });
+  };
+  add(tc.regional, regional);
+  add(tc.national, national);
+  return coeffs === 0 ? 10 : sum / coeffs;
+}
+
 export function projectedAverage(
   level: SimLevel,
   track: Track,
@@ -64,6 +94,9 @@ export function projectedAverage(
   national: Scores
 ): number {
   const tc = coefficientsForTrack(track);
+  if (level === "baclibre") {
+    return tc ? directAverage(tc, regional, national) : 10;
+  }
   const weights = weightsFor(level);
   const ccValue = toNumber(cc) ?? 10;
   const regionalValue = (tc ? averageOf(tc.regional, regional) : null) ?? 10;
@@ -100,10 +133,9 @@ export function requiredForTarget(
     return { target, required: null, reached: false, impossible: false };
   }
 
-  const ccValue = toNumber(cc) ?? 10;
-  const regionalValue = averageOf(tc.regional, regional) ?? 10;
-
   if (level === "2bac") {
+    const ccValue = toNumber(cc) ?? 10;
+    const regionalValue = averageOf(tc.regional, regional) ?? 10;
     const current = projectedAverage(level, track, cc, regional, national);
     const reached = current >= target;
     const known = ccValue * weights.cc + regionalValue * weights.regional;
@@ -116,39 +148,25 @@ export function requiredForTarget(
     };
   }
 
-  if (level === "1bac") {
-    const current = projectedAverage(level, track, cc, regional, national);
-    const reached = current >= target;
-    const known = ccValue * weights.cc;
-    const required = (target - known) / (weights.regional || 1);
-    return {
-      target,
-      required: Number.isFinite(required) ? required : null,
-      reached,
-      impossible: !reached && required > 20,
-    };
-  }
-
-  // Bac Libre: if the regional score is entered, target the national exam.
+  // Bac Libre: direct coefficient average over regional + national rows.
+  // If regional grades are entered, the target applies to the national exam.
+  const regionalValue = averageOf(tc.regional, regional) ?? 10;
+  const regionalTotal = tc.regional.reduce((sum, row) => sum + row.coeff, 0);
+  const nationalTotal = tc.national.reduce((sum, row) => sum + row.coeff, 0);
+  const totalCoeff = regionalTotal + nationalTotal;
   const hasRegional = filledCount(tc.regional, regional) > 0;
   const reached = hasRegional
     ? projectedAverage(level, track, cc, regional, national) >= target
     : false;
-  if (!hasRegional) {
-    const required = (target - 10 * weights.regional) / (weights.national || 1);
-    return {
-      target,
-      required: Number.isFinite(required) ? required : null,
-      reached,
-      impossible: !reached && required > 20,
-    };
-  }
-  const required = (target - regionalValue * weights.regional) / (weights.national || 1);
+  const rawRequired = nationalTotal
+    ? (target * totalCoeff - regionalValue * regionalTotal) / nationalTotal
+    : NaN;
+  const required = Number.isFinite(rawRequired) ? rawRequired : null;
   return {
     target,
-    required: Number.isFinite(required) ? required : null,
+    required,
     reached,
-    impossible: !reached && required > 20,
+    impossible: !reached && required !== null && required > 20,
   };
 }
 
@@ -166,22 +184,24 @@ export function leverageFor(
   const tc = coefficientsForTrack(track);
   if (!tc) return [];
   const weights = weightsFor(level);
+  const direct = level === "baclibre";
   const regionalTotal = tc.regional.reduce((sum, row) => sum + row.coeff, 0);
   const nationalTotal = tc.national.reduce((sum, row) => sum + row.coeff, 0);
+  const combinedTotal = regionalTotal + nationalTotal;
   const rows = [
     ...tc.regional.map((row, index) => ({
       key: `r-${rowKey(row, index)}`,
       row,
-      weight: weights.regional,
-      total: regionalTotal,
+      weight: direct ? 1 : weights.regional,
+      total: direct ? combinedTotal : regionalTotal,
     })),
     ...tc.national.map((row, index) => ({
       key: `n-${rowKey(row, index)}`,
       row,
-      weight: weights.national,
-      total: nationalTotal,
+      weight: direct ? 1 : weights.national,
+      total: direct ? combinedTotal : nationalTotal,
     })),
-  ].filter((item) => item.weight > 0);
+  ].filter((item) => item.weight > 0 && item.total > 0);
 
   return rows
     .map((item) => ({
