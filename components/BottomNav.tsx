@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Home, MessageCircle, Timer, LayoutGrid } from "lucide-react";
+import { BookOpen, Home, Timer, LayoutGrid } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +12,6 @@ export default function BottomNav() {
 
   const items = [
     { href: "/", label: t("nav.home"), icon: Home },
-    { href: "/chat", label: t("nav.chat"), icon: MessageCircle },
     { href: "/lessons", label: t("nav.lessons"), icon: BookOpen },
     { href: "/exam", label: t("nav.exam"), icon: Timer },
     { href: "/more", label: t("nav.more"), icon: LayoutGrid },

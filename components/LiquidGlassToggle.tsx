@@ -2,12 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { Home, MessageCircle, BookOpen, Timer, LayoutGrid } from "lucide-react";
+import { Home, BookOpen, Timer, LayoutGrid } from "lucide-react";
 import { useApp } from "@/lib/store";
 
 const TABS = [
   { value: "Accueil", labelKey: "nav.home", href: "/", icon: Home },
-  { value: "9ray AI", labelKey: "nav.chat", href: "/chat", icon: MessageCircle },
   { value: "Lecons", labelKey: "nav.lessons", href: "/lessons", icon: BookOpen },
   { value: "Bac blanc", labelKey: "nav.exam", href: "/exam", icon: Timer },
   { value: "Plus", labelKey: "nav.more", href: "/more", icon: LayoutGrid },
@@ -16,10 +15,10 @@ const TABS = [
 function indexFromPath(pathname: string | null): number {
   if (!pathname) return 0;
   if (pathname === "/") return 0;
-  if (pathname.startsWith("/chat")) return 1;
-  if (pathname.startsWith("/lessons")) return 2;
-  if (pathname.startsWith("/exam")) return 3;
-  if (pathname.startsWith("/more")) return 4;
+  if (pathname.startsWith("/chat")) return -1;
+  if (pathname.startsWith("/lessons")) return 1;
+  if (pathname.startsWith("/exam")) return 2;
+  if (pathname.startsWith("/more")) return 3;
   return 0;
 }
 
@@ -100,7 +99,7 @@ export default function LiquidGlassToggle() {
       buttons.forEach((btn, i) => {
         btn.classList.toggle("active", i === index);
         btn.setAttribute("aria-selected", String(i === index));
-        btn.tabIndex = i === index ? 0 : -1;
+        btn.tabIndex = i === index || (index < 0 && i === 0) ? 0 : -1;
       });
       if (moveFocus && buttons[index]) buttons[index].focus();
     }
@@ -155,6 +154,12 @@ export default function LiquidGlassToggle() {
     }
 
     function snapTo(index: number) {
+      // On /chat no bottom tab is active, so hide the indicator.
+      if (index < 0) {
+        indicator.style.opacity = "0";
+        return;
+      }
+      indicator.style.opacity = "1";
       // Read fresh positions so an RTL/LTR flip can never leave a stale target.
       readPositions();
       const pos = positions[index];
@@ -390,7 +395,7 @@ export default function LiquidGlassToggle() {
       buttons.forEach((btn, i) => {
         btn.classList.toggle("active", i === idx);
         btn.setAttribute("aria-selected", String(i === idx));
-        btn.tabIndex = i === idx ? 0 : -1;
+        btn.tabIndex = i === idx || (idx < 0 && i === 0) ? 0 : -1;
       });
       snapToRef.current(idx);
     }
@@ -402,7 +407,7 @@ export default function LiquidGlassToggle() {
         .segmented {
           position: relative;
           display: grid;
-          grid-template-columns: repeat(5, 1fr);
+          grid-template-columns: repeat(4, 1fr);
           width: 100%;
           margin: 0;
           padding: 8px 4px;

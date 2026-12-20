@@ -3,11 +3,9 @@ import { test, expect, type Locator, type Page } from '@playwright/test';
 const STATE_KEY = '9rayti:state:v1';
 
 // Labels match the rendered LiquidGlassToggle tabs in each language.
-// Routes are the app's real destinations: /ai redirects to /chat,
-// and the "Bac blanc" page lives at /exam.
+// Routes are the app's real destinations; "Bac blanc" lives at /exam.
 const TABS = [
   { label: { fr: 'Accueil', ar: 'الرئيسية' }, route: '/' },
-  { label: { fr: '9ray AI', ar: '9ray AI' }, route: '/chat' },
   { label: { fr: 'Leçons', ar: 'الدروس' }, route: '/lessons' },
   { label: { fr: 'Bac blanc', ar: 'امتحان تجريبي' }, route: '/exam' },
   { label: { fr: 'Plus', ar: 'المزيد' }, route: '/more' },
@@ -76,10 +74,11 @@ for (const dir of ['ltr', 'rtl'] as const) {
         .poll(() => new URL(page.url()).pathname, { timeout: 20_000 })
         .toBe(route);
       await expect(tab).toHaveAttribute('aria-selected', 'true');
+      await expectIndicatorOnTab(page, tab);
     }
   });
 
-  test(`drags from tab 1 to tab 2 in ${dir.toUpperCase()} and routes to /chat`, async ({
+  test(`drags from tab 1 to tab 2 in ${dir.toUpperCase()} and routes to /lessons`, async ({
     page,
   }) => {
     await openApp(page, dir);
@@ -99,17 +98,52 @@ for (const dir of ['ltr', 'rtl'] as const) {
 
     await expect
       .poll(() => new URL(page.url()).pathname, { timeout: 20_000 })
-      .toBe('/chat');
+      .toBe('/lessons');
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
 
     // The indicator must settle on the target tab in both LTR and RTL.
     await expectIndicatorOnTab(page, tabs.nth(1));
+  });
+
+  test(`floating 9ray AI button opens /chat in ${dir.toUpperCase()} and hides on chat`, async ({
+    page,
+  }) => {
+    await openApp(page, dir);
+
+    const fab = page.locator('a[aria-label="9ray AI"][href="/chat"]');
+    await expect(fab).toBeVisible();
+
+    const fabBox = await fab.boundingBox();
+    const navBox = await page
+      .locator('nav.fixed.bottom-0:has([role="tablist"])')
+      .boundingBox();
+    expect(fabBox).toBeTruthy();
+    expect(navBox).toBeTruthy();
+    if (fabBox && navBox) {
+      // The FAB sits above the bottom nav bar.
+      expect(fabBox.y + fabBox.height).toBeLessThanOrEqual(navBox.y + 1);
+      // LTR: right side; RTL: left side.
+      if (dir === 'ltr') {
+        expect(fabBox.x).toBeGreaterThan(390 / 2);
+      } else {
+        expect(fabBox.x + fabBox.width).toBeLessThan(390 / 2);
+      }
+    }
+
+    await fab.click();
+    await expect
+      .poll(() => new URL(page.url()).pathname, { timeout: 20_000 })
+      .toBe('/chat');
+    await expect(page.locator('a[aria-label="9ray AI"][href="/chat"]')).toHaveCount(0);
   });
 }
 
 test('tabs still route from a page outside the tab routes', async ({ page }) => {
   await openApp(page, 'ltr');
   await page.goto('/stats');
+  await page.addStyleTag({
+    content: 'nextjs-portal { display: none !important; }',
+  });
   await expect(page.getByRole('tab', { name: 'Accueil', exact: true })).toHaveAttribute(
     'aria-selected',
     'true'
@@ -139,21 +173,22 @@ test('switches from French to Arabic at runtime and updates labels and pill', as
 
   // French labels must be replaced by the Arabic ones.
   await expect(page.getByRole('tab', { name: 'Accueil', exact: true })).toHaveCount(0);
-  for (const label of ['الرئيسية', '9ray AI', 'الدروس', 'امتحان تجريبي', 'المزيد']) {
+  for (const label of ['الرئيسية', 'الدروس', 'امتحان تجريبي', 'المزيد']) {
     await expect(page.getByRole('tab', { name: label, exact: true })).toBeVisible();
   }
+  await expect(page.getByRole('tab', { name: '9ray AI', exact: true })).toHaveCount(0);
 
   // The active pill must follow the active tab after the RTL flip.
   const homeAr = page.getByRole('tab', { name: 'الرئيسية', exact: true });
   await expect(homeAr).toHaveAttribute('aria-selected', 'true');
   await expectIndicatorOnTab(page, homeAr);
 
-  // Opening 9ray AI must still work after switching language at runtime.
-  const aiAr = page.getByRole('tab', { name: '9ray AI', exact: true });
-  await aiAr.click();
+  // Tab routing must still work after switching language at runtime.
+  const lessonsAr = page.getByRole('tab', { name: 'الدروس', exact: true });
+  await lessonsAr.click();
   await expect
     .poll(() => new URL(page.url()).pathname, { timeout: 20_000 })
-    .toBe('/chat');
-  await expect(aiAr).toHaveAttribute('aria-selected', 'true');
-  await expectIndicatorOnTab(page, aiAr);
+    .toBe('/lessons');
+  await expect(lessonsAr).toHaveAttribute('aria-selected', 'true');
+  await expectIndicatorOnTab(page, lessonsAr);
 });

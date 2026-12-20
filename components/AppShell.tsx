@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { WifiOff } from "lucide-react";
+import { Sparkles, WifiOff } from "lucide-react";
 import Header from "./Header";
 import LiquidGlassToggle from "./LiquidGlassToggle";
 import InstallModal from "./InstallModal";
@@ -57,6 +58,17 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       <AuthGuard />
       <main className="app-main mx-auto w-full max-w-2xl px-4 pb-28 pt-4 lg:max-w-5xl lg:px-6 lg:pb-10">{children}</main>
+
+      {!isPublicPage && !pathname.startsWith("/chat") && (
+        <Link
+          href="/chat"
+          aria-label="9ray AI"
+          title="9ray AI"
+          className="fixed end-4 bottom-[calc(76px+env(safe-area-inset-bottom))] z-30 grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-navy text-orange shadow-lg shadow-black/25 transition hover:scale-105 hover:border-orange/60 active:scale-95 dark:border-white/15 dark:bg-[#131622] dark:text-orange lg:hidden"
+        >
+          <Sparkles className="h-5 w-5" strokeWidth={2.2} />
+        </Link>
+      )}
 
       {!isPublicPage && <LiquidGlassToggle />}
       <QuickJump />
