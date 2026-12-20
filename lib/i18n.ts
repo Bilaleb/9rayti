@@ -54,7 +54,7 @@ export function trackForLevel(
 
 const fr: Record<string, string> = {
   "app.name": "9rayti",
-  "app.tagline": "Ma t7fedch l'fikra… 3ich-ha!",
+  "app.tagline": "L'Bac fjib, Bac en poche !",
   "app.taglineSub": "Comprends, entraîne-toi, réussis ton Bac.",
   "nav.home": "Accueil",
   "nav.chat": "9ray AI",
@@ -147,7 +147,7 @@ const fr: Record<string, string> = {
   "chat.welcome": "Salam ! Je suis 9ray AI, ton prof particulier. Pose-moi une question de cours, un exercice, ou demande-moi d'expliquer une leçon — étape par étape.",
   "chat.suggestion1": "Explique-moi les limites simplement",
   "chat.suggestion2": "Comment dériver une fonction composée ?",
-  "chat.suggestion3": "3ich-ha : donne-moi une astuce pour la méiose",
+  "chat.suggestion3": "Donne-moi une astuce pour la méiose",
   "chat.thinking": "9ray AI réfléchit…",
   "chat.offline": "Le chat a besoin d'internet. Tes leçons restent disponibles hors ligne.",
   "chat.error": "Je n'arrive pas à répondre. Vérifie ta connexion et réessaie.",
@@ -232,7 +232,7 @@ const fr: Record<string, string> = {
   "more.track": "Filière",
   "more.lang": "Langue",
   "more.share": "Partager avec un ami",
-  "more.shareText": "Salam ! J'ai trouvé une appli gratuite pour réviser le Bac : 9rayti. Leçons, quiz, prof AI en darija… Ma t7fedch l'fikra, 3ich-ha !",
+  "more.shareText": "Salam ! J'ai trouvé une appli gratuite pour réviser le Bac : 9rayti. Leçons, quiz, prof AI en darija… L'Bac fjib, Bac en poche !",
   "more.installApp": "Installer l'application",
   "iosInstall.title": "Installer l'application 9rayti",
   "iosInstall.subtitle": "iPhone / iPad (Safari)",
@@ -440,7 +440,7 @@ const fr: Record<string, string> = {
 
 const ar: Record<string, string> = {
   "app.name": "9rayti",
-  "app.tagline": "ما تحفظش الفكرة… عيشها!",
+  "app.tagline": "الباك فالجيب!",
   "app.taglineSub": "افهم، تدرّب، ونجح في الباك.",
   "nav.home": "الرئيسية",
   "nav.chat": "9ray AI",
@@ -618,7 +618,7 @@ const ar: Record<string, string> = {
   "more.track": "الشعبة",
   "more.lang": "اللغة",
   "more.share": "شارك مع صديق",
-  "more.shareText": "سلام! لقيت تطبيق مجاني للمراجعة: 9rayti. دروس، اختبارات، أستاذ AI بالدارجة… ما تحفظش الفكرة، عيشها!",
+  "more.shareText": "سلام! لقيت تطبيق مجاني للمراجعة: 9rayti. دروس، اختبارات، أستاذ AI بالدارجة… الباك فالجيب!",
   "more.installApp": "تثبيت التطبيق",
   "iosInstall.title": "ثبّت تطبيق 9rayti",
   "iosInstall.subtitle": "iPhone / iPad (Safari)",

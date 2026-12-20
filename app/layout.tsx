@@ -8,7 +8,7 @@ import AppShell from "@/components/AppShell";
 export const metadata: Metadata = {
   title: "9rayti — 9ray AI · Bac Maroc",
   description:
-    "Réviser le Bac marocain gratuitement : prof AI en darija, arabe et français, correction d'exercices, leçons hors ligne, quiz et examens chronométrés.",
+    "L'Bac fjib, Bac en poche ! Réviser le Bac marocain gratuitement : prof AI en darija, arabe et français, correction d'exercices, leçons hors ligne, quiz et examens chronométrés.",
   manifest: "/manifest.webmanifest",
   applicationName: "9rayti",
   appleWebApp: {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "9rayti — 9ray AI",
-    description: "Ma t7fedch l'fikra… 3ich-ha! Le Bac marocain, gratuitement.",
+    description: "L'Bac fjib, Bac en poche ! Le Bac marocain, gratuitement.",
     type: "website",
   },
 };
