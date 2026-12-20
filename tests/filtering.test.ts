@@ -15,12 +15,14 @@ test("2bac PC returns PC lessons only at 2bac level", () => {
   assert.ok(ls.every((l) => l.tracks.includes("pc")));
 });
 
-test("Bac Libre returns 2bac + histgeo 1bac/2bac", () => {
+test("Bac Libre combines Régional 1bac and National 2bac for the filière", () => {
   const p = profile("2bac", "pc", true);
   const ls = lessonsFor(p);
   assert.ok(ls.some((l) => l.subject === "histgeo" && l.levels.includes("1bac")));
   assert.ok(ls.some((l) => l.slug === "histgeo-1bac-maroc-bina" && l.levels.includes("2bac")));
-  assert.ok(ls.every((l) => l.subject === "histgeo" ? (l.levels.includes("1bac") || l.levels.includes("2bac")) : l.levels.includes("2bac")));
+  assert.ok(ls.some((l) => l.slug === "ar-1bac-khitab" && l.levels.includes("1bac")));
+  assert.ok(ls.every((l) => l.levels.includes("1bac") || l.levels.includes("2bac")));
+  assert.ok(ls.every((l) => l.tracks.includes("pc")));
 });
 
 test("misplaced 2bac histgeo cards stay out of 1ere Bac Regional", () => {
@@ -36,11 +38,13 @@ test("misplaced 2bac histgeo cards stay out of 1ere Bac Regional", () => {
   }
 });
 
-test("Bac Libre does not include 1bac non-histgeo lessons", () => {
+test("Bac Libre pc keeps 1bac regional Arabic without leaking other tracks", () => {
   const p = profile("2bac", "pc", true);
   const ls = lessonsFor(p);
-  const nonHistgeo1bac = ls.filter((l) => l.subject !== "histgeo" && l.levels.includes("1bac") && !l.levels.includes("2bac"));
-  assert.equal(nonHistgeo1bac.length, 0);
+  const ar1bac = ls.filter((l) => l.subject === "ar" && l.levels.includes("1bac"));
+  assert.equal(ar1bac.length, 6);
+  assert.equal(ls.some((l) => l.slug === "lsh-adab-ihya-namudaj"), false);
+  assert.equal(ls.some((l) => l.slug === "gestion-1bac-comptabilite"), false);
 });
 
 test("1bac SVT returns SVT lessons at 1bac", () => {

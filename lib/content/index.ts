@@ -29,6 +29,7 @@ import { LESSONS_1BAC_HISTGEO_SPLIT } from "./lessons-1bac-histgeo-split";
 import { LESSONS_1BAC_ISLAMIQUE_SPLIT } from "./lessons-1bac-islamique-split";
 import { LESSONS_1BAC_FRANCAIS_SPLIT } from "./lessons-1bac-francais-split";
 import { LESSONS_1BAC_ARABE_SPLIT } from "./lessons-1bac-arabe-split";
+import { LESSONS_LSH_ARABE_SPLIT } from "./lessons-lsh-arabe-split";
 import { LESSONS_SI } from "./lessons-si";
 import { LESSONS_ECO_GESTION } from "./lessons-eco-gestion";
 import { LESSONS_COMPLETE } from "./lessons-complete";
@@ -50,6 +51,7 @@ import { EXAMS } from "./exams";
 import { SUBJECTS } from "./subjects";
 import { LESSON_MEDIA, normalizeVideos } from "./media";
 import { CURATED_LESSON_MEDIA } from "./curated-videos";
+import { ARABE_LESSON_MEDIA } from "./arabe-videos";
 
 export const ALL_EXAMS: MockExam[] = EXAMS;
 
@@ -69,8 +71,15 @@ export {
 
 // Later arrays win on a slug clash, so the Arabic lessons override their
 // French predecessors (e.g. philo-liberte).
+const OLD_LSH_ARABE_SLUGS = new Set([
+  "lsh-adab-ihya-namudaj",
+  "lsh-adab-sual-dhat-taksir",
+  "lsh-adab-qissa-masrah-manhaj",
+  "lsh-adab-muallafat",
+]);
+
 const LESSON_POOL: Lesson[] = [
-  ...LESSONS_OFFICIAL,
+  ...LESSONS_OFFICIAL.filter((l) => !OLD_LSH_ARABE_SLUGS.has(l.slug)),
   // 1ère Bac lessons: the official (2ème Bac) versions above reuse some slugs
   // (math-suites, fr-argumentatif, histgeo-1bac-monde) with 2ème Bac tags, so
   // the 1ère Bac editions are spread in afterwards under renamed slugs.
@@ -92,6 +101,7 @@ const LESSON_POOL: Lesson[] = [
   ...LESSONS_1BAC_ISLAMIQUE_SPLIT,
   ...LESSONS_1BAC_FRANCAIS_SPLIT,
   ...LESSONS_1BAC_ARABE_SPLIT,
+  ...LESSONS_LSH_ARABE_SPLIT,
   ...LESSONS_1BAC_CC,
   ...LESSONS_1BAC_AR_ECO,
   /* legacy lesson arrays disabled for the official Bac Libre syllabus
@@ -144,7 +154,9 @@ export const ALL_LESSONS: Lesson[] = Array.from(bySlug.values());
 for (const lesson of ALL_LESSONS) {
   const media = LESSON_MEDIA[lesson.slug];
   const curated = CURATED_LESSON_MEDIA[lesson.slug];
-  if (curated?.length) lesson.videos = curated;
+  const arabe = ARABE_LESSON_MEDIA[lesson.slug];
+  if (arabe?.length) lesson.videos = arabe;
+  else if (curated?.length) lesson.videos = curated;
   else if (media?.videos) lesson.videos = media.videos;
   if (media?.graphs) lesson.graphs = media.graphs;
   if (media?.diagram) lesson.diagram = media.diagram;
@@ -243,9 +255,13 @@ export const FLASHCARD_REPAIR_STATS = repairLessonBank(ALL_LESSONS);
 const LETTRES_REGIONAL_SUBJECTS = ["fr", "histgeo", "islamique", "math"];
 const LETTRES_NATIONAL_SUBJECTS = ["ar", "philo", "histgeo", "en"];
 
+const LETTRES_BACLIBRE_SUBJECTS = Array.from(
+  new Set([...LETTRES_REGIONAL_SUBJECTS, ...LETTRES_NATIONAL_SUBJECTS])
+);
+
 function lettresSubjectsFor(profile: Profile): string[] | null {
   if (profile.track !== "lettres") return null;
-  if (profile.bacLibre) return LETTRES_NATIONAL_SUBJECTS;
+  if (profile.bacLibre) return LETTRES_BACLIBRE_SUBJECTS;
   return profile.level === "1bac" ? LETTRES_REGIONAL_SUBJECTS : LETTRES_NATIONAL_SUBJECTS;
 }
 
@@ -256,9 +272,9 @@ export function lessonAllowedForProfile(lesson: Lesson, profile: Profile | null)
   const lettresSubjects = lettresSubjectsFor(profile);
   if (profile.bacLibre) {
     if (lettresSubjects && !lettresSubjects.includes(lesson.subject)) return false;
-    if (lesson.subject === "histgeo")
-      return lesson.levels.includes("1bac") || lesson.levels.includes("2bac");
-    return lesson.levels.includes("2bac") && lesson.tracks.some((t) => tracks.includes(t));
+    if (!(lesson.levels.includes("1bac") || lesson.levels.includes("2bac"))) return false;
+    if (OFF_PROGRAMME_1BAC.has(lesson.slug) && !lesson.levels.includes("2bac")) return false;
+    return lesson.tracks.some((t) => tracks.includes(t));
   }
   return (
     !(profile.level === "1bac" && OFF_PROGRAMME_1BAC.has(lesson.slug)) &&

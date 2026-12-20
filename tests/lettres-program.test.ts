@@ -54,7 +54,22 @@ test("2ème Bac Lettres national subjects are present with lessons", () => {
     assert.equal(subjects.has(s), true, `missing national subject ${s}`);
   }
   const slugs = new Set(lessonsFor(lettres2).map((l) => l.slug));
-  assert.equal(slugs.has("lsh-adab-muallafat"), true);
+  for (const slug of [
+    "lsh-adab-ihya-namudaj",
+    "lsh-adab-sual-dhat",
+    "lsh-adab-taksir-bunya",
+    "lsh-adab-tajdid-ruya",
+    "lsh-adab-qissa-qasira",
+    "lsh-adab-masrahiyya",
+    "lsh-adab-manhaj-ijtimai-binyawi",
+    "lsh-adab-muallafat-zahirat-shiir-hadith",
+    "lsh-adab-muallafat-liss-walkilab",
+  ]) {
+    assert.equal(slugs.has(slug), true, `missing 2BAC Arabic split card ${slug}`);
+  }
+  assert.equal(slugs.has("lsh-adab-muallafat"), false);
+  assert.equal(slugs.has("lsh-adab-sual-dhat-taksir"), false);
+  assert.equal(slugs.has("lsh-adab-qissa-masrah-manhaj"), false);
 });
 
 test("1ère Bac Islamic exam uses Sourate Youssef, not Yassine", () => {
@@ -70,7 +85,7 @@ test("strict Lettres sets hide every other subject", () => {
   assert.deepEqual(national, ["ar", "en", "histgeo", "philo"]);
 
   const libreSubjects = [...new Set(lessonsFor(libre).map((l) => l.subject))].sort();
-  assert.deepEqual(libreSubjects, ["ar", "en", "histgeo", "philo"]);
+  assert.deepEqual(libreSubjects, ["ar", "en", "fr", "histgeo", "islamique", "math", "philo"]);
 
   const nationalExams = [...new Set(examsFor(lettres2).map((e) => e.subject))].sort();
   assert.deepEqual(nationalExams, ["ar", "en", "histgeo", "philo"]);

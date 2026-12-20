@@ -14,7 +14,8 @@ import {
 } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { SUBJECTS, contentLangFor, getLocalizedLesson, lessonsFor, pickFor } from "@/lib/content";
-import type { Question, SubjectId } from "@/lib/types";
+import type { Profile, Question, SubjectId } from "@/lib/types";
+import { LEVEL_CHOICES, trackForLevel } from "@/lib/i18n";
 import { recommendedReview } from "@/lib/weakTopics";
 import { lessonQuizHref } from "@/lib/linking";
 import Quiz from "@/components/Quiz";
@@ -34,23 +35,48 @@ type LessonMeta = {
   href: string;
 };
 
+const LEVEL_SHORT: Record<string, { fr: string; ar: string }> = {
+  "1bac": { fr: "1ère Bac", ar: "الأولى باك" },
+  "2bac": { fr: "2ème Bac", ar: "الثانية باك" },
+  baclibre: { fr: "Bac Libre", ar: "باك حر" },
+};
+
 export default function CheckpointPage() {
-  const { state, t, isOnline, ready } = useApp();
+  const { state, t, isOnline, ready, saveProfile } = useApp();
   const [subject, setSubject] = useState<string>("all");
   const [started, setStarted] = useState(false);
   const [done, setDone] = useState(false);
   const review = recommendedReview(state, state.profile);
 
-  const lessons = useMemo(() => lessonsFor(state.profile), [state.profile]);
+  const activeProfile = useMemo<Profile>(
+    () =>
+      state.profile ?? {
+        name: "",
+        level: "2bac",
+        track: "pc",
+        onboarded: true,
+      },
+    [state.profile]
+  );
+  const activeLevel = activeProfile.bacLibre
+    ? "baclibre"
+    : activeProfile.level;
+
+  const lessons = useMemo(() => lessonsFor(activeProfile), [activeProfile]);
 
   const availableSubjects = useMemo(
     () => SUBJECTS.filter((s) => lessons.some((l) => l.subject === s.id)),
     [lessons]
   );
 
+  const activeSubject =
+    subject === "all" || availableSubjects.some((s) => s.id === subject)
+      ? subject
+      : "all";
+
   const metas = useMemo<LessonMeta[]>(() => {
     return lessons
-      .filter((l) => subject === "all" || l.subject === subject)
+      .filter((l) => activeSubject === "all" || l.subject === activeSubject)
       .map((l) => {
         const total = l.chunks.length + l.extra.length;
         const result = state.quiz[l.slug];
@@ -77,7 +103,7 @@ export default function CheckpointPage() {
           href: result ? lessonQuizHref(l.slug) : `/lessons/${l.slug}`,
         };
       });
-  }, [lessons, subject, state.quiz, state.completed, state.lang, state.profile]);
+  }, [lessons, activeSubject, state.quiz, state.completed, state.lang, state.profile]);
 
   const mastered = metas.filter((m) => m.status === "mastered").length;
   const overallPct = metas.length
@@ -87,13 +113,13 @@ export default function CheckpointPage() {
 
   const questions: Question[] = useMemo(() => {
     const out: Question[] = [];
-    for (const l of lessonsFor(state.profile)) {
-      if (subject !== "all" && l.subject !== subject) continue;
+    for (const l of lessons) {
+      if (activeSubject !== "all" && l.subject !== activeSubject) continue;
       for (const c of l.chunks) out.push(c.checkpoint);
       out.push(...l.extra);
     }
     return out.sort(() => Math.random() - 0.5).slice(0, 20);
-  }, [subject, state.profile]);
+  }, [lessons, activeSubject]);
 
   if (!ready) {
     return (
@@ -151,11 +177,40 @@ export default function CheckpointPage() {
         )}
       </header>
 
+      <div className="card flex flex-wrap items-center gap-1.5 p-2">
+        <span className="px-1 text-[10.5px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          {t("checkpoint.level")}
+        </span>
+        {LEVEL_CHOICES.map((l) => (
+          <button
+            key={l.id}
+            onClick={() => {
+              saveProfile({
+                ...activeProfile,
+                level: l.id === "1bac" ? "1bac" : "2bac",
+                bacLibre: l.id === "baclibre",
+                track: trackForLevel(l.id, activeProfile.track),
+              });
+              setSubject("all");
+              setStarted(false);
+              setDone(false);
+            }}
+            className={`rounded-full border px-2.5 py-1.5 text-[11px] font-bold transition ${
+              activeLevel === l.id
+                ? "border-orange bg-orange-soft text-orange-dark dark:bg-orange-950/40 dark:text-orange"
+                : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
+            }`}
+          >
+            {LEVEL_SHORT[l.id][state.lang]}
+          </button>
+        ))}
+      </div>
+
       <div className="flex flex-wrap gap-1.5">
         <button
           onClick={() => setSubject("all")}
           className={`rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition ${
-            subject === "all"
+            activeSubject === "all"
               ? "border-navy bg-navy text-white"
               : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
           }`}
@@ -167,7 +222,7 @@ export default function CheckpointPage() {
             key={s.id}
             onClick={() => setSubject(s.id)}
             className={`rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition ${
-              subject === s.id
+              activeSubject === s.id
                 ? "border-navy bg-navy text-white"
                 : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"
             }`}
@@ -298,7 +353,7 @@ export default function CheckpointPage() {
             <Quiz
               questions={questions}
               title="Checkpoint"
-              subject={subject === "all" ? undefined : (subject as SubjectId)}
+              subject={activeSubject === "all" ? undefined : (activeSubject as SubjectId)}
               onComplete={() => setDone(true)}
             />
             <ReviewRecommendation items={done ? review : []} />

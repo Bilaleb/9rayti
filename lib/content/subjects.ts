@@ -163,7 +163,7 @@ export const SUBJECTS: Subject[] = [
   },
   {
     id: "ar",
-    name: { fr: "Arabe", ar: "العربية", dar: "3arbiya" },
+    name: { fr: "اللغة العربية", ar: "اللغة العربية", dar: "اللغة العربية" },
     emoji: "🕌",
     color: "#0F766E",
     bg: "#F0FDFA",

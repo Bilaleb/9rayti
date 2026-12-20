@@ -12,17 +12,27 @@ import { EXERCISES_ISLAMIQUE } from "./exercises-islamique";
 import { EXERCISES_REGIONAL } from "./exercises-regional";
 import { EXERCISES_1BAC_FR_SPLIT } from "./exercises-1bac-fr-split";
 import { EXERCISES_1BAC_AR_SPLIT } from "./exercises-1bac-ar-split";
+import { EXERCISES_LSH_AR_SPLIT } from "./exercises-lsh-ar-split";
 import { EXERCISES_1BAC_ISLAMIQUE_SPLIT } from "./exercises-1bac-islamique-split";
 import { EXERCISES_1BAC_GEO_SPLIT } from "./exercises-1bac-geo-split";
 import { EXERCISES_1BAC_PC_SVT_SPLIT } from "./exercises-1bac-pc-svt-split";
 import { EXERCISE_VIDEOS as BASE_EXERCISE_VIDEOS } from "./exercise-videos";
 import { CURATED_EXERCISE_VIDEOS } from "./curated-videos";
+import { ARABE_EXERCISE_VIDEOS } from "./arabe-videos";
+import { ALL_LESSONS, HIDDEN_LESSON_SLUGS } from "./index";
 
 const curatedById = new Map(CURATED_EXERCISE_VIDEOS.map((v) => [v.id, v]));
-/** Base catalog with verified approved-channel replacements applied by slot id. */
-export const EXERCISE_VIDEOS: ExerciseVideoItem[] = BASE_EXERCISE_VIDEOS.map(
-  (v) => curatedById.get(v.id) ?? v
+const activeSlugs = new Set(
+  ALL_LESSONS.filter((l) => !HIDDEN_LESSON_SLUGS.has(l.slug)).map((l) => l.slug)
 );
+const arabeSlugs = new Set(ARABE_EXERCISE_VIDEOS.map((v) => v.lessonSlug));
+/** Base catalog with verified approved-channel replacements applied by slot id. */
+export const EXERCISE_VIDEOS: ExerciseVideoItem[] = [
+  ...BASE_EXERCISE_VIDEOS.map((v) => curatedById.get(v.id) ?? v).filter(
+    (v) => activeSlugs.has(v.lessonSlug) && !arabeSlugs.has(v.lessonSlug)
+  ),
+  ...ARABE_EXERCISE_VIDEOS,
+];
 
 /** All exercises for all 146 lessons (3 per lesson: easy, medium, hard). */
 export const EXERCISES: ExerciseItem[] = [
@@ -39,6 +49,7 @@ export const EXERCISES: ExerciseItem[] = [
   ...EXERCISES_REGIONAL,
   ...EXERCISES_1BAC_FR_SPLIT,
   ...EXERCISES_1BAC_AR_SPLIT,
+  ...EXERCISES_LSH_AR_SPLIT,
   ...EXERCISES_1BAC_ISLAMIQUE_SPLIT,
   ...EXERCISES_1BAC_GEO_SPLIT,
   ...EXERCISES_1BAC_PC_SVT_SPLIT,

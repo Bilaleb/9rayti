@@ -464,4 +464,13 @@ const specs: LessonExerciseSpec[] = [
   },
 ];
 
-export const EXERCISES_LETTRES: ExerciseItem[] = specs.flatMap(buildExercises);
+const OLD_ARABE_SLUGS = new Set([
+  "lsh-adab-ihya-namudaj",
+  "lsh-adab-sual-dhat-taksir",
+  "lsh-adab-qissa-masrah-manhaj",
+  "lsh-adab-muallafat",
+]);
+
+export const EXERCISES_LETTRES: ExerciseItem[] = specs
+  .filter((s) => !OLD_ARABE_SLUGS.has(s.slug))
+  .flatMap(buildExercises);
