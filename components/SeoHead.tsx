@@ -8,16 +8,16 @@ type Meta = { title: string; description: string };
 
 const META: Record<string, { fr: Meta; ar: Meta }> = {
   "/": {
-    fr: { title: "9rayti — 9ray AI · Bac Maroc", description: "Réviser le Bac marocain gratuitement : prof AI en darija, arabe et français, leçons, quiz et examens chronométrés." },
-    ar: { title: "9rayti — 9ray AI · باك المغرب", description: "المراجعة المجانية لامتحان الباكالوريا المغربية: أستاذ AI بالدارجة واللغة العربية والفرنسية، دروس، اختبارات وامتحانات مؤقتة." },
+    fr: { title: "9rayti — 9ray AI · Bac Maroc", description: "L'Bac fjib, Bac en poche ! 9ray AI — Ton assistant pour le Bac : cours, exercices & explications instantanées." },
+    ar: { title: "9rayti — 9ray AI · باك المغرب", description: "الباك فالجيب! 9ray AI — مساعدك للباك: شرح الدروس، التمارين، والإجابات الفورية." },
   },
   "/lessons": {
     fr: { title: "Leçons — 9rayti", description: "Leçons de 5 à 7 minutes pour le Bac marocain, avec quiz à la fin." },
     ar: { title: "الدروس — 9rayti", description: "دروس من 5 إلى 7 دقائق لامتحان الباكالوريا المغربية، مع اختبار في النهاية." },
   },
   "/chat": {
-    fr: { title: "9ray AI — 9rayti", description: "Pose tes questions au prof AI en darija, arabe ou français." },
-    ar: { title: "9ray AI — 9rayti", description: "اطرح أسئلتك على الأستاذ AI بالدارجة أو العربية أو الفرنسية." },
+    fr: { title: "9ray AI — 9rayti", description: "9ray AI — Ton assistant pour le Bac : cours, exercices & explications instantanées." },
+    ar: { title: "9ray AI — 9rayti", description: "9ray AI — مساعدك للباك: شرح الدروس، التمارين، والإجابات الفورية." },
   },
   "/report": {
     fr: { title: "Signaler un problème — 9rayti", description: "Signale une erreur dans une leçon ou un quiz." },
