@@ -40,8 +40,8 @@ function v(
 ): LessonVideo {
   const takeaway =
     focus === "Cours"
-      ? `فهم درس « ${lessonTitle} » من خلال شرح واضح وأمثلة تطبيقية.`
-      : `التمرن على أسئلة « ${lessonTitle} » مع تصحيح تطبيقي خطوة بخطوة.`;
+      ? `فهم درس «${lessonTitle}» من خلال شرح واضح وأمثلة تطبيقية.`
+      : `التمرن على أسئلة «${lessonTitle}» مع تصحيح تطبيقي خطوة بخطوة.`;
   return {
     title,
     titleAr: title,
@@ -78,7 +78,7 @@ function ev(
   duration: string
 ): ExerciseVideoItem {
   const cleanTitle = title.replace(/[؟?]/g, "");
-  const takeaway = `التمرن على « ${lessonTitle} » مع شرح تطبيقي وأمثلة خطوة بخطوة.`;
+  const takeaway = `التمرن على أسئلة «${lessonTitle}» مع شرح تطبيقي وأمثلة خطوة بخطوة.`;
   return {
     id: `vid-${lessonSlug}-${index}`,
     lessonSlug,
