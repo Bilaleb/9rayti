@@ -6,9 +6,11 @@ import {
   answerTypeOf,
   buildChoices,
   hasBadUnicode,
+  hasBareLatexMath,
   isNearDuplicate,
   normalizeOption,
   textMatchesLang,
+  unitOf,
 } from "../lib/content/flashcards-engine";
 import { isBadConclusion, isTemplateQuestion } from "../lib/content/flashcards-quality";
 import { getTextDir } from "../lib/flashcardText";
@@ -64,6 +66,41 @@ test("QCM engine keeps strict subject, language and answer-type isolation", () =
     }
   }
   assert.match(hegel.explain, /اعتراف وعي آخر/);
+});
+
+test("bare LaTeX commands in math are rejected and escaped commands pass", () => {
+  assert.equal(hasBareLatexMath("$dfrac{5}{2}$"), true);
+  assert.equal(hasBareLatexMath("$+infty$"), true);
+  assert.equal(hasBareLatexMath("$sqrt{x}$"), true);
+  assert.equal(hasBareLatexMath("$\\dfrac{5}{2}$"), false);
+  assert.equal(hasBareLatexMath("$+\\infty$"), false);
+  assert.equal(hasBareLatexMath("$\\sqrt{x}$"), false);
+});
+
+test("formulas and unit measurements are separate answer types", () => {
+  assert.equal(answerTypeOf("$U = R \\cdot I$."), "formula");
+  assert.equal(answerTypeOf("$I = U \\cdot R$."), "formula");
+  assert.equal(answerTypeOf("$300\\,\\text{m/s}$"), "unit");
+  assert.equal(answerTypeOf("0,12 m/s"), "unit");
+  assert.equal(answerTypeOf("120 m/s"), "unit");
+  assert.equal(unitOf("$300\\,\\text{m/s}$"), "m/s");
+  assert.notEqual(answerTypeOf("$U = R \\cdot I$."), answerTypeOf("$300\\,\\text{m/s}$"));
+});
+
+test("Loi d'Ohm choices are formulas only across profiles and languages", () => {
+  for (const current of [
+    profile("1bac", "sciExp"),
+    profile("2bac", "pc"),
+    profile("2bac", "pc", { arabicOption: true }),
+  ]) {
+    const cards = buildStudyCards(current, "fr");
+    const ohm = cards.find((card) => card.id === "deck:pc-ohm");
+    assert.ok(ohm, `Ohm card exists for ${current.level}/${current.track}`);
+    const choices = buildChoices(ohm, cards);
+    assert.equal(choices.options.length, 4);
+    assert.ok(choices.options.every((option) => answerTypeOf(option, ohm.q) === "formula"), `formulas only: ${choices.options.join(" | ")}`);
+    assert.equal(choices.options.some((option) => /m\/s/.test(option)), false, "no speed values");
+  }
 });
 
 test("near-duplicate guard strips Arabic ال and rejects containment", () => {
@@ -151,6 +188,12 @@ test("built decks for every profile have real takeaways and valid typed choices"
       }
       if (type === "number") {
         assert.ok(choices.options.every((option) => answerTypeOf(option, card.q) === "number"), `${card.id}: numbers only`);
+      }
+      if (type === "formula") {
+        assert.ok(choices.options.every((option) => answerTypeOf(option, card.q) === "formula"), `${card.id}: formulas only`);
+      }
+      if (type === "unit") {
+        assert.ok(choices.options.every((option) => answerTypeOf(option, card.q) === "unit" && unitOf(option) === unitOf(card.answer)), `${card.id}: same unit only`);
       }
       if (type === "person") {
         assert.ok(choices.options.every((option) => answerTypeOf(option, card.q) === "person"), `${card.id}: people only`);

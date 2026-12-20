@@ -339,7 +339,7 @@ export default function FlashcardsPage() {
   });
 
   return (
-    <div className="fade-up scroll-mt-28 space-y-4">
+    <div className="fade-up scroll-mt-32 space-y-4 pt-3">
       <div className="flex items-center justify-between gap-2">
         <Link
           href={lessonFilter ? `/lessons/${lessonFilter}` : "/lessons"}
@@ -459,7 +459,7 @@ export default function FlashcardsPage() {
           </div>
         )
       ) : (
-        <div className="card p-4 sm:p-5">
+        <div className="card p-4 pt-5 sm:p-5">
           <div
             dir="ltr"
             className="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"

@@ -1,7 +1,7 @@
 import { ALL_LESSONS, EXAMS, VAULT, FLASHCARDS, HIDDEN_LESSON_SLUGS, FLASHCARD_REPAIR_STATS } from '../lib/content/index';
 import { EXERCISES, EXERCISE_VIDEOS, exercisesForLesson, exerciseVideosForLesson } from '../lib/content/exercises';
 import { buildStudyCards } from '../lib/content/flashcards-build';
-import { answerTypeOf, buildChoices, hasBadUnicode, isNearDuplicate, normalizeForCompare, normalizeOption, textMatchesLang } from '../lib/content/flashcards-engine';
+import { answerTypeOf, buildChoices, hasBadUnicode, hasBareLatexMath, isNearDuplicate, normalizeForCompare, normalizeOption, textMatchesLang, unitOf } from '../lib/content/flashcards-engine';
 import { isBadConclusion, isTemplateExplanation, isTemplateQuestion, isUsableFlashcardQuestion } from '../lib/content/flashcards-quality';
 
 const ARABIC_SUBJECTS = new Set(['philo', 'ar', 'histgeo', 'islamique', 'traduction']);
@@ -10,6 +10,25 @@ const LATIN = /[A-Za-z]/;
 let errors: string[] = [];
 
 function fail(msg: string) { errors.push(msg); }
+
+function collectStrings(value: unknown, out: string[] = []): string[] {
+  if (typeof value === 'string') out.push(value);
+  else if (Array.isArray(value)) for (const item of value) collectStrings(item, out);
+  else if (value && typeof value === 'object') for (const item of Object.values(value)) collectStrings(item, out);
+  return out;
+}
+
+// Guard math text against LaTeX commands whose leading backslash was stripped.
+for (const lesson of ALL_LESSONS) {
+  for (const value of collectStrings(lesson)) {
+    if (hasBareLatexMath(value)) fail(`Lesson ${lesson.slug}: bare LaTeX command inside math: ${value.slice(0, 80)}`);
+  }
+}
+for (const card of (FLASHCARDS as any)) {
+  for (const value of collectStrings(card)) {
+    if (hasBareLatexMath(value)) fail(`Flashcard ${card.id}: bare LaTeX command inside math: ${value.slice(0, 80)}`);
+  }
+}
 
 // 1. Lessons: >=5 quiz questions, every question has an explanation.
 for (const lesson of ALL_LESSONS) {
@@ -144,6 +163,7 @@ for (const lesson of ALL_LESSONS) {
     if (answerTypeOf(correct, question.q) === 'year' && !(question.options || []).every((option) => /^\d{4}$/.test(option.trim()))) {
       fail(`Flashcard question ${question.id}: year answer with non-year distractors`);
     }
+
   }
 }
 
@@ -196,6 +216,9 @@ for (const rawProfile of VERIFY_PROFILES) {
     }
     for (let i = 0; i < choices.options.length; i++) {
       const option = choices.options[i];
+      if (hasBareLatexMath(option)) {
+        fail(`Built flashcard ${card.id}: bare LaTeX command inside math: ${option.slice(0, 80)}`);
+      }
       if (!textMatchesLang(option, card.lang, card.subject)) {
         fail(`Built flashcard ${card.id}: cross-language option "${option.slice(0, 40)}"`);
       }
@@ -214,6 +237,12 @@ for (const rawProfile of VERIFY_PROFILES) {
     }
     if (type === 'person' && !choices.options.every((option) => answerTypeOf(option, card.q) === 'person')) {
       fail(`Built flashcard ${card.id}: person answer with non-person distractor`);
+    }
+    if (type === 'formula' && !choices.options.every((option) => answerTypeOf(option, card.q) === 'formula')) {
+      fail(`Built flashcard ${card.id}: formula answer with non-formula distractor`);
+    }
+    if (type === 'unit' && !choices.options.every((option) => answerTypeOf(option, card.q) === 'unit' && unitOf(option) === unitOf(card.answer))) {
+      fail(`Built flashcard ${card.id}: unit answer with non-matching-unit distractor`);
     }
   }
 }
