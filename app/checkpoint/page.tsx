@@ -21,6 +21,7 @@ import { lessonQuizHref } from "@/lib/linking";
 import Quiz from "@/components/Quiz";
 import ReviewRecommendation from "@/components/ReviewRecommendation";
 import { ProgressRing, SkeletonCard } from "@/components/Skeleton";
+import { saveCheckpointAttempt } from "@/lib/checkpoint-log";
 
 type Status = "mastered" | "progress" | "not";
 
@@ -354,7 +355,14 @@ export default function CheckpointPage() {
               questions={questions}
               title="Checkpoint"
               subject={activeSubject === "all" ? undefined : (activeSubject as SubjectId)}
-              onComplete={() => setDone(true)}
+              onComplete={(score, total) => {
+                setDone(true);
+                saveCheckpointAttempt({
+                  subject: activeSubject === "all" ? "all" : (activeSubject as SubjectId),
+                  score,
+                  total,
+                });
+              }}
             />
             <ReviewRecommendation items={done ? review : []} />
           </div>

@@ -181,7 +181,7 @@ export default function QuickJump() {
         kind: "tool",
         title: t("plan.title"),
         subtitle: t("search.tools"),
-        href: "/#planning",
+        href: "/plan",
         keywords: "planning revision plan planning",
       },
       {

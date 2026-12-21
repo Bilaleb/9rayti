@@ -21,6 +21,24 @@ export default function Header() {
   const [dark, setDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const apply = () => {
+      const h = Math.ceil(header.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--app-header-h", `${h}px`);
+    };
+    apply();
+    const observer =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(apply) : null;
+    observer?.observe(header);
+    window.addEventListener("resize", apply);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", apply);
+    };
+  }, []);
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
@@ -79,10 +97,10 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0f172a]">
-      <div className="mx-auto w-full max-w-2xl px-4 pb-2.5 pt-3 lg:max-w-5xl lg:px-6">
+    <header ref={headerRef} className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0f172a]">
+      <div className="mx-auto w-full max-w-2xl px-3 pb-2.5 pt-3 sm:px-4 lg:max-w-5xl lg:px-6">
         <div className="flex items-center justify-between gap-2">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex min-h-[44px] items-center gap-2">
             <span className="grid h-9 w-9 place-items-center overflow-hidden rounded-xl shadow-[0_4px_12px_rgba(249,115,22,0.35)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/icon.png" alt="9rayti" width={36} height={36} className="h-full w-full object-cover" />
@@ -93,10 +111,10 @@ export default function Header() {
           </Link>
 
           {!isLogin && (
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             <div
               key={state.streakCount}
-              className="animate-pop flex items-center gap-1 rounded-full bg-orange-soft dark:bg-orange-950/40 px-2.5 py-1 text-xs font-bold text-orange-dark"
+              className="animate-pop flex items-center gap-1 rounded-full bg-orange-soft dark:bg-orange-950/40 px-2.5 py-1 text-xs font-bold text-orange-dark dark:text-orange"
               title={t("home.streakHint")}
             >
               <Flame className="h-3.5 w-3.5" />
@@ -108,7 +126,7 @@ export default function Header() {
               <select
                 value={state.lang}
                 onChange={(e) => setLang(e.target.value as Lang)}
-                className="appearance-none rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-1 ps-2.5 pe-6 text-xs font-bold text-navy dark:text-slate-100 outline-none focus:border-orange"
+                className="min-h-[44px] min-w-[44px] appearance-none rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-1 ps-2 pe-5 text-xs font-bold text-navy dark:text-slate-100 outline-none focus:border-orange"
               >
                 {LANGS.map((l) => (
                   <option key={l.id} value={l.id}>
@@ -124,7 +142,7 @@ export default function Header() {
             <button
               onClick={toggleTheme}
               aria-label="Theme"
-              className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
+              className="grid h-11 w-11 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
             >
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -136,7 +154,7 @@ export default function Header() {
               }
               aria-label={t("search.title")}
               title={t("search.hint")}
-              className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100 active:scale-95"
+              className="grid h-11 w-11 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100 active:scale-95"
             >
               <Search className="h-4 w-4" />
             </button>
@@ -145,7 +163,7 @@ export default function Header() {
               <button
                 onClick={() => setMenuOpen((v) => !v)}
                 aria-label="Menu"
-                className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
+                className="grid h-11 w-11 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
               >
                 {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </button>
@@ -159,7 +177,7 @@ export default function Header() {
             <Link
               href="/more"
               aria-label={t("more.profile")}
-              className="hidden h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100 sm:grid"
+              className="hidden h-11 w-11 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100 sm:grid"
             >
               <UserRound className="h-4 w-4" />
             </Link>
@@ -179,7 +197,7 @@ export default function Header() {
                 href={href}
                 className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                   active
-                    ? "bg-orange-soft text-orange-dark dark:bg-orange-950/40"
+                    ? "bg-orange-soft text-orange-dark dark:bg-orange-950/40 dark:text-orange"
                     : "text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                 }`}
               >
@@ -189,7 +207,7 @@ export default function Header() {
           })}
         </nav>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-          <p className="text-[13px] font-semibold italic text-orange-dark">
+          <p className="text-[13px] font-semibold italic text-orange-dark dark:text-orange">
             {t("app.tagline")}
           </p>
           {ready && (

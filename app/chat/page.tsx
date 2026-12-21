@@ -1,12 +1,14 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   BookmarkPlus,
   Camera,
   CirclePlus,
   ImagePlus,
+  Lightbulb,
   Loader2,
   Mic,
   RotateCcw,
@@ -25,8 +27,15 @@ import { compressImage, cn } from "@/lib/utils";
 import { getNote, setNote } from "@/lib/bookmarks";
 import { addMistakes } from "@/lib/mistakes";
 import { addAiNote } from "@/lib/aiNotes";
+import { findGroundingSources, type GroundingSource } from "@/lib/grounding";
 
-type Msg = { role: "user" | "assistant"; content: string; image?: string };
+type Msg = {
+  role: "user" | "assistant";
+  content: string;
+  image?: string;
+  hintFirst?: boolean;
+  sources?: GroundingSource[];
+};
 
 function ChatContent() {
   const { state, t, isOnline } = useApp();
@@ -39,8 +48,11 @@ function ChatContent() {
   const [image, setImage] = useState<string | null>(null);
   const [compressing, setCompressing] = useState(false);
   const [saved, setSaved] = useState<Record<number, "notes" | "mistakes">>({});
+  const [hintFirst, setHintFirst] = useState(true);
   const cameraRef = useRef<HTMLInputElement>(null);
   const galleryRef = useRef<HTMLInputElement>(null);
+  const lastPhotoRef = useRef<string | null>(null);
+  const lastSourcesRef = useRef<GroundingSource[]>([]);
 
   useEffect(() => {
     const s = searchParams.get("subject");
@@ -93,6 +105,7 @@ function ChatContent() {
     setCompressing(true);
     try {
       const { dataUrl } = await compressImage(file);
+      lastPhotoRef.current = null;
       setImage(dataUrl);
     } catch {
       setError(t("chat.photoError"));
@@ -101,18 +114,40 @@ function ChatContent() {
     }
   }
 
-  async function send(text: string) {
+  async function send(
+    text: string,
+    opts?: { imageOverride?: string; hintFirstOverride?: boolean; hideImage?: boolean }
+  ) {
     const clean = text.trim();
-    if ((!clean && !image) || busy) return;
+    const outgoing = opts?.imageOverride !== undefined ? opts.imageOverride : image;
+    if ((!clean && !outgoing) || busy) return;
     if (!isOnline) {
       setError(t("chat.offline"));
       return;
     }
 
-    const content = clean || t("chat.photoPrompt");
-    const userMsg: Msg = { role: "user", content, image: image ?? undefined };
+    const useHintFirst = (opts?.hintFirstOverride ?? hintFirst) && !!outgoing;
+    const content = outgoing && useHintFirst
+      ? clean
+        ? `${clean}\n\n${t("chat.hintRequest")}`
+        : t("chat.hintRequest")
+      : clean || t("chat.photoPrompt");
+    const userMsg: Msg = {
+      role: "user",
+      content,
+      image: outgoing && !opts?.hideImage ? outgoing : undefined,
+      hintFirst: useHintFirst,
+    };
     const next = [...messages, userMsg];
-    const outgoing = image;
+    const sourceQuery = clean || contextText || "";
+    const sources = opts?.imageOverride
+      ? lastSourcesRef.current
+      : sourceQuery
+        ? findGroundingSources(sourceQuery, state.profile, state.lang, subject)
+        : [];
+    if (!opts?.imageOverride) lastSourcesRef.current = sources;
+    const attachedSources = outgoing && !useHintFirst && sources.length === 0 ? undefined : sources;
+    if (outgoing) lastPhotoRef.current = outgoing;
     setMessages(next);
     setInput("");
     setError(null);
@@ -140,6 +175,8 @@ function ChatContent() {
           context: contextText?.slice(0, 1200),
           weakTopics: weakSubjects(state, state.profile).slice(0, 3),
           image: outgoing ?? undefined,
+          hintFirst: useHintFirst,
+          sources: sources.map(({ title, snippet }) => ({ title, snippet })),
         }),
       });
 
@@ -161,7 +198,7 @@ function ChatContent() {
       const type = res.headers.get("content-type") ?? "";
       if (type.includes("application/json")) {
         const data = (await res.json()) as { text?: string };
-        setMessages([...next, { role: "assistant", content: data.text ?? "" }]);
+        setMessages([...next, { role: "assistant", content: data.text ?? "", sources: attachedSources }]);
         if (!data.text) setError(t("chat.error"));
         setImage(null);
         return;
@@ -174,7 +211,7 @@ function ChatContent() {
 
       // Show the assistant bubble immediately so the text appears as it
       // arrives, token by token.
-      setMessages([...next, { role: "assistant", content: "" }]);
+      setMessages([...next, { role: "assistant", content: "", sources: attachedSources }]);
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
@@ -182,7 +219,7 @@ function ChatContent() {
       const paint = (value: string) => {
         const clean = value.replace(/\u0000ERROR/g, "");
         received = clean;
-        setMessages([...next, { role: "assistant", content: clean }]);
+        setMessages([...next, { role: "assistant", content: clean, sources: attachedSources }]);
       };
 
       while (true) {
@@ -210,6 +247,16 @@ function ChatContent() {
       setStreaming(false);
       abortRef.current = null;
     }
+  }
+
+  function requestFullSolution() {
+    const photo = lastPhotoRef.current;
+    if (!photo || busy) return;
+    void send(t("chat.fullSolutionRequest"), {
+      imageOverride: photo,
+      hintFirstOverride: false,
+      hideImage: true,
+    });
   }
 
   function saveToNotes(index: number, text: string) {
@@ -311,7 +358,7 @@ function ChatContent() {
       />
 
       {contextText && (
-        <div className="mb-2 flex items-start gap-1.5 rounded-xl border border-orange/25 bg-orange-soft px-3 py-2 text-[11px] leading-snug text-orange-dark dark:bg-orange-950/40">
+        <div className="mb-2 flex items-start gap-1.5 rounded-xl border border-orange/25 bg-orange-soft px-3 py-2 text-[11px] leading-snug text-orange-dark dark:bg-orange-950/40 dark:text-orange">
           <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span className="min-w-0 flex-1">
             <strong>{t("ai.context")} :</strong> {contextText}
@@ -369,7 +416,7 @@ function ChatContent() {
                   <button
                     key={s}
                     onClick={() => send(s)}
-                    className="rounded-full border border-orange/30 bg-orange-soft dark:bg-orange-950/40 px-3 py-1.5 text-[11px] font-semibold text-orange-dark"
+                    className="rounded-full border border-orange/30 bg-orange-soft dark:bg-orange-950/40 px-3 py-1.5 text-[11px] font-semibold text-orange-dark dark:text-orange"
                   >
                     {s}
                   </button>
@@ -423,6 +470,46 @@ function ChatContent() {
                     {saved[i] === "mistakes" ? t("chat.saved") : t("chat.saveMistakes")}
                   </button>
                 </div>
+                {m.content && m.sources && (
+                  <div className="mt-2 border-t border-slate-200 pt-2 dark:border-slate-700">
+                    {m.sources.length > 0 ? (
+                      <>
+                        <p className="text-[9.5px] font-black uppercase tracking-wide text-slate-400 dark:text-slate-500">
+                          {t("chat.sources")}
+                        </p>
+                        <div className="mt-1 flex flex-wrap gap-1.5">
+                          {m.sources.map((src) => (
+                            <Link
+                              key={src.lessonSlug}
+                              href={`/lessons/${encodeURIComponent(src.lessonSlug)}`}
+                              className="inline-flex items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-2.5 py-1 text-[10px] font-bold text-orange-dark dark:bg-orange-950/40 dark:text-orange"
+                            >
+                              {src.title}
+                            </Link>
+                          ))}
+                        </div>
+                      </>
+                    ) : (
+                      <p className="text-[10px] font-semibold text-slate-400 dark:text-slate-500">
+                        ℹ️ {t("chat.notGrounded")}
+                      </p>
+                    )}
+                  </div>
+                )}
+                {m.content &&
+                  !busy &&
+                  i === messages.length - 1 &&
+                  messages[i - 1]?.role === "user" &&
+                  messages[i - 1]?.hintFirst &&
+                  !!lastPhotoRef.current && (
+                    <button
+                      type="button"
+                      onClick={requestFullSolution}
+                      className="mt-2 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-orange px-3 text-[11.5px] font-bold text-white active:scale-[0.98]"
+                    >
+                      <Lightbulb className="h-4 w-4" /> {t("chat.seeFullSolution")}
+                    </button>
+                  )}
               </div>
             </div>
           )
@@ -443,7 +530,7 @@ function ChatContent() {
 
       {streaming && (
         <div className="mt-2 flex items-center justify-between gap-2 rounded-xl border border-orange/25 bg-orange-soft px-3 py-2 dark:bg-orange-950/40">
-          <span className="flex items-center gap-1.5 text-[11px] font-semibold text-orange-dark">
+          <span className="flex items-center gap-1.5 text-[11px] font-semibold text-orange-dark dark:text-orange">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
             {t("chat.streaming")}
           </span>
@@ -472,7 +559,7 @@ function ChatContent() {
               alt={t("chat.photoAlt")}
               className="h-14 w-14 rounded-lg object-cover"
             />
-            <p className="min-w-0 flex-1 text-[10.5px] font-semibold text-orange-dark">
+            <p className="min-w-0 flex-1 text-[10.5px] font-semibold text-orange-dark dark:text-orange">
               {t("chat.photoReady")}
             </p>
             <button
@@ -511,6 +598,25 @@ function ChatContent() {
             {t("chat.photoHint")}
           </span>
         </div>
+        <div className="mb-1.5 flex items-center justify-between gap-2 px-1">
+          <button
+            type="button"
+            onClick={() => setHintFirst((v) => !v)}
+            aria-pressed={hintFirst}
+            className={cn(
+              "inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full border px-2.5 text-[10.5px] font-bold",
+              hintFirst
+                ? "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200"
+                : "border-slate-200 bg-white text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+            )}
+          >
+            <Lightbulb className="h-3.5 w-3.5" />
+            {hintFirst ? t("chat.hintFirstOn") : t("chat.hintFirstOff")}
+          </button>
+          <span className="min-w-0 flex-1 text-end text-[10px] leading-snug text-slate-400 dark:text-slate-500">
+            {hintFirst ? t("chat.photoHintFirst") : t("chat.photoHint")}
+          </span>
+        </div>
         <div className="flex items-end gap-1.5">
           <textarea
             value={input}
@@ -523,7 +629,7 @@ function ChatContent() {
             }}
             rows={1}
             placeholder={t("chat.placeholder")}
-            className="max-h-24 min-h-[42px] flex-1 resize-none rounded-xl bg-slate-50 dark:bg-slate-900 px-3 py-2.5 text-sm text-navy dark:text-slate-100 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500 dark:text-slate-500"
+            className="max-h-24 min-h-[42px] flex-1 resize-none rounded-xl bg-slate-50 dark:bg-slate-900 px-3 py-2.5 text-sm text-navy dark:text-slate-100 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
           <button
             type="button"

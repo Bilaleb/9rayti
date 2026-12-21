@@ -70,8 +70,7 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [solved, setSolved] = useState<Record<string, boolean>>({});
   const [hydrated, setHydrated] = useState(false);
-  const [openHint, setOpenHint] = useState<string | null>(null);
-  const [openSolution, setOpenSolution] = useState<string | null>(null);
+  const [revealStep, setRevealStep] = useState<Record<string, number>>({});
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
   const [videoStart, setVideoStart] = useState(0);
   const [videoSeek, setVideoSeek] = useState(0);
@@ -188,8 +187,23 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
     hard: { fr: "Difficile", ar: "صعب", en: "Hard" }[ui],
     solved: { fr: "exercices résolus", ar: "تمارين محلولة", en: "solved exercises" }[ui],
     hint: { fr: "Indice", ar: "تلميح", en: "Hint" }[ui],
-    showSolution: { fr: "Voir la correction détaillée", ar: "عرض الحل المفصل", en: "Show detailed correction" }[ui],
+    hint1: { fr: "Indice 1", ar: "تلميح 1", en: "Hint 1" }[ui],
+    fallbackHint: {
+      fr: "Relis l'énoncé, repère les données et ce qu'on te demande. Pense à la méthode avant de calculer.",
+      ar: "أعد قراءة نص التمرين، حدد المعطيات والمطلوب، وفكّر في الطريقة قبل الحساب.",
+      en: "Read the statement again, list the data and what is asked. Think about the method before calculating.",
+    }[ui],
+    tryAgain: { fr: "Essayer encore", ar: "حاول مجدداً", en: "Try again" }[ui],
+    stepOf: { fr: "Étape {n} sur 3", ar: "المرحلة {n} من 3", en: "Step {n} of 3" }[ui],
+    tryAgainBody: {
+      fr: "Essaie maintenant sur ton cahier. Ne regarde la correction qu'après avoir écrit une première piste.",
+      ar: "حاول الآن في دفترك. لا تنظر إلى الحل إلا بعد كتابة محاولة أولى.",
+      en: "Try now in your notebook. Only open the correction after writing a first attempt.",
+    }[ui],
+    tried: { fr: "J'ai essayé", ar: "حاولت", en: "I tried" }[ui],
+    fullSolution: { fr: "Voir la correction complète", ar: "عرض الحل المفصل", en: "Show full correction" }[ui],
     hideSolution: { fr: "Masquer la correction", ar: "إخفاء الحل", en: "Hide correction" }[ui],
+    detailedSolution: { fr: "Corrigé détaillé", ar: "الحل المفصل", en: "Detailed correction" }[ui],
     markSolved: { fr: "Marquer comme résolu", ar: "تم الحل", en: "Mark as solved" }[ui],
     askAi: { fr: "Demander à 9ray AI", ar: "اسأل 9ray AI", en: "Ask 9ray AI" }[ui],
     videos: { fr: "Vidéos d'exercices corrigés", ar: "فيديوهات تمارين محلولة", en: "Solved-exercise videos" }[ui],
@@ -277,8 +291,10 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
           const title = rtl ? ex.title.ar || ex.title.fr : ex.title.fr || ex.title.ar;
           const hints = (rtl ? ex.hints.ar : ex.hints.fr).filter(Boolean);
           const isSolved = !!solved[ex.id];
-          const hintOpen = openHint === ex.id;
-          const solOpen = openSolution === ex.id;
+          const step = revealStep[ex.id] ?? 0;
+          const firstHint = hints[0] ?? L.fallbackHint;
+          const setStep = (value: number) =>
+            setRevealStep((prev) => ({ ...prev, [ex.id]: value }));
           const aiHref = chatHref({
             subject: lesson.subject,
             lessonSlug: lesson.slug,
@@ -312,6 +328,8 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
                   {ex.points.replace(/\s*pts$/, "")} {L.pts}
                 </span>
                 <button
+                  type="button"
+                  aria-pressed={isSolved}
                   onClick={() =>
                     setSolved((s) => {
                       const next = { ...s };
@@ -321,7 +339,7 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
                     })
                   }
                   className={cn(
-                    "ms-auto inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10.5px] font-bold transition",
+                    "ms-auto inline-flex min-h-[44px] items-center gap-1 rounded-full border px-3 text-[10.5px] font-bold transition",
                     isSolved
                       ? "border-emerald-300 bg-emerald-100 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
                       : "border-slate-200 bg-white text-slate-600 hover:border-emerald-300 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300"
@@ -338,48 +356,80 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
               </MathText>
 
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                {hints.length > 0 && (
+                {step === 0 && (
                   <button
-                    onClick={() => setOpenHint(hintOpen ? null : ex.id)}
-                    className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300"
+                    onClick={() => setStep(1)}
+                    className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-3 text-[11px] font-bold text-amber-700 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300"
                   >
                     <Lightbulb className="h-3.5 w-3.5" />
-                    {L.hint}
-                    <ChevronDown className={cn("h-3 w-3 transition", hintOpen && "rotate-180")} />
+                    {L.hint1}
+                    <ChevronDown className="h-3 w-3" />
                   </button>
                 )}
-                <button
-                  onClick={() => setOpenSolution(solOpen ? null : ex.id)}
-                  className="inline-flex items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-2.5 py-1 text-[11px] font-bold text-orange-dark dark:bg-orange-950/40"
-                >
-                  {solOpen ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                  {solOpen ? L.hideSolution : L.showSolution}
-                </button>
+                {step === 2 && (
+                  <button
+                    onClick={() => setStep(3)}
+                    className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-3 text-[11px] font-bold text-orange-dark dark:bg-orange-950/40 dark:text-orange"
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    {L.fullSolution}
+                  </button>
+                )}
+                {step === 3 && (
+                  <button
+                    onClick={() => setStep(2)}
+                    className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-3 text-[11px] font-bold text-orange-dark dark:bg-orange-950/40 dark:text-orange"
+                  >
+                    <EyeOff className="h-3.5 w-3.5" />
+                    {L.hideSolution}
+                  </button>
+                )}
                 <Link
                   href={aiHref}
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-navy transition hover:border-orange/50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-slate-200 bg-white px-3 text-[11px] font-bold text-navy transition hover:border-orange/50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <Sparkles className="h-3.5 w-3.5 text-orange" />
                   {L.askAi}
                 </Link>
               </div>
 
-              {hintOpen && hints.length > 0 && (
+              {step >= 1 && (
                 <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50/80 p-2.5 text-[12.5px] text-amber-900 dark:border-amber-900 dark:bg-amber-950/20 dark:text-amber-200">
-                  <ul className="list-disc space-y-1 ps-4">
-                    {hints.map((h, i) => (
-                      <li key={i}>
-                        <MathText className="text-[12.5px]">{h}</MathText>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="mb-1 text-[10.5px] font-black uppercase tracking-wide">
+                    {L.hint1} · {L.stepOf.replace("{n}", "1")}
+                  </p>
+                  <MathText className="text-[12.5px]">{firstHint}</MathText>
                 </div>
               )}
 
-              {solOpen && (
+              {step === 1 && (
+                <div className="mt-2 rounded-xl border border-sky-200 bg-sky-50/70 p-3 dark:border-sky-900 dark:bg-sky-950/20">
+                  <p className="text-[12px] font-extrabold text-sky-800 dark:text-sky-200">
+                    {L.tryAgain} · {L.stepOf.replace("{n}", "2")}
+                  </p>
+                  <p className="mt-1 text-[12px] leading-snug text-sky-800/90 dark:text-sky-200/90">
+                    {L.tryAgainBody}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setStep(2)}
+                    className="mt-2 inline-flex min-h-[44px] items-center gap-1 rounded-full border border-sky-300 bg-white px-3 text-[11px] font-bold text-sky-800 dark:border-sky-700 dark:bg-slate-800 dark:text-sky-200"
+                  >
+                    {L.tried}
+                  </button>
+                </div>
+              )}
+
+              {step === 2 && (
+                <p className="mt-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  {L.tryAgain} · {L.stepOf.replace("{n}", "2")} → {L.fullSolution}
+                </p>
+              )}
+
+              {step === 3 && (
                 <div className="mt-2 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 dark:border-emerald-900 dark:bg-emerald-950/20">
                   <p className="mb-1 text-[11px] font-black uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
-                    {L.showSolution.replace("Voir la ", "").replace("عرض ", "").replace("Show detailed ", "")}
+                    {L.detailedSolution} · {L.stepOf.replace("{n}", "3")}
                   </p>
                   <MathText className="text-[13px]" breaks>
                     {solution}

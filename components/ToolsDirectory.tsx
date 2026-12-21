@@ -6,18 +6,24 @@ import {
   BarChart3,
   BookMarked,
   Bookmark,
+  Brain,
   Calculator,
+  CalendarDays,
   Check,
+  ClipboardCheck,
   Download,
+  FileText,
   Flag,
+  Gauge,
   GraduationCap,
   HardDriveDownload,
   Layers,
+  Lightbulb,
   LineChart,
-  ListChecks,
   RotateCcw,
   Settings,
   Sparkles,
+  Target,
   Timer,
   Trash2,
 } from "lucide-react";
@@ -46,10 +52,14 @@ export default function ToolsDirectory({
     {
       title: t("tools.revision"),
       items: [
+        { href: "/plan", icon: CalendarDays, label: t("plan.dayTitle") },
         { href: "/vault", icon: BookMarked, label: t("menu.vault") },
         { href: "/flashcards", icon: Layers, label: t("search.flashcards") },
         { href: "/checkpoint", icon: Check, label: t("menu.checkpoint") },
         { href: "/review", icon: RotateCcw, label: t("nav.review") },
+        { href: "/recall", icon: Brain, label: t("recall.title") },
+        { href: "/weak-training", icon: Target, label: t("weak.title") },
+        { href: "/readiness", icon: Gauge, label: t("readiness.title") },
         { href: "/mistakes", icon: Trash2, label: t("menu.mistakes") },
         { href: "/#express", icon: Timer, label: t("express.title") },
         { href: "/bookmarks", icon: Bookmark, label: t("menu.bookmarks") },
@@ -59,9 +69,12 @@ export default function ToolsDirectory({
     {
       title: t("tools.examTools"),
       items: [
+        { href: "/timed-exam", icon: Timer, label: t("timedExam.title") },
+        { href: "/weekly-test", icon: ClipboardCheck, label: t("weekly.title") },
+        { href: "/explain-back", icon: Lightbulb, label: t("explain.title") },
+        { href: "/progress-report", icon: FileText, label: t("reportWeekly.title") },
         { href: "/simulator", icon: Calculator, label: t("menu.simulator") },
         { href: "/tools", icon: LineChart, label: t("menu.tools") },
-        { href: "/#planning", icon: ListChecks, label: t("plan.title") },
         { href: "/essay", icon: Sparkles, label: t("menu.essay") },
         { href: "/bac-libre", icon: GraduationCap, label: t("menu.baclibre") },
       ],
@@ -115,7 +128,7 @@ export default function ToolsDirectory({
               const Icon = item.icon;
               const content = (
                 <>
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-orange-soft text-orange-dark dark:bg-orange-950/40">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-orange-soft text-orange-dark dark:bg-orange-950/40 dark:text-orange">
                     <Icon className="h-3.5 w-3.5" />
                   </span>
                   <span className="min-w-0 flex-1 text-start text-[12px] font-bold text-navy dark:text-slate-100">
@@ -130,8 +143,8 @@ export default function ToolsDirectory({
                     key={item.label}
                     href={item.href}
                     onClick={onNavigate}
-                    className={`flex items-center gap-2 rounded-xl transition hover:bg-slate-50 active:scale-[0.99] dark:hover:bg-slate-700/60 ${
-                      compact ? "px-2.5 py-1.5" : "border border-slate-200/80 bg-white px-2.5 py-2 dark:border-slate-700 dark:bg-slate-800"
+                    className={`flex min-h-[44px] items-center gap-2 rounded-xl transition hover:bg-slate-50 active:scale-[0.99] dark:hover:bg-slate-700/60 ${
+                      compact ? "px-2.5 py-1" : "border border-slate-200/80 bg-white px-2.5 py-2 dark:border-slate-700 dark:bg-slate-800"
                     }`}
                   >
                     {content}
@@ -147,8 +160,8 @@ export default function ToolsDirectory({
                     item.onClick?.();
                     onNavigate?.();
                   }}
-                  className={`flex items-center gap-2 rounded-xl transition hover:bg-slate-50 active:scale-[0.99] dark:hover:bg-slate-700/60 ${
-                    compact ? "w-full px-2.5 py-1.5" : "w-full border border-slate-200/80 bg-white px-2.5 py-2 dark:border-slate-700 dark:bg-slate-800"
+                  className={`flex min-h-[44px] items-center gap-2 rounded-xl transition hover:bg-slate-50 active:scale-[0.99] dark:hover:bg-slate-700/60 ${
+                    compact ? "w-full px-2.5 py-1" : "w-full border border-slate-200/80 bg-white px-2.5 py-2 dark:border-slate-700 dark:bg-slate-800"
                   }`}
                 >
                   {content}

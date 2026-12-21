@@ -23,7 +23,7 @@ import {
 } from "@/lib/content";
 import ProgressBar from "@/components/ProgressBar";
 import ExamCountdown from "@/components/ExamCountdown";
-import RevisionPlanner from "@/components/RevisionPlanner";
+import StudyPlanCard from "@/components/StudyPlanCard";
 import { localDayKey } from "@/lib/utils";
 import { recommendedReview } from "@/lib/weakTopics";
 import ReviewRecommendation from "@/components/ReviewRecommendation";
@@ -79,6 +79,8 @@ export default function HomePage() {
       </section>
 
       <ExamCountdown />
+
+      <StudyPlanCard />
 
       <ReviewVaultCard />
 
@@ -177,10 +179,6 @@ export default function HomePage() {
         </div>
         <ArrowRight className="h-4 w-4 shrink-0 text-orange rtl:rotate-180" />
       </Link>
-
-      <div id="planning" className="scroll-mt-28">
-        <RevisionPlanner />
-      </div>
 
       {/* Subjects */}
       <section>
