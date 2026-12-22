@@ -20,7 +20,12 @@ import { useApp } from "@/lib/store";
 import { getLocalizedLesson, isArabicSubject } from "@/lib/content/subjects";
 import { exercisesForLesson, exerciseVideosForLesson } from "@/lib/content/exercises";
 import { chatHref } from "@/lib/linking";
-import { EXERCISE_PROGRESS_KEY as STORAGE_KEY, readSolvedExercises } from "@/lib/exerciseProgress";
+import {
+  EXERCISE_PROGRESS_KEY as STORAGE_KEY,
+  advanceHintStep,
+  collapseHintSolution,
+  readSolvedExercises,
+} from "@/lib/exerciseProgress";
 import { filterPlayableVideos, localizedText } from "@/lib/video-utils";
 import {
   isVideoWatched,
@@ -358,7 +363,7 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
                 {step === 0 && (
                   <button
-                    onClick={() => setStep(1)}
+                    onClick={() => setStep(advanceHintStep(step))}
                     className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-3 text-[11px] font-bold text-amber-700 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300"
                   >
                     <Lightbulb className="h-3.5 w-3.5" />
@@ -368,7 +373,7 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
                 )}
                 {step === 2 && (
                   <button
-                    onClick={() => setStep(3)}
+                    onClick={() => setStep(advanceHintStep(step))}
                     className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-3 text-[11px] font-bold text-orange-dark dark:bg-orange-950/40 dark:text-orange"
                   >
                     <Eye className="h-3.5 w-3.5" />
@@ -377,7 +382,7 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
                 )}
                 {step === 3 && (
                   <button
-                    onClick={() => setStep(2)}
+                    onClick={() => setStep(collapseHintSolution(step))}
                     className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-3 text-[11px] font-bold text-orange-dark dark:bg-orange-950/40 dark:text-orange"
                   >
                     <EyeOff className="h-3.5 w-3.5" />
@@ -412,7 +417,7 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
                   </p>
                   <button
                     type="button"
-                    onClick={() => setStep(2)}
+                    onClick={() => setStep(advanceHintStep(step))}
                     className="mt-2 inline-flex min-h-[44px] items-center gap-1 rounded-full border border-sky-300 bg-white px-3 text-[11px] font-bold text-sky-800 dark:border-sky-700 dark:bg-slate-800 dark:text-sky-200"
                   >
                     {L.tried}

@@ -3,6 +3,7 @@ import { streamGenerate, isConfigured, type ChatMessage } from "@/lib/ai";
 import { fastTutorSystemPrompt } from "@/lib/prompts";
 import { isArabicSubject, isEnglishSubject } from "@/lib/content/subjects";
 import { dataUrlParts } from "@/lib/utils";
+import { buildChatHintInstruction, buildChatSourcesInstruction } from "@/lib/grounding";
 import type { SubjectId } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -114,24 +115,8 @@ export async function POST(request: Request) {
       ? dataUrlParts(body.image)
       : undefined;
 
-  const hintFirstRequested = body.hintFirst === true && !!image;
-  const photoLine = hintFirstRequested
-    ? "L'élève demande un indice d'abord. Lis l'énoncé de la photo, reformule-le brièvement, puis donne UNIQUEMENT un indice de méthode ou une piste, sans donner la réponse finale ni la correction complète. Termine en demandant à l'élève d'essayer avant de voir la correction."
-    : image
-      ? "Lis l'énoncé de la photo, reformule-le, puis résous-le étape par étape."
-      : "";
-
-  const sources = (body.sources ?? [])
-    .filter(
-      (s): s is { title: string; snippet: string } =>
-        !!s && typeof s.title === "string" && typeof s.snippet === "string"
-    )
-    .slice(0, 3);
-  const sourcesLine = sources.length > 0
-    ? `Sources vérifiées dans les leçons de l'application :\n${sources
-        .map((s, i) => `[${i + 1}] ${s.title} : ${s.snippet.slice(0, 500)}`)
-        .join("\n")}\nUtilise ces sources en priorité et cite le titre de la leçon. Si elles ne suffisent pas, dis clairement que ce point n'est pas dans les leçons de l'application et réponds avec prudence.`
-    : "Aucune source interne ne correspond à cette question. Si tu réponds à une question de cours, précise clairement que ce point n'est pas dans les leçons de l'application.";
+  const photoLine = buildChatHintInstruction(body.hintFirst === true, !!image);
+  const sourcesLine = buildChatSourcesInstruction(body.sources);
 
   const system = [
     fastTutorSystemPrompt(body.profile),

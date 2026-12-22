@@ -126,6 +126,33 @@ export function findGroundingSources(
   return results.sort((a, b) => b.score - a.score).slice(0, limit);
 }
 
+/** Instruction added to the chat prompt when the student sends a photo. */
+export function buildChatHintInstruction(hintFirst: boolean, hasImage: boolean): string {
+  if (!hasImage) return "";
+  if (hintFirst) {
+    return "L'élève demande un indice d'abord. Lis l'énoncé de la photo, reformule-le brièvement, puis donne UNIQUEMENT un indice de méthode ou une piste, sans donner la réponse finale ni la correction complète. Termine en demandant à l'élève d'essayer avant de voir la correction.";
+  }
+  return "Lis l'énoncé de la photo, reformule-le, puis résous-le étape par étape.";
+}
+
+/** Grounding instruction injected in the chat prompt with verified lesson sources. */
+export function buildChatSourcesInstruction(
+  raw: { title?: string; snippet?: string }[] | undefined
+): string {
+  const sources = (raw ?? [])
+    .filter(
+      (s): s is { title: string; snippet: string } =>
+        !!s && typeof s.title === "string" && typeof s.snippet === "string"
+    )
+    .slice(0, 3);
+  if (sources.length === 0) {
+    return "Aucune source interne ne correspond à cette question. Si tu réponds à une question de cours, précise clairement que ce point n'est pas dans les leçons de l'application.";
+  }
+  return `Sources vérifiées dans les leçons de l'application :\n${sources
+    .map((s, i) => `[${i + 1}] ${s.title} : ${s.snippet.slice(0, 500)}`)
+    .join("\n")}\nUtilise ces sources en priorité et cite le titre de la leçon. Si elles ne suffisent pas, dis clairement que ce point n'est pas dans les leçons de l'application et réponds avec prudence.`;
+}
+
 /** Text line injected in the 9ray AI system prompt with verified sources. */
 export function groundingContext(sources: GroundingSource[]): string {
   if (sources.length === 0) return "";
