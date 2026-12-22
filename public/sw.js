@@ -1,5 +1,5 @@
 /* 9rayti service worker — offline lessons, vault, flashcards, plan and exams */
-const CACHE = "9rayti-v18";
+const CACHE = "9rayti-v19";
 const NAV_TIMEOUT_MS = 4000;
 
 const PRECACHE = [
@@ -201,11 +201,84 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
+function urlBase64ToUint8Array(value) {
+  const padding = "=".repeat((4 - (value.length % 4)) % 4);
+  const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/");
+  const raw = atob(base64);
+  const output = new Uint8Array(raw.length);
+  for (let index = 0; index < raw.length; index += 1) {
+    output[index] = raw.charCodeAt(index);
+  }
+  return output;
+}
+
+// Server push reminder: show the notification even when the app is closed.
+function safeNotificationUrl(value) {
+  if (typeof value !== "string") return "/plan";
+  const trimmed = value.trim();
+  if (!trimmed.startsWith("/") || trimmed.startsWith("//")) return "/plan";
+  return trimmed;
+}
+
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = {};
+  }
+  if (!data || typeof data !== "object") data = {};
+  const title = typeof data.title === "string" && data.title ? data.title : "9rayti";
+  const options = {
+    body: typeof data.body === "string" ? data.body : "",
+    icon: typeof data.icon === "string" ? data.icon : "/icon-192.png",
+    badge: typeof data.badge === "string" ? data.badge : "/favicon-32.png",
+    tag: typeof data.tag === "string" ? data.tag : "9rayti-daily-reminder",
+    data: { url: safeNotificationUrl(data.url) },
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+// Browser rotated the push subscription: save the new endpoint.
+self.addEventListener("pushsubscriptionchange", (event) => {
+  event.waitUntil(
+    (async () => {
+      try {
+        let subscription = event.newSubscription;
+        if (!subscription) {
+          const response = await fetch("/api/reminders/public-key", { cache: "no-store" });
+          if (!response.ok) return;
+          const data = await response.json();
+          if (!data || typeof data.publicKey !== "string" || !data.publicKey) return;
+          subscription = await self.registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(data.publicKey),
+          });
+        }
+        const json = subscription.toJSON ? subscription.toJSON() : null;
+        const oldEndpoint = event.oldSubscription && event.oldSubscription.endpoint;
+        if (!oldEndpoint || !json || !json.endpoint || !json.keys) return;
+        await fetch("/api/reminders/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            endpoint: json.endpoint,
+            keys: json.keys,
+            oldEndpoint,
+          }),
+        });
+      } catch {
+        /* the app syncs the subscription on its next open */
+      }
+    })()
+  );
+});
+
 // Daily reminder click: focus an open tab or open the daily plan.
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const data = event.notification.data || {};
-  const target = typeof data.url === "string" ? data.url : "/plan";
+  const target = safeNotificationUrl(data.url);
   event.waitUntil(
     (async () => {
       const windows = await self.clients.matchAll({

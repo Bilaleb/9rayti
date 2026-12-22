@@ -22,6 +22,11 @@ import {
   type PermissionState,
   type ReminderSettings,
 } from "@/lib/reminders";
+import {
+  syncPushSubscription,
+  unsubscribeFromPush,
+  type PushSyncResult,
+} from "@/lib/push-client";
 
 export default function DailyReminders() {
   const { state, t, ready } = useApp();
@@ -30,6 +35,8 @@ export default function DailyReminders() {
   const [message, setMessage] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
   const [testing, setTesting] = useState(false);
+  const [pushActive, setPushActive] = useState(false);
+  const [pushChecked, setPushChecked] = useState(false);
 
   useEffect(() => {
     setSettings(loadReminderSettings());
@@ -50,20 +57,55 @@ export default function DailyReminders() {
     };
   }, []);
 
-  // Check every 30 seconds whether the chosen time has arrived and due items
-  // exist. Only runs when reminders are enabled, so no permission prompt or
-  // notification appears on first load.
+  // Keep the server push subscription in sync with the chosen time, language
+  // and enabled state. Permission was already granted by the toggle.
   useEffect(() => {
-    if (!ready || !settings.enabled) return;
+    if (!ready) return;
+    let active = true;
+    if (!settings.enabled) {
+      setPushActive(false);
+      setPushChecked(true);
+      return () => {
+        active = false;
+      };
+    }
+    setPushChecked(false);
+    void (async () => {
+      let result: PushSyncResult = "failed";
+      try {
+        if (notificationsSupported() && Notification.permission === "granted") {
+          result = await syncPushSubscription(state.lang, settings.time);
+        }
+      } catch {
+        result = "failed";
+      }
+      if (!active) return;
+      setPushActive(result === "active");
+      setPushChecked(true);
+    })();
+    return () => {
+      active = false;
+    };
+  }, [ready, settings.enabled, settings.time, state.lang]);
+
+  // Check every 30 seconds whether the chosen time has arrived and due items
+  // exist. Runs only when reminders are enabled and push is not active, so no
+  // duplicate notification appears when Web Push is working.
+  useEffect(() => {
+    if (!ready || !settings.enabled || !pushChecked || pushActive) return;
     let active = true;
     const check = () => {
       if (!active) return;
-      void maybeNotifyReminder(state, state.profile, state.lang).then((sent) => {
-        if (sent) {
-          setSettings(loadReminderSettings());
-          setMessage(t("reminders.todayDone"));
-        }
-      });
+      void maybeNotifyReminder(state, state.profile, state.lang)
+        .then((sent) => {
+          if (sent) {
+            setSettings(loadReminderSettings());
+            setMessage(t("reminders.todayDone"));
+          }
+        })
+        .catch(() => {
+          /* the 30-second timer retries on the next tick */
+        });
     };
     check();
     const timer = window.setInterval(check, 30_000);
@@ -71,7 +113,7 @@ export default function DailyReminders() {
       active = false;
       window.clearInterval(timer);
     };
-  }, [ready, settings.enabled, state, state.profile, state.lang, t]);
+  }, [ready, settings.enabled, pushChecked, pushActive, state, state.profile, state.lang, t]);
 
   const due = useMemo(
     () => reminderDueCount(state, state.profile, state.lang),
@@ -87,6 +129,7 @@ export default function DailyReminders() {
   async function toggle() {
     if (settings.enabled) {
       setSettings(saveReminderSettings({ ...settings, enabled: false }));
+      await unsubscribeFromPush();
       setMessage(t("reminders.disabled"));
       return;
     }
@@ -248,7 +291,7 @@ export default function DailyReminders() {
 
       <p className="mt-3 flex items-start gap-1.5 rounded-xl bg-slate-50 px-3 py-2 text-[10.5px] font-semibold leading-snug text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-        <span>{t("reminders.appOpenNote")}</span>
+        <span>{pushActive ? t("reminders.pushActiveNote") : t("reminders.appOpenNote")}</span>
       </p>
 
       <p className="mt-2 px-1 text-[10px] leading-snug text-slate-400 dark:text-slate-500">
