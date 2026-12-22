@@ -11,6 +11,7 @@ import {
   Lightbulb,
   Loader2,
   Mic,
+  RefreshCw,
   RotateCcw,
   Send,
   Sparkles,
@@ -35,6 +36,12 @@ type Msg = {
   image?: string;
   hintFirst?: boolean;
   sources?: GroundingSource[];
+};
+
+type SendOpts = {
+  imageOverride?: string;
+  hintFirstOverride?: boolean;
+  hideImage?: boolean;
 };
 
 function ChatContent() {
@@ -86,6 +93,11 @@ function ChatContent() {
   const [listening, setListening] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const lastAttemptRef = useRef<{
+    text: string;
+    opts?: SendOpts;
+    added: boolean;
+  } | null>(null);
   const recognitionRef = useRef<{ stop: () => void } | null>(null);
 
   useEffect(() => {
@@ -114,13 +126,11 @@ function ChatContent() {
     }
   }
 
-  async function send(
-    text: string,
-    opts?: { imageOverride?: string; hintFirstOverride?: boolean; hideImage?: boolean }
-  ) {
+  async function send(text: string, opts?: SendOpts, baseMessages?: Msg[]) {
     const clean = text.trim();
     const outgoing = opts?.imageOverride !== undefined ? opts.imageOverride : image;
     if ((!clean && !outgoing) || busy) return;
+    lastAttemptRef.current = { text, opts, added: false };
     if (!isOnline) {
       setError(t("chat.offline"));
       return;
@@ -138,7 +148,7 @@ function ChatContent() {
       image: outgoing && !opts?.hideImage ? outgoing : undefined,
       hintFirst: useHintFirst,
     };
-    const next = [...messages, userMsg];
+    const next = [...(baseMessages ?? messages), userMsg];
     const sourceQuery = clean || contextText || "";
     const sources = opts?.imageOverride
       ? lastSourcesRef.current
@@ -153,6 +163,7 @@ function ChatContent() {
     setError(null);
     setBusy(true);
     setStreaming(true);
+    lastAttemptRef.current = { text, opts, added: true };
 
     const controller = new AbortController();
     abortRef.current = controller;
@@ -240,7 +251,11 @@ function ChatContent() {
       if (err instanceof DOMException && err.name === "AbortError") {
         if (!received.trim()) setError(t("chat.stopped"));
       } else {
-        setError(t("chat.error"));
+        setError(
+          typeof navigator !== "undefined" && !navigator.onLine
+            ? t("chat.retryOffline")
+            : t("chat.networkError")
+        );
       }
     } finally {
       setBusy(false);
@@ -257,6 +272,26 @@ function ChatContent() {
       hintFirstOverride: false,
       hideImage: true,
     });
+  }
+
+  function retry() {
+    if (busy) return;
+    const attempt = lastAttemptRef.current;
+    if (!attempt) return;
+    let base = messages;
+    if (attempt.added) {
+      let lastUser = -1;
+      for (let i = base.length - 1; i >= 0; i--) {
+        if (base[i].role === "user") {
+          lastUser = i;
+          break;
+        }
+      }
+      base = lastUser >= 0 ? base.slice(0, lastUser) : base;
+    }
+    setMessages(base);
+    setError(null);
+    void send(attempt.text, attempt.opts, base);
   }
 
   function saveToNotes(index: number, text: string) {
@@ -545,8 +580,18 @@ function ChatContent() {
       )}
 
       {error && (
-        <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-[11.5px] leading-snug text-amber-900 dark:text-amber-200">
-          {error}
+        <div className="mt-2 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11.5px] leading-snug text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+          <span className="min-w-0 flex-1">{error}</span>
+          {lastAttemptRef.current && (
+            <button
+              type="button"
+              onClick={retry}
+              disabled={busy}
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full bg-white px-3 text-[10.5px] font-bold text-amber-900 shadow-sm active:scale-95 disabled:opacity-50 dark:bg-slate-800 dark:text-amber-200"
+            >
+              <RefreshCw className="h-3 w-3" /> {t("chat.retry")}
+            </button>
+          )}
         </div>
       )}
 

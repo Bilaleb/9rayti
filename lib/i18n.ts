@@ -2,6 +2,7 @@ import type { Lang, Level, LevelChoice, Localized, Track } from "./types";
 import { EXTRA } from "./i18n-extra";
 import { FEATURES_CORE } from "./i18n-features-core";
 import { FEATURES_MORE } from "./i18n-features-more";
+import { HABITS } from "./i18n-features-habits";
 
 export const LANGS: { id: Lang; label: string; short: string }[] = [
   { id: "fr", label: "Français", short: "FR" },
@@ -262,7 +263,7 @@ const fr: Record<string, string> = {
   "more.resetConfirm": "Effacer toute ta progression ? Cette action est définitive.",
   "more.cancel": "Annuler",
   "more.confirm": "Confirmer",
-  "more.offline": "Mode hors ligne : leçons et fiches disponibles.",
+  "more.offline": "Mode hors ligne — contenu enregistré disponible",
   "more.about": "Fait avec ❤️ pour les élèves marocains. Gratuit, sans pub, sans paiement.",
   "onboarding.title": "Bienvenue sur 9rayti",
   "onboarding.sub": "Dis-nous qui tu es pour voir seulement ce qui te concerne.",
@@ -648,7 +649,7 @@ const ar: Record<string, string> = {
   "more.resetConfirm": "حذف كل تقدمك؟ هذا الإجراء نهائي.",
   "more.cancel": "إلغاء",
   "more.confirm": "تأكيد",
-  "more.offline": "وضع بدون اتصال: الدروس والبطاقات متاحة.",
+  "more.offline": "أنت غير متصل بالإنترنت — المحتوى المحفوظ متاح",
   "more.about": "صُنع بـ ❤️ للتلاميذ المغاربة. مجاني، بدون إعلانات، بدون دفع.",
   "onboarding.title": "مرحباً بك في 9rayti",
   "onboarding.sub": "قل لنا من أنت لنعرض لك ما يخصك فقط.",
@@ -832,11 +833,13 @@ export function translate(lang: Lang, key: string): string {
   return (
     FEATURES_CORE[lang]?.[key] ??
     FEATURES_MORE[lang]?.[key] ??
+    HABITS[lang]?.[key] ??
     EXTRA[lang]?.[key] ??
     dicts[lang][key] ??
     dicts.fr[key] ??
     FEATURES_CORE.fr[key] ??
     FEATURES_MORE.fr[key] ??
+    HABITS.fr[key] ??
     EXTRA.fr[key] ??
     key
   );

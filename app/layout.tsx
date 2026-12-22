@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   title: "9rayti — 9ray AI · Bac Maroc",
   description:
     "L'Bac fjib, Bac en poche ! 9ray AI — Ton assistant pour le Bac : cours, exercices & explications instantanées.",
-  manifest: "/manifest.webmanifest",
   applicationName: "9rayti",
   appleWebApp: {
     capable: true,
@@ -48,6 +47,7 @@ export default function RootLayout({
   return (
     <html lang="fr" dir="ltr" suppressHydrationWarning>
       <head>
+        <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />
         <script
           dangerouslySetInnerHTML={{
             __html:

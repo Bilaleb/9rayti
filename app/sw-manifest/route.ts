@@ -1,14 +1,11 @@
-import { ALL_LESSONS, EXAMS } from "@/lib/content";
+import { ALL_EXAMS, ALL_LESSONS } from "@/lib/content";
 
-// Static JSON, regenerated at build time from the content files.
 export const dynamic = "force-static";
 
+/** Routes the service worker precaches after install. */
 export function GET() {
-  return new Response(
-    JSON.stringify({
-      lessons: ALL_LESSONS.map((lesson) => lesson.slug),
-      exams: EXAMS.map((exam) => exam.id),
-    }),
-    { headers: { "content-type": "application/json" } }
-  );
+  return Response.json({
+    lessons: ALL_LESSONS.map((lesson) => lesson.slug),
+    exams: ALL_EXAMS.map((exam) => exam.id),
+  });
 }

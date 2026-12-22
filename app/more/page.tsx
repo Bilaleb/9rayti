@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  Archive,
   Check,
   ChevronRight,
   Flag,
@@ -20,6 +21,7 @@ import { LANGS, LEVEL_CHOICES, TRACKS, trackForLevel, tracksForLevel } from "@/l
 import { canUseArabicOption } from "@/lib/content/subjects";
 import { cn } from "@/lib/utils";
 import ShareButton from "@/components/ShareButton";
+import DailyReminders from "@/components/DailyReminders";
 import ToolsDirectory from "@/components/ToolsDirectory";
 import VideoStatsPanel from "@/components/VideoStatsPanel";
 import type { Lang, LevelChoice, Track } from "@/lib/types";
@@ -102,6 +104,25 @@ export default function MorePage() {
           </span>
           <span className="block text-[10.5px] text-slate-500 dark:text-slate-400">
             {t("report.moreSub")}
+          </span>
+        </span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 rtl:rotate-180 dark:text-slate-600" />
+      </Link>
+
+      {/* Daily study reminders */}
+      <DailyReminders />
+
+      {/* Past exam archive */}
+      <Link href="/exam-archive" className="card flex items-center gap-3 p-3">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-navy text-white dark:bg-slate-700">
+          <Archive className="h-4 w-4 text-orange" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[12px] font-bold text-navy dark:text-slate-100">
+            {t("archive.open")}
+          </span>
+          <span className="block text-[10.5px] text-slate-500 dark:text-slate-400">
+            {t("archive.openSub")}
           </span>
         </span>
         <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 rtl:rotate-180 dark:text-slate-600" />

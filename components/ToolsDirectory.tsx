@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
+  Archive,
   BarChart3,
   BookMarked,
   Bookmark,
@@ -69,6 +70,7 @@ export default function ToolsDirectory({
     {
       title: t("tools.examTools"),
       items: [
+        { href: "/exam-archive", icon: Archive, label: t("archive.title") },
         { href: "/timed-exam", icon: Timer, label: t("timedExam.title") },
         { href: "/weekly-test", icon: ClipboardCheck, label: t("weekly.title") },
         { href: "/explain-back", icon: Lightbulb, label: t("explain.title") },

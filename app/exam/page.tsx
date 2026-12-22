@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ChevronRight, Clock, Flag, Timer } from "lucide-react";
+import { Archive, ChevronRight, Clock, Flag, Timer } from "lucide-react";
 import { useApp } from "@/lib/store";
 import {
   examsFor,
@@ -46,6 +46,21 @@ export default function ExamPage() {
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">{t("exam.sub")}</p>
       </header>
+
+      <Link href="/exam-archive" className="card flex items-center gap-3 p-3">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy text-orange dark:bg-slate-700">
+          <Archive className="h-4 w-4" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[12px] font-bold text-navy dark:text-slate-100">
+            {t("archive.open")}
+          </span>
+          <span className="block text-[10.5px] text-slate-500 dark:text-slate-400">
+            {t("archive.openSub")}
+          </span>
+        </span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 rtl:rotate-180 dark:text-slate-600" />
+      </Link>
 
       <div className="flex flex-wrap gap-2" role="group" aria-label={t("exam.title")}>
         {(

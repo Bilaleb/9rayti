@@ -217,6 +217,14 @@ export default function QuickJump() {
         keywords: "bac blanc examen exam entraînement",
       },
       {
+        id: "tool:exam-archive",
+        kind: "tool",
+        title: t("archive.title"),
+        subtitle: t("search.tools"),
+        href: "/exam-archive",
+        keywords: "archives examens annales regional national bac libre pdf sujet corrige",
+      },
+      {
         id: "tool:chat",
         kind: "tool",
         title: t("nav.chat"),
