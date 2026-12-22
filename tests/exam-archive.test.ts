@@ -1,0 +1,151 @@
+import { beforeEach, test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  ARCHIVE_DONE_KEY,
+  ARCHIVE_EVENT,
+  DEFAULT_ARCHIVE_FILTERS,
+  EXAM_ARCHIVE,
+  archiveSubjects,
+  archiveYears,
+  filterArchiveEntries,
+  loadArchiveDone,
+  saveArchiveDone,
+  sortArchiveEntries,
+  toggleArchiveDone,
+  type ArchiveFilters,
+} from "../lib/exam-archive";
+import { installFakeBrowser } from "./helpers";
+
+const env = installFakeBrowser();
+
+beforeEach(() => env.reset());
+
+function filters(patch: Partial<ArchiveFilters>): ArchiveFilters {
+  return { ...DEFAULT_ARCHIVE_FILTERS, ...patch };
+}
+
+test("archive filtering combines level, filiere, subject, year and session", () => {
+  const exact = filterArchiveEntries(
+    EXAM_ARCHIVE,
+    filters({
+      level: "national",
+      filiere: "sm",
+      subject: "math",
+      year: 2023,
+      session: "normale",
+    })
+  );
+  assert.deepEqual(
+    exact.map((entry) => entry.id),
+    ["nat-2023-normale-math-sm"]
+  );
+  assert.ok(exact[0].sujetUrl.startsWith("https://"));
+  assert.ok(exact[0].corrigeUrl?.startsWith("https://"));
+
+  const rattrapage = filterArchiveEntries(
+    EXAM_ARCHIVE,
+    filters({
+      level: "national",
+      filiere: "sm",
+      subject: "math",
+      year: 2023,
+      session: "rattrapage",
+    })
+  );
+  assert.equal(rattrapage.length, 0);
+
+  const gestionSE = filterArchiveEntries(
+    EXAM_ARCHIVE,
+    filters({ filiere: "se", subject: "gestion", year: 2022 })
+  );
+  assert.deepEqual(
+    gestionSE.map((entry) => entry.id).sort(),
+    ["nat-2022-normale-gestion-se", "nat-2022-rattrapage-gestion-se"]
+  );
+
+  const mismatch = filterArchiveEntries(
+    EXAM_ARCHIVE,
+    filters({ filiere: "lettres", subject: "math", year: 2023 })
+  );
+  assert.equal(mismatch.length, 0);
+});
+
+test("archive level filters keep regional, national and Bac Libre scopes apart", () => {
+  const national = filterArchiveEntries(
+    EXAM_ARCHIVE,
+    filters({ level: "national", year: 2023, filiere: "sm", subject: "math" })
+  );
+  const regional = filterArchiveEntries(
+    EXAM_ARCHIVE,
+    filters({ level: "regional", year: 2023, filiere: "sm", subject: "math" })
+  );
+  const bacLibre = filterArchiveEntries(
+    EXAM_ARCHIVE,
+    filters({ level: "baclibre", year: 2023, filiere: "sm", subject: "math" })
+  );
+  assert.equal(national.length, 1);
+  assert.equal(regional.length, 0);
+  assert.deepEqual(
+    bacLibre.map((entry) => entry.id),
+    national.map((entry) => entry.id)
+  );
+
+  const regionalOnly = filterArchiveEntries(
+    EXAM_ARCHIVE,
+    filters({ level: "regional", year: 2019, subject: "fr" })
+  );
+  assert.ok(regionalOnly.length > 0);
+  assert.ok(regionalOnly.every((entry) => entry.levels.includes("regional")));
+});
+
+test("archive data has unique ids, valid links and sorted year options", () => {
+  const ids = new Set(EXAM_ARCHIVE.map((entry) => entry.id));
+  assert.equal(ids.size, EXAM_ARCHIVE.length);
+  for (const entry of EXAM_ARCHIVE) {
+    assert.ok(entry.sujetUrl.startsWith("https://"));
+    assert.ok(entry.year >= 2019 && entry.year <= 2025);
+    if (entry.year !== 2025) assert.ok(entry.corrigeUrl, entry.id);
+  }
+  assert.deepEqual(archiveYears(EXAM_ARCHIVE), [2025, 2024, 2023, 2022, 2021, 2020, 2019]);
+  const subjects = archiveSubjects(EXAM_ARCHIVE);
+  assert.ok(subjects.includes("math"));
+  assert.ok(subjects.includes("islamique"));
+
+  const sorted = sortArchiveEntries(EXAM_ARCHIVE);
+  assert.equal(sorted.length, EXAM_ARCHIVE.length);
+  for (let i = 1; i < sorted.length; i++) {
+    assert.ok(sorted[i - 1].year >= sorted[i].year);
+  }
+  assert.equal(filterArchiveEntries(EXAM_ARCHIVE, DEFAULT_ARCHIVE_FILTERS).length, EXAM_ARCHIVE.length);
+});
+
+test("archive done checkbox toggles and persists in versioned localStorage", () => {
+  const id = "nat-2023-normale-math-sm";
+  assert.equal(ARCHIVE_DONE_KEY, "9rayti_exam_archive_v1");
+  assert.deepEqual(loadArchiveDone(), []);
+
+  assert.deepEqual(toggleArchiveDone(id), [id]);
+  assert.deepEqual(loadArchiveDone(), [id]);
+  assert.equal(localStorage.getItem(ARCHIVE_DONE_KEY), JSON.stringify([id]));
+  assert.ok(env.events.includes(ARCHIVE_EVENT));
+
+  assert.deepEqual(toggleArchiveDone(id), []);
+  assert.deepEqual(loadArchiveDone(), []);
+
+  assert.deepEqual(toggleArchiveDone("other-id"), ["other-id"]);
+  assert.deepEqual(loadArchiveDone(), ["other-id"]);
+});
+
+test("archive done storage ignores duplicates and malformed values", () => {
+  assert.deepEqual(saveArchiveDone(["b", "a", "b"]), ["b", "a"]);
+  assert.equal(localStorage.getItem(ARCHIVE_DONE_KEY), JSON.stringify(["b", "a"]));
+
+  localStorage.setItem(ARCHIVE_DONE_KEY, "not json");
+  assert.deepEqual(loadArchiveDone(), []);
+
+  localStorage.setItem(ARCHIVE_DONE_KEY, JSON.stringify({ id: "x" }));
+  assert.deepEqual(loadArchiveDone(), []);
+
+  localStorage.setItem(ARCHIVE_DONE_KEY, JSON.stringify([1, "x", null, { id: "y" }]));
+  assert.deepEqual(loadArchiveDone(), ["x"]);
+});

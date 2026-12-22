@@ -246,6 +246,11 @@ export default function DailyReminders() {
         </p>
       )}
 
+      <p className="mt-3 flex items-start gap-1.5 rounded-xl bg-slate-50 px-3 py-2 text-[10.5px] font-semibold leading-snug text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
+        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+        <span>{t("reminders.appOpenNote")}</span>
+      </p>
+
       <p className="mt-2 px-1 text-[10px] leading-snug text-slate-400 dark:text-slate-500">
         {t("reminders.how")}
       </p>

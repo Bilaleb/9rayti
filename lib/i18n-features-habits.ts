@@ -4,7 +4,7 @@ import type { Lang } from "./types";
 export const HABITS: Record<Lang, Record<string, string>> = {
   fr: {
     "reminders.title": "Rappels quotidiens",
-    "reminders.sub": "Un rappel par jour à l'heure choisie quand des révisions t'attendent.",
+    "reminders.sub": "Un rappel par jour à l'heure choisie quand des révisions t'attendent. Le rappel arrive seulement quand 9rayti est ouvert.",
     "reminders.enable": "Activer les rappels",
     "reminders.time": "Heure du rappel",
     "reminders.dueCount": "{n} rappels t'attendent aujourd'hui sur 9rayti",
@@ -15,7 +15,7 @@ export const HABITS: Record<Lang, Record<string, string>> = {
       "Les notifications ne sont pas prises en charge par ce navigateur. Tes rappels restent visibles dans l'application.",
     "reminders.denied":
       "Notifications bloquées. Autorise-les dans les réglages du navigateur pour recevoir les rappels.",
-    "reminders.granted": "Rappels activés. Tu recevras une notification à l'heure choisie.",
+    "reminders.granted": "Rappels activés. Garde 9rayti ouvert à l'heure choisie pour recevoir la notification.",
     "reminders.disabled": "Rappels désactivés.",
     "reminders.how":
       "Rien ne s'affiche s'il n'y a pas de révisions dues. Aucune publicité, aucune notification à l'ouverture.",
@@ -24,6 +24,8 @@ export const HABITS: Record<Lang, Record<string, string>> = {
     "reminders.planNote": "Notification à l'heure choisie",
     "reminders.todayDone": "Rappel du jour envoyé",
     "reminders.noPermission": "Autorise les notifications pour envoyer un aperçu.",
+    "reminders.appOpenNote":
+      "9rayti doit rester ouvert (onglet ou application installée, même en arrière-plan) pour envoyer le rappel. Un navigateur ne peut pas envoyer de notification quand l'app est fermée.",
     "chat.retry": "Réessayer",
     "chat.retryOffline": "Tu es hors ligne. Reviens en ligne puis réessaie.",
     "chat.networkError": "Connexion interrompue. Vérifie ta connexion puis réessaie.",
@@ -74,7 +76,7 @@ export const HABITS: Record<Lang, Record<string, string>> = {
   },
   ar: {
     "reminders.title": "التذكيرات اليومية",
-    "reminders.sub": "تذكير واحد يومياً في الوقت الذي تختاره عندما تكون لديك مراجعات.",
+    "reminders.sub": "تذكير واحد يومياً في الوقت الذي تختاره عندما تكون لديك مراجعات. يصل التذكير فقط عندما يكون 9rayti مفتوحاً.",
     "reminders.enable": "تفعيل التذكيرات",
     "reminders.time": "وقت التذكير",
     "reminders.dueCount": "لديك {n} مراجعات اليوم على 9rayti",
@@ -85,7 +87,7 @@ export const HABITS: Record<Lang, Record<string, string>> = {
       "الإشعارات غير مدعومة في هذا المتصفح. تبقى التذكيرات ظاهرة داخل التطبيق.",
     "reminders.denied":
       "الإشعارات محظورة. اسمح بها من إعدادات المتصفح لتصلك التذكيرات.",
-    "reminders.granted": "تم تفعيل التذكيرات. ستتلقى إشعاراً في الوقت المحدد.",
+    "reminders.granted": "تم تفعيل التذكيرات. أبقِ 9rayti مفتوحاً في الوقت المحدد لتصلك الإشعارات.",
     "reminders.disabled": "تم تعطيل التذكيرات.",
     "reminders.how":
       "لا يظهر أي إشعار إذا لم تكن لديك مراجعات مستحقة. بدون إعلانات، وبدون إشعارات عند فتح التطبيق.",
@@ -94,6 +96,8 @@ export const HABITS: Record<Lang, Record<string, string>> = {
     "reminders.planNote": "إشعار في الوقت المحدد",
     "reminders.todayDone": "تم إرسال تذكير اليوم",
     "reminders.noPermission": "اسمح بالإشعارات لإرسال معاينة.",
+    "reminders.appOpenNote":
+      "يجب أن يبقى 9rayti مفتوحاً (في تبويب أو التطبيق المثبت، حتى في الخلفية) لإرسال التذكير. لا يستطيع المتصفح إرسال إشعار عندما يكون التطبيق مغلقاً.",
     "chat.retry": "إعادة المحاولة",
     "chat.retryOffline": "أنت غير متصل. عد للاتصال ثم أعد المحاولة.",
     "chat.networkError": "انقطع الاتصال. تحقق من اتصالك ثم أعد المحاولة.",
