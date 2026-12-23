@@ -8,9 +8,20 @@ import {
   decayPercent,
   decayRemaining,
   isDecayValidated,
+  isOhmValidated,
+  isProjectileValidated,
+  isSolutionPhValidated,
   isTitrationValidated,
   isWavesValidated,
   labForLesson,
+  ohmCurrent,
+  ohmPower,
+  projectilePath,
+  projectileRange,
+  projectileTime,
+  solutionConcentration,
+  solutionPh,
+  solutionPhCurve,
   loadLabProgress,
   markTpValidated,
   titrationCurve,
@@ -59,6 +70,52 @@ test("waves: wavelength, period and λ = 2.0 m challenge", () => {
   assert.equal(isWavesValidated(2.1, 1), false);
 });
 
+test("Ohm's law: I = U / R, power and I = 0.20 A challenge", () => {
+  assert.ok(Math.abs(ohmCurrent(12, 60) - 0.2) < 1e-12);
+  assert.equal(ohmCurrent(12, 0), Infinity);
+  assert.ok(Math.abs(ohmPower(12, 60) - 2.4) < 1e-12);
+  assert.equal(isOhmValidated(12, 60), true);
+  assert.equal(isOhmValidated(12, 70), false, "I = 0.171 A is too low");
+  assert.equal(isOhmValidated(14, 60), false, "I = 0.233 A is too high");
+  assert.equal(isOhmValidated(0, 60), false);
+  assert.equal(isOhmValidated(12, 0), false);
+});
+
+test("projectile: fall time, range, path and 40 m target challenge", () => {
+  assert.ok(Math.abs(projectileTime(20) - Math.sqrt(40 / 9.8)) < 1e-12);
+  assert.equal(projectileTime(0), 0);
+  assert.ok(Math.abs(projectileRange(20, 20) - 20 * Math.sqrt(40 / 9.8)) < 1e-12);
+  const path = projectilePath(20, 20);
+  assert.equal(path.length, 81);
+  assert.ok(Math.abs(path[0].x) < 1e-12 && Math.abs(path[0].y - 20) < 1e-12, "starts at h");
+  assert.ok(Math.abs(path[path.length - 1].x - projectileRange(20, 20)) < 1e-9);
+  assert.ok(Math.abs(path[path.length - 1].y) < 1e-9, "lands on the ground");
+  for (const pt of path) assert.ok(pt.y >= 0);
+  assert.equal(isProjectileValidated(20, 20), true);
+  assert.equal(isProjectileValidated(12, 20), false, "range = 24.2 m");
+  assert.equal(isProjectileValidated(40, 80), false, "range = 161.6 m");
+});
+
+test("solutions and pH: concentration, strong acid/base and dilution challenge", () => {
+  assert.ok(Math.abs(solutionConcentration(1, 100) - 0.01) < 1e-12);
+  assert.equal(solutionConcentration(1, 0), 0);
+  assert.ok(Math.abs(solutionPh(1, 100, "acid") - 2) < 1e-9);
+  assert.ok(Math.abs(solutionPh(1, 100, "base") - 12) < 1e-9);
+  assert.ok(Math.abs(solutionPh(1, 1000, "acid") - 3) < 1e-9);
+  assert.ok(Math.abs(solutionPh(0.01, 1000, "base") - 9) < 1e-9, "base pH = 14 + log C");
+  assert.equal(solutionPh(0, 100, "acid"), 0);
+  assert.equal(solutionPh(0, 100, "base"), 14);
+  const curve = solutionPhCurve(1, "acid");
+  assert.equal(curve.length, 121);
+  for (let i = 1; i < curve.length; i++) {
+    assert.ok(curve[i].ph >= curve[i - 1].ph - 1e-9, "dilution raises the pH");
+  }
+  assert.equal(isSolutionPhValidated(1, 1000, "acid"), true);
+  assert.equal(isSolutionPhValidated(1, 100, "acid"), false);
+  assert.equal(isSolutionPhValidated(0.5, 500, "acid"), true);
+  assert.equal(isSolutionPhValidated(1, 1000, "base"), false, "base cannot pass the acid challenge");
+});
+
 test("validated TPs persist in 9rayti_labs_v1", () => {
   const fake = installFakeBrowser();
   fake.reset();
@@ -90,4 +147,11 @@ test("PC / Chimie lessons link to their matching simulation", () => {
     const lesson = findLesson(slug);
     if (lesson) assert.ok(labForLesson(lesson), `${slug} should map to a lab`);
   }
+  const meca = findLesson("pc-2bac-mecanique");
+  const rc = findLesson("pc-dipole-rc");
+  const mole = findLesson("pc-mole");
+  if (meca) assert.equal(labForLesson(meca), "tp_projectile");
+  if (rc) assert.equal(labForLesson(rc), "tp_ohm");
+  if (mole) assert.equal(labForLesson(mole), "tp_solution_ph");
+  assert.ok(meca && rc && mole, "mapped lessons exist");
 });

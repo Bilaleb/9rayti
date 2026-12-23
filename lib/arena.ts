@@ -19,8 +19,26 @@ import { recordWrong } from "./wrongAnswers";
 export const ARENA_KEY = "9rayti_arena_v1";
 export const ARENA_EVENT = "9rayti:arena-changed";
 
-export type ArenaMode = "physique" | "chimie" | "maths" | "chrono";
-export const ARENA_MODES: ArenaMode[] = ["physique", "chimie", "maths", "chrono"];
+export type ArenaMode = "physique" | "chimie" | "maths" | "svt" | "humanites" | "chrono";
+export const ARENA_MODES: ArenaMode[] = [
+  "physique",
+  "chimie",
+  "maths",
+  "svt",
+  "humanites",
+  "chrono",
+];
+
+/** French and Arabic subjects of the 1ère Bac humanities stream. */
+export const HUMANITES_SUBJECTS: SubjectId[] = [
+  "fr",
+  "ar",
+  "histgeo",
+  "islamique",
+  "philo",
+  "en",
+  "traduction",
+];
 
 export const QUESTIONS_PER_MODE = 10;
 export const CHRONO_SECONDS = 60;
@@ -105,6 +123,10 @@ function sourceCardsFor(mode: ArenaMode, pool: EngineCard[]): EngineCard[] {
   if (mode === "chimie") {
     return pool.filter((c) => c.subject === "pc" && classifyPcCard(c) === "chimie");
   }
+  if (mode === "svt") return pool.filter((c) => c.subject === "svt");
+  if (mode === "humanites") {
+    return pool.filter((c) => HUMANITES_SUBJECTS.includes(c.subject));
+  }
   // Chrono: mixed sprint over the science curriculum.
   return pool.filter((c) => c.subject === "math" || c.subject === "pc" || c.subject === "svt");
 }
@@ -148,9 +170,15 @@ function questionFromCard(card: EngineCard, pool: EngineCard[]): ArenaQuestion |
   };
 }
 
+/** Modes that have at least one usable card for the active profile. */
+export function availableArenaModes(profile: Profile | null, uiLang: Lang = "fr"): ArenaMode[] {
+  const pool = eligibleArenaCards(profile, uiLang);
+  return ARENA_MODES.filter((mode) => sourceCardsFor(mode, pool).length > 0);
+}
+
 /**
  * Build an arena deck for one mode.
- * Physique / Chimie / Maths → 10 questions. Chrono → 60 s sprint deck.
+ * Physique / Chimie / Maths / SVT / Humanités → 10 questions. Chrono → 60 s sprint deck.
  */
 export function buildArenaQuestions(
   mode: ArenaMode,

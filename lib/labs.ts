@@ -4,8 +4,21 @@ import type { Lang, Lesson } from "./types";
 export const LABS_KEY = "9rayti_labs_v1";
 export const LABS_EVENT = "9rayti:labs-changed";
 
-export type TpId = "tp_titration" | "tp_decay" | "tp_waves";
-export const TP_IDS: TpId[] = ["tp_titration", "tp_decay", "tp_waves"];
+export type TpId =
+  | "tp_titration"
+  | "tp_decay"
+  | "tp_waves"
+  | "tp_ohm"
+  | "tp_projectile"
+  | "tp_solution_ph";
+export const TP_IDS: TpId[] = [
+  "tp_titration",
+  "tp_decay",
+  "tp_waves",
+  "tp_ohm",
+  "tp_projectile",
+  "tp_solution_ph",
+];
 
 export type LabMeta = {
   id: TpId;
@@ -36,6 +49,27 @@ export const LAB_META: LabMeta[] = [
     subKey: "labs.waves.sub",
     href: "/labs?tp=tp_waves",
     emoji: "🌊",
+  },
+  {
+    id: "tp_ohm",
+    titleKey: "labs.ohm.title",
+    subKey: "labs.ohm.sub",
+    href: "/labs?tp=tp_ohm",
+    emoji: "⚡",
+  },
+  {
+    id: "tp_projectile",
+    titleKey: "labs.projectile.title",
+    subKey: "labs.projectile.sub",
+    href: "/labs?tp=tp_projectile",
+    emoji: "🎯",
+  },
+  {
+    id: "tp_solution_ph",
+    titleKey: "labs.solutionph.title",
+    subKey: "labs.solutionph.sub",
+    href: "/labs?tp=tp_solution_ph",
+    emoji: "💧",
   },
 ];
 
@@ -202,6 +236,131 @@ export function isWavesValidated(v: number, f: number): boolean {
 }
 
 // ---------------------------------------------------------------------------
+// 4. Ohm's law (resistor circuit)
+// ---------------------------------------------------------------------------
+
+export const OHM_U_MAX = 24;
+export const OHM_R_MIN = 10;
+export const OHM_R_MAX = 120;
+export const OHM_TARGET_CURRENT = 0.2;
+export const OHM_TOLERANCE = 0.01;
+
+/** Current I = U / R (A). */
+export function ohmCurrent(u: number, r: number): number {
+  if (!(r > 0)) return Infinity;
+  return u / r;
+}
+
+/** Electrical power P = U · I = U² / R (W). */
+export function ohmPower(u: number, r: number): number {
+  const i = ohmCurrent(u, r);
+  return Number.isFinite(i) ? u * i : 0;
+}
+
+/** Mini-challenge: reach I = 0,20 A (±0,01 A). */
+export function isOhmValidated(u: number, r: number): boolean {
+  const i = ohmCurrent(u, r);
+  return Number.isFinite(i) && Math.abs(i - OHM_TARGET_CURRENT) <= OHM_TOLERANCE;
+}
+
+// ---------------------------------------------------------------------------
+// 5. Projectile launched horizontally from a height h
+// ---------------------------------------------------------------------------
+
+export const PROJECTILE_G = 9.8;
+export const PROJECTILE_TARGET_RANGE = 40;
+export const PROJECTILE_TOLERANCE = 1;
+
+/** Fall time t = sqrt(2h / g). */
+export function projectileTime(h: number, g = PROJECTILE_G): number {
+  if (!(h > 0) || !(g > 0)) return 0;
+  return Math.sqrt((2 * h) / g);
+}
+
+/** Horizontal range x = v₀ · t = v₀ · sqrt(2h / g). */
+export function projectileRange(v0: number, h: number, g = PROJECTILE_G): number {
+  return v0 * projectileTime(h, g);
+}
+
+export function projectilePath(
+  v0: number,
+  h: number,
+  g = PROJECTILE_G,
+  samples = 81
+): { x: number; y: number; t: number }[] {
+  const total = projectileTime(h, g);
+  const points: { x: number; y: number; t: number }[] = [];
+  for (let i = 0; i < samples; i++) {
+    const t = (total * i) / (samples - 1);
+    const x = v0 * t;
+    const y = Math.max(0, h - 0.5 * g * t * t);
+    points.push({ x, y, t });
+  }
+  return points;
+}
+
+/** Mini-challenge: hit the target at x = 40 m (±1 m). */
+export function isProjectileValidated(v0: number, h: number): boolean {
+  const range = projectileRange(v0, h);
+  return Number.isFinite(range) && Math.abs(range - PROJECTILE_TARGET_RANGE) <= PROJECTILE_TOLERANCE;
+}
+
+// ---------------------------------------------------------------------------
+// 6. Solutions and pH (strong acid / strong base, dilution)
+// ---------------------------------------------------------------------------
+
+export type SolutionKind = "acid" | "base";
+
+export const SOLUTION_V_MIN = 100;
+export const SOLUTION_V_MAX = 1000;
+export const SOLUTION_PH_TARGET = 3;
+export const SOLUTION_PH_TOLERANCE = 0.05;
+
+/** Concentration C = n / V (mmol/mL = mol/L). */
+export function solutionConcentration(nMmol: number, vMl: number): number {
+  if (!(nMmol > 0) || !(vMl > 0)) return 0;
+  return nMmol / vMl;
+}
+
+/** pH of a strong acid or strong base solution at 25 °C. */
+export function solutionPh(
+  nMmol: number,
+  vMl: number,
+  kind: SolutionKind = "acid"
+): number {
+  const c = solutionConcentration(nMmol, vMl);
+  if (!(c > 0)) return kind === "acid" ? 0 : 14;
+  const ph = kind === "acid" ? -Math.log10(c) : 14 + Math.log10(c);
+  return Math.max(0, Math.min(14, ph));
+}
+
+export function solutionPhCurve(
+  nMmol: number,
+  kind: SolutionKind = "acid",
+  vMin = SOLUTION_V_MIN,
+  vMax = SOLUTION_V_MAX,
+  samples = 121
+): { v: number; ph: number }[] {
+  const points: { v: number; ph: number }[] = [];
+  for (let i = 0; i < samples; i++) {
+    const v = vMin + ((vMax - vMin) * i) / (samples - 1);
+    points.push({ v, ph: solutionPh(nMmol, v, kind) });
+  }
+  return points;
+}
+
+/** Mini-challenge: dilute the acid to reach pH = 3,0 (±0,05). */
+export function isSolutionPhValidated(
+  nMmol: number,
+  vMl: number,
+  kind: SolutionKind = "acid"
+): boolean {
+  if (kind !== "acid") return false;
+  const ph = solutionPh(nMmol, vMl, kind);
+  return Math.abs(ph - SOLUTION_PH_TARGET) <= SOLUTION_PH_TOLERANCE;
+}
+
+// ---------------------------------------------------------------------------
 // Lesson → lab mapping (PC / Chimie lessons)
 // ---------------------------------------------------------------------------
 
@@ -209,6 +368,11 @@ export function labForLesson(lesson: Pick<Lesson, "slug" | "subject">): TpId | n
   if (lesson.subject !== "pc") return null;
   const slug = lesson.slug.toLowerCase();
   if (/(radioactiv|noyaux|nucleaire|decroissance)/.test(slug)) return "tp_decay";
+  if (/(newton|mouvements-plans|projectile|balistique|chute|2bac-mecanique)/.test(slug)) {
+    return "tp_projectile";
+  }
+  if (/(dipole|rlc|ohm|electrocinetique|circuit-electrique)/.test(slug)) return "tp_ohm";
+  if (/(solution|mole|concentration|dilution)/.test(slug)) return "tp_solution_ph";
   if (/(acide|chimie-acides|equilibre-chimique|dosage|titrage|cc-reactions|cinetique)/.test(slug)) {
     return "tp_titration";
   }
@@ -225,6 +389,9 @@ export function labTitle(id: TpId, lang: Lang): string {
     tp_titration: { fr: "Titrage acido-basique", ar: "المعايرة حمض-قاعدة" },
     tp_decay: { fr: "Décroissance radioactive", ar: "التناقص الإشعاعي" },
     tp_waves: { fr: "Ondes mécaniques", ar: "الموجات الميكانيكية" },
+    tp_ohm: { fr: "Loi d'Ohm", ar: "قانون أوم" },
+    tp_projectile: { fr: "Mouvement d'un projectile", ar: "حركة مقذوف" },
+    tp_solution_ph: { fr: "Solutions et pH", ar: "المحاليل و pH" },
   };
   return titles[id][lang === "ar" ? "ar" : "fr"];
 }

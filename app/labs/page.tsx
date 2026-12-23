@@ -17,6 +17,9 @@ import { ValidatedBadge } from "@/components/labs/LabUi";
 import TitrationLab from "@/components/labs/TitrationLab";
 import DecayLab from "@/components/labs/DecayLab";
 import WavesLab from "@/components/labs/WavesLab";
+import OhmLab from "@/components/labs/OhmLab";
+import ProjectileLab from "@/components/labs/ProjectileLab";
+import SolutionPhLab from "@/components/labs/SolutionPhLab";
 import { cn, fmt } from "@/lib/utils";
 
 function isTp(value: string | null): value is TpId {
@@ -120,6 +123,27 @@ function LabsContent() {
           key="tp_waves"
           validated={isDone("tp_waves")}
           onValidated={() => markValidated("tp_waves")}
+        />
+      )}
+      {tab === "tp_ohm" && (
+        <OhmLab
+          key="tp_ohm"
+          validated={isDone("tp_ohm")}
+          onValidated={() => markValidated("tp_ohm")}
+        />
+      )}
+      {tab === "tp_projectile" && (
+        <ProjectileLab
+          key="tp_projectile"
+          validated={isDone("tp_projectile")}
+          onValidated={() => markValidated("tp_projectile")}
+        />
+      )}
+      {tab === "tp_solution_ph" && (
+        <SolutionPhLab
+          key="tp_solution_ph"
+          validated={isDone("tp_solution_ph")}
+          onValidated={() => markValidated("tp_solution_ph")}
         />
       )}
     </div>

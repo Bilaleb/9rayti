@@ -5,7 +5,9 @@ import {
   ARENA_KEY,
   ARENA_MODES,
   BASE_POINTS,
+  HUMANITES_SUBJECTS,
   QUESTIONS_PER_MODE,
+  availableArenaModes,
   buildArenaQuestions,
   classifyPcCard,
   eligibleArenaCards,
@@ -65,11 +67,17 @@ test("questions stay strictly filtered by subject, level, filière and language"
       const deck = buildArenaQuestions(mode, profile, "fr", "filter-seed");
       for (const q of deck) {
         assert.ok(eligibleIds.has(q.id), `${name}/${mode}: ${q.id} not eligible`);
+        const card = eligible.find((c) => c.id === q.id)!;
+        assert.equal(q.lang, card.lang, `${name}/${mode}: wrong language for ${q.id}`);
+        if (mode === "humanites") {
+          assert.ok(HUMANITES_SUBJECTS.includes(q.subject), `${name}: ${q.id} not a humanities subject`);
+          continue;
+        }
         assert.equal(q.lang, expectedLang, `${name}/${mode}: wrong language for ${q.id}`);
         if (mode === "maths") assert.equal(q.subject, "math");
+        if (mode === "svt") assert.equal(q.subject, "svt");
         if (mode === "physique" || mode === "chimie") {
           assert.equal(q.subject, "pc");
-          const card = eligible.find((c) => c.id === q.id)!;
           assert.equal(classifyPcCard(card), mode, `${name}/${mode}: ${q.id} classified wrong`);
         }
         if (mode === "chrono") assert.ok(["math", "pc", "svt"].includes(q.subject));
@@ -116,6 +124,58 @@ test("Arabic option decks are fully Arabic for sciences", () => {
       assert.ok(textMatchesLang(q.prompt, q.lang, q.subject), `${q.id}: prompt ${q.prompt}`);
     }
   }
+});
+
+test("SVT decks cover SVT in French and Arabic", () => {
+  const cases = [
+    { profile: makeProfile({ level: "2bac", track: "svt" }), lang: "fr" },
+    { profile: makeProfile({ level: "2bac", track: "svt", arabicOption: true }), lang: "ar" },
+    { profile: makeProfile({ level: "1bac", track: "sciExp" }), lang: "fr" },
+    { profile: makeProfile({ level: "1bac", track: "sciExp", arabicOption: true }), lang: "ar" },
+  ];
+  for (const { profile, lang } of cases) {
+    const deck = buildArenaQuestions("svt", profile, "fr", "svt-seed");
+    assert.equal(deck.length, QUESTIONS_PER_MODE);
+    for (const q of deck) {
+      assert.equal(q.subject, "svt");
+      assert.equal(q.lang, lang);
+      assert.ok(textMatchesLang(q.prompt, q.lang, q.subject), `${q.id}: prompt language`);
+    }
+  }
+});
+
+test("humanities decks cover 1ère Bac in French and Arabic", () => {
+  const profiles = [
+    makeProfile({ level: "1bac", track: "lettres" }),
+    makeProfile({ level: "1bac", track: "eco" }),
+  ];
+  for (const profile of profiles) {
+    for (const uiLang of ["fr", "ar"] as const) {
+      const deck = buildArenaQuestions("humanites", profile, uiLang, "humanites-seed");
+      assert.equal(deck.length, QUESTIONS_PER_MODE);
+      const langs = new Set(deck.map((q) => q.lang));
+      assert.ok(langs.has("fr"), `${profile.track}/${uiLang}: has French questions`);
+      assert.ok(langs.has("ar"), `${profile.track}/${uiLang}: has Arabic questions`);
+      for (const q of deck) {
+        assert.ok(HUMANITES_SUBJECTS.includes(q.subject), `${q.id}: humanities subject`);
+        assert.ok(["fr", "ar", "en"].includes(q.lang));
+      }
+    }
+  }
+});
+
+test("available arena modes hide empty decks per profile", () => {
+  const lettres = makeProfile({ level: "1bac", track: "lettres" });
+  const modes = availableArenaModes(lettres, "fr");
+  assert.ok(modes.includes("humanites"));
+  assert.ok(modes.includes("maths"));
+  assert.ok(!modes.includes("svt"));
+  assert.ok(!modes.includes("physique"));
+  assert.ok(!modes.includes("chimie"));
+  const svtProfile = makeProfile({ level: "2bac", track: "svt" });
+  const svtModes = availableArenaModes(svtProfile, "fr");
+  assert.ok(svtModes.includes("svt"));
+  assert.ok(svtModes.includes("humanites"));
 });
 
 test("decks are deterministic for a fixed seed", () => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -21,6 +21,7 @@ import {
   ARENA_MODES,
   CHRONO_PENALTY_SECONDS,
   CHRONO_SECONDS,
+  availableArenaModes,
   buildArenaQuestions,
   loadArenaRecords,
   overallBest,
@@ -42,6 +43,8 @@ const MODE_EMOJI: Record<ArenaMode, string> = {
   physique: "⚡",
   chimie: "🧪",
   maths: "📐",
+  svt: "🧬",
+  humanites: "📚",
   chrono: "⏱️",
 };
 
@@ -81,6 +84,11 @@ export default function ArenaPage() {
       window.removeEventListener("storage", refresh);
     };
   }, []);
+
+  const menuModes = useMemo(
+    () => availableArenaModes(state.profile, state.lang),
+    [state.profile, state.lang]
+  );
 
   const q = questions[index] ?? null;
   const revealed = selected !== null;
@@ -460,7 +468,7 @@ export default function ArenaPage() {
       )}
 
       <div className="grid grid-cols-1 gap-2.5">
-        {ARENA_MODES.map((m) => {
+        {menuModes.map((m) => {
           const rec = records[m];
           return (
             <section key={m} className="card flex items-center gap-3 p-3.5">
