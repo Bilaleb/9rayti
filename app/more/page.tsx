@@ -8,11 +8,14 @@ import {
   Check,
   ChevronRight,
   Flag,
+  FlaskConical,
   Globe2,
   GraduationCap,
   Info,
   LogOut,
+  Swords,
   Trash2,
+  Trophy,
   UserRound,
 } from "lucide-react";
 import { getSupabase } from "@/lib/supabase";
@@ -127,6 +130,41 @@ export default function MorePage() {
         </span>
         <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 rtl:rotate-180 dark:text-slate-600" />
       </Link>
+
+      {/* Practice: virtual labs & arena */}
+      <section className="space-y-2">
+        <p className="flex items-center gap-1.5 px-1 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          <Swords className="h-3.5 w-3.5" /> {t("more.practice")}
+        </p>
+        <Link href="/labs" className="card flex items-center gap-3 p-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-orange-soft text-orange-dark dark:bg-orange-950/40">
+            <FlaskConical className="h-4 w-4" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[12px] font-bold text-navy dark:text-slate-100">
+              {t("labs.navTitle")}
+            </span>
+            <span className="block text-[10.5px] text-slate-500 dark:text-slate-400">
+              {t("labs.navSub")}
+            </span>
+          </span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 rtl:rotate-180 dark:text-slate-600" />
+        </Link>
+        <Link href="/arena" className="card flex items-center gap-3 p-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-navy text-orange dark:bg-slate-700">
+            <Trophy className="h-4 w-4" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[12px] font-bold text-navy dark:text-slate-100">
+              {t("arena.navTitle")}
+            </span>
+            <span className="block text-[10.5px] text-slate-500 dark:text-slate-400">
+              {t("arena.navSub")}
+            </span>
+          </span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 rtl:rotate-180 dark:text-slate-600" />
+        </Link>
+      </section>
 
       {/* Level & track */}
       <section className="card p-4">

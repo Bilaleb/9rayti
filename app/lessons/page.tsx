@@ -8,7 +8,8 @@ import { useApp } from "@/lib/store";
 import { SUBJECTS, contentLangFor, getLocalizedLesson, lessonsFor, pickFor } from "@/lib/content";
 import { LEVEL_CHOICES, TRACKS, trackForLevel } from "@/lib/i18n";
 import { coefficientForSubject, coefficientsForTrack, EXAM_SPLIT, moduleLabel } from "@/lib/content/curriculum";
-import { cn } from "@/lib/utils";
+import { cn, fmt } from "@/lib/utils";
+import ProgressBar from "@/components/ProgressBar";
 
 function LessonsContent() {
   const { state, t, ready } = useApp();
@@ -126,11 +127,25 @@ function LessonsContent() {
               groups.get(key)!.push(l);
             }
           }
-          return Array.from(groups.entries()).map(([mod, grp]) => (
+          return Array.from(groups.entries()).map(([mod, grp]) => {
+            const grpDone = grp.filter((l) => state.completed.includes(l.slug)).length;
+            const grpPct = grp.length ? Math.round((grpDone / grp.length) * 100) : 0;
+            return (
             <section key={mod} className="space-y-2.5">
-              <p className="text-[11px] font-black uppercase tracking-wide text-orange">
-                {filter === "all" ? mod : `${t("lessons.module")} · ${mod}`}
-              </p>
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[11px] font-black uppercase tracking-wide text-orange">
+                    {filter === "all" ? mod : `${t("lessons.module")} · ${mod}`}
+                  </p>
+                  <span className="shrink-0 text-[10.5px] font-bold text-slate-500 dark:text-slate-400">
+                    {fmt(
+                      filter === "all" ? t("lessons.progressSubject") : t("lessons.progressModule"),
+                      { pct: grpPct }
+                    )}
+                  </span>
+                </div>
+                <ProgressBar value={grpPct} className="mt-1.5" />
+              </div>
               {grp.map((lesson) => {
                 const subject = SUBJECTS.find((s) => s.id === lesson.subject)!;
                 const done = state.completed.includes(lesson.slug);
@@ -191,7 +206,8 @@ function LessonsContent() {
                 );
               })}
             </section>
-          ));
+            );
+          });
         })()}
       </div>
     </div>

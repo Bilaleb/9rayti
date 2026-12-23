@@ -2,6 +2,13 @@ export function cn(...classes: (string | false | null | undefined)[]): string {
   return classes.filter(Boolean).join(" ");
 }
 
+/** Replace {name} placeholders in a translated string. */
+export function fmt(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    vars[key] !== undefined ? String(vars[key]) : match
+  );
+}
+
 function nextAnnualDate(month: number, day: number): Date {
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());

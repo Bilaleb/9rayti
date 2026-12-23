@@ -1,23 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   Bookmark,
   BookmarkCheck,
   BookMarked,
+  BookOpenCheck,
   CheckCircle2,
+  ChevronRight,
   Clock,
   FileText,
   Flag,
+  FlaskConical,
   Layers,
   Printer,
   RotateCcw,
   Sparkles,
   XCircle,
 } from "lucide-react";
+import GuidedLessonMode from "./GuidedLessonMode";
+import { buildGuidedSteps, getCompletedSteps } from "@/lib/guided-steps";
+import { LABS_EVENT, isTpValidated, labForLesson, labTitle } from "@/lib/labs";
+import { ensureRecallSchedules } from "@/lib/recall";
+import { fmt } from "@/lib/utils";
 import { isBookmarked, toggleBookmark, getNote, setNote } from "@/lib/bookmarks";
 import { useApp } from "@/lib/store";
 import {
@@ -77,7 +85,11 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
   const [note, setNoteText] = useState("");
   const [noteOpen, setNoteOpen] = useState(false);
   const [fullView, setFullView] = useState(false);
+  const [guidedMode, setGuidedMode] = useState(true);
+  const [guidedDone, setGuidedDone] = useState(0);
   const [savedOffline, setSavedOffline] = useState(false);
+  const [tpValidated, setTpValidated] = useState(false);
+  const linkedTp = labForLesson(lesson);
   // Strict PC vs SVT gate, computed before any effect so a blocked lesson
   // never starts work (or renders) on a direct URL. Bac Libre uses the
   // same track rule. Hooks below are skipped when blocked.
@@ -117,6 +129,29 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
     const params = new URLSearchParams(window.location.search);
     if (params.get("quiz") === "1") setStep(lesson.chunks.length);
   }, [lesson.slug, lesson.chunks.length]);
+  useEffect(() => {
+    if (!_trackAllowed) return;
+    const refresh = () => setGuidedDone(getCompletedSteps(lesson.slug).length);
+    refresh();
+    window.addEventListener("9rayti:guided-changed", refresh);
+    return () => window.removeEventListener("9rayti:guided-changed", refresh);
+  }, [lesson.slug, _trackAllowed]);
+  useEffect(() => {
+    if (!_trackAllowed) return;
+    const refresh = () => setTpValidated(linkedTp ? isTpValidated(linkedTp) : false);
+    refresh();
+    window.addEventListener(LABS_EVENT, refresh);
+    return () => window.removeEventListener(LABS_EVENT, refresh);
+  }, [linkedTp, _trackAllowed]);
+  const guidedSteps = useMemo(
+    () =>
+      buildGuidedSteps(lesson, {
+        contentLang: _loc.contentLang,
+        arabicOption: _profile?.arabicOption,
+        track: _profile?.track,
+      }),
+    [lesson, _loc.contentLang, _profile?.arabicOption, _profile?.track]
+  );
   const passed = quizResult ? quizResult.score >= passMark(quizResult.total) : false;
   const quizPct = quizResult
     ? Math.round((quizResult.score / Math.max(1, quizResult.total)) * 100)
@@ -227,13 +262,28 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
 
       <div className="flex flex-wrap gap-2">
         <button
-          onClick={() => setFullView((v) => !v)}
-          className="btn-ghost flex-1 text-xs"
+          onClick={() => {
+            setGuidedMode((v) => !v);
+            if (!guidedMode) setFullView(false);
+          }}
+          className={cn(
+            "min-h-[44px] flex-1 text-xs",
+            guidedMode ? "btn-primary" : "btn-ghost"
+          )}
         >
-          <FileText className="h-3.5 w-3.5" />{" "}
-          {fullView ? t("lessons.stepByStep") : t("lessons.fullView")}
+          <BookOpenCheck className="h-3.5 w-3.5" />{" "}
+          {guidedMode ? t("guided.exit") : t("guided.toggle")}
         </button>
-        <button onClick={() => window.print()} className="btn-ghost text-xs">
+        {!guidedMode && (
+          <button
+            onClick={() => setFullView((v) => !v)}
+            className="btn-ghost min-h-[44px] flex-1 text-xs"
+          >
+            <FileText className="h-3.5 w-3.5" />{" "}
+            {fullView ? t("lessons.stepByStep") : t("lessons.fullView")}
+          </button>
+        )}
+        <button onClick={() => window.print()} className="btn-ghost min-h-[44px] text-xs">
           <Printer className="h-3.5 w-3.5" /> {t("lessons.printPdf")}
         </button>
       </div>
@@ -294,15 +344,54 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
         </h1>
         <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
           <Clock className="h-3 w-3" /> {lesson.minutes} {t("lessons.minutes")} ·{" "}
-          {step + 1}/{totalSteps}
+          {guidedMode
+            ? fmt(t("guided.progress"), {
+                i: Math.min(guidedSteps.length, guidedDone + 1),
+                n: guidedSteps.length,
+                pct: Math.round(
+                  (Math.min(guidedSteps.length, guidedDone + 1) / Math.max(1, guidedSteps.length)) * 100
+                ),
+              })
+            : `${step + 1}/${totalSteps}`}
         </p>
         <ProgressBar
-          value={((step + (answered || isQuizStep ? 1 : 0)) / totalSteps) * 100}
+          value={
+            guidedMode
+              ? (Math.min(guidedSteps.length, guidedDone + 1) / Math.max(1, guidedSteps.length)) * 100
+              : ((step + (answered || isQuizStep ? 1 : 0)) / totalSteps) * 100
+          }
           className="mt-2.5"
         />
       </div>
 
-      {fullView ? (
+      {guidedMode ? (
+        <GuidedLessonMode
+          steps={guidedSteps}
+          lessonSlug={lesson.slug}
+          lessonTitle={lessonTitleText}
+          mastered={state.completed.includes(lesson.slug)}
+          onGoExercises={() => {
+            document.getElementById("exercices")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+          onMastered={() => {
+            completeLesson(lesson.slug);
+            try {
+              ensureRecallSchedules(
+                {
+                  ...state,
+                  completed: state.completed.includes(lesson.slug)
+                    ? state.completed
+                    : [...state.completed, lesson.slug],
+                },
+                state.profile
+              );
+            } catch {
+              /* recall schedule is best-effort */
+            }
+          }}
+          onExitGuided={() => setGuidedMode(false)}
+        />
+      ) : fullView ? (
         <>
           {lesson.chunks.map((c, i) => (
             <article key={i} className="card p-4">
@@ -515,6 +604,34 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
       )}
 
       {lesson.diagram && <LessonDiagram diagram={lesson.diagram} />}
+
+      {linkedTp && (
+        <Link
+          href={`/labs?tp=${linkedTp}`}
+          className="card flex items-center gap-3 p-3"
+        >
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-soft text-orange-dark dark:bg-orange-950/40">
+            <FlaskConical className="h-5 w-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[10.5px] font-black uppercase tracking-wide text-orange">
+              {t("labs.linkedTp")}
+            </span>
+            <span className="block text-sm font-bold text-navy dark:text-slate-100">
+              {labTitle(linkedTp, contentLang === "ar" ? "ar" : "fr")}
+            </span>
+            <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[10.5px] text-slate-500 dark:text-slate-400">
+              <span className="font-semibold text-orange-dark dark:text-orange">{t("labs.goLab")}</span>
+              {tpValidated && (
+                <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                  ✓ {t("labs.validated")}
+                </span>
+              )}
+            </span>
+          </span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 rtl:rotate-180 dark:text-slate-600" />
+        </Link>
+      )}
 
       <SimulationLab simulationUrl={lesson.simulationUrl} />
 
