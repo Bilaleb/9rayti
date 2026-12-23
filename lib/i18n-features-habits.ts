@@ -52,7 +52,7 @@ export const HABITS: Record<Lang, Record<string, string>> = {
     "archive.sessionRattrapage": "Rattrapage",
     "archive.sujet": "Sujet (PDF)",
     "archive.corrige": "Corrigé (PDF)",
-    "archive.noCorrige": "Corrigé bientôt",
+    "archive.noCorrige": "Corrigé bientôt disponible",
     "archive.markDone": "Marquer comme fait",
     "archive.done": "Fait",
     "archive.progress": "{done}/{total} faits",
@@ -63,7 +63,7 @@ export const HABITS: Record<Lang, Record<string, string>> = {
     "archive.reset": "Réinitialiser les filtres",
     "archive.region": "Région",
     "archive.note":
-      "Les sujets 2025 sont disponibles ; les corrigés officiels seront ajoutés dès leur publication PDF.",
+      "Certaines épreuves n'ont pas encore de corrigé officiel publié : le bouton reste désactivé jusqu'à sa mise en ligne.",
     "archive.backExam": "Retour aux épreuves",
     "archive.subj.math": "Mathématiques",
     "archive.subj.pc": "Physique-Chimie",
@@ -137,7 +137,7 @@ export const HABITS: Record<Lang, Record<string, string>> = {
     "archive.reset": "إعادة ضبط الفلاتر",
     "archive.region": "الجهة",
     "archive.note":
-      "مواضيع 2025 متاحة؛ ستُضاف التصحيحات الرسمية فور نشرها PDF.",
+      "بعض الامتحانات لا يتوفر تصحيحها الرسمي بعد: يبقى الزر معطلاً إلى حين نشر التصحيح.",
     "archive.backExam": "العودة إلى الامتحانات",
     "archive.subj.math": "الرياضيات",
     "archive.subj.pc": "الفيزياء والكيمياء",

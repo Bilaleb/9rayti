@@ -357,7 +357,7 @@ export default function ExamArchivePage() {
                       <FileCheck2 className="h-3.5 w-3.5 shrink-0" /> {t("archive.corrige")}
                     </a>
                   ) : (
-                    <span className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-dashed border-slate-300 px-2.5 text-center text-[10.5px] font-bold text-slate-400 dark:border-slate-700 dark:text-slate-500">
+                    <span className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-dashed border-slate-300 px-2.5 py-1 text-center text-[10.5px] font-bold leading-tight text-slate-400 dark:border-slate-700 dark:text-slate-500">
                       {t("archive.noCorrige")}
                     </span>
                   )}

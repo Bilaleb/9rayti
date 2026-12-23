@@ -52,20 +52,24 @@ test("archive filtering combines level, filiere, subject, year and session", () 
       session: "rattrapage",
     })
   );
-  assert.equal(rattrapage.length, 0);
+  assert.deepEqual(
+    rattrapage.map((entry) => entry.id),
+    ["nat-2023-rattrapage-math-sm"]
+  );
+  assert.ok(rattrapage[0].corrigeUrl?.startsWith("https://"));
 
-  const gestionSE = filterArchiveEntries(
+  const mathsSE = filterArchiveEntries(
     EXAM_ARCHIVE,
-    filters({ filiere: "se", subject: "gestion", year: 2022 })
+    filters({ filiere: "se", subject: "math", year: 2022 })
   );
   assert.deepEqual(
-    gestionSE.map((entry) => entry.id).sort(),
-    ["nat-2022-normale-gestion-se", "nat-2022-rattrapage-gestion-se"]
+    mathsSE.map((entry) => entry.id).sort(),
+    ["nat-2022-normale-math-se", "nat-2022-rattrapage-math-se"]
   );
 
   const mismatch = filterArchiveEntries(
     EXAM_ARCHIVE,
-    filters({ filiere: "lettres", subject: "math", year: 2023 })
+    filters({ filiere: "lettres", subject: "pc", year: 2023 })
   );
   assert.equal(mismatch.length, 0);
 });
@@ -83,7 +87,7 @@ test("archive level filters keep regional, national and Bac Libre scopes apart",
     EXAM_ARCHIVE,
     filters({ level: "baclibre", year: 2023, filiere: "sm", subject: "math" })
   );
-  assert.equal(national.length, 1);
+  assert.equal(national.length, 2);
   assert.equal(regional.length, 0);
   assert.deepEqual(
     bacLibre.map((entry) => entry.id),
@@ -92,10 +96,11 @@ test("archive level filters keep regional, national and Bac Libre scopes apart",
 
   const regionalOnly = filterArchiveEntries(
     EXAM_ARCHIVE,
-    filters({ level: "regional", year: 2019, subject: "fr" })
+    filters({ level: "regional", year: 2021, subject: "fr" })
   );
   assert.ok(regionalOnly.length > 0);
   assert.ok(regionalOnly.every((entry) => entry.levels.includes("regional")));
+  assert.ok(regionalOnly.every((entry) => entry.corrigeUrl?.startsWith("https://")));
 });
 
 test("archive data has unique ids, valid links and sorted year options", () => {
@@ -104,8 +109,27 @@ test("archive data has unique ids, valid links and sorted year options", () => {
   for (const entry of EXAM_ARCHIVE) {
     assert.ok(entry.sujetUrl.startsWith("https://"));
     assert.ok(entry.year >= 2019 && entry.year <= 2025);
-    if (entry.year !== 2025) assert.ok(entry.corrigeUrl, entry.id);
+    if (entry.corrigeUrl) assert.ok(entry.corrigeUrl.startsWith("https://"), entry.id);
   }
+  const pending = EXAM_ARCHIVE.filter((entry) => !entry.corrigeUrl);
+  assert.ok(pending.length > 0 && pending.length <= 12);
+  assert.ok(
+    pending.every(
+      (entry) =>
+        entry.year === 2025 ||
+        (entry.year === 2019 && entry.subject === "math" && entry.filieres.includes("se"))
+    ),
+    pending.map((entry) => entry.id).join(", ")
+  );
+  for (const level of ["regional", "national", "baclibre"] as const) {
+    assert.ok(EXAM_ARCHIVE.some((entry) => entry.levels.includes(level)), level);
+  }
+  for (const filiere of ["sm", "pc", "svt", "se", "lettres"] as const) {
+    assert.ok(EXAM_ARCHIVE.some((entry) => entry.filieres.includes(filiere)), filiere);
+  }
+  assert.ok(EXAM_ARCHIVE.some((entry) => entry.subject === "philo"));
+  assert.ok(EXAM_ARCHIVE.some((entry) => entry.subject === "en"));
+  assert.ok(EXAM_ARCHIVE.some((entry) => entry.session === "rattrapage"));
   assert.deepEqual(archiveYears(EXAM_ARCHIVE), [2025, 2024, 2023, 2022, 2021, 2020, 2019]);
   const subjects = archiveSubjects(EXAM_ARCHIVE);
   assert.ok(subjects.includes("math"));
