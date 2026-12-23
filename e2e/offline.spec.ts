@@ -107,9 +107,9 @@ for (const config of LANGS) {
     failedRequests.length = 0;
     consoleProblems.length = 0;
     rscResponses.length = 0;
-    // Deterministically wait for the in-flight Next.js RSC and link
-    // prefetch responses so the offline switch does not abort them
-    // (aborted prefetches count as failed requests).
+    // Deterministically wait for all RSC and link prefetch requests to
+    // settle, so the offline switch does not abort them (aborted
+    // prefetches count as failed requests).
     await waitForPrefetches(page);
     await context.setOffline(true);
 

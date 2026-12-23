@@ -62,7 +62,8 @@ export async function seedApp(
 /**
  * Deterministic wait for the Next.js RSC and link prefetch responses.
  * RSC requests carry the `rsc: 1` header or an `_rsc` search param.
- * Link prefetches fetch the static chunks of app routes.
+ * Link prefetches fetch the static chunks (app route chunks and shared
+ * chunks).
  * Other in-flight requests are not waited for: they are not prefetches,
  * and the service worker serves the pages offline from its cache.
  */
@@ -73,7 +74,7 @@ export async function waitForPrefetches(page: Page) {
       if (entry.responseEnd) continue;
       const url = new URL(entry.name, location.origin);
       if (url.searchParams.has('_rsc') || url.pathname.includes('/_rsc')) return false;
-      if (url.pathname.startsWith('/_next/static/chunks/app/')) return false;
+      if (url.pathname.startsWith('/_next/static/chunks/')) return false;
     }
     return true;
   });
