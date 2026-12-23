@@ -44,56 +44,6 @@ const PRECACHE = [
   "/icon-1024.png",
   "/icon-maskable-512.png",
   "/apple-touch-icon.png",
-  // All /_next/static/chunks/app/* chunk files, so link prefetches
-  // for routes not shown in visited page HTML also work offline.
-  "/_next/static/chunks/app/_not-found/page-9fcc0e69e28d462f.js",
-  "/_next/static/chunks/app/ai/page-e77301beb98d6b2d.js",
-  "/_next/static/chunks/app/api/chat/route-e77301beb98d6b2d.js",
-  "/_next/static/chunks/app/api/correct/route-e77301beb98d6b2d.js",
-  "/_next/static/chunks/app/api/essay/route-e77301beb98d6b2d.js",
-  "/_next/static/chunks/app/api/explain-back/route-e77301beb98d6b2d.js",
-  "/_next/static/chunks/app/api/reminders/public-key/route-e77301beb98d6b2d.js",
-  "/_next/static/chunks/app/api/reminders/send/route-e77301beb98d6b2d.js",
-  "/_next/static/chunks/app/api/reminders/subscribe/route-e77301beb98d6b2d.js",
-  "/_next/static/chunks/app/api/report/route-e77301beb98d6b2d.js",
-  "/_next/static/chunks/app/arena/page-b04f5d9fd65ee594.js",
-  "/_next/static/chunks/app/bac-libre/page-4a63b702a317e754.js",
-  "/_next/static/chunks/app/bookmarks/page-0aded85edc9a08b4.js",
-  "/_next/static/chunks/app/chat/page-485d400b0185f662.js",
-  "/_next/static/chunks/app/checkpoint/page-86db34d8f678743b.js",
-  "/_next/static/chunks/app/correct/page-afc65de306cd40e2.js",
-  "/_next/static/chunks/app/downloads/page-e5118094504800f0.js",
-  "/_next/static/chunks/app/essay/page-b08cce7bc043ff9d.js",
-  "/_next/static/chunks/app/exam-archive/page-db18aa212f99f85e.js",
-  "/_next/static/chunks/app/exam/[id]/page-bed8aff52c6359e7.js",
-  "/_next/static/chunks/app/exam/page-d79e067686834657.js",
-  "/_next/static/chunks/app/explain-back/page-ae5746dc7901f53b.js",
-  "/_next/static/chunks/app/flashcards/page-faae2312b732f52f.js",
-  "/_next/static/chunks/app/labs/page-92518f62ce6e7265.js",
-  "/_next/static/chunks/app/layout-0360615a50b9c74c.js",
-  "/_next/static/chunks/app/lessons/[slug]/page-bb2a24531121a96d.js",
-  "/_next/static/chunks/app/lessons/page-50d302db1e69ff80.js",
-  "/_next/static/chunks/app/login/page-965635f004cf605c.js",
-  "/_next/static/chunks/app/mistakes/page-27ccb072b4330dd9.js",
-  "/_next/static/chunks/app/more/page-41b1a77f49dc794e.js",
-  "/_next/static/chunks/app/offline/page-05e4498a154f7f69.js",
-  "/_next/static/chunks/app/page-ea92d1d05849f31e.js",
-  "/_next/static/chunks/app/plan/page-4ce13162d389410d.js",
-  "/_next/static/chunks/app/progress-report/page-be806d076041929b.js",
-  "/_next/static/chunks/app/readiness/page-a27c9bf4e0dab896.js",
-  "/_next/static/chunks/app/recall/page-4dd08572e48cac1e.js",
-  "/_next/static/chunks/app/report/page-af5da2d608f12501.js",
-  "/_next/static/chunks/app/reset-password/page-411a62b2c729ee56.js",
-  "/_next/static/chunks/app/review/page-185a2538b88c8341.js",
-  "/_next/static/chunks/app/search/page-ae685398d4ccd307.js",
-  "/_next/static/chunks/app/simulator/page-bedbc29c8d855f26.js",
-  "/_next/static/chunks/app/stats/page-2532dd6cfe5bf9f4.js",
-  "/_next/static/chunks/app/sw-manifest/route-e77301beb98d6b2d.js",
-  "/_next/static/chunks/app/timed-exam/page-b69632480d87eea9.js",
-  "/_next/static/chunks/app/tools/page-3bdada237d83d642.js",
-  "/_next/static/chunks/app/vault/page-aa259952de468425.js",
-  "/_next/static/chunks/app/weak-training/page-decab33f0e2cd7b5.js",
-  "/_next/static/chunks/app/weekly-test/page-107e894fb83c47b1.js",
 ];
 
 async function collectPageAssets(response, assets) {
@@ -190,6 +140,18 @@ async function precache(cache) {
   );
   const mediaAssets = Array.from(assets).filter((url) => !pageAssets.includes(url));
   await Promise.allSettled(mediaAssets.map((url) => cacheAsset(cache, url)));
+  // Cache the app route chunk files listed in sw-app-chunks.json.
+  try {
+    const manifestResponse = await fetch('/sw-app-chunks.json', {
+      cache: 'no-store',
+    });
+    if (manifestResponse.ok) {
+      const chunkUrls = await manifestResponse.json();
+      await Promise.allSettled(chunkUrls.map(async (url) => cacheAsset(cache, url)));
+    }
+  } catch {
+    /* the chunk files are awaited before the offline cut anyway */
+  }
   // Lessons and exams are cached at runtime when the student visits them,
   // so install stays fast and visited pages open offline.
 }
