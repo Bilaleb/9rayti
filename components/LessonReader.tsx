@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,9 +16,11 @@ import {
   Flag,
   FlaskConical,
   Layers,
+  MoreHorizontal,
   Printer,
   RotateCcw,
   Sparkles,
+  X,
   XCircle,
 } from "lucide-react";
 import GuidedLessonMode from "./GuidedLessonMode";
@@ -89,6 +91,9 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
   const [guidedDone, setGuidedDone] = useState(0);
   const [savedOffline, setSavedOffline] = useState(false);
   const [tpValidated, setTpValidated] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [bannerDismissed, setBannerDismissed] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
   const linkedTp = labForLesson(lesson);
   // Strict PC vs SVT gate, computed before any effect so a blocked lesson
   // never starts work (or renders) on a direct URL. Bac Libre uses the
@@ -108,6 +113,28 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
     contentLang === "ar" &&
     !["eco", "gestion", "si"].includes(lesson.subject) &&
     !(lesson.subject === "math" && lesson.tracks.includes("sm") && !lesson.tracks.includes("pc"));
+  useEffect(() => {
+    try {
+      setBannerDismissed(localStorage.getItem("9rayti:lessonLoginBanner") === "1");
+    } catch {
+      /* ignore */
+    }
+  }, []);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onClick = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
   useEffect(() => {
     if (!_trackAllowed) return;
     setBookmarked(isBookmarked(lesson.slug));
@@ -212,137 +239,105 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
       <div className="flex items-center justify-between gap-2">
         <Link
           href="/lessons"
-          className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400"
+          className="inline-flex min-h-[44px] items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400"
         >
           <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" /> {t("common.back")}
         </Link>
-        <span className="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-          {subject.emoji} {pickFor(subject.id, subject.name, contentLang, state.profile?.track)}
-        </span>
-        {lesson.module && (
-          <span className="chip bg-orange-soft dark:bg-orange-950/40 text-orange-dark">
-            {t("lessons.module")} · {moduleLabel(lesson.module, contentLang)}
-          </span>
-        )}
-        <button
-          onClick={() => setBookmarked(toggleBookmark(lesson.slug))}
-          aria-label="Bookmark"
-          className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
-        >
-          {bookmarked ? (
-            <BookmarkCheck className="h-4 w-4 text-orange" />
-          ) : (
-            <Bookmark className="h-4 w-4" />
-          )}
-        </button>
-        <button
-          onClick={async () => {
-            try {
-              if (savedOffline) {
-                await removeLessonOffline(lesson.slug);
-                setSavedOffline(false);
-              } else {
-                await saveLessonOffline(lesson);
-                setSavedOffline(true);
-              }
-            } catch {
-              /* ignore */
-            }
-          }}
-          aria-label="Save offline"
-          className={`grid h-8 w-8 place-items-center rounded-full ${
-            savedOffline
-              ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
-              : "bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
-          }`}
-        >
-          {savedOffline ? "✓" : "⬇"}
-        </button>
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        <button
-          onClick={() => {
-            setGuidedMode((v) => !v);
-            if (!guidedMode) setFullView(false);
-          }}
-          className={cn(
-            "min-h-[44px] flex-1 text-xs",
-            guidedMode ? "btn-primary" : "btn-ghost"
-          )}
-        >
-          <BookOpenCheck className="h-3.5 w-3.5" />{" "}
-          {guidedMode ? t("guided.exit") : t("guided.toggle")}
-        </button>
-        {!guidedMode && (
+        <div className="relative" ref={menuRef}>
           <button
-            onClick={() => setFullView((v) => !v)}
-            className="btn-ghost min-h-[44px] flex-1 text-xs"
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={t("lessons.actions")}
+            aria-expanded={menuOpen}
+            className="grid h-11 w-11 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100 active:scale-95"
           >
-            <FileText className="h-3.5 w-3.5" />{" "}
-            {fullView ? t("lessons.stepByStep") : t("lessons.fullView")}
+            <MoreHorizontal className="h-5 w-5" />
           </button>
-        )}
-        <button onClick={() => window.print()} className="btn-ghost min-h-[44px] text-xs">
-          <Printer className="h-3.5 w-3.5" /> {t("lessons.printPdf")}
-        </button>
+          {menuOpen && (
+            <div className="absolute end-0 top-12 z-50 w-60 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-1.5 shadow-xl">
+              <button
+                type="button"
+                onClick={() => setBookmarked(toggleBookmark(lesson.slug))}
+                className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-start text-xs font-bold text-navy dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700/60"
+              >
+                {bookmarked ? (
+                  <BookmarkCheck className="h-4 w-4 text-orange" />
+                ) : (
+                  <Bookmark className="h-4 w-4" />
+                )}
+                {bookmarked ? t("lessons.bookmarked") : t("lessons.bookmark")}
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    if (savedOffline) {
+                      await removeLessonOffline(lesson.slug);
+                      setSavedOffline(false);
+                    } else {
+                      await saveLessonOffline(lesson);
+                      setSavedOffline(true);
+                    }
+                  } catch {
+                    /* ignore */
+                  }
+                  setMenuOpen(false);
+                }}
+                className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-start text-xs font-bold text-navy dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700/60"
+              >
+                <span
+                  className={cn(
+                    "grid h-4 w-4 place-items-center rounded text-[10px]",
+                    savedOffline
+                      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+                      : "text-navy dark:text-slate-100"
+                  )}
+                >
+                  {savedOffline ? "✓" : "⬇"}
+                </span>
+                {savedOffline ? t("lessons.removeOffline") : t("lessons.saveOffline")}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  window.print();
+                }}
+                className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-start text-xs font-bold text-navy dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700/60"
+              >
+                <Printer className="h-4 w-4" /> {t("lessons.printPdf")}
+              </button>
+              <Link
+                href={reportHref({
+                  from: "lesson",
+                  title: lessonTitleText,
+                  subject: lesson.subject,
+                })}
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-start text-xs font-bold text-navy dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700/60"
+              >
+                <Flag className="h-4 w-4" /> {t("report.lessonLink")}
+              </Link>
+            </div>
+          )}
+        </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Link
-          href={vaultCard ? vaultHref(vaultCard.id) : "/vault"}
-          className="btn-ghost flex-1 text-xs"
-        >
-          <BookMarked className="h-3.5 w-3.5 text-orange" /> {t("lessons.viewVault")}
-        </Link>
-        <Link
-          href={flashcardsHref(lesson.slug)}
-          className="btn-ghost flex-1 text-xs"
-        >
-          <Layers className="h-3.5 w-3.5 text-orange" /> {t("lessons.flashcards")}
-        </Link>
-        <a href="#exercices" className="btn-ghost flex-1 text-xs">
-          <FileText className="h-3.5 w-3.5 text-orange" />{" "}
-          {contentLang === "ar" ? "تمارين" : "Exercices"}
-        </a>
-        <Link
-          href={chatHref({
-            subject: lesson.subject,
-            lessonSlug: lesson.slug,
-            lessonTitle: lessonTitleText,
-            context: aiContext,
-          })}
-          className="btn-ghost flex-1 text-xs"
-        >
-          <Sparkles className="h-3.5 w-3.5 text-orange" /> {t("lessons.askAi")}
-        </Link>
-      </div>
-
-      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-slate-400 dark:text-slate-500">
-        <Link
-          href={reportHref({
-            from: "lesson",
-            title: lessonTitleText,
-            subject: lesson.subject,
-          })}
-          className="inline-flex items-center gap-1 font-semibold text-slate-400 underline decoration-slate-300 underline-offset-2 hover:text-orange dark:text-slate-500"
-        >
-          <Flag className="h-3 w-3" /> {t("report.lessonLink")}
-        </Link>
-      </p>
-
-      <div className="rounded-xl border border-orange/20 bg-orange-soft/60 p-3 text-[11px] text-slate-600 dark:text-slate-300">
-        <Link href="/login" className="font-bold text-orange-dark">
-          {t("lessons.signIn")}
-        </Link>{" "}
-        {t("lessons.progressSave")}
-      </div>
-
-      <div>
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            {subject.emoji} {pickFor(subject.id, subject.name, contentLang, state.profile?.track)}
+          </span>
+          {lesson.module && (
+            <span className="chip bg-orange-soft dark:bg-orange-950/40 text-orange-dark">
+              {t("lessons.module")} · {moduleLabel(lesson.module, contentLang)}
+            </span>
+          )}
+        </div>
         <h1 className="text-xl font-extrabold leading-tight text-navy dark:text-slate-100">
           {pickFor(lesson.subject, lesson.title, contentLang, state.profile?.track)}
         </h1>
-        <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+        <p className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
           <Clock className="h-3 w-3" /> {lesson.minutes} {t("lessons.minutes")} ·{" "}
           {guidedMode
             ? fmt(t("guided.progress"), {
@@ -360,9 +355,98 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
               ? (Math.min(guidedSteps.length, guidedDone + 1) / Math.max(1, guidedSteps.length)) * 100
               : ((step + (answered || isQuizStep ? 1 : 0)) / totalSteps) * 100
           }
-          className="mt-2.5"
+          className="mt-1"
         />
       </div>
+
+      {!bannerDismissed && (
+        <div className="flex items-center gap-2 rounded-xl border border-orange/20 bg-orange-soft/60 px-3 py-1.5 text-[11px] leading-snug text-slate-600 dark:text-slate-300">
+          <p className="min-w-0 flex-1">
+            <Link href="/login" className="font-bold text-orange-dark">
+              {t("lessons.signIn")}
+            </Link>{" "}
+            {t("lessons.progressSave")}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setBannerDismissed(true);
+              try {
+                localStorage.setItem("9rayti:lessonLoginBanner", "1");
+              } catch {
+                /* ignore */
+              }
+            }}
+            aria-label={t("common.close")}
+            className="grid h-11 w-11 shrink-0 -my-2 place-items-center rounded-full text-slate-500 hover:bg-orange-soft dark:text-slate-400"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+
+      <div className="grid grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          aria-pressed={guidedMode}
+          onClick={() => {
+            setGuidedMode(true);
+            setFullView(false);
+          }}
+          className={cn(
+            "min-h-[44px] text-xs",
+            guidedMode ? "btn-primary" : "btn-ghost"
+          )}
+        >
+          <BookOpenCheck className="h-3.5 w-3.5" /> {t("guided.toggle")}
+        </button>
+        <button
+          type="button"
+          aria-pressed={!guidedMode}
+          onClick={() => {
+            setGuidedMode(false);
+            setFullView(false);
+          }}
+          className={cn(
+            "min-h-[44px] text-xs",
+            !guidedMode ? "btn-primary" : "btn-ghost"
+          )}
+        >
+          <FileText className="h-3.5 w-3.5" /> {t("lessons.fullView")}
+        </button>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2.5">
+        <a href="#exercices" className="btn-ghost min-h-[44px] px-2 py-1.5 text-[11px] leading-tight">
+          <FileText className="h-3.5 w-3.5 text-orange" />{" "}
+          {contentLang === "ar" ? "تمارين" : "Exercices"}
+        </a>
+        <Link
+          href={flashcardsHref(lesson.slug)}
+          className="btn-ghost min-h-[44px] px-2 py-1.5 text-[11px] leading-tight"
+        >
+          <Layers className="h-3.5 w-3.5 text-orange" /> {t("lessons.flashcards")}
+        </Link>
+        <Link
+          href={vaultCard ? vaultHref(vaultCard.id) : "/vault"}
+          className="btn-ghost min-h-[44px] px-2 py-1.5 text-[11px] leading-tight"
+        >
+          <BookMarked className="h-3.5 w-3.5 text-orange" /> {t("lessons.viewVault")}
+        </Link>
+      </div>
+
+      {!guidedMode && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={() => setFullView((v) => !v)}
+            className="btn-ghost min-h-[40px] px-3 text-[11px]"
+          >
+            <FileText className="h-3 w-3" />{" "}
+            {fullView ? t("lessons.stepByStep") : t("lessons.fullView")}
+          </button>
+        </div>
+      )}
 
       {guidedMode ? (
         <GuidedLessonMode

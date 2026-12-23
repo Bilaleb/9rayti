@@ -168,7 +168,7 @@ export default function Header() {
                 {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </button>
               {menuOpen && (
-                <div className="absolute end-0 top-10 z-40 max-h-[74vh] w-64 overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-1.5 shadow-xl">
+                <div className="absolute end-0 top-11 z-40 w-64 max-w-[calc(100vw-1rem)] overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 shadow-xl">
                   <ToolsDirectory compact onNavigate={() => setMenuOpen(false)} />
                 </div>
               )}
