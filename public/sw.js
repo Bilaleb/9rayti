@@ -1,5 +1,5 @@
 /* 9rayti service worker — offline lessons, vault, flashcards, plan and exams */
-const CACHE = "9rayti-v23";
+const CACHE = "9rayti-v25";
 const NAV_TIMEOUT_MS = 4000;
 
 const PRECACHE = [
@@ -60,6 +60,59 @@ async function collectPageAssets(response, assets) {
   }
 }
 
+function isPageRoute(path) {
+  try {
+    const pathname = new URL(path, self.location.origin).pathname;
+    return !/\.[a-z0-9]+$/i.test(pathname);
+  } catch {
+    return false;
+  }
+}
+
+async function precacheRsc(cache, path) {
+  // Cache the App Router flight payload under the same key as runtime RSC
+  // requests, so Link prefetches and client navigation work offline too.
+  const pageUrl = new URL(path, self.location.origin);
+  try {
+    const response = await fetch(path, {
+      cache: "no-store",
+      headers: { RSC: "1" },
+    });
+    if (!response.ok) return;
+    await cache.put(`${pageUrl.origin}${pageUrl.pathname}?__rsc`, response);
+  } catch {
+    /* the page HTML is still cached; RSC is fetched again when online */
+  }
+}
+
+function collectCssAssets(cssUrl, css, assets) {
+  // Fonts and other media referenced from CSS (like KaTeX math fonts) are not
+  // in the HTML, so collect them from url(...) values too.
+  const pattern = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
+  let match;
+  while ((match = pattern.exec(css))) {
+    const raw = match[2].trim();
+    if (!raw || raw.startsWith("data:") || raw.startsWith("blob:") || raw.startsWith("#")) {
+      continue;
+    }
+    try {
+      const resolved = new URL(raw, new URL(cssUrl, self.location.origin));
+      if (resolved.origin !== self.location.origin) continue;
+      if (resolved.pathname.startsWith("/api/")) continue;
+      assets.add(resolved.pathname + resolved.search);
+    } catch {
+      /* ignore malformed url() */
+    }
+  }
+}
+
+async function cacheAsset(cache, url) {
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) throw new Error(`asset cache failed: ${url}`);
+  await cache.put(url, response.clone());
+  return response;
+}
+
 async function precache(cache) {
   const assets = new Set();
   // Individual adds: one failure must not break the whole install.
@@ -69,9 +122,24 @@ async function precache(cache) {
       if (!response.ok) throw new Error(`precache failed: ${url}`);
       await cache.put(url, response.clone());
       await collectPageAssets(response.clone(), assets);
+      if (isPageRoute(url)) await precacheRsc(cache, url);
     })
   );
-  await Promise.allSettled(Array.from(assets).map((url) => cache.add(url)));
+  const pageAssets = Array.from(assets);
+  await Promise.allSettled(
+    pageAssets.map(async (url) => {
+      const response = await cacheAsset(cache, url);
+      if (/\.css(?:$|\?)/.test(url)) {
+        try {
+          collectCssAssets(url, await response.text(), assets);
+        } catch {
+          /* ignore unreadable CSS */
+        }
+      }
+    })
+  );
+  const mediaAssets = Array.from(assets).filter((url) => !pageAssets.includes(url));
+  await Promise.allSettled(mediaAssets.map((url) => cacheAsset(cache, url)));
   // Lessons and exams are cached at runtime when the student visits them,
   // so install stays fast and visited pages open offline.
 }
