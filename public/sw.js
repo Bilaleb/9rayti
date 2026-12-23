@@ -1,5 +1,5 @@
 /* 9rayti service worker — offline lessons, vault, flashcards, plan and exams */
-const CACHE = "9rayti-v25";
+const CACHE = "9rayti-v26";
 const NAV_TIMEOUT_MS = 4000;
 
 const PRECACHE = [
@@ -44,6 +44,13 @@ const PRECACHE = [
   "/icon-1024.png",
   "/icon-maskable-512.png",
   "/apple-touch-icon.png",
+  // App route page chunks for routes reached only via link prefetches
+  // (not via visited page HTML), so those prefetches work offline.
+  "/_next/static/chunks/app/review/page-185a2538b88c8341.js",
+  "/_next/static/chunks/app/recall/page-4dd08572e48cac1e.js",
+  "/_next/static/chunks/app/mistakes/page-27ccb072b4330dd9.js",
+  "/_next/static/chunks/app/bookmarks/page-0aded85edc9a08b4.js",
+  "/_next/static/chunks/app/stats/page-2532dd6cfe5bf9f4.js",
 ];
 
 async function collectPageAssets(response, assets) {
