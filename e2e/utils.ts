@@ -55,6 +55,28 @@ export async function seedApp(
       clearKeys: opts.clearKeys ?? [],
     }
   );
+  // Reload so the seeded language and profile are applied by the store.
+  await page.reload();
+}
+
+/**
+ * Deterministic wait for the Next.js RSC and link prefetch responses.
+ * RSC requests carry the `rsc: 1` header or an `_rsc` search param.
+ * Link prefetches fetch the static chunks of app routes.
+ * Other in-flight requests are not waited for: they are not prefetches,
+ * and the service worker serves the pages offline from its cache.
+ */
+export async function waitForPrefetches(page: Page) {
+  await page.waitForFunction(() => {
+    const entries = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
+    for (const entry of entries) {
+      if (entry.responseEnd) continue;
+      const url = new URL(entry.name, location.origin);
+      if (url.searchParams.has('_rsc') || url.pathname.includes('/_rsc')) return false;
+      if (url.pathname.startsWith('/_next/static/chunks/app/')) return false;
+    }
+    return true;
+  });
 }
 
 /** Hide the Next.js dev-only overlay so it cannot cover taps or buttons. */

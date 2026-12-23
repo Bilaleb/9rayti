@@ -204,22 +204,36 @@ export default function DailyReminders() {
           aria-label={t("reminders.enable")}
           onClick={() => void toggle()}
           disabled={unsupported && settings.enabled}
-          className={cn(
-            "relative mt-0.5 inline-flex h-11 w-[52px] shrink-0 items-center rounded-full border p-1 transition",
-            settings.enabled
-              ? "border-orange bg-orange"
-              : "border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800"
-          )}
+          className="mt-0.5 inline-flex min-h-[44px] shrink-0 items-center gap-2 disabled:opacity-50"
         >
           <span
+            aria-hidden="true"
             className={cn(
-              "grid h-8 w-8 place-items-center rounded-full bg-white text-[10px] font-black shadow-sm transition-transform",
+              "text-[10px] font-extrabold uppercase tracking-wide transition-colors",
               settings.enabled
-                ? "translate-x-5 text-orange-dark rtl:-translate-x-5"
-                : "translate-x-0 text-slate-400"
+                ? "text-orange-dark dark:text-orange"
+                : "text-slate-500 dark:text-slate-400"
             )}
           >
             {settings.enabled ? "ON" : "OFF"}
+          </span>
+          <span
+            aria-hidden="true"
+            className={cn(
+              "relative inline-flex h-8 w-[52px] items-center rounded-full border p-[3px] transition-colors",
+              settings.enabled
+                ? "border-orange bg-orange"
+                : "border-slate-300 bg-slate-200 dark:border-slate-600 dark:bg-slate-700"
+            )}
+          >
+            <span
+              className={cn(
+                "block h-6 w-6 rounded-full bg-white shadow-sm transition-transform",
+                settings.enabled
+                  ? "translate-x-5 rtl:-translate-x-5"
+                  : "translate-x-0"
+              )}
+            />
           </span>
         </button>
       </div>
