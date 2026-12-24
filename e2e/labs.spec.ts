@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+import { LAB_SECTIONS } from '../lib/labs';
 import {
   LABS_KEY,
   expectNoHorizontalOverflow,
@@ -166,4 +167,99 @@ for (const config of SECTION_LANGS) {
     await openPath(page, '/labs?tp=tp_rc', config.dir);
     await expect(page.getByRole('heading', { name: config.lang === 'fr' ? "Circuit RC — Charge d'un condensateur" : "الدائرة RC — شحن مكثف", exact: true })).toBeVisible();
   });
+}
+
+type ChartReport = {
+  width: number;
+  height: number;
+  drawn: number;
+  bad: string[];
+};
+
+/**
+ * Inspect the lab chart SVG and count the visible drawn shapes that are not
+ * axes. Axes, ticks, grids and arrowheads use currentColor; drawn content
+ * uses an explicit colour or a gradient/pattern paint.
+ */
+async function inspectChart(page: Page): Promise<ChartReport> {
+  const chart = page.locator('svg[role="img"]').first();
+  await expect(chart).toBeVisible();
+  return chart.evaluate((node) => {
+    const svg = node as SVGSVGElement;
+    const box = svg.getBoundingClientRect();
+    const inDefs = new Set<Element>();
+    svg.querySelectorAll('defs *').forEach((el) => inDefs.add(el));
+    const shapes = Array.from(
+      svg.querySelectorAll('path, circle, ellipse, rect, polygon, polyline, line')
+    ).filter((el) => !inDefs.has(el));
+    const numericAttrs = [
+      'd',
+      'points',
+      'cx',
+      'cy',
+      'r',
+      'rx',
+      'ry',
+      'x',
+      'y',
+      'x1',
+      'y1',
+      'x2',
+      'y2',
+      'width',
+      'height',
+    ];
+    const describe = (el: Element) =>
+      `${el.tagName.toLowerCase()} ${numericAttrs
+        .map((a) => (el.hasAttribute(a) ? `${a}="${el.getAttribute(a)}"` : ''))
+        .filter(Boolean)
+        .join(' ')}`.trim();
+    // Axes, ticks, grids and arrowheads use currentColor. Drawn content uses
+    // an explicit colour or a gradient/pattern paint.
+    const hasExplicitPaint = (el: Element) =>
+      [el.getAttribute('fill'), el.getAttribute('stroke')].some((color) => {
+        if (!color) return false;
+        const value = color.trim().toLowerCase();
+        return value !== '' && value !== 'none' && value !== 'currentcolor' && !value.startsWith('url(');
+      });
+    const bad: string[] = [];
+    let drawn = 0;
+    for (const el of shapes) {
+      for (const attr of numericAttrs) {
+        const value = el.getAttribute(attr);
+        if (value && /(NaN|undefined|Infinity)/.test(value)) {
+          bad.push(describe(el));
+          break;
+        }
+      }
+      if (!hasExplicitPaint(el)) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 || rect.height > 0) drawn += 1;
+    }
+    return { width: box.width, height: box.height, drawn, bad };
+  });
+}
+
+const VISUAL_LABS = LAB_SECTIONS.filter((section) => section.id === 'math' || section.id === 'svt').flatMap(
+  (section) => section.labIds
+);
+
+for (const config of SECTION_LANGS) {
+  for (const id of VISUAL_LABS) {
+    test(`labs: ${id} chart draws real content, not only axes (${config.lang})`, async ({ page }) => {
+      await seedApp(page, {
+        lang: config.lang,
+        profile: testProfile(),
+        clearKeys: [LABS_KEY],
+      });
+      await openPath(page, `/labs?tp=${id}`, config.dir);
+
+      const report = await inspectChart(page);
+      expect(report.width, `${id}: chart has no width`).toBeGreaterThan(0);
+      expect(report.height, `${id}: chart has no height`).toBeGreaterThan(0);
+      expect(report.bad, `${id} (${config.lang}): invalid numbers in chart shapes`).toEqual([]);
+      expect(report.drawn, `${id} (${config.lang}): chart has only axes`).toBeGreaterThan(0);
+      await expectNoHorizontalOverflow(page);
+    });
+  }
 }
