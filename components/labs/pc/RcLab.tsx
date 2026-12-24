@@ -41,7 +41,7 @@ export default function RcLab({
   const plotH = H - top - bottom;
   const tMax = Math.max(2 * tau, 0.5);
   const xOf = (tv: number) => left + (Math.min(tMax, Math.max(0, tv)) / tMax) * plotW;
-  const yOf = (u: number) => top + ((Math.max(0, Math.min(e, u))) / e) * plotH;
+  const yOf = (u: number) => top + ((e - Math.max(0, Math.min(e, u))) / e) * plotH;
 
   const samples = 40;
   const path = Array.from({ length: samples }, (_, i) => {
@@ -65,7 +65,7 @@ export default function RcLab({
           {t("labs.rc.sub")}
         </p>
 
-        <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 h-auto w-full text-slate-400 dark:text-slate-500" role="img" aria-label={t("labs.rc.chart")}>
+        <svg viewBox={`0 0 ${W} ${H}`} style={{ direction: "ltr" }} className="mt-2 h-auto w-full text-slate-500 dark:text-slate-300" role="img" aria-label={t("labs.rc.chart")}>
           <line x1={left} x2={left} y1={top} y2={H - bottom} stroke="currentColor" strokeWidth="0.9" />
           <line x1={left} x2={W - right} y1={H - bottom} y2={H - bottom} stroke="currentColor" strokeWidth="0.9" />
           <text x={left - 4} y={top + 4} fontSize="7.5" textAnchor="end" fill="currentColor">E</text>

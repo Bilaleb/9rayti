@@ -6,28 +6,103 @@ import { isDiffractionValidated, diffractionSpotWidth } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
 const DEFAULTS = { lam: 550, a: 0.2, d: 1 };
+const W = 320;
+const H = 190;
+const L = 28;
+const R = 14;
+const T = 18;
+const B = 46;
+const nf = (v: number) => (Number.isFinite(v) ? v.toFixed(1) : "0");
+const ORANGE = "#f97316";
+const GREEN = "#10b981";
 
 export default function DiffractionLab({ validated, onValidated }: { validated: boolean; onValidated: () => void }) {
   const { t } = useApp();
   const [lam, setLam] = useState(DEFAULTS.lam);
   const [a, setA] = useState(DEFAULTS.a);
   const [d, setD] = useState(DEFAULTS.d);
-const L = diffractionSpotWidth(lam, a, d);
+  const Lval = diffractionSpotWidth(lam, a, d);
   const valid = isDiffractionValidated(a, d);
   useEffect(() => {
     if (valid && !validated) onValidated();
   }, [valid, validated, onValidated]);
+
+  // Fraunhofer intensity I(X) = sinc^2(pi a X / (lambda D)); first zeros at +-lambda D / a.
+  const lamM = lam * 1e-9;
+  const aM = Math.max(1e-6, a * 1e-3);
+  const firstZero = (lamM * d) / aM; // metres
+  const xSpan = Math.max(1e-9, 3.2 * firstZero);
+  const intensity = (xm: number) => {
+    const u = (Math.PI * aM * xm) / (lamM * d);
+    if (Math.abs(u) < 1e-9) return 1;
+    const s = Math.sin(u) / u;
+    return s * s;
+  };
+  const plotW = W - L - R;
+  const plotH = H - T - B;
+  const baseY = H - B;
+  const yMax = 1.08;
+  const xOf = (xm: number) => L + ((xm + xSpan) / (2 * xSpan)) * plotW;
+  const yOf = (val: number) => baseY - (Math.min(yMax, Math.max(0, val)) / yMax) * plotH;
+
+  const samples = 241;
+  const points = Array.from({ length: samples }, (_, i) => {
+    const xm = -xSpan + (2 * xSpan * i) / (samples - 1);
+    return { x: xOf(xm), y: yOf(intensity(xm)) };
+  });
+  const curve = points.map((p, i) => `${i === 0 ? "M" : "L"} ${nf(p.x)} ${nf(p.y)}`).join(" ");
+  const area = `M ${nf(points[0].x)} ${baseY} ${points.map((p) => `L ${nf(p.x)} ${nf(p.y)}`).join(" ")} L ${nf(points[points.length - 1].x)} ${baseY} Z`;
+
+  const zL = xOf(-firstZero);
+  const zR = xOf(firstZero);
+  const widthMm = (2 * firstZero * 1000).toFixed(2);
+  const lambdaMm = (firstZero * 1000).toFixed(2);
+
   return (
     <div className="space-y-3">
       <div className="card overflow-hidden p-3.5">
         <h2 className="text-sm font-extrabold text-navy dark:text-slate-100">{t("labs.diffraction.title")}</h2>
         <p className="text-[11px] text-slate-500 dark:text-slate-400">{t("labs.diffraction.sub")}</p>
-        <svg viewBox="0 0 320 120" className="mt-2 h-auto w-full text-slate-400 dark:text-slate-500" role="img" aria-label={t("labs.diffraction.chart")}>
-          <line x1="30" x2="300" y1="100" y2="100" stroke="currentColor" strokeWidth="0.9" />
-          <line x1="30" x2="30" y1="10" y2="100" stroke="currentColor" strokeWidth="0.9" />
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          style={{ direction: "ltr" }}
+          className="mt-2 h-auto w-full text-slate-500 dark:text-slate-300"
+          role="img"
+          aria-label={t("labs.diffraction.chart")}
+        >
+          <defs>
+            <clipPath id="diffraction-clip">
+              <rect x={L} y={T} width={plotW} height={plotH} />
+            </clipPath>
+          </defs>
+          {/* Grid */}
+          <line x1={L} x2={W - R} y1={yOf(0.5)} y2={yOf(0.5)} stroke="currentColor" strokeOpacity="0.12" strokeWidth="0.8" />
+          {/* First-zero markers */}
+          <line x1={zL} x2={zL} y1={T} y2={baseY} stroke={GREEN} strokeWidth="1" strokeDasharray="3 3" strokeOpacity="0.7" />
+          <line x1={zR} x2={zR} y1={T} y2={baseY} stroke={GREEN} strokeWidth="1" strokeDasharray="3 3" strokeOpacity="0.7" />
+          <g clipPath="url(#diffraction-clip)">
+            <path d={area} fill={ORANGE} fillOpacity="0.24" />
+            <path d={curve} fill="none" stroke={ORANGE} strokeWidth="2.2" strokeLinejoin="round" />
+          </g>
+          {/* Axes */}
+          <line x1={L} x2={W - R} y1={baseY} y2={baseY} stroke="currentColor" strokeWidth="1" />
+          <line x1={W / 2} x2={W / 2} y1={T} y2={baseY} stroke="currentColor" strokeWidth="0.9" strokeDasharray="3 3" strokeOpacity="0.5" />
+          <line x1={L} x2={L} y1={T} y2={baseY} stroke="currentColor" strokeWidth="1" />
+          <text x={L + 6} y={T - 4} fontSize="8" fill="currentColor">I / I₀</text>
+          <text x={W - R} y={baseY + 13} fontSize="8" textAnchor="end" fill="currentColor">X</text>
+          <text x={L - 5} y={yOf(1) + 2.5} fontSize="7.5" textAnchor="end" fill="currentColor">1</text>
+          <text x={L - 5} y={baseY + 2.5} fontSize="7.5" textAnchor="end" fill="currentColor">0</text>
+          <text x={W - R} y={T + 8} fontSize="7.5" textAnchor="end" fill="currentColor">λD/a = {lambdaMm} mm</text>
+          {/* Central spot width L */}
+          <line x1={zL} x2={zR} y1={baseY + 12} y2={baseY + 12} stroke={GREEN} strokeWidth="1.8" />
+          <line x1={zL} x2={zL} y1={baseY + 7} y2={baseY + 17} stroke={GREEN} strokeWidth="1.8" />
+          <line x1={zR} x2={zR} y1={baseY + 7} y2={baseY + 17} stroke={GREEN} strokeWidth="1.8" />
+          <text x={W / 2} y={baseY + 27} fontSize="8.5" fontWeight="800" textAnchor="middle" fill={GREEN}>
+            L = {widthMm} mm
+          </text>
         </svg>
         <div className="mt-2 grid grid-cols-2 gap-2">
-          <LabReadout label={t("labs.diffraction.r.L")} value={`${L.toFixed(2)} m`} />
+          <LabReadout label={t("labs.diffraction.r.L")} value={`${(Lval / 1000).toFixed(2)} mm`} />
         </div>
       </div>
       <div className="card space-y-2 p-3.5">

@@ -6,6 +6,17 @@ import { isLensValidated } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
 const DEFAULTS = { fp: 5, oa: 10 };
+const W = 320;
+const H = 190;
+const CX = 160;
+const AXIS_Y = 126;
+const BENCH_L = 16;
+const BENCH_R = 304;
+const OBJ_H = 34;
+const nf = (v: number) => (Number.isFinite(v) ? v.toFixed(1) : "0");
+const BLUE = "#3b82f6";
+const GREEN = "#10b981";
+const ORANGE = "#f97316";
 
 export default function LensLab({
   validated,
@@ -28,6 +39,26 @@ export default function LensLab({
   const v = o === fp ? NaN : (o * fp) / (o - fp);
   const gamma = Number.isFinite(v) ? Math.abs(v) / o : NaN;
 
+  // Optical bench scale (px per cm) keeps object, lens and focal points in view.
+  const hasV = Number.isFinite(v);
+  const span = Math.max(1, Math.min(38, Math.max(o, fp, hasV ? Math.abs(v) : 0, 2 * fp) * 1.15));
+  const scale = (CX - BENCH_L - 10) / span;
+  const xO = CX - o * scale;
+  const xF = CX - fp * scale;
+  const xF2 = CX + fp * scale;
+  const xI = hasV ? CX + v * scale : NaN;
+  const real = hasV && v > 0;
+  const imgH = hasV ? Math.min(92, OBJ_H * gamma) : 0;
+  const objTipX = xO;
+  const objTipY = AXIS_Y - OBJ_H;
+  const imgTipY = real ? AXIS_Y + imgH : AXIS_Y - imgH;
+  const showImage = hasV && Number.isFinite(xI) && xI > 2 && xI < W - 2;
+
+  // Principal rays from the object tip A.
+  const ray1EndY = AXIS_Y - OBJ_H + (OBJ_H / (fp * scale)) * (BENCH_R - CX);
+  const ray2EndY = AXIS_Y + (OBJ_H / (o * scale)) * (BENCH_R - CX);
+  const imgLabelRight = xI > W - 44;
+
   return (
     <div className="space-y-3">
       <div className="card overflow-hidden p-3.5">
@@ -35,27 +66,102 @@ export default function LensLab({
           <h2 className="text-sm font-extrabold text-navy dark:text-slate-100">
             {t("labs.lens.title")}
           </h2>
-          <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500">
+          <span className="text-[10px] font-bold text-slate-400 dark:text-slate-400">
             {t("labs.lens.chart")}
           </span>
         </div>
         <p className="text-[11px] text-slate-500 dark:text-slate-400">
           {t("labs.lens.sub")}
         </p>
-        <svg viewBox="0 0 320 190" className="mt-2 h-auto w-full text-slate-400 dark:text-slate-500" role="img" aria-label={t("labs.lens.chart")}>
-          <line x1="20" x2="300" y1="150" y2="150" stroke="currentColor" strokeWidth="0.9" />
-          <line x1="40" x2="40" y1="20" y2="150" stroke="currentColor" strokeWidth="0.9" />
-          <circle cx="40" cy="150" r="3" fill="currentColor" />
-          <line x1="40" x2="40" y1="20" y2="20" stroke="currentColor" strokeWidth="0.9" />
-          <text x="36" y="24" fontSize="8" fill="currentColor">F</text>
-          <circle cx={40 + fp * 10} cy="150" r="3" fill="currentColor" />
-          <text x={`${40 + fp * 10}`} y="170" fontSize="8" fill="currentColor">F'</text>
-          <circle cx={`${40 - o * 10}`} cy="150" r="3" fill="currentColor" />
-          <text x={`${40 - o * 10}`} y="170" fontSize="8" fill="currentColor">O</text>
-          <line x1="0" x2="0" y1="20" y2="150" stroke="currentColor" strokeWidth="0.9" />
-          <text x="0" y="14" fontSize="8" fill="currentColor">OA'</text>
-          {Number.isFinite(v) && (
-            <circle cx={`${40 + (v < 0 ? -1 : 1) * Math.abs(v) * 10}`} cy="150" r="3" fill="#f97316" />
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          style={{ direction: "ltr" }}
+          className="mt-2 h-auto w-full text-slate-500 dark:text-slate-300"
+          role="img"
+          aria-label={t("labs.lens.chart")}
+        >
+          <defs>
+            <clipPath id="lens-clip">
+              <rect x="2" y="2" width={W - 4} height={H - 4} />
+            </clipPath>
+          </defs>
+          {/* Optical axis */}
+          <line x1={BENCH_L} x2={BENCH_R} y1={AXIS_Y} y2={AXIS_Y} stroke="currentColor" strokeWidth="1" />
+          <polygon points={`${BENCH_R + 4},${AXIS_Y} ${BENCH_R - 4},${AXIS_Y - 3.5} ${BENCH_R - 4},${AXIS_Y + 3.5}`} fill="currentColor" />
+          {/* Focal ticks and points */}
+          <line x1={xF} x2={xF} y1={AXIS_Y - 5} y2={AXIS_Y + 5} stroke={ORANGE} strokeWidth="1.4" />
+          <line x1={xF2} x2={xF2} y1={AXIS_Y - 5} y2={AXIS_Y + 5} stroke={ORANGE} strokeWidth="1.4" />
+          <circle cx={nf(xF)} cy={AXIS_Y} r="3" fill={ORANGE} />
+          <circle cx={nf(xF2)} cy={AXIS_Y} r="3" fill={ORANGE} />
+          <text x={nf(xF)} y={AXIS_Y + 17} fontSize="8.5" fontWeight="700" textAnchor="middle" fill={ORANGE}>F</text>
+          <text x={nf(Math.min(W - 10, xF2))} y={AXIS_Y + 17} fontSize="8.5" fontWeight="700" textAnchor="middle" fill={ORANGE}>F&apos;</text>
+
+          <g clipPath="url(#lens-clip)">
+            {/* Principal rays */}
+            <path
+              d={`M ${nf(objTipX)} ${nf(objTipY)} L ${CX} ${nf(objTipY)} L ${BENCH_R} ${nf(ray1EndY)}`}
+              fill="none"
+              stroke="#94a3b8"
+              strokeWidth="1.3"
+            />
+            <path
+              d={`M ${nf(objTipX)} ${nf(objTipY)} L ${CX} ${AXIS_Y} L ${BENCH_R} ${nf(ray2EndY)}`}
+              fill="none"
+              stroke="#94a3b8"
+              strokeWidth="1.3"
+            />
+
+            {/* Converging lens */}
+            <line x1={CX} x2={CX} y1={AXIS_Y - 52} y2={AXIS_Y + 52} stroke={ORANGE} strokeWidth="2.4" />
+            <polygon points={`${CX},${AXIS_Y - 60} ${CX - 5.5},${AXIS_Y - 50} ${CX + 5.5},${AXIS_Y - 50}`} fill={ORANGE} />
+            <polygon points={`${CX},${AXIS_Y + 60} ${CX - 5.5},${AXIS_Y + 50} ${CX + 5.5},${AXIS_Y + 50}`} fill={ORANGE} />
+            <circle cx={CX} cy={AXIS_Y} r="2.6" fill={ORANGE} />
+
+            {/* Object OA (upright, blue) */}
+            <line x1={nf(xO)} x2={nf(xO)} y1={AXIS_Y} y2={nf(objTipY)} stroke={BLUE} strokeWidth="2.8" strokeLinecap="round" />
+            <polygon
+              points={`${nf(xO)},${nf(objTipY - 2)} ${nf(xO - 4.5)},${nf(objTipY + 7)} ${nf(xO + 4.5)},${nf(objTipY + 7)}`}
+              fill={BLUE}
+            />
+
+            {/* Image A'B' (real inverted or virtual upright, green) */}
+            {hasV && (
+              <>
+                <line
+                  x1={nf(xI)}
+                  x2={nf(xI)}
+                  y1={AXIS_Y}
+                  y2={nf(imgTipY)}
+                  stroke={GREEN}
+                  strokeWidth="2.6"
+                  strokeDasharray={real ? undefined : "5 3"}
+                  strokeLinecap="round"
+                />
+                <polygon
+                  points={
+                    real
+                      ? `${nf(xI)},${nf(imgTipY + 2)} ${nf(xI - 4.5)},${nf(imgTipY - 7)} ${nf(xI + 4.5)},${nf(imgTipY - 7)}`
+                      : `${nf(xI)},${nf(imgTipY - 2)} ${nf(xI - 4.5)},${nf(imgTipY + 7)} ${nf(xI + 4.5)},${nf(imgTipY + 7)}`
+                  }
+                  fill={GREEN}
+                />
+              </>
+            )}
+          </g>
+
+          <text x={nf(Math.max(10, xO - 5))} y={nf(objTipY + 3)} fontSize="8.5" fontWeight="800" textAnchor="end" fill={BLUE}>A</text>
+          <text x={nf(xO)} y={AXIS_Y + 17} fontSize="8.5" fontWeight="700" textAnchor="middle" fill={BLUE}>O</text>
+          {showImage && (
+            <text
+              x={imgLabelRight ? nf(xI - 6) : nf(xI + 6)}
+              y={nf(Math.max(10, Math.min(H - 6, imgTipY + (real ? 10 : -4))))}
+              fontSize="8.5"
+              fontWeight="800"
+              textAnchor={imgLabelRight ? "end" : "start"}
+              fill={GREEN}
+            >
+              A&apos;
+            </text>
           )}
         </svg>
         <div className="mt-2 grid grid-cols-2 gap-2">

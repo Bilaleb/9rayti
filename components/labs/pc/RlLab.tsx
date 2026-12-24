@@ -28,7 +28,7 @@ export default function RlLab({
   }, [valid, validated, onValidated]);
 
   // i(t) = I_p (1 - exp(-t/tau))
-  const tMax = Math.max(5 * tau, 0.5);
+  const tMax = Math.max(5 * tau, 0.05);
   const W = 320;
   const H = 190;
   const left = 34;
@@ -38,7 +38,7 @@ export default function RlLab({
   const plotW = W - left - right;
   const plotH = H - top - bottom;
   const xOf = (tv: number) => left + (Math.min(tMax, Math.max(0, tv)) / tMax) * plotW;
-  const yOf = (i: number) => top + ((Math.max(0, Math.min(ip, i))) / ip) * plotH;
+  const yOf = (i: number) => top + ((ip - Math.max(0, Math.min(ip, i))) / ip) * plotH;
   const samples = 40;
   const path = Array.from({ length: samples }, (_, i) => {
     const tv = (tMax * i) / (samples - 1);
@@ -61,15 +61,17 @@ export default function RlLab({
           {t("labs.rl.sub")}
         </p>
 
-        <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 h-auto w-full text-slate-400 dark:text-slate-500" role="img" aria-label={t("labs.rl.chart")}>
+        <svg viewBox={`0 0 ${W} ${H}`} style={{ direction: "ltr" }} className="mt-2 h-auto w-full text-slate-500 dark:text-slate-300" role="img" aria-label={t("labs.rl.chart")}>
           <line x1={left} x2={left} y1={top} y2={H - bottom} stroke="currentColor" strokeWidth="0.9" />
           <line x1={left} x2={W - right} y1={H - bottom} y2={H - bottom} stroke="currentColor" strokeWidth="0.9" />
           <text x={left - 4} y={top + 4} fontSize="7.5" textAnchor="end" fill="currentColor">I_p</text>
           <text x={W - right} y={H - 2} fontSize="7.5" textAnchor="end" fill="currentColor">t (s)</text>
           <path d={path} fill="none" stroke="#f97316" strokeWidth="2.2" strokeLinecap="round" />
-          {/* initial tangent at t=0: di/dt = I_p / tau */}
-          <line x1={xOf(0)} x2={xOf(0)} y1={yOf(0)} y2={yOf(ip / tau * 0.05)} stroke="#10b981" strokeWidth="1" strokeDasharray="3 3" />
-          <circle cx={xOf(0)} cy={yOf(0)} r="3.2" fill="#10b981" />
+          {/* Asymptote I_p and 0,63 I_p marker at t = tau */}
+          <line x1={left} x2={W - right} y1={yOf(ip)} y2={yOf(ip)} stroke="currentColor" strokeWidth="0.9" strokeDasharray="4 3" strokeOpacity="0.7" />
+          <line x1={xOf(tau)} x2={xOf(tau)} y1={yOf(0.63 * ip)} y2={H - bottom} stroke="#10b981" strokeWidth="1" strokeDasharray="3 3" />
+          <circle cx={xOf(tau)} cy={yOf(0.63 * ip)} r="3.2" fill="#10b981" />
+          <text x={Math.min(W - 40, xOf(tau) + 4)} y={Math.max(top + 8, yOf(0.63 * ip) - 5)} fontSize="7.5" fontWeight="700" fill="#10b981">0,63 I_p</text>
         </svg>
 
         <div className="mt-2 grid grid-cols-2 gap-2">
