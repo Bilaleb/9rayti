@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useApp } from "@/lib/store";
-import { isOsmosisValidated } from "@/lib/labs";
+import { isOsmosisValidated, osmosisState } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
 const DEFAULTS = { cext: 0.9 };
@@ -10,7 +10,7 @@ const DEFAULTS = { cext: 0.9 };
 export default function OsmosisLab({ validated, onValidated }: { validated: boolean; onValidated: () => void }) {
   const { t } = useApp();
   const [cext, setCext] = useState(DEFAULTS.cext);
-const st = "isotonie";
+  const st = t(`labs.osmosis.state.${osmosisState(cext)}`);
   const valid = isOsmosisValidated(cext);
   useEffect(() => {
     if (valid && !validated) onValidated();
@@ -25,7 +25,7 @@ const st = "isotonie";
           <line x1="30" x2="30" y1="10" y2="100" stroke="currentColor" strokeWidth="0.9" />
         </svg>
         <div className="mt-2 grid grid-cols-2 gap-2">
-          <LabReadout label={t("labs.osmosis.r.state")} value={st} />
+          <LabReadout label={t("labs.osmosis.r.state")} value={st} accent />
         </div>
       </div>
       <div className="card space-y-2 p-3.5">

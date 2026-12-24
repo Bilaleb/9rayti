@@ -45,6 +45,38 @@ export function LabSlider({
   );
 }
 
+export function LabPills<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label?: string;
+  value: T;
+  options: { id: T; label: string }[];
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
+      {options.map((o) => (
+        <button
+          key={o.id}
+          type="button"
+          aria-pressed={value === o.id}
+          onClick={() => onChange(o.id)}
+          className={
+            value === o.id
+              ? "min-h-[44px] shrink-0 rounded-full border border-navy bg-navy px-3 py-1.5 text-xs font-bold text-white transition dark:border-orange dark:bg-orange"
+              : "min-h-[44px] shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+          }
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function LabReadout({
   label,
   value,

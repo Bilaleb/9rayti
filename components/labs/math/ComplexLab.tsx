@@ -19,6 +19,7 @@ export default function ComplexLab({
   const [b, setB] = useState(DEFAULTS.b);
 
   const z = Math.hypot(a, b);
+  const argDeg = (Math.atan2(b, a) * 180) / Math.PI;
   const valid = isComplexValidated(a, b);
 
   useEffect(() => {
@@ -36,7 +37,7 @@ export default function ComplexLab({
         </svg>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <LabReadout label={t("labs.complex.r.z")} value={`${z.toFixed(2)}`} accent />
-          <LabReadout label={t("labs.complex.r.z")} value={`${b}`} />
+          <LabReadout label={t("labs.complex.r.th")} value={`${argDeg.toFixed(0)}°`} />
         </div>
       </div>
       <div className="card space-y-2 p-3.5">

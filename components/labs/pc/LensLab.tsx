@@ -60,7 +60,7 @@ export default function LensLab({
         </svg>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <LabReadout label={t("labs.lens.r.gamma")} value={Number.isFinite(gamma) ? gamma.toFixed(2) : "—"} accent />
-          <LabReadout label={t("labs.lens.s.fp")} value={`${fp} cm`} />
+          <LabReadout label={t("labs.lens.r.oa")} value={Number.isFinite(v) ? `${v.toFixed(1)} cm` : "—"} />
         </div>
       </div>
 

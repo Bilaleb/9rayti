@@ -3,16 +3,15 @@
 import { useEffect, useState } from "react";
 import { useApp } from "@/lib/store";
 import { isImmunologyValidated, type ImmunologyModeId } from "@/lib/labs";
-import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
-import { cn } from "@/lib/utils";
+import { ChallengeCard, LabPills, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { t: 10 };
+const DEFAULTS = { mode: "secondary" as ImmunologyModeId, t: 10 };
 
 export default function ImmunologyLab({ validated, onValidated }: { validated: boolean; onValidated: () => void }) {
   const { t } = useApp();
-  const [mode, setMode] = useState<ImmunologyModeId>("secondary");
+  const [mode, setMode] = useState<ImmunologyModeId>(DEFAULTS.mode);
   const [time, setTime] = useState(DEFAULTS.t);
-const phase = mode;
+  const phase = t(mode === "primary" ? "labs.immunology.c.i1" : "labs.immunology.c.i2");
   const valid = isImmunologyValidated(mode);
   useEffect(() => {
     if (valid && !validated) onValidated();
@@ -27,10 +26,20 @@ const phase = mode;
           <line x1="30" x2="30" y1="10" y2="100" stroke="currentColor" strokeWidth="0.9" />
         </svg>
         <div className="mt-2 grid grid-cols-2 gap-2">
-          <LabReadout label={t("labs.immunology.r.phase")} value={phase} />
+          <LabReadout label={t("labs.immunology.r.phase")} value={phase} accent />
         </div>
       </div>
       <div className="card space-y-2 p-3.5">
+        <p className="text-[11.5px] font-bold text-navy dark:text-slate-100">{t("labs.immunology.c.mode")}</p>
+        <LabPills
+          label={t("labs.immunology.c.mode")}
+          value={mode}
+          options={[
+            { id: "primary" as ImmunologyModeId, label: t("labs.immunology.c.i1") },
+            { id: "secondary" as ImmunologyModeId, label: t("labs.immunology.c.i2") },
+          ]}
+          onChange={setMode}
+        />
         <LabSlider label={t("labs.immunology.s.t")} value={time} min={0} max={35} step={1} display={`${time} jours`} onChange={setTime} />
       </div>
       <ChallengeCard
@@ -40,7 +49,7 @@ const phase = mode;
         validatedLabel={t("labs.validated")}
         doneText={t("labs.tpDone")}
         onReset={() => {
-          setMode("secondary");
+          setMode(DEFAULTS.mode);
           setTime(DEFAULTS.t);
         }}
         resetLabel={t("labs.reset")}
