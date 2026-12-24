@@ -30,7 +30,7 @@ export default function ShareFicheButton({
       title,
       rules,
       rtl,
-      brand: "9rayti",
+      brand: "9raya+",
       subtitle: t("shareFiche.brand"),
       footer: t("shareFiche.footer"),
     });

@@ -9,12 +9,12 @@ export default function ShareButton({ className }: { className?: string }) {
   const [copied, setCopied] = useState(false);
 
   async function share() {
-    const url = typeof window !== "undefined" ? window.location.origin : "https://9rayti.app";
+    const url = typeof window !== "undefined" ? window.location.origin : "https://9rayaplus.app";
     const text = `${t("more.shareText")} ${url}`;
 
     try {
       if (navigator.share) {
-        await navigator.share({ title: "9rayti", text: t("more.shareText"), url });
+        await navigator.share({ title: "9raya+", text: t("more.shareText"), url });
         return;
       }
       await navigator.clipboard.writeText(text);

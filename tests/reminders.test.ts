@@ -113,8 +113,8 @@ test("marking plan tasks done or skipped lowers the reminder due count", () => {
 });
 
 test("reminder text and settings use the expected language and versioned key", () => {
-  assert.equal(reminderBody(3, "fr"), "3 rappels t'attendent aujourd'hui sur 9rayti");
-  assert.equal(reminderBody(3, "ar"), "لديك 3 مراجعات اليوم على 9rayti");
+  assert.equal(reminderBody(3, "fr"), "3 rappels t'attendent aujourd'hui sur 9raya+");
+  assert.equal(reminderBody(3, "ar"), "لديك 3 مراجعات اليوم على 9raya+");
   assert.equal(reminderBody(0, "fr"), reminderBody(1, "fr"));
 
   assert.equal(REMINDERS_KEY, "9rayti_reminders_v1");

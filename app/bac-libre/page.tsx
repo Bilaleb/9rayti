@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import BacLibreClient from "./BacLibreClient";
 
 export const metadata: Metadata = {
-  title: "Bac Libre 2027 — باك حر : programme, matières et leçons gratuites | 9rayti",
+  title: "Bac Libre 2027 — باك حر : programme, matières et leçons gratuites | 9raya+",
   description:
     "Guide complet du Bac Libre scientifique (PC, SVT, Sciences Maths) : examen régional 2ème Bac + Histoire-Géographie 1ère Bac, examen national, leçons et aperçu gratuit.",
   keywords: [
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "PC",
     "SVT",
     "Sciences Maths",
-    "9rayti",
+    "9raya+",
   ],
   alternates: { canonical: "/bac-libre" },
   openGraph: {

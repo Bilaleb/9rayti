@@ -96,14 +96,14 @@ test("isReminderDue respects chosen time, sent day, enabled flag and retry cap",
 
 test("push payload uses generic FR/AR copy and opens the daily plan", () => {
   const fr = reminderPushPayload("fr");
-  assert.equal(fr.title, "9rayti");
-  assert.equal(fr.body, "Des révisions t'attendent aujourd'hui sur 9rayti");
+  assert.equal(fr.title, "9raya+");
+  assert.equal(fr.body, "Des révisions t'attendent aujourd'hui sur 9raya+");
   assert.equal(fr.url, "/plan");
   assert.equal(fr.tag, "9rayti-daily-reminder");
   assert.equal(fr.body.includes("{n}"), false);
 
   const ar = reminderPushPayload("ar");
-  assert.equal(ar.body, "لديك مراجعات اليوم على 9rayti");
+  assert.equal(ar.body, "لديك مراجعات اليوم على 9raya+");
   assert.equal(ar.body.includes("{n}"), false);
   assert.equal(ar.url, "/plan");
 });
@@ -181,11 +181,11 @@ test("runReminderBatch sends only due rows once and records the local date", asy
   assert.equal(sends.every((entry) => entry.p256dh === "key"), true);
   assert.equal(
     sends.find((entry) => entry.id === "fr-due")?.payload.body,
-    "Des révisions t'attendent aujourd'hui sur 9rayti"
+    "Des révisions t'attendent aujourd'hui sur 9raya+"
   );
   assert.equal(
     sends.find((entry) => entry.id === "ar-due")?.payload.body,
-    "لديك مراجعات اليوم على 9rayti"
+    "لديك مراجعات اليوم على 9raya+"
   );
   assert.deepEqual(
     sentDates.map((entry) => entry.date),

@@ -15,9 +15,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const lesson = findLesson(slug);
-  if (!lesson) return { title: "Leçon · 9rayti" };
+  if (!lesson) return { title: "Leçon · 9raya+" };
   return {
-    title: `${pickFor(lesson.subject, lesson.title, "fr")} · 9rayti`,
+    title: `${pickFor(lesson.subject, lesson.title, "fr")} · 9raya+`,
     description: pickFor(lesson.subject, lesson.summary, "fr"),
   };
 }

@@ -22,7 +22,7 @@ function wrapLines(
 }
 
 /**
- * Draw a branded 9rayti "fiche" card and share it (or download it as a PNG
+ * Draw a branded 9raya+ "fiche" card and share it (or download it as a PNG
  * when the browser cannot share files). Returns the outcome.
  */
 export async function shareFicheCard(opts: {
@@ -61,7 +61,7 @@ export async function shareFicheCard(opts: {
   ctx.font = `bold 72px ${font}`;
   const pad = 64;
   const brandX = rtl ? canvas.width - pad : pad;
-  ctx.fillText(opts.brand ?? "9rayti", brandX, 110);
+  ctx.fillText(opts.brand ?? "9raya+", brandX, 110);
 
   ctx.font = `500 34px ${font}`;
   const defaultSubtitle = rtl ? "ملخص الباك" : "Ma fiche Bac";
@@ -103,17 +103,17 @@ export async function shareFicheCard(opts: {
   ctx.fillStyle = "#64748B";
   ctx.font = `600 30px ${font}`;
   ctx.textAlign = "center";
-  ctx.fillText(opts.footer ?? "9rayti · 9ray.ai", canvas.width / 2, canvas.height - 46);
+  ctx.fillText(opts.footer ?? "9raya+ · 9ray AI", canvas.width / 2, canvas.height - 46);
 
   const blob = await new Promise<Blob | null>((resolve) =>
     canvas.toBlob(resolve, "image/png")
   );
   if (!blob) return "error";
 
-  const file = new File([blob], "9rayti-fiche.png", { type: "image/png" });
+  const file = new File([blob], "9rayaplus-fiche.png", { type: "image/png" });
   if (typeof navigator !== "undefined" && navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: opts.title, text: "9rayti" });
+      await navigator.share({ files: [file], title: opts.title, text: "9raya+" });
       return "shared";
     } catch (err) {
       if ((err as Error)?.name === "AbortError") return "downloaded";
@@ -126,7 +126,7 @@ export async function shareFicheCard(opts: {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "9rayti-fiche.png";
+    a.download = "9rayaplus-fiche.png";
     document.body.appendChild(a);
     a.click();
     a.remove();

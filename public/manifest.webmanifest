@@ -1,7 +1,7 @@
 {
-  "name": "9rayti — 9ray AI · Bac Maroc",
-  "short_name": "9rayti",
-  "description": "L'Bac fjib, Bac en poche ! 9ray AI — Ton assistant pour le Bac : cours, exercices & explications instantanées.",
+  "name": "9raya+ — L'Bac fjib",
+  "short_name": "9raya+",
+  "description": "9raya+ — Cours, exercices, TP virtuels & 9ray AI pour le Bac Maroc.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -11,7 +11,7 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#FFFFFF",
+  "background_color": "#F97316",
   "theme_color": "#F97316",
   "lang": "fr",
   "dir": "ltr",

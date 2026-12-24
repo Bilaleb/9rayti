@@ -5,14 +5,20 @@ import "mafs/core.css";
 import { AppProvider } from "@/lib/store";
 import AppShell from "@/components/AppShell";
 
+const BRAND = "9raya+";
+const DESCRIPTION =
+  "L'Bac fjib, Bac en poche ! 9raya+ — Cours, exercices, TP virtuels & 9ray AI pour le Bac Maroc.";
+
 export const metadata: Metadata = {
-  title: "9rayti — 9ray AI · Bac Maroc",
-  description:
-    "L'Bac fjib, Bac en poche ! 9ray AI — Ton assistant pour le Bac : cours, exercices & explications instantanées.",
-  applicationName: "9rayti",
+  title: {
+    default: "9raya+ — 9ray AI · Bac Maroc",
+    template: "%s · 9raya+",
+  },
+  description: DESCRIPTION,
+  applicationName: BRAND,
   appleWebApp: {
     capable: true,
-    title: "9rayti",
+    title: BRAND,
     statusBarStyle: "default",
   },
   icons: {
@@ -27,9 +33,15 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "9rayti — 9ray AI",
-    description: "L'Bac fjib, Bac en poche ! 9ray AI — Ton assistant pour le Bac : cours, exercices & explications instantanées.",
+    siteName: BRAND,
+    title: "9raya+ — 9ray AI",
+    description: DESCRIPTION,
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: BRAND,
+    description: DESCRIPTION,
   },
 };
 

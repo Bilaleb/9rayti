@@ -141,7 +141,7 @@ export function isExpiredEndpointError(error: unknown): boolean {
 
 export function reminderPushPayload(lang: PushLang): PushNotificationPayload {
   return {
-    title: "9rayti",
+    title: "9raya+",
     body: translate(lang, "reminders.pushBody"),
     url: "/plan",
     tag: "9rayti-daily-reminder",

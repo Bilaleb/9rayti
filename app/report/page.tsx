@@ -67,7 +67,7 @@ const EN: Record<string, string> = {
   "report.lessonLink": "Report an error",
   "report.quizLink": "Report an error in this quiz",
   "report.vaultLink": "Report an error in this card",
-  "report.privacy": "The report goes directly to the 9rayti team. Nothing is published.",
+  "report.privacy": "The report goes directly to the 9raya+ team. Nothing is published.",
   "report.required": "Write at least one sentence about the problem.",
   "report.autoSubject": "Detected subject",
 };

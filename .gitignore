@@ -21,3 +21,6 @@ analysis/
 
 # Playwright
 test-results/
+
+# App icon (Next.js file convention) must stay tracked
+!app/icon.png

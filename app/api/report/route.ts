@@ -26,7 +26,7 @@ function clean(value: unknown, max = 4000): string {
 function emailBody(payload: ReportPayload): { text: string; html: string } {
   const metadata = reportMetadata(payload);
   const text = [
-    "Nouveau signalement 9rayti",
+    "Nouveau signalement 9raya+",
     "",
     payload.message,
     "",
@@ -46,7 +46,7 @@ function emailBody(payload: ReportPayload): { text: string; html: string } {
     .join("");
 
   const html = `<div style="font-family:system-ui,sans-serif;line-height:1.6;color:#0f172a">
-    <h2 style="color:#0f172a">Nouveau signalement 9rayti</h2>
+    <h2 style="color:#0f172a">Nouveau signalement 9raya+</h2>
     <p style="white-space:pre-wrap;background:#f8fafc;padding:12px;border-radius:8px">${escapeHtml(payload.message)}</p>
     <table style="border-collapse:collapse;font-size:13px;color:#475569">${rows}</table>
   </div>`;
@@ -59,7 +59,7 @@ async function sendWithResend(payload: ReportPayload) {
   if (!key) return null;
   const to = process.env.REPORT_TO_EMAIL?.trim() || REPORT_TO;
   const from =
-    process.env.REPORT_FROM_EMAIL?.trim() || "9rayti <onboarding@resend.dev>";
+    process.env.REPORT_FROM_EMAIL?.trim() || "9raya+ <onboarding@resend.dev>";
   const { text, html } = emailBody(payload);
   const attachments = payload.screenshot
     ? [
@@ -80,7 +80,7 @@ async function sendWithResend(payload: ReportPayload) {
       from,
       to: [to],
       reply_to: payload.email || undefined,
-      subject: `[9rayti report] ${payload.category}${
+      subject: `[9raya+ report] ${payload.category}${
         payload.subject ? ` · ${payload.subject}` : ""
       }`,
       text,
@@ -103,10 +103,10 @@ async function sendWithWeb3Forms(payload: ReportPayload) {
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
       access_key: key,
-      subject: `[9rayti report] ${payload.category}${
+      subject: `[9raya+ report] ${payload.category}${
         payload.subject ? ` · ${payload.subject}` : ""
       }`,
-      from_name: payload.name || "9rayti",
+      from_name: payload.name || "9raya+",
       email: payload.email || undefined,
       message: text,
     }),

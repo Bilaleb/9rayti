@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, Flame, Home, Hourglass, LayoutGrid, Menu, MessageCircle, Moon, Search, Sun, Timer, UserRound, X } from "lucide-react";
 import ToolsDirectory from "./ToolsDirectory";
+import BrandLogo from "./BrandLogo";
 import { useApp } from "@/lib/store";
 import { LANGS } from "@/lib/i18n";
 import { daysUntil, nationalBacDate, regionalBacDate } from "@/lib/utils";
@@ -100,14 +101,8 @@ export default function Header() {
     <header ref={headerRef} className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0f172a]">
       <div className="mx-auto w-full max-w-2xl px-2 pb-2.5 pt-3 sm:px-4 lg:max-w-5xl lg:px-6">
         <div className="flex items-center justify-between gap-2">
-          <Link href="/" className="flex min-h-[44px] items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center overflow-hidden rounded-xl shadow-[0_4px_12px_rgba(249,115,22,0.35)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/icon.png" alt="9rayti" width={36} height={36} className="h-full w-full object-cover" />
-            </span>
-            <span className="text-lg font-extrabold tracking-tight text-navy dark:text-slate-100">
-              9rayti
-            </span>
+          <Link href="/" className="flex min-h-[44px] shrink-0 items-center">
+            <BrandLogo />
           </Link>
 
           {!isLogin && (

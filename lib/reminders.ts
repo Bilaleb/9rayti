@@ -116,7 +116,7 @@ export function reminderBody(count: number, lang: Lang): string {
 /** Show a local notification through the service worker when available. */
 export async function showReminderNotification(count: number, lang: Lang): Promise<boolean> {
   if (!notificationsSupported() || Notification.permission !== "granted") return false;
-  const title = "9rayti";
+  const title = "9raya+";
   const body = reminderBody(count, lang);
   const options: NotificationOptions = {
     body,

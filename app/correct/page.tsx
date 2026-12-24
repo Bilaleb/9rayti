@@ -192,7 +192,7 @@ export default function CorrectPage() {
       {result && (
         <article className="card fade-up p-4">
           <p className="mb-2 text-[11px] font-black uppercase tracking-wide text-orange">
-            9rayti · 9ray AI
+            9raya+ · 9ray AI
           </p>
           <MathText>{result}</MathText>
         </article>

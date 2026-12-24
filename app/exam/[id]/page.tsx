@@ -15,7 +15,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const exam = findExam(id);
-  return { title: exam ? `${pickFor(exam.subject, exam.title, "fr")} · 9rayti` : "Examen · 9rayti" };
+  return { title: exam ? `${pickFor(exam.subject, exam.title, "fr")} · 9raya+` : "Examen · 9raya+" };
 }
 
 export default async function ExamPage({

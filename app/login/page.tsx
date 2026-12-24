@@ -46,12 +46,12 @@ export default function LoginPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/icon.png"
-          alt="9rayti"
+          alt="9raya+"
           width={56}
           height={56}
           className="mx-auto h-14 w-14 rounded-2xl object-cover shadow-[0_4px_12px_rgba(249,115,22,0.35)]"
         />
-        <h1 className="mt-3 text-2xl font-extrabold text-navy dark:text-slate-100">9rayti</h1>
+        <h1 className="mt-3 text-2xl font-extrabold text-navy dark:text-slate-100">9raya+</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">{t("app.tagline")}</p>
       </div>
 

@@ -1,5 +1,5 @@
-/* 9rayti service worker — offline lessons, vault, flashcards, plan and exams */
-const CACHE = "9rayti-v27";
+/* 9raya+ service worker — offline lessons, vault, flashcards, plan and exams */
+const CACHE = "9rayti-v28";
 const NAV_TIMEOUT_MS = 4000;
 
 const PRECACHE = [
@@ -39,6 +39,7 @@ const PRECACHE = [
   "/manifest.webmanifest",
   "/icon.png",
   "/favicon-32.png",
+  "/favicon.ico",
   "/icon-192.png",
   "/icon-512.png",
   "/icon-1024.png",
@@ -310,7 +311,7 @@ self.addEventListener("push", (event) => {
     data = {};
   }
   if (!data || typeof data !== "object") data = {};
-  const title = typeof data.title === "string" && data.title ? data.title : "9rayti";
+  const title = typeof data.title === "string" && data.title ? data.title : "9raya+";
   const options = {
     body: typeof data.body === "string" ? data.body : "",
     icon: typeof data.icon === "string" ? data.icon : "/icon-192.png",

@@ -104,11 +104,11 @@ export function reportHref(args: {
 }
 
 export function reportSubject(payload: ReportPayload): string {
-  return `[9rayti report] ${payload.category}${payload.subject ? ` · ${payload.subject}` : ""}`;
+  return `[9raya+ report] ${payload.category}${payload.subject ? ` · ${payload.subject}` : ""}`;
 }
 
 export function buildReportMailto(payload: ReportPayload): string {
-  const subject = `[9rayti] ${payload.category}${payload.subject ? ` · ${payload.subject}` : ""}`;
+  const subject = `[9raya+] ${payload.category}${payload.subject ? ` · ${payload.subject}` : ""}`;
   const body = [
     payload.message,
     "",
@@ -156,7 +156,7 @@ export async function sendReportDirect(
   const form = new FormData();
   form.append("access_key", key);
   form.append("subject", reportSubject(payload));
-  form.append("from_name", payload.name || "9rayti");
+  form.append("from_name", payload.name || "9raya+");
   if (payload.email) form.append("email", payload.email);
   form.append(
     "message",

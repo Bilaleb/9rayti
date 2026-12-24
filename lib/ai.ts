@@ -197,7 +197,7 @@ async function openRouter({
     headers: {
       Authorization: `Bearer ${key}`,
       "Content-Type": "application/json",
-      "X-Title": "9rayti",
+      "X-Title": "9raya+",
     },
     body: JSON.stringify({
       model,
@@ -478,7 +478,7 @@ async function* openRouterStream({
     headers: {
       Authorization: `Bearer ${key}`,
       "Content-Type": "application/json",
-      "X-Title": "9rayti",
+      "X-Title": "9raya+",
     },
     body: JSON.stringify({
       model,

@@ -38,7 +38,7 @@ type Copy = {
 
 /** English is the reference version of the modal. */
 const EN: Copy = {
-  title: "Install the app 9rayti",
+  title: "Install the app 9raya+",
   subtitle: {
     ios: "iPhone / iPad (Safari)",
     android: "Android (Chrome)",
@@ -58,7 +58,7 @@ const EN: Copy = {
         { text: "." },
       ],
       [
-        { text: 'Rename to "9rayti" if needed, then tap ' },
+        { text: 'Rename to "9raya+" if needed, then tap ' },
         { text: "Add", strong: true },
         { text: "." },
       ],
@@ -95,7 +95,7 @@ const EN: Copy = {
 };
 
 const FR: Copy = {
-  title: "Installer l'application 9rayti",
+  title: "Installer l'application 9raya+",
   subtitle: {
     ios: "iPhone / iPad (Safari)",
     android: "Android (Chrome)",
@@ -115,7 +115,7 @@ const FR: Copy = {
         { text: "." },
       ],
       [
-        { text: "Renomme en « 9rayti » si besoin, puis touche " },
+        { text: "Renomme en « 9raya+ » si besoin, puis touche " },
         { text: "Ajouter", strong: true },
         { text: "." },
       ],
@@ -152,7 +152,7 @@ const FR: Copy = {
 };
 
 const AR: Copy = {
-  title: "ثبّت تطبيق 9rayti",
+  title: "ثبّت تطبيق 9raya+",
   subtitle: {
     ios: "iPhone / iPad (Safari)",
     android: "Android (Chrome)",
@@ -172,7 +172,7 @@ const AR: Copy = {
         { text: "." },
       ],
       [
-        { text: 'غيّر الاسم إلى "9rayti" عند الحاجة، ثم اضغط ' },
+        { text: 'غيّر الاسم إلى "9raya+" عند الحاجة، ثم اضغط ' },
         { text: "إضافة", strong: true },
         { text: "." },
       ],
