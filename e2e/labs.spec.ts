@@ -26,9 +26,9 @@ const LANGS: {
   {
     lang: 'fr',
     dir: 'ltr',
-    headerZero: /0\/6 TP validés/,
-    headerOne: /1\/6 TP validés/,
-    headerTwo: /2\/6 TP validés/,
+    headerZero: /0\/26 TP validés/,
+    headerOne: /1\/26 TP validés/,
+    headerTwo: /2\/26 TP validés/,
     ohmTitle: "Loi d'Ohm",
     ohmChart: /Droite I = f\(U\)/,
     validated: 'TP VALIDÉ',
@@ -39,9 +39,9 @@ const LANGS: {
   {
     lang: 'ar',
     dir: 'rtl',
-    headerZero: /0\/6 تجارب مكتملة/,
-    headerOne: /1\/6 تجارب مكتملة/,
-    headerTwo: /2\/6 تجارب مكتملة/,
+    headerZero: /0\/26 تجارب مكتملة/,
+    headerOne: /1\/26 تجارب مكتملة/,
+    headerTwo: /2\/26 تجارب مكتملة/,
     ohmTitle: 'قانون أوم',
     ohmChart: /المستقيم I = f\(U\)/,
     validated: 'تم إتمام التجربة',
@@ -131,5 +131,39 @@ for (const config of LANGS) {
     ).toEqual(expect.arrayContaining(['tp_ohm', 'tp_projectile']));
 
     await expectNoHorizontalOverflow(page);
+  });
+}
+
+const SECTION_LANGS: { lang: UiLang; dir: 'ltr' | 'rtl'; sectionPc: string; sectionMath: string; sectionSvt: string }[] = [
+  { lang: 'fr', dir: 'ltr', sectionPc: 'Physique-Chimie', sectionMath: 'Mathématiques', sectionSvt: 'SVT' },
+  { lang: 'ar', dir: 'rtl', sectionPc: 'الفيزياء والكيمياء', sectionMath: 'الرياضيات', sectionSvt: 'علوم الحياة والأرض' },
+];
+
+for (const config of SECTION_LANGS) {
+  test(`labs: three subject sections render with counts (${config.lang})`, async ({ page }) => {
+    await seedApp(page, {
+      lang: config.lang,
+      profile: testProfile(),
+      clearKeys: [LABS_KEY],
+    });
+    await openPath(page, '/labs', config.dir);
+
+    await expect(page.getByText(config.sectionPc).first()).toBeVisible();
+    await expect(page.getByText(/\(14\)/).first()).toBeVisible();
+    await expect(page.getByText(config.sectionMath).first()).toBeVisible();
+    await expect(page.getByText(/\(7\)/).first()).toBeVisible();
+    await expect(page.getByText(config.sectionSvt).first()).toBeVisible();
+    await expect(page.getByText(/\(5\)/).first()).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+  });
+
+  test(`labs: ?tp= deep link opens the lab (${config.lang})`, async ({ page }) => {
+    await seedApp(page, {
+      lang: config.lang,
+      profile: testProfile(),
+      clearKeys: [LABS_KEY],
+    });
+    await openPath(page, '/labs?tp=tp_rc', config.dir);
+    await expect(page.getByRole('heading', { name: config.lang === 'fr' ? "Circuit RC — Charge d'un condensateur" : "الدائرة RC — شحن مكثف", exact: true })).toBeVisible();
   });
 }
