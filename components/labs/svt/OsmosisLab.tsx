@@ -1,36 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useApp } from "@/lib/store";
 import { isOsmosisValidated, osmosisState } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
+import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { useLiveSim } from "@/hooks/useLiveSim";
 
-const DEFAULTS = { cext: 1.6 };
+export const DEFAULTS = { cext: 1.6 };
 const W = 320;
 const H = 190;
 const nf = (v: number) => (Number.isFinite(v) ? v.toFixed(1) : "0");
 const WATER = "#0ea5e9";
 
-function WaterArrow({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: number }) {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const len = Math.hypot(dx, dy) || 1;
-  const ux = dx / len;
-  const uy = dy / len;
-  const px = -uy;
-  const py = ux;
-  const bx = x2 - ux * 6.5;
-  const by = y2 - uy * 6.5;
-  return (
-    <g>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={WATER} strokeWidth="2.4" strokeLinecap="round" />
-      <polygon
-        points={`${nf(x2)},${nf(y2)} ${nf(bx + px * 3.4)},${nf(by + py * 3.4)} ${nf(bx - px * 3.4)},${nf(by - py * 3.4)}`}
-        fill={WATER}
-      />
-    </g>
-  );
-}
+const PARTICLES = Array.from({ length: 8 }, (_, i) => ({
+  side: i % 2 === 0 ? -1 : 1, // -1: left outside, +1: right outside
+  row: i % 3,
+  phase: i / 8,
+}));
 
 export default function OsmosisLab({ validated, onValidated }: { validated: boolean; onValidated: () => void }) {
   const { t } = useApp();
@@ -38,9 +25,6 @@ export default function OsmosisLab({ validated, onValidated }: { validated: bool
   const state = osmosisState(cext);
   const st = t(`labs.osmosis.state.${state}`);
   const valid = isOsmosisValidated(cext);
-  useEffect(() => {
-    if (valid && !validated) onValidated();
-  }, [valid, validated, onValidated]);
 
   // Plant cell: wall 196 x 128 centred at (160, 92).
   const cInt = 0.9;
@@ -59,8 +43,46 @@ export default function OsmosisLab({ validated, onValidated }: { validated: bool
   const memRX = Math.max(8, 26 - inset);
   const vacRX = 66 * vac;
   const vacRY = 44 * vac;
+  const rows = [62, 92, 122];
 
-  const rows = state === "isotonie" ? [92] : [62, 92, 122];
+  const particleRefs = useRef<(SVGGElement | null)[]>([]);
+
+  const particleAt = (side: number, phase: number, tt: number) => {
+    const p = (tt * 0.42 + phase) % 1;
+    if (state === "turgescence") {
+      const x = side < 0 ? 12 + p * 54 : 308 - p * 54;
+      return { x, opacity: Math.sin(Math.PI * p) };
+    }
+    if (state === "plasmolyse") {
+      const x = side < 0 ? 58 - p * 46 : 262 + p * 46;
+      return { x, opacity: Math.sin(Math.PI * p) };
+    }
+    const x = side < 0 ? 40 + Math.sin(tt * 1.3 + phase * 6) * 18 : 280 - Math.sin(tt * 1.3 + phase * 6) * 18;
+    return { x, opacity: 0.75 };
+  };
+
+  const drawFrame = (tt: number, dt: number) => {
+    const time = dt === 0 ? 0 : tt;
+    PARTICLES.forEach((pt, i) => {
+      const g = particleRefs.current[i];
+      if (!g) return;
+      const q = particleAt(pt.side, pt.phase, time);
+      const y = rows[pt.row];
+      g.setAttribute("transform", `translate(${q.x.toFixed(2)} ${y.toFixed(2)})`);
+      g.setAttribute("opacity", q.opacity.toFixed(3));
+    });
+  };
+
+  const resetParams = () => {
+    setCext(DEFAULTS.cext);
+  };
+  const sim = useLiveSim({ onFrame: drawFrame, onReset: resetParams });
+
+  useEffect(() => {
+    if (valid && !validated) onValidated();
+  }, [valid, validated, onValidated]);
+
+  const time0 = sim.isPlaying ? sim.timeRef.current : 0;
 
   return (
     <div className="space-y-3">
@@ -79,42 +101,24 @@ export default function OsmosisLab({ validated, onValidated }: { validated: bool
             {t("labs.osmosis.wall")}
           </text>
 
-          {/* Water arrows */}
-          {state === "turgescence" &&
-            rows.map((y) => (
-              <g key={`in-${y}`}>
-                <WaterArrow x1={12} y1={y} x2={50} y2={y} />
-                <WaterArrow x1={308} y1={y} x2={270} y2={y} />
+          {/* Animated water particles crossing the membrane in the net direction */}
+          {PARTICLES.map((pt, i) => {
+            const q = particleAt(pt.side, pt.phase, time0);
+            return (
+              <g
+                key={i}
+                ref={(el) => { particleRefs.current[i] = el; }}
+                transform={`translate(${q.x.toFixed(2)} ${rows[pt.row].toFixed(2)})`}
+                opacity={q.opacity.toFixed(3)}
+              >
+                <circle r="7.5" fill={WATER} fillOpacity="0.16" stroke={WATER} strokeWidth="1" />
+                <text y="2.2" fontSize="5.4" fontWeight="800" textAnchor="middle" fill="#0369a1">H₂O</text>
               </g>
-            ))}
-          {state === "plasmolyse" &&
-            rows.map((y) => (
-              <g key={`out-${y}`}>
-                <WaterArrow x1={50} y1={y} x2={12} y2={y} />
-                <WaterArrow x1={270} y1={y} x2={308} y2={y} />
-              </g>
-            ))}
-          {state === "isotonie" && (
-            <g>
-              <WaterArrow x1={16} y1={84} x2={50} y2={84} />
-              <WaterArrow x1={50} y1={100} x2={16} y2={100} />
-              <WaterArrow x1={304} y1={84} x2={270} y2={84} />
-              <WaterArrow x1={270} y1={100} x2={304} y2={100} />
-            </g>
-          )}
+            );
+          })}
 
           {/* Cell wall */}
-          <rect
-            x={wallX}
-            y={wallY}
-            width={wallW}
-            height={wallH}
-            rx="26"
-            fill="#10b981"
-            fillOpacity="0.08"
-            stroke="#10b981"
-            strokeWidth="3"
-          />
+          <rect x={wallX} y={wallY} width={wallW} height={wallH} rx="26" fill="#10b981" fillOpacity="0.08" stroke="#10b981" strokeWidth="3" />
           {/* Cell membrane */}
           <rect
             x={nf(memX)}
@@ -126,14 +130,24 @@ export default function OsmosisLab({ validated, onValidated }: { validated: bool
             fillOpacity="0.14"
             stroke="#10b981"
             strokeWidth="2.2"
+            style={{ transition: "x 450ms ease, y 450ms ease, width 450ms ease, height 450ms ease, rx 450ms ease" }}
           />
-          {/* Vacuole */}
-          <ellipse cx="160" cy="92" rx={nf(vacRX)} ry={nf(vacRY)} fill="#38bdf8" fillOpacity="0.34" stroke="#0ea5e9" strokeWidth="2" />
+          {/* Vacuole that swells or shrinks smoothly */}
+          <ellipse
+            cx="160"
+            cy="92"
+            rx={nf(vacRX)}
+            ry={nf(vacRY)}
+            fill="#38bdf8"
+            fillOpacity="0.34"
+            stroke="#0ea5e9"
+            strokeWidth="2"
+            style={{ transition: "rx 450ms ease, ry 450ms ease" }}
+          />
           <text x="160" y={nf(92 + Math.min(10, vacRY * 0.4))} fontSize="8" fontWeight="700" textAnchor="middle" fill="#0ea5e9">
             {t("labs.osmosis.vacuole")}
           </text>
 
-          {/* Concentration legend */}
           <text x="160" y="178" fontSize="8.5" fontWeight="700" textAnchor="middle" fill="currentColor">
             C_ext = {cext.toFixed(1)} mol/L  ·  C_int = {cInt.toFixed(1)} mol/L
           </text>
@@ -142,6 +156,7 @@ export default function OsmosisLab({ validated, onValidated }: { validated: bool
           <LabReadout label={t("labs.osmosis.r.state")} value={st} accent />
         </div>
       </div>
+      <SimControlsBar sim={sim} />
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.osmosis.s.cext")} value={cext} min={0.1} max={2} step={0.1} display={`${cext} mol/L`} onChange={setCext} />
       </div>
@@ -151,9 +166,7 @@ export default function OsmosisLab({ validated, onValidated }: { validated: bool
         validated={validated}
         validatedLabel={t("labs.validated")}
         doneText={t("labs.tpDone")}
-        onReset={() => {
-          setCext(DEFAULTS.cext);
-        }}
+        onReset={sim.reset}
         resetLabel={t("labs.reset")}
       />
     </div>

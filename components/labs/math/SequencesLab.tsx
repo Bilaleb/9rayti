@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useApp } from "@/lib/store";
 import { isSequencesValidated, seqTerm } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
+import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { useLiveSim } from "@/hooks/useLiveSim";
 
-const DEFAULTS = { r: 1.5, n: 10 };
+export const DEFAULTS = { r: 1.5, n: 10 };
 const W = 320;
 const H = 190;
 const L = 34;
@@ -20,9 +22,6 @@ export default function SequencesLab({ validated, onValidated }: { validated: bo
   const [n, setN] = useState(DEFAULTS.n);
   const un = seqTerm("geom", 1, r, n);
   const valid = isSequencesValidated("geom", r);
-  useEffect(() => {
-    if (valid && !validated) onValidated();
-  }, [valid, validated, onValidated]);
 
   // Geometric sequence: u_0 = 1, u_k = r^k for k = 0..n-1.
   const terms = Array.from({ length: n }, (_, k) => seqTerm("geom", 1, r, k + 1));
@@ -43,6 +42,44 @@ export default function SequencesLab({ validated, onValidated }: { validated: bo
   const xTicks = n <= 8 ? Array.from({ length: n }, (_, i) => i) : [0, Math.floor((n - 1) / 2), n - 1];
   const yTicks = [dataMin, dataMin + span / 2, dataMax];
   const last = points[points.length - 1];
+
+  const guideRef = useRef<SVGPathElement>(null);
+  const dotRefs = useRef<(SVGCircleElement | null)[]>([]);
+
+  const drawReveal = (reveal: number) => {
+    const visible = points.slice(0, Math.max(1, Math.min(n, reveal)));
+    guideRef.current?.setAttribute(
+      "d",
+      visible.map((p, i) => `${i === 0 ? "M" : "L"} ${nf(p.x)} ${nf(p.y)}`).join(" ")
+    );
+    points.forEach((p, idx) => {
+      const el = dotRefs.current[idx];
+      if (!el) return;
+      const isVisible = idx < reveal;
+      el.setAttribute("opacity", isVisible ? "1" : "0.12");
+      el.setAttribute("fill", idx === reveal - 1 ? "#10b981" : "#f97316");
+      el.setAttribute("r", idx === reveal - 1 ? "4.4" : "3.3");
+    });
+  };
+
+  const drawFrame = (time: number, dt: number) => {
+    if (dt === 0) {
+      drawReveal(n);
+      return;
+    }
+    const reveal = 1 + Math.floor((time * 2.2) % n);
+    drawReveal(reveal);
+  };
+
+  const resetParams = () => {
+    setR(DEFAULTS.r);
+    setN(DEFAULTS.n);
+  };
+  const sim = useLiveSim({ onFrame: drawFrame, onReset: resetParams });
+
+  useEffect(() => {
+    if (valid && !validated) onValidated();
+  }, [valid, validated, onValidated]);
 
   return (
     <div className="space-y-3">
@@ -68,35 +105,32 @@ export default function SequencesLab({ validated, onValidated }: { validated: bo
             {zeroY > T && zeroY < H - B && (
               <line x1={L} x2={W - R} y1={zeroY} y2={zeroY} stroke="currentColor" strokeWidth="0.9" strokeOpacity="0.7" />
             )}
-            <path d={guide} fill="none" stroke="#3b82f6" strokeWidth="1.6" strokeLinejoin="round" />
+            <path ref={guideRef} d={guide} fill="none" stroke="#3b82f6" strokeWidth="1.6" strokeLinejoin="round" />
             {points.map((p) => (
-              <circle key={p.k} cx={p.x} cy={p.y} r={p.k === points.length - 1 ? 4.4 : 3.3} fill={p.k === points.length - 1 ? "#10b981" : "#f97316"} />
+              <circle
+                key={p.k}
+                ref={(el) => { dotRefs.current[p.k] = el; }}
+                cx={p.x}
+                cy={p.y}
+                r={p.k === points.length - 1 ? 4.4 : 3.3}
+                fill={p.k === points.length - 1 ? "#10b981" : "#f97316"}
+              />
             ))}
           </g>
-          {/* Axes */}
           <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke="currentColor" strokeWidth="1" />
           <polygon points={`${W - R},${H - B} ${W - R - 7},${H - B - 3.5} ${W - R - 7},${H - B + 3.5}`} fill="currentColor" />
           <line x1={L} x2={L} y1={T} y2={H - B} stroke="currentColor" strokeWidth="1" />
           <polygon points={`${L},${T - 2} ${L - 3.5},${T + 6} ${L + 3.5},${T + 6}`} fill="currentColor" />
-          <text x={W - R} y={H - B + 13} fontSize="8" textAnchor="end" fill="currentColor">k</text>
+          <text x={W - R} y={H - B + 24} fontSize="8" textAnchor="end" fill="currentColor">k</text>
           <text x={L + 6} y={T + 8} fontSize="8" fill="currentColor">u_k</text>
           {xTicks.map((k) => (
             <g key={`tx-${k}`}>
               <line x1={xOf(k)} x2={xOf(k)} y1={H - B - 3} y2={H - B + 3} stroke="currentColor" strokeWidth="0.9" />
-              <text x={xOf(k)} y={H - B + 13} fontSize="7.5" textAnchor="middle" fill="currentColor">
-                {k}
-              </text>
+              <text x={xOf(k)} y={H - B + 11} fontSize="7.5" textAnchor="middle" fill="currentColor">{k}</text>
             </g>
           ))}
           {yTicks.map((v, i) => (
-            <text
-              key={`ty-${i}`}
-              x={L - 5}
-              y={Math.min(H - B - 2, Math.max(T + 6, yOf(v) + 2.5))}
-              fontSize="7.5"
-              textAnchor="end"
-              fill="currentColor"
-            >
+            <text key={`ty-${i}`} x={L - 5} y={Math.min(H - B - 2, Math.max(T + 6, yOf(v) + 2.5))} fontSize="7.5" textAnchor="end" fill="currentColor">
               {Math.abs(v) < 100 ? v.toFixed(1) : v.toExponential(0)}
             </text>
           ))}
@@ -117,6 +151,7 @@ export default function SequencesLab({ validated, onValidated }: { validated: bo
           <LabReadout label={t("labs.sequences.r.un")} value={`${un.toFixed(2)}`} />
         </div>
       </div>
+      <SimControlsBar sim={sim} />
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.sequences.s.q")} value={r} min={-1.5} max={2} step={0.05} display={`${r}`} onChange={setR} />
         <LabSlider label={t("labs.sequences.s.n")} value={n} min={5} max={18} step={1} display={`${n}`} onChange={setN} />
@@ -127,10 +162,7 @@ export default function SequencesLab({ validated, onValidated }: { validated: bo
         validated={validated}
         validatedLabel={t("labs.validated")}
         doneText={t("labs.tpDone")}
-        onReset={() => {
-          setR(DEFAULTS.r);
-          setN(DEFAULTS.n);
-        }}
+        onReset={sim.reset}
         resetLabel={t("labs.reset")}
       />
     </div>

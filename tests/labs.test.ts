@@ -58,6 +58,32 @@ import {
   waveWavelength,
 } from "../lib/labs";
 import { findLesson } from "../lib/content";
+import { DEFAULTS as titrationDefaults } from "../components/labs/TitrationLab";
+import { DEFAULTS as decayDefaults } from "../components/labs/DecayLab";
+import { DEFAULTS as wavesDefaults } from "../components/labs/WavesLab";
+import { DEFAULTS as ohmDefaults } from "../components/labs/OhmLab";
+import { DEFAULTS as projectileDefaults } from "../components/labs/ProjectileLab";
+import { DEFAULTS as solutionPhDefaults } from "../components/labs/SolutionPhLab";
+import { DEFAULTS as rcDefaults } from "../components/labs/pc/RcLab";
+import { DEFAULTS as rlDefaults } from "../components/labs/pc/RlLab";
+import { DEFAULTS as lensDefaults } from "../components/labs/pc/LensLab";
+import { DEFAULTS as freeFallDefaults, PLANETS as freeFallPlanets } from "../components/labs/pc/FreeFallLab";
+import { DEFAULTS as pendulumDefaults } from "../components/labs/pc/PendulumLab";
+import { DEFAULTS as diffractionDefaults } from "../components/labs/pc/DiffractionLab";
+import { DEFAULTS as dopplerDefaults } from "../components/labs/pc/DopplerLab";
+import { DEFAULTS as cellDefaults } from "../components/labs/pc/CellLab";
+import { DEFAULTS as tangentDefaults } from "../components/labs/math/TangentLab";
+import { DEFAULTS as integralDefaults } from "../components/labs/math/IntegralLab";
+import { DEFAULTS as sequencesDefaults } from "../components/labs/math/SequencesLab";
+import { DEFAULTS as complexDefaults } from "../components/labs/math/ComplexLab";
+import { DEFAULTS as binomialDefaults } from "../components/labs/math/BinomialLab";
+import { DEFAULTS as trigDefaults } from "../components/labs/math/TrigLab";
+import { DEFAULTS as asymptotesDefaults } from "../components/labs/math/AsymptotesLab";
+import { DEFAULTS as enzymeDefaults } from "../components/labs/svt/EnzymeLab";
+import { DEFAULTS as punnettDefaults } from "../components/labs/svt/PunnettLab";
+import { DEFAULTS as osmosisDefaults } from "../components/labs/svt/OsmosisLab";
+import { DEFAULTS as immunologyDefaults } from "../components/labs/svt/ImmunologyLab";
+import { DEFAULTS as geologyDefaults } from "../components/labs/svt/GeologyLab";
 
 test("titration: V_BE, pH curve and equivalence challenge", () => {
   assert.ok(Math.abs(titrationVbe(0.12, 20, 0.1) - 24) < 1e-9);
@@ -74,6 +100,11 @@ test("titration: V_BE, pH curve and equivalence challenge", () => {
   assert.equal(isTitrationValidated(20, 0.1, 0.1, 19.4), false, "outside ±0.5 mL");
   assert.equal(isTitrationValidated(20, 0.1, 0.1, 20.6), false, "outside ±0.5 mL");
   assert.equal(isTitrationValidated(25, 0.2, 0.05, 30), false, "V_BE above slider range");
+  assert.equal(
+    isTitrationValidated(titrationDefaults.va, titrationDefaults.ca, titrationDefaults.cb, titrationDefaults.vb),
+    false,
+    "component defaults must not validate"
+  );
 });
 
 test("decay: exponential law, half-life markers and 25 % challenge", () => {
@@ -86,6 +117,11 @@ test("decay: exponential law, half-life markers and 25 % challenge", () => {
   assert.equal(isDecayValidated(4, 7.5), false);
   assert.equal(isDecayValidated(4, 8.5), false);
   assert.equal(isDecayValidated(10, 20), true, "2 t½ reachable inside 0–40");
+  assert.equal(
+    isDecayValidated(decayDefaults.halfLife, decayDefaults.t),
+    false,
+    "component defaults must not validate"
+  );
 });
 
 test("waves: wavelength, period and λ = 2.0 m challenge", () => {
@@ -95,6 +131,7 @@ test("waves: wavelength, period and λ = 2.0 m challenge", () => {
   assert.equal(isWavesValidated(3, 1.5), true);
   assert.equal(isWavesValidated(6, 2), false);
   assert.equal(isWavesValidated(2.1, 1), false);
+  assert.equal(isWavesValidated(wavesDefaults.v, wavesDefaults.f), false, "component defaults must not validate");
 });
 
 test("Ohm's law: I = U / R, power and I = 0.20 A challenge", () => {
@@ -106,6 +143,7 @@ test("Ohm's law: I = U / R, power and I = 0.20 A challenge", () => {
   assert.equal(isOhmValidated(14, 60), false, "I = 0.233 A is too high");
   assert.equal(isOhmValidated(0, 60), false);
   assert.equal(isOhmValidated(12, 0), false);
+  assert.equal(isOhmValidated(ohmDefaults.u, ohmDefaults.r), false, "component defaults must not validate");
 });
 
 test("projectile: fall time, range, path and 40 m target challenge", () => {
@@ -121,6 +159,11 @@ test("projectile: fall time, range, path and 40 m target challenge", () => {
   assert.equal(isProjectileValidated(20, 20), true);
   assert.equal(isProjectileValidated(12, 20), false, "range = 24.2 m");
   assert.equal(isProjectileValidated(40, 80), false, "range = 161.6 m");
+  assert.equal(
+    isProjectileValidated(projectileDefaults.v0, projectileDefaults.h),
+    false,
+    "component defaults must not validate"
+  );
 });
 
 test("solutions and pH: concentration, strong acid/base and dilution challenge", () => {
@@ -141,6 +184,11 @@ test("solutions and pH: concentration, strong acid/base and dilution challenge",
   assert.equal(isSolutionPhValidated(1, 100, "acid"), false);
   assert.equal(isSolutionPhValidated(0.5, 500, "acid"), true);
   assert.equal(isSolutionPhValidated(1, 1000, "base"), false, "base cannot pass the acid challenge");
+  assert.equal(
+    isSolutionPhValidated(solutionPhDefaults.n, solutionPhDefaults.v, solutionPhDefaults.kind),
+    false,
+    "component defaults must not validate"
+  );
 });
 
 test("validated TPs persist in 9rayti_labs_v1", () => {
@@ -161,12 +209,13 @@ test("validated TPs persist in 9rayti_labs_v1", () => {
 });
 
 // ---------------------------------------------------------------------------
-// New TPs: the default values shown on load must NOT validate the challenge,
-// and the solved values must validate it.
+// New TPs: the DEFAULTS exported by each lab component must NOT validate the
+// challenge, and the solved values must validate it. The tests import the
+// component DEFAULTS, so a default change that validates on load fails here.
 // ---------------------------------------------------------------------------
 
 test("RC lab: defaults do not validate, solved R/C does", () => {
-  assert.equal(isRcValidated(1000, 50), false, "default R=1000, C=50 gives tau = 0.05 s");
+  assert.equal(isRcValidated(rcDefaults.r, rcDefaults.c), false, "component defaults must not validate");
   assert.ok(Math.abs(rcTau(1000, 50) - 0.05) < 1e-12);
   assert.equal(isRcValidated(1000, 100), true, "C = 100 uF gives tau = 0.10 s");
   assert.equal(isRcValidated(2000, 50), true, "R = 2000 ohm gives tau = 0.10 s");
@@ -174,7 +223,7 @@ test("RC lab: defaults do not validate, solved R/C does", () => {
 });
 
 test("RL lab: defaults do not validate, solved E/R does", () => {
-  assert.equal(isRlValidated(5, 100), false, "default E=5, R=100 gives I_p = 0.05 A");
+  assert.equal(isRlValidated(rlDefaults.e, rlDefaults.r), false, "component defaults must not validate");
   assert.ok(Math.abs(rlIp(5, 100) - 0.05) < 1e-12);
   assert.equal(isRlValidated(5, 50), true, "R = 50 ohm gives I_p = 0.10 A");
   assert.equal(isRlValidated(10, 100), true, "E = 10 V gives I_p = 0.10 A");
@@ -182,7 +231,7 @@ test("RL lab: defaults do not validate, solved E/R does", () => {
 });
 
 test("lens lab: defaults do not validate, solved object position does", () => {
-  assert.equal(isLensValidated(5, -15), false, "default f'=5, OA=-15 gives gamma = -0.5");
+  assert.equal(isLensValidated(lensDefaults.fp, lensDefaults.oa), false, "component defaults must not validate");
   assert.ok(Math.abs(lensMagnification(15, 5) - -0.5) < 1e-12);
   assert.equal(isLensValidated(5, -10), true, "OA = -10 cm = -2 f' gives gamma = -1");
   assert.ok(Math.abs(lensMagnification(10, 5) - -1) < 1e-12);
@@ -191,7 +240,12 @@ test("lens lab: defaults do not validate, solved object position does", () => {
 });
 
 test("free fall lab: defaults do not validate, solved Earth drop does", () => {
-  assert.equal(isFreeFallValidated(10, 0, 9.8), false, "default h0=10 m falls in 1.43 s");
+  const g0 = freeFallPlanets.find((p) => p.id === freeFallDefaults.planet)?.g ?? 9.8;
+  assert.equal(
+    isFreeFallValidated(freeFallDefaults.h0, freeFallDefaults.v0, g0),
+    false,
+    "component defaults must not validate"
+  );
   assert.equal(isFreeFallValidated(20, 0, 9.8), true, "h0 = 20 m on Earth falls in 2.02 s");
   assert.equal(isFreeFallValidated(19, 0, 9.8), true, "h0 = 19 m is inside +-0.08 s");
   assert.equal(isFreeFallValidated(5, 0, 3.7), false, "Mars is not the Earth challenge");
@@ -199,22 +253,37 @@ test("free fall lab: defaults do not validate, solved Earth drop does", () => {
 });
 
 test("pendulum lab: defaults do not validate, solved Earth length does", () => {
-  assert.equal(isPendulumValidated(2, 9.8), false, "default L=2 m gives T0 = 2.84 s");
+  assert.equal(
+    isPendulumValidated(pendulumDefaults.l, pendulumDefaults.g),
+    false,
+    "component defaults must not validate"
+  );
   assert.equal(isPendulumValidated(1, 9.8), true, "L = 1 m on Earth gives T0 = 2.01 s");
   assert.equal(isPendulumValidated(0.2, 1.6), false, "the challenge is on Earth");
   assert.equal(isPendulumValidated(2.5, 9.8), false, "T0 = 3.17 s is out of tolerance");
 });
 
 test("diffraction lab: defaults do not validate, doubled width does", () => {
-  assert.equal(isDiffractionValidated(550, 0.2, 1), false, "default width is 5.5 mm, target is 11 mm");
+  assert.equal(
+    isDiffractionValidated(diffractionDefaults.lam, diffractionDefaults.a, diffractionDefaults.d),
+    false,
+    "component defaults must not validate"
+  );
   assert.ok(Math.abs(diffractionSpotWidth(550, 0.2, 1) - 5500) < 1e-9);
   assert.equal(isDiffractionValidated(550, 0.1, 1), true, "halving a doubles the width");
   assert.equal(isDiffractionValidated(550, 0.2, 2), true, "doubling D doubles the width");
   assert.equal(isDiffractionValidated(550, 0.2, 1.5), false, "width 8.25 mm is not doubled");
+  assert.equal(isDiffractionValidated(650, 0.1, 1), true, "target doubles with lambda");
+  assert.equal(isDiffractionValidated(650, 0.2, 2), true, "doubling D still doubles L at 650 nm");
+  assert.equal(isDiffractionValidated(650, 0.2, 1), false, "default a and D are not doubled at 650 nm");
 });
 
 test("Doppler lab: defaults do not validate, approaching source does", () => {
-  assert.equal(isDopplerValidated(600, 30), false, "default v_s=30 raises f by only 10 %");
+  assert.equal(
+    isDopplerValidated(dopplerDefaults.f0, dopplerDefaults.vs),
+    false,
+    "component defaults must not validate"
+  );
   assert.equal(isDopplerValidated(600, 60), true, "v_s = 60 m/s gives f >= 1.2 f0");
   assert.equal(isDopplerValidated(600, -60), false, "a receding source does not validate");
   assert.ok(
@@ -225,62 +294,77 @@ test("Doppler lab: defaults do not validate, approaching source does", () => {
 });
 
 test("electrochemical cell lab: defaults do not validate, Zn/Ag does", () => {
-  assert.equal(isCellValidated("zn_cu"), false, "default Zn/Cu gives 1.1 V");
+  assert.equal(isCellValidated(cellDefaults.couple), false, "component defaults must not validate");
   assert.equal(isCellValidated("fe_cu"), false, "Fe/Cu gives 0.44 V");
   assert.equal(isCellValidated("zn_ag"), true, "Zn/Ag gives the maximal 1.66 V");
   assert.equal(isCellValidated(null), false);
 });
 
 test("tangent lab: defaults do not validate, horizontal tangent does", () => {
-  assert.equal(isTangentValidated("x2", 2), false, "default x0=2 gives f'(2) = 4");
+  assert.equal(isTangentValidated("x2", tangentDefaults.x0), false, "component defaults must not validate");
   assert.equal(isTangentValidated("x2", 0), true, "f'(0) = 0 is horizontal");
   assert.equal(isTangentValidated("x2", 0.5), false, "f'(0.5) = 1 is not horizontal");
 });
 
 test("integral lab: defaults do not validate, larger n does", () => {
-  assert.equal(isIntegralValidated(3, "x2/4", 2), false, "default n=2 gives 6.25 % error");
-  assert.ok(integralRelativeError(3, "x2/4", 2) > 0.05);
+  assert.equal(
+    isIntegralValidated(integralDefaults.b, "x2/4", integralDefaults.n),
+    false,
+    "component defaults must not validate"
+  );
+  assert.ok(integralRelativeError(3, "x2/4", 2) > 0.05, "n=2 gives 6.25 % error");
   assert.equal(isIntegralValidated(3, "x2/4", 4), true, "n=4 gives less than 5 % error");
-  assert.ok(integralRelativeError(3, "x2/4", 4) <= 0.05);
   assert.equal(isIntegralValidated(3, "x2/4", 3), true, "n=3 already passes");
 });
 
 test("sequences lab: defaults do not validate, |q| < 1 does", () => {
-  assert.equal(isSequencesValidated("geom", 1.5), false, "default q=1.5 diverges");
+  assert.equal(
+    isSequencesValidated("geom", sequencesDefaults.r),
+    false,
+    "component defaults must not validate"
+  );
   assert.equal(isSequencesValidated("geom", 0.5), true, "q=0.5 converges to 0");
   assert.equal(isSequencesValidated("geom", 1), false, "q=1 is constant, not convergent");
   assert.equal(isSequencesValidated("arith", 0.5), false, "the challenge needs geometric mode");
 });
 
 test("complex lab: defaults do not validate, z = i does", () => {
-  assert.equal(isComplexValidated(1, 0), false, "default z=1 has arg 0");
+  assert.equal(isComplexValidated(complexDefaults.a, complexDefaults.b), false, "component defaults must not validate");
   assert.equal(isComplexValidated(0, 1), true, "z=i has |z|=1 and arg=pi/2");
   assert.equal(isComplexValidated(1, 1), false, "z=1+i is not on the unit circle");
   assert.equal(isComplexValidated(0, -1), false, "arg(z) = -pi/2");
 });
 
 test("binomial lab: defaults do not validate, E(X) = 6 does", () => {
-  assert.equal(isBinomialValidated(10, 0.4), false, "default E(X) = 4");
+  assert.equal(isBinomialValidated(binomialDefaults.n, binomialDefaults.p), false, "component defaults must not validate");
   assert.equal(isBinomialValidated(10, 0.6), true, "E(X) = 6");
   assert.equal(isBinomialValidated(15, 0.4), true, "E(X) = 6 with other n and p");
   assert.equal(isBinomialValidated(10, 0.5), false, "E(X) = 5 is out of tolerance");
 });
 
 test("trig lab: defaults do not validate, 45 degrees does", () => {
-  assert.equal(isTrigValidated(30), false, "default 30 deg gives sin != cos");
+  assert.equal(isTrigValidated(trigDefaults.th), false, "component defaults must not validate");
   assert.equal(isTrigValidated(45), true, "45 deg gives sin = cos");
   assert.equal(isTrigValidated(225), false, "225 deg is outside [0, pi/2]");
 });
 
 test("asymptotes lab: defaults do not validate, y = 2 does", () => {
-  assert.equal(isAsymptotesValidated("rat", 6, 2), false, "default a=6, c=2 gives y = 3");
+  assert.equal(
+    isAsymptotesValidated("rat", asymptotesDefaults.a, asymptotesDefaults.c),
+    false,
+    "component defaults must not validate"
+  );
   assert.equal(isAsymptotesValidated("rat", 4, 2), true, "a=4, c=2 gives y = 2");
   assert.equal(isAsymptotesValidated("rat", 6, 3), true, "a=6, c=3 gives y = 2");
   assert.equal(isAsymptotesValidated("inv", 4, 2), false, "the inverse function is not the challenge");
 });
 
 test("enzyme lab: defaults do not validate, optimum conditions do", () => {
-  assert.equal(isEnzymeValidated(37, 7, 60), false, "default [S]=60 % gives v = 0.6");
+  assert.equal(
+    isEnzymeValidated(enzymeDefaults.T, enzymeDefaults.ph, enzymeDefaults.s),
+    false,
+    "component defaults must not validate"
+  );
   assert.equal(isEnzymeValidated(37, 7, 90), true, "37 degC, pH 7, [S]=90 % gives v = 0.9");
   assert.equal(isEnzymeValidated(37, 7, 100), true, "maximum velocity is 1");
   assert.ok(Math.abs(enzymeVelocity(37, 7, 100) - 1) < 1e-12);
@@ -288,7 +372,7 @@ test("enzyme lab: defaults do not validate, optimum conditions do", () => {
 });
 
 test("Punnett lab: defaults do not validate, Aa x aa does", () => {
-  assert.equal(isPunnettValidated("het_het"), false, "default Aa x Aa gives 25 % recessive");
+  assert.equal(isPunnettValidated(punnettDefaults.couple), false, "component defaults must not validate");
   assert.equal(isPunnettValidated("het_hom"), true, "Aa x aa gives 50 % recessive");
   assert.equal(isPunnettValidated("hom_hom"), false, "AA x aa gives 0 % recessive");
   assert.equal(isPunnettValidated("hom_het"), false, "AA x Aa gives 0 % recessive");
@@ -296,13 +380,17 @@ test("Punnett lab: defaults do not validate, Aa x aa does", () => {
 });
 
 test("osmosis lab: defaults do not validate, isotonic C_ext does", () => {
-  assert.equal(isOsmosisValidated(1.6), false, "default C_ext=1.6 is hypertonic");
+  assert.equal(isOsmosisValidated(osmosisDefaults.cext), false, "component defaults must not validate");
   assert.equal(isOsmosisValidated(0.9), true, "C_ext = C_int = 0.9 is isotonic");
   assert.equal(isOsmosisValidated(0.1), false, "hypotonic is not isotonic");
 });
 
 test("immunology lab: defaults do not validate, secondary peak does", () => {
-  assert.equal(isImmunologyValidated("primary", 10), false, "default is the primary response");
+  assert.equal(
+    isImmunologyValidated(immunologyDefaults.mode, immunologyDefaults.t),
+    false,
+    "component defaults must not validate"
+  );
   assert.equal(isImmunologyValidated("secondary", 25), true, "secondary peak is at day 25");
   assert.equal(isImmunologyValidated("secondary", 24), true, "day 24 is inside +-1 day");
   assert.equal(isImmunologyValidated("secondary", 10), false, "before the secondary peak");
@@ -310,7 +398,11 @@ test("immunology lab: defaults do not validate, secondary peak does", () => {
 });
 
 test("geology lab: defaults do not validate, collision >= 30 Ma does", () => {
-  assert.equal(isGeologyValidated("subduction", 10), false, "default is subduction");
+  assert.equal(
+    isGeologyValidated(geologyDefaults.mode, geologyDefaults.time),
+    false,
+    "component defaults must not validate"
+  );
   assert.equal(isGeologyValidated("collision", 35), true, "collision at 35 Ma forms mountains");
   assert.equal(isGeologyValidated("collision", 30), true, "30 Ma is the minimum");
   assert.equal(isGeologyValidated("collision", 29), false, "29 Ma is too young");

@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useApp } from "@/lib/store";
 import { isAsymptotesValidated } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
+import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { useLiveSim } from "@/hooks/useLiveSim";
 
-const DEFAULTS = { a: 6, c: 2 };
+export const DEFAULTS = { a: 6, c: 2 };
 const W = 320;
 const H = 190;
 const L = 32;
@@ -20,9 +22,6 @@ export default function AsymptotesLab({ validated, onValidated }: { validated: b
   const [c, setC] = useState(DEFAULTS.c);
   const ha = a / c;
   const valid = isAsymptotesValidated("rat", a, c);
-  useEffect(() => {
-    if (valid && !validated) onValidated();
-  }, [valid, validated, onValidated]);
 
   // f(x) = a x / (c x + 1): vertical asymptote x = -1/c, horizontal asymptote y = a/c.
   const f = (x: number) => (a * x) / (c * x + 1);
@@ -63,6 +62,46 @@ export default function AsymptotesLab({ validated, onValidated }: { validated: b
   const vaLabelAnchor = xOf(va) > W - 82 ? "end" : "start";
   const vaLabelX = xOf(va) > W - 82 ? xOf(va) - 5 : xOf(va) + 5;
 
+  const dotLeftRef = useRef<SVGCircleElement>(null);
+  const dotRightRef = useRef<SVGCircleElement>(null);
+
+  const drawFrame = (time: number, dt: number) => {
+    if (dt === 0) {
+      const p = 0;
+      const lx = xMin + (va - eps - xMin) * p;
+      const rx = va + eps + (xMax - (va + eps)) * p;
+      dotLeftRef.current?.setAttribute("cx", nf(xOf(lx)));
+      dotLeftRef.current?.setAttribute("cy", nf(yOf(Math.max(yMin - 10, Math.min(yMax + 10, f(lx))))));
+      dotRightRef.current?.setAttribute("cx", nf(xOf(rx)));
+      dotRightRef.current?.setAttribute("cy", nf(yOf(Math.max(yMin - 10, Math.min(yMax + 10, f(rx))))));
+      return;
+    }
+    const p = (time * 0.22) % 1;
+    const lx = xMin + (va - eps - xMin) * p;
+    const rx = va + eps + (xMax - (va + eps)) * p;
+    const ly = Math.max(yMin - 10, Math.min(yMax + 10, f(lx)));
+    const ry = Math.max(yMin - 10, Math.min(yMax + 10, f(rx)));
+    dotLeftRef.current?.setAttribute("cx", nf(xOf(lx)));
+    dotLeftRef.current?.setAttribute("cy", nf(yOf(ly)));
+    dotRightRef.current?.setAttribute("cx", nf(xOf(rx)));
+    dotRightRef.current?.setAttribute("cy", nf(yOf(ry)));
+  };
+
+  const resetParams = () => {
+    setA(DEFAULTS.a);
+    setC(DEFAULTS.c);
+  };
+  const sim = useLiveSim({ onFrame: drawFrame, onReset: resetParams });
+
+  useEffect(() => {
+    if (valid && !validated) onValidated();
+  }, [valid, validated, onValidated]);
+
+  const lx0 = xMin;
+  const ly0 = Math.max(yMin - 10, Math.min(yMax + 10, f(lx0)));
+  const rx0 = va + eps;
+  const ry0 = Math.max(yMin - 10, Math.min(yMax + 10, f(rx0)));
+
   return (
     <div className="space-y-3">
       <div className="card overflow-hidden p-3.5">
@@ -87,46 +126,34 @@ export default function AsymptotesLab({ validated, onValidated }: { validated: b
             <line key={`gy-${i}`} x1={L} x2={W - R} y1={yOf(y)} y2={yOf(y)} stroke="currentColor" strokeOpacity="0.1" strokeWidth="0.8" />
           ))}
           <g clipPath="url(#asym-clip)">
-            {/* Asymptotes */}
             <line x1={xOf(va)} x2={xOf(va)} y1={T} y2={H - B} stroke="#ef4444" strokeWidth="1.5" strokeDasharray="5 4" />
             <line x1={L} x2={W - R} y1={yOf(ha)} y2={yOf(ha)} stroke="#3b82f6" strokeWidth="1.5" strokeDasharray="5 4" />
-            {/* Curve branches */}
             <path d={leftBranch} fill="none" stroke="#f97316" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
             <path d={rightBranch} fill="none" stroke="#f97316" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            {/* Animated dots approaching the asymptotes */}
+            <circle ref={dotLeftRef} cx={nf(xOf(lx0))} cy={nf(yOf(ly0))} r="4" fill="#10b981" stroke="#fff" strokeWidth="1" />
+            <circle ref={dotRightRef} cx={nf(xOf(rx0))} cy={nf(yOf(ry0))} r="4" fill="#10b981" stroke="#fff" strokeWidth="1" />
           </g>
-          {/* Axes */}
           <line x1={L} x2={W - R} y1={zeroY} y2={zeroY} stroke="currentColor" strokeWidth="1" />
           <line x1={xOf(0)} x2={xOf(0)} y1={T} y2={H - B} stroke="currentColor" strokeWidth="1" />
           <text x={W - R} y={zeroY + 13} fontSize="8" textAnchor="end" fill="currentColor">x</text>
-          <text x={Math.min(W - 14, xOf(0) + 5)} y={T + 8} fontSize="8" fill="currentColor">y</text>
+          <text x={L + 6} y={T + 9} fontSize="8" fill="currentColor">y</text>
           {xTicks.map((x) => (
-            <text key={`tx-${x}`} x={xOf(x)} y={Math.min(H - 3, zeroY + 14)} fontSize="7.5" textAnchor="middle" fill="currentColor">
-              {x}
-            </text>
+            <text key={`tx-${x}`} x={xOf(x)} y={Math.min(H - 3, zeroY + 14)} fontSize="7.5" textAnchor="middle" fill="currentColor">{x}</text>
           ))}
           {yTicks.map((y, i) => (
-            <text
-              key={`ty-${i}`}
-              x={xOf(0) > 54 ? xOf(0) - 5 : xOf(0) + 5}
-              y={Math.min(H - B - 2, Math.max(T + 8, yOf(y) + 2.5))}
-              fontSize="7.5"
-              textAnchor={xOf(0) > 54 ? "end" : "start"}
-              fill="currentColor"
-            >
+            <text key={`ty-${i}`} x={xOf(0) > 54 ? xOf(0) - 5 : xOf(0) + 5} y={Math.min(H - B - 2, Math.max(T + 8, yOf(y) + 2.5))} fontSize="7.5" textAnchor={xOf(0) > 54 ? "end" : "start"} fill="currentColor">
               {y.toFixed(1)}
             </text>
           ))}
-          <text x={vaLabelX} y={T + 11} fontSize="8" fontWeight="700" textAnchor={vaLabelAnchor} fill="#ef4444">
-            x = {va.toFixed(2)}
-          </text>
-          <text x={L + 5} y={Math.max(T + 24, yOf(ha) - 5)} fontSize="8" fontWeight="700" fill="#3b82f6">
-            y = {ha.toFixed(1)}
-          </text>
+          <text x={vaLabelX} y={T + 11} fontSize="8" fontWeight="700" textAnchor={vaLabelAnchor} fill="#ef4444">x = {va.toFixed(2)}</text>
+          <text x={L + 5} y={Math.max(T + 24, yOf(ha) - 5)} fontSize="8" fontWeight="700" fill="#3b82f6">y = {ha.toFixed(1)}</text>
         </svg>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <LabReadout label={t("labs.asymptotes.r.ha")} value={`${ha.toFixed(1)}`} />
         </div>
       </div>
+      <SimControlsBar sim={sim} />
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.asymptotes.s.a")} value={a} min={0} max={10} step={0.5} display={`${a}`} onChange={setA} />
         <LabSlider label={t("labs.asymptotes.s.c")} value={c} min={0.5} max={5} step={0.5} display={`${c}`} onChange={setC} />
@@ -137,10 +164,7 @@ export default function AsymptotesLab({ validated, onValidated }: { validated: b
         validated={validated}
         validatedLabel={t("labs.validated")}
         doneText={t("labs.tpDone")}
-        onReset={() => {
-          setA(DEFAULTS.a);
-          setC(DEFAULTS.c);
-        }}
+        onReset={sim.reset}
         resetLabel={t("labs.reset")}
       />
     </div>

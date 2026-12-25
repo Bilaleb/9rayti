@@ -735,21 +735,27 @@ export function isPendulumValidated(length: number, g: number): boolean {
 }
 
 // Diffraction: the central spot width L = 2 lambda D / a doubles when a halves or D doubles.
-export const DIFFRACTION_A_MAX = 0.5;
-export const DIFFRACTION_D_MAX = 3.0;
-// Starting set of the lab (lambda = 550 nm, a = 0.2 mm, D = 1 m).
-// diffractionSpotWidth() returns 2*lambda*D/a in nm·m/mm (5500 = 5.5 mm).
-export const DIFFRACTION_BASE_L = (2 * 550 * 1) / 0.2; // 5500 (5.5 mm)
-// Challenge: double the central spot width from the starting set.
-export const DIFFRACTION_TARGET_L = 2 * DIFFRACTION_BASE_L; // 11000 (11 mm)
+// Reference slit width and screen distance of the lab (a = 0.2 mm, D = 1 m).
+// The challenge is "adjust a or D to double L", so the target follows the current lambda:
+// target = 2 * width(lambda, reference a, reference D).
+export const DIFFRACTION_BASE_A = 0.2;
+export const DIFFRACTION_BASE_D = 1;
 export const DIFFRACTION_TOLERANCE = 0.05; // 5 %
 export function diffractionSpotWidth(lambda: number, a: number, d: number): number {
   if (!(a > 0) || !(d > 0) || !(lambda > 0)) return NaN;
   return (2 * lambda * d) / a;
 }
+export function diffractionTargetWidth(lambda: number): number {
+  return 2 * diffractionSpotWidth(lambda, DIFFRACTION_BASE_A, DIFFRACTION_BASE_D);
+}
 export function isDiffractionValidated(lambda: number, a: number, d: number): boolean {
   const L = diffractionSpotWidth(lambda, a, d);
-  return Number.isFinite(L) && Math.abs(L - DIFFRACTION_TARGET_L) <= DIFFRACTION_TARGET_L * DIFFRACTION_TOLERANCE;
+  const target = diffractionTargetWidth(lambda);
+  return (
+    Number.isFinite(L) &&
+    Number.isFinite(target) &&
+    Math.abs(L - target) <= target * DIFFRACTION_TOLERANCE
+  );
 }
 
 // Doppler: approaching source (v_s > 0) shifts f above f_0.
