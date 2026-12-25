@@ -6,13 +6,13 @@ export type LabExplanation = {
 export const LAB_EXPLANATIONS: Record<string, LabExplanation> = {
   "tp_titration": {
     fr: [
-      "Départ (acide) : Le bécher contient un acide (pH très bas).",
+      "Départ (acide) : Le bêcher contient un acide (pH très bas).",
       "Ajout de la base : Les gouttes tombent de la burette et neutralisent progressivement l'acide.",
-      "Point d'équivalence (`E`) : Saut brutal du pH autour de `pH = 7`, moment exact de la neutralisation.",
+      "Point d'équivalence (`E`) : Basculement brutal du pH autour de `pH = 7`, moment exact de la neutralisation.",
       "Après l'équivalence : Le milieu devient basique et la courbe se stabilise en haut.",
     ],
     ar: [
-      "البداية (حمضي): الكأس يحتوي على محلول حمضي (pH منخفض جداً).",
+      "البداية (حمضي): الإناء يحتوي على محلول حمضي (pH منخفض جداً).",
       "إضافة القاعدة: تتساقط قطرات القاعدة من السحابة لتعادل الحمض تدريجياً.",
       "نقطة التكافؤ (`E`): قفزة عمودية سريعة في الـ pH عند تقاطع المنحنى مع خط `pH = 7`، وهي لحظة التعادل.",
       "بعد التكافؤ: يصبح المحلول قاعدياً ويستقر المنحنى في الأعلى.",
@@ -29,7 +29,7 @@ export const LAB_EXPLANATIONS: Record<string, LabExplanation> = {
       "نوى غير مستقرة: كل نواة مشعة لها احتمال ثابت للتفتت بشكل عشوائي.",
       "التفتت: وميض يشير إلى تحول النواة الأم إلى نواة بنت أكثر استقراراً.",
       "عمر النصف (`t₁/₂`): المدة اللازمة لتفتت نصف عدد النوى البدئية.",
-      "منحنى `N(t)`: يتناقص عدد النوى بشكل أُسّي تدريجياً دون أن يساوي الصفر تماماً.",
+      "منحنى `N(t)`: يتناقص عدد النوى بشكل أسّي تدريجياً دون أن يساوي الصفر تماماً.",
     ],
   },
   "tp_waves": {
@@ -69,7 +69,7 @@ export const LAB_EXPLANATIONS: Record<string, LabExplanation> = {
     ],
     ar: [
       "الانطلاق: تنقسم السرعة البدئية إلى مركبة أفقية `vₓ` وأخرى عمودية `vᵧ`.",
-      "أفقياً: بإهمال الاحتكاف، تبقى السرعة `vₓ` ثابتة طيلة مدة الطيران.",
+      "أفقياً: بإهمال احتكاك، تبقى السرعة `vₓ` ثابتة طيلة مدة الطيران.",
       "الجاذبية: تتغير `vᵧ` فقط بفعل الثقالة `g` (تنعدم في القمة ثم تصبح سالبة).",
       "المسار: ينتج عنهما مسار شلجمي يتحدد مداه بالسرعة البدئية وزاوية الإطلاق.",
     ],
@@ -138,7 +138,7 @@ export const LAB_EXPLANATIONS: Record<string, LabExplanation> = {
       "Effet de la planète : Plus `g` est fort (ex. Terre vs Lune), plus la chute est rapide.",
     ],
     ar: [
-      "قوة وحيدة: يخضع الجسم لوزنه فقط بإهمال احتكاف الهواء.",
+      "قوة وحيدة: يخضع الجسم لوزنه فقط بإهمال احتكاك الهواء.",
       "تسارع ثابت: تزداد السرعة بشكل خطي مع الزمن (`v = g·t`).",
       "النقاط المتعاقبة: تزايد المسافة بين نقطتين متتاليتين يبرهن على تسارع الحركة.",
       "أثر الكوكب: كلما كبرت `g` (الأرض مقارنة بالقمر) كان السقوط أسرع.",
@@ -196,7 +196,7 @@ export const LAB_EXPLANATIONS: Record<string, LabExplanation> = {
     ar: [
       "الأنود (`-`): يتأكسد الفلز ويحرر الإلكترونات نحو الدارة الخارجية.",
       "الكاثود (`+`): تصل الإلكترونات فتختزل أيونات نصف العمود الموجب.",
-      "القنطرة الملحية: تحافظ على التعادل الكهربائي عبر حركة الأيونات.",
+      "الملاط الملحي: تحافظ على التعادل الكهربائي عبر حركة الأيونات.",
       "القوة المحركة الكهربائية (`E`): كلما كبر الفرق بين المزدوجتين ارتفع التوتر.",
     ],
   },
@@ -219,13 +219,13 @@ export const LAB_EXPLANATIONS: Record<string, LabExplanation> = {
       "Découpage : L'intervalle `[0, b]` est divisé en `n` petits rectangles sous la courbe.",
       "Somme de Riemann (`Sₙ`) : La somme des aires des rectangles approche l'aire exacte.",
       "Convergence : Quand `n` augmente, l'erreur entre `Sₙ` et `I` diminue rapidement.",
-      "Intégrale (`I`) : C'est la limite exacte de l'aire sous `C_f` lorsque `n → +∞`.",
+      "Intégrale (`I`) : C'est la limite exacte de l'aire sous `C_f` lorsque `n` tend vers +∞.",
     ],
     ar: [
       "التجزئة: يُقسّم المجال `[0, b]` إلى `n` مستطيلات صغيرة تحت المنحنى.",
       "مجموع ريمان (`Sₙ`): مجموع مساحات المستطيلات يُقرّب المساحة الحقيقية.",
       "التقارب: كلما زاد عدد المستطيلات `n` اقترب `Sₙ` من القيمة الدقيقة `I`.",
-      "التكامل (`I`): هو النهاية الدقيقة للمساحة تحت `C_f` عندما `n → +∞`.",
+      "التكامل (`I`): هو النهاية الدقيقة للمساحة تحت `C_f` عندما `n` tend vers +∞.",
     ],
   },
   "tp_sequences": {
@@ -247,9 +247,9 @@ export const LAB_EXPLANATIONS: Record<string, LabExplanation> = {
       "Argument `θ` : Angle orienté entre l'axe des réels et le vecteur `OM`.",
     ],
     ar: [
-      "اللاحق `z = a + ib`: تربط النقطة `M` الجزء الحقيقي `a` بالأفصول والتخيلي `b` بالأرتوب.",
-      "المعيار `|z|`: طول المتجهة `OM` ويساوي `√(a² + b²)`.",
-      "العمدة `θ`: الزاوية الموجهة بين المحور الحقيقي والمتجهة `OM`.",
+      "العلاق `z = a + ib`: تربط النقطة `M` الجزء الحقيقي `a` بالمحور الأفقي والجزء التخيلي `b` بالعمودي.",
+      "القيمة `|z|`: طول المتجهة `OM` ويساوي `√(a² + b²)`.",
+      "الزاوية `θ`: الزاوية الموجهة بين المحور الحقيقي والمتجهة `OM`.",
     ],
   },
   "tp_binomial": {
@@ -272,19 +272,19 @@ export const LAB_EXPLANATIONS: Record<string, LabExplanation> = {
     ],
     ar: [
       "النقطة `M(θ)`: تدور على دائرة شعاعها `1` في المنحى الموجب (عكس عقارب الساعة).",
-      "الإسقاطات: الأفصول يعطي `cos(θ)` والأرتوب يعطي `sin(θ)`.",
+      "الإحداثيات: الأفقي يعطي `cos(θ)` والعمودي يعطي `sin(θ)`.",
       "العلاقة الأساسية: يحقق المثلث القائم دائماً `cos²(θ) + sin²(θ) = 1`.",
     ],
   },
   "tp_asymptotes": {
     fr: [
       "Asymptote verticale : Droite `x = x₀` vers laquelle la courbe s'envole vers `±∞` sans la traverser.",
-      "Asymptote horizontale : Droite `y = L` que la courbe approche indéfiniment quand `x → ±∞`.",
+      "Asymptote horizontale : Droite `y = L` que la courbe approche indéfiniment quand `x` tend vers ±∞.",
       "Lecture graphique : Les branches se rapprochent des pointillés à mesure qu'on s'éloigne.",
     ],
     ar: [
       "مقارب عمودي: مستقيم `x = x₀` يقترب منه المنحنى نحو `±∞` دون أن يقطعه.",
-      "مقارب أفقي: مستقيم `y = L` يقترب منه المنحنى كلما اتجه `x → ±∞`.",
+      "مقارب أفقي: مستقيم `y = L` يقترب منه المنحنى كلما اتجه `x` نحو ±∞.",
       "القراءة المبيانية: تلتصق فروع المنحنى بالخطوط المتقطعة تدريجياً.",
     ],
   },
@@ -297,7 +297,7 @@ export const LAB_EXPLANATIONS: Record<string, LabExplanation> = {
     ar: [
       "المنطقة المثلى: يبلغ الإنزيم سرعته القصوى عند درجة الحرارة أو الـ pH الأمثل.",
       "حرارة منخفضة: يتباطأ التفاعل بسبب قلة التصادمات بين الجزيئات.",
-      "الإتلاف (التمسخ): عند تجاوز الحد الأقصى يفقد الإنزيم شكله ونشاطه نهائياً.",
+      "التحلل (التبدل الشكلي): عند تجاوز الحد الأقصى يفقد الإنزيم شكله ونشاطه نهائياً.",
     ],
   },
   "tp_punnett": {
@@ -307,7 +307,7 @@ export const LAB_EXPLANATIONS: Record<string, LabExplanation> = {
       "Fréquences : Les barres résument les proportions génotypiques et phénotypiques attendues.",
     ],
     ar: [
-      "أمشاج الأبوين: توضع حليلات كل أب في الأعلى وعلى الجانب.",
+      "أجزاء الأبوين: توضع حليلات كل أب في الأعلى وعلى الجانب.",
       "التزاوج: كل خانة تجمع حليلاً من الأب وآخر من الأم لتحديد النمط الوراثي.",
       "النسب: تلخص الأعمدة نسب الأنماط الوراثية والمظهرية المتوقعة.",
     ],
@@ -320,14 +320,14 @@ export const LAB_EXPLANATIONS: Record<string, LabExplanation> = {
     ],
     ar: [
       "حركة الماء: تنتقل جزيئات `H₂O` عبر الغشاء نحو الوسط الأكثر تركيزاً.",
-      "وسط ناقص التوتر: يدخل الماء فتنتفخ الفجوة (حالة امتلاء).",
-      "وسط مفرط التوتر: يخرج الماء فتنكمش الفجوة (حالة بلزمة).",
+      "وسط ناقص التوتر: يدخل الماء إلى الخلية فيتوسع الفراغ (امتلاء).",
+      "وسط مفرط التوتر: يخرج الماء من الخلية فيتقلص الفجوة (بلزمة).",
     ],
   },
   "tp_immunology": {
     fr: [
       "Réponse primaire : Après le premier contact, la production d'anticorps est lente et modérée.",
-      "Mémoire immunitaire : Des lymphocytes mémoire persistants dans l'organisme.",
+      "Mémoire immunitaire : Des lymphocytes de mémoire persistent dans l'organisme.",
       "Réponse secondaire : Lors d'un second contact, la réaction est beaucoup plus rapide et massive.",
     ],
     ar: [
@@ -343,7 +343,7 @@ export const LAB_EXPLANATIONS: Record<string, LabExplanation> = {
       "Reliefs : La compression soulève progressivement les chaînes de montagnes (collision) ou forme des fosses et volcans (subduction).",
     ],
     ar: [
-      "الطمر / التصادم: تتقارب الصفائح وفق الأسهم تحت تأثير القوى التكتونية.",
+      "الطمر / التصادم: تتقارب الصفائح تحت تأثير القوى التكتونية حسب السهم.",
       "البؤر الزلزالية: تحرر الضغوط طاقة فجائية على شكل موجات زلزالية (الحلقات الحمراء).",
       "التضاريس: يؤدي الانضغاط تدريجياً إلى نشوء سلاسل جبلية (تصادم) أو حفر وبراكين (طمر).",
     ],

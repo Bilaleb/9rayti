@@ -25,7 +25,7 @@ export function LabExplanationAccordion({ id }: { id: string }) {
         onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
         aria-controls={`lab-explanation-${id}`}
-        className="flex min-h-[44px] w-full items-center justify-between gap-2 text-left"
+        className="flex min-h-[44px] w-full items-center justify-between gap-2 text-start"
       >
         <span className="text-[11.5px] font-bold text-navy dark:text-slate-100">
           {t("labs.explain.title")}
