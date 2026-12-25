@@ -1,12 +1,12 @@
 'use client'
 
 import { useEffect } from 'react'
-import { markSimulationCompleted, isSimulationCompleted } from '@/src/labsProgress'
-import { updateStreakIfNewDay, getStreak } from '@/src/streak'
+import { markSimulationCompleted } from '@/src/labsProgress'
+import { updateStreakIfNewDay } from '@/src/streak'
 
 type CircuitParams = { type: 'series' | 'parallel'; r?: number; l?: number; c?: number }
 
-export function LabCircuit(): JSX.Element {
+export function LabCircuit() {
   const [params, setParams] = useState<CircuitParams>({ type: 'series' })
   const [done, setDone] = useState(false)
 
@@ -33,7 +33,7 @@ export function LabCircuit(): JSX.Element {
 
   return (
     <div className="p-6 max-w-lg mx-auto">
-      <h2 className="text-xl font-bold mb-4">Laboratoire : Circuit électrique</h2>
+      <h2 className="text-xl font-bold mb-4">Laboratoire : Circuit électrique</h2>
       <form className="space-y-4">
         <label className="flex items-center gap-2">
           <select
@@ -109,7 +109,7 @@ export function LabCircuit(): JSX.Element {
 
       {params.r !== undefined || params.l !== undefined || params.c !== undefined ? (
         <p className="mt-4 text-sm">
-          Lien partageable :{" "}
+          Lien partageable :{" "}
           <code className="font-mono break-all">
             /simulator?sim=circuit&type={params.type}&r={params.r ?? 0}&l={params.l ?? 0}&c={params.c ?? 0}
           </code>
