@@ -7,6 +7,20 @@ type SimProgress = Record<string, boolean> // simId → completed
 const STORAGE_KEY = 'labSimProgress'
 
 /**
+ * Helper: get the current user id (or 'guest' if not authenticated)
+ */
+async function getCurrentUserId(): Promise<string> {
+  try {
+    const supa = getSupabase()
+    const { data, error } = await supa.auth.getUser()
+    if (error || !data?.user) return 'guest'
+    return data.user.id
+  } catch {
+    return 'guest'
+  }
+}
+
+/**
  * Get the completion map.
  * If the user is authenticated we read from Supabase, otherwise localStorage.
  */
@@ -35,8 +49,7 @@ export async function getProgress(): Promise<SimProgress> {
 export async function markSimulationCompleted(simId: string) {
   if (isAuthAvailable()) {
     const supa = getSupabase()
-    const maybeUser = supa.auth?.getUser()
-    const userId = maybeUser?.user?.id ?? 'guest'
+    const userId = await getCurrentUserId()
     const { error } = await supa
       .from('user_sim_progress')
       .upsert({ sim_id: simId, completed: true, user_id: userId }, {
@@ -44,7 +57,10 @@ export async function markSimulationCompleted(simId: string) {
       })
     if (error) console.error('Supabase mark error', error)
     else {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({...getProgress(), [simId]: true}))
+      // keep localStorage in sync for offline / non‑auth users
+      const progress = getProgress()
+      progress[simId] = true
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress))
     }
   } else {
     const progress = getProgress()
@@ -76,8 +92,7 @@ export async function isSimulationCompleted(simId: string): Promise<boolean> {
 export async function resetProgress() {
   if (isAuthAvailable()) {
     const supa = getSupabase()
-    const maybeUser = supa.auth?.getUser()
-    const userId = maybeUser?.user?.id ?? 'guest'
+    const userId = await getCurrentUserId()
     await supa.from('user_sim_progress').delete().eq('user_id', userId)
   }
   localStorage.removeItem(STORAGE_KEY)
