@@ -76,7 +76,7 @@ export function LabRlc() {
       {/* Shareable link example */}
       {params.r || params.l || params.c ? (
         <p className="mt-4 text-sm">
-          Lien partageable :{" "}
+          Lien partageable : {" "}
           <code className="font-mono break-all">
             /simulator?sim=rlc&r={params.r}&l={params.l}&c={params.c}
           </code>

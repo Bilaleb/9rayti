@@ -109,7 +109,7 @@ export function LabCircuit() {
 
       {params.r !== undefined || params.l !== undefined || params.c !== undefined ? (
         <p className="mt-4 text-sm">
-          Lien partageable :{" "}
+          Lien partageable : {" "}
           <code className="font-mono break-all">
             /simulator?sim=circuit&type={params.type}&r={params.r ?? 0}&l={params.l ?? 0}&c={params.c ?? 0}
           </code>
