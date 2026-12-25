@@ -1,6 +1,8 @@
 import type { ReactNode, ReactElement } from 'react'
+import { useState, useEffect } from 'react'
+import { markSimulationCompleted, isSimulationCompleted } from '@/src/labsProgress'
+import { getSupabase, isAuthAvailable } from '@/lib/supabase'
 
-// Simple data structures
 type Subject =
   | 'math'
   | 'physics'
@@ -11,7 +13,7 @@ type Subject =
   | 'history'
   | 'english'
 
-type SimId = 'ohm' | 'rlc' | 'acid-base' | 'radioactive' // example sims
+type SimId = 'ohm' | 'rlc' | 'acid-base' | 'radioactive'
 
 type PlanItem = {
   subject: Subject
@@ -20,7 +22,7 @@ type PlanItem = {
   reason: string // why this is suggested
 }
 
-// Mock data: which sims are linked to which subjects
+// Which simulations are linked to which subjects
 const subjectSimMap: Record<Subject, SimId[]> = {
   math: ['ohm', 'rlc'],
   physics: ['ohm', 'acid-base'],
@@ -32,35 +34,20 @@ const subjectSimMap: Record<Subject, SimId[]> = {
   english: [],
 }
 
-// Mock lessons links (you would replace with real Next.js routes)
+// Lesson links (replace with real routes when ready)
 const lessonLinks: Record<Subject, string> = {
   math: '/lessons/math-ohm',
   physics: '/lessons/physics-ohm',
   svt: '/lessons/svt-acid-base',
-  // others empty for now
 }
 
-// Helper: pick a subject with the lowest completed‑sim count (you could query progress)
-function pickSuggestedSubject(completedSimCount: Record<Subject, number>): Subject {
-  // simple: choose subject with smallest count; if tie, pick first
-  let best: Subject = 'math'
-  let bestCount = Infinity
-  for (const s of Object.keys(completedSimCount) as Subject[]) {
-    const c = completedSimCount[s]
-    if (c < bestCount) {
-      bestCount = c
-      best = s
-    }
-  }
-  return best
-}
-
-export function StudyPlanPage(): ReactElement {
-  // In a real app you would fetch the user's progress from Supabase or localStorage.
-  // Here we use dummy counts.
-  const dummyCompleted: Record<Subject, number> = {
-    math: 2,
-    physics: 1,
+// ---------------------------------------------------------------------------
+// Helper: fetch how many simulations the current user has completed per subject
+// ---------------------------------------------------------------------------
+async function fetchCompletedCounts(): Promise<Record<Subject, number>> {
+  const counts: Record<Subject, number> = {
+    math: 0,
+    physics: 0,
     svt: 0,
     philosophy: 0,
     french: 0,
@@ -69,14 +56,101 @@ export function StudyPlanPage(): ReactElement {
     english: 0,
   }
 
-  const suggested = pickSuggestedSubject(dummyCompleted)
+  if (!isAuthAvailable()) {
+    // return zeros so the UI still works without a Supabase backend
+    return counts
+  }
+
+  const supa = getSupabase()
+  try {
+    // Get all completed simulations for the current user
+    const { data, error } = await supa
+      .from('user_sim_progress')
+      .select('sim_id')
+      .eq('completed', true) // only completed rows
+    if (error) throw error
+
+    // Map sim_id → subject using our static map
+    const simToSubject: Record<SimId, Subject[]> = {} as Record<SimId, Subject[]>
+    // Build reverse lookup
+    Object.entries(subjectSimMap).forEach(([sub, sims]) => {
+      sims.forEach((sid) => {
+        if (!simToSubject[sid]) simToSubject[sid] = []
+        simToSubject[sid].push(sub as Subject)
+      })
+    })
+
+    // Increment counts
+    ;(data as any[]).forEach((row: any) => {
+      const simId: SimId = row.sim_id as SimId
+      const possibleSubjects = simToSubject[simId] || []
+      // if a simulation belongs to multiple subjects, count it for each
+      possibleSubjects.forEach((sub) => {
+        counts[sub] = (counts[sub] || 0) + 1
+      })
+    })
+  } catch (e) {
+    console.error('Failed to fetch completed counts', e)
+  }
+
+  return counts
+}
+
+export default function StudyPlanPage(): ReactElement {
+  const [completedCounts, setCompletedCounts] = useState<Record<Subject, number>>({
+    math: 2,
+    physics: 1,
+    svt: 0,
+    philosophy: 0,
+    french: 0,
+    arabic: 0,
+    history: 0,
+    english: 0,
+  })
+
+  useEffect(() => {
+    // Initial fetch; after that we could re‑fetch periodically or on focus
+    ;(async () => {
+      const counts = await fetchCompletedCounts()
+      setCompletedCounts(counts)
+    })()
+  }, [])
+
+  // Pick the subject with the fewest completed simulations
+  function pickSuggestedSubject(
+    completedSimCount: Record<Subject, number>
+  ): Subject {
+    let best: Subject = 'math'
+    let bestCount = Infinity
+    for (const s of Object.keys(completedSimCount) as Subject[]) {
+      const c = completedSimCount[s]
+      if (c < bestCount) {
+        bestCount = c
+        best = s
+      }
+    }
+    return best
+  }
+
+  const suggested = pickSuggestedSubject(completedCounts)
   const simIds = subjectSimMap[suggested] || []
   const simId = simIds.length > 0 ? simIds[0] : undefined
   const lessonLink = lessonLinks[suggested] || '#'
+
   const reason =
     simId !== undefined
       ? `Revue du ${suggested} + simulation ${simId}`
       : `Revue du ${suggested}`
+
+  // -------------------------------------------------------------------------
+  // Handler: mark the chosen simulation as completed and update streak
+  // -------------------------------------------------------------------------
+  const handleMarkCompleted = async (id: SimId) => {
+    await markSimulationCompleted(id)
+    // refresh counts so the UI updates immediately
+    const newCounts = await fetchCompletedCounts()
+    setCompletedCounts(newCounts)
+  }
 
   return (
     <main className="p-6">
@@ -119,21 +193,15 @@ export function StudyPlanPage(): ReactElement {
           </a>
         </p>
 
-        <p className="text-sm text-slate-500">
-          {reason}
-        </p>
+        <p className="text-sm text-slate-500">{reason}</p>
 
         <button
-          onClick={() => {
-            // could trigger some analytics or store the choice
-            window.alert('Plan enregistré !')
-          }}
-          className="mt-4 btn-primary">
+          onClick={() => handleMarkCompleted(simId as SimId)}
+          className="mt-4 btn-primary"
+        >
           Marquer comme effectué
         </button>
       </div>
     </main>
   )
 }
-
-export default StudyPlanPage
