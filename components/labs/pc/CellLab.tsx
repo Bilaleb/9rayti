@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isCellValidated, CELL_COUPLES, type CellCoupleId } from "@/lib/labs";
 import { ChallengeCard, LabPills, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { couple: "zn_ag" as CellCoupleId, c2: 0.5 };
+const DEFAULTS = { couple: "zn_cu" as CellCoupleId, c2: 0.5 };
 const W = 320;
 const H = 190;
 const nf = (v: number) => (Number.isFinite(v) ? v.toFixed(1) : "0");

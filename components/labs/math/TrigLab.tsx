@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isTrigValidated } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { th: 45 };
+const DEFAULTS = { th: 30 };
 const W = 320;
 const H = 190;
 const CX = 160;

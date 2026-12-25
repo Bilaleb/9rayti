@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isPendulumValidated, pendulumPeriod } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { l: 1, g: 9.8 };
+const DEFAULTS = { l: 2, g: 9.8 };
 const W = 320;
 const H = 190;
 const nf = (v: number) => (Number.isFinite(v) ? v.toFixed(1) : "0");

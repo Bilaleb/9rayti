@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isPunnettValidated, type PunnettCrossId } from "@/lib/labs";
 import { ChallengeCard, LabPills, LabReadout } from "@/components/labs/LabUi";
 
-const DEFAULTS = { couple: "het_hom" as PunnettCrossId };
+const DEFAULTS = { couple: "het_het" as PunnettCrossId };
 const W = 320;
 const H = 190;
 

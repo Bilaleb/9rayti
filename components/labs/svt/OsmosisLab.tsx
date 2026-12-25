@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isOsmosisValidated, osmosisState } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { cext: 0.9 };
+const DEFAULTS = { cext: 1.6 };
 const W = 320;
 const H = 190;
 const nf = (v: number) => (Number.isFinite(v) ? v.toFixed(1) : "0");

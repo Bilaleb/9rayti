@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isImmunologyValidated, type ImmunologyModeId } from "@/lib/labs";
 import { ChallengeCard, LabPills, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { mode: "secondary" as ImmunologyModeId, t: 10 };
+const DEFAULTS = { mode: "primary" as ImmunologyModeId, t: 10 };
 const W = 320;
 const H = 190;
 const L = 34;
@@ -32,7 +32,7 @@ export default function ImmunologyLab({ validated, onValidated }: { validated: b
   const [mode, setMode] = useState<ImmunologyModeId>(DEFAULTS.mode);
   const [time, setTime] = useState(DEFAULTS.t);
   const phase = t(mode === "primary" ? "labs.immunology.c.i1" : "labs.immunology.c.i2");
-  const valid = isImmunologyValidated(mode);
+  const valid = isImmunologyValidated(mode, time);
   useEffect(() => {
     if (valid && !validated) onValidated();
   }, [valid, validated, onValidated]);
@@ -119,7 +119,7 @@ export default function ImmunologyLab({ validated, onValidated }: { validated: b
           {/* Axes */}
           <line x1={L} x2={W - R} y1={baseY} y2={baseY} stroke="currentColor" strokeWidth="1" />
           <line x1={L} x2={L} y1={T} y2={baseY} stroke="currentColor" strokeWidth="1" />
-          <text x={L + 5} y={T - 5} fontSize="8" fill="currentColor">Anticorps</text>
+          <text x={L + 5} y={T - 5} fontSize="8" fill="currentColor">{t("labs.immunology.axis")}</text>
           <text x={L - 5} y={yOf(1) + 2.5} fontSize="7.5" textAnchor="end" fill="currentColor">1.0</text>
           <text x={L - 5} y={baseY + 2.5} fontSize="7.5" textAnchor="end" fill="currentColor">0</text>
           {xTicks.map((d) => (
@@ -130,7 +130,7 @@ export default function ImmunologyLab({ validated, onValidated }: { validated: b
               </text>
             </g>
           ))}
-          <text x={W - R} y={baseY + 24} fontSize="7.5" textAnchor="end" fill="currentColor">jours</text>
+          <text x={W - R} y={baseY + 24} fontSize="7.5" textAnchor="end" fill="currentColor">{t("labs.immunology.days")}</text>
           <text x={markerLabelX} y={T + 25} fontSize="8" fontWeight="800" textAnchor={markerNearRight ? "end" : "start"} fill="currentColor">
             J{time}
           </text>

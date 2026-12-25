@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isDopplerValidated, dopplerObservedFrequency, DOPPLER_WAVE_SPEED } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { f0: 600, vs: 75 };
+const DEFAULTS = { f0: 600, vs: 30 };
 const W = 320;
 const H = 190;
 const CX = 160;

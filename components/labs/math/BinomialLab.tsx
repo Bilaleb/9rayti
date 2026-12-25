@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isBinomialValidated } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { n: 10, p: 0.6 };
+const DEFAULTS = { n: 10, p: 0.4 };
 const W = 320;
 const H = 190;
 const L = 34;

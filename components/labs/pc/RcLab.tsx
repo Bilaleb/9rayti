@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isRcValidated, rcTau } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { r: 1000, c: 100, e: 5 };
+const DEFAULTS = { r: 1000, c: 50, e: 5 };
 
 export default function RcLab({
   validated,

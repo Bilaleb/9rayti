@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isEnzymeValidated, enzymeVelocity } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { T: 37, ph: 7, s: 90 };
+const DEFAULTS = { T: 37, ph: 7, s: 60 };
 const W = 320;
 const H = 190;
 const L = 34;

@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isIntegralValidated, integralExact, integralRiemannSum } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { b: 3, n: 40 };
+const DEFAULTS = { b: 3, n: 2 };
 const W = 320;
 const H = 190;
 const L = 34;

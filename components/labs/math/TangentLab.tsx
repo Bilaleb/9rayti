@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isTangentValidated, tangentSlope } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { x0: 0 };
+const DEFAULTS = { x0: 2 };
 const W = 320;
 const H = 190;
 const L = 34;

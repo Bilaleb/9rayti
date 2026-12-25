@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isGeologyValidated, type GeologyModeId } from "@/lib/labs";
 import { ChallengeCard, LabPills, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { mode: "collision" as GeologyModeId, v: 5, time: 35 };
+const DEFAULTS = { mode: "subduction" as GeologyModeId, v: 5, time: 10 };
 const W = 320;
 const H = 190;
 const nf = (v: number) => (Number.isFinite(v) ? v.toFixed(1) : "0");

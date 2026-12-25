@@ -12,7 +12,7 @@ const PLANETS = [
   { id: "mars", label: "Mars", g: 3.7 },
 ] as const;
 
-const DEFAULTS = { planet: "terre", h0: 20, v0: 0 };
+const DEFAULTS = { planet: "terre", h0: 10, v0: 0 };
 const W = 320;
 const H = 190;
 const L = 34;

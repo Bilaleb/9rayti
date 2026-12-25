@@ -574,22 +574,22 @@ export function labTitle(id: TpId, lang: Lang): string {
     tp_solution_ph: { fr: "Solutions et pH", ar: "المحاليل و pH" },
     tp_rc: { fr: "Circuit RC — Charge d'un condensateur", ar: "الدائرة RC — شحن مكثف" },
     tp_rl: { fr: "Circuit RL — Établissement du courant", ar: "الدائرة RL — تكوين التيار" },
-    tp_lens: { fr: "Lentille mince convergente", ar: "عاكس ضوئي ضيق التقارب" },
+    tp_lens: { fr: "Lentille mince convergente", ar: "العدسة الرقيقة المجمعة" },
     tp_freefall: { fr: "Chute libre verticale", ar: "السقوط العمودي" },
-    tp_pendulum: { fr: "Pendule simple", ar: "هوائيتان بسيطة" },
-    tp_diffraction: { fr: "Diffraction de la lumière", ar: "الموجات الدقيقة" },
-    tp_doppler: { fr: "Effet Doppler", ar: "تأثير دوبو" },
-    tp_cell: { fr: "Pile électrochimique", ar: "بطارية كيميائية" },
-    tp_tangent: { fr: "Dérivée et tangente", ar: "الانحراف والتجريد" },
-    tp_integral: { fr: "Somme de Riemann & intégrale", ar: "مجموع رiemann والدالة التكاملية" },
-    tp_sequences: { fr: "Suites numériques", ar: "السلاسل العددية" },
-    tp_complex: { fr: "Nombres complexes — Plan d'Argand", ar: "الأعداد المركبة — خريطة الأركب" },
-    tp_binomial: { fr: "Loi binomiale B(n, p)", ar: "قانون بinomial B(n, p)" },
-    tp_trig: { fr: "Cercle trigonométrique", ar: "الدائرة التجميعية" },
-    tp_asymptotes: { fr: "Limites & asymptotes", ar: "الحدود والتحتهات" },
+    tp_pendulum: { fr: "Pendule simple", ar: "النواس البسيط" },
+    tp_diffraction: { fr: "Diffraction de la lumière", ar: "انعراج الضوء" },
+    tp_doppler: { fr: "Effet Doppler", ar: "تأثير دوبلر" },
+    tp_cell: { fr: "Pile électrochimique", ar: "العمود الكهروكيميائي" },
+    tp_tangent: { fr: "Dérivée et tangente", ar: "المشتقة والمماس" },
+    tp_integral: { fr: "Somme de Riemann & intégrale", ar: "مجموع ريمان والتكامل" },
+    tp_sequences: { fr: "Suites numériques", ar: "المتتاليات العددية" },
+    tp_complex: { fr: "Nombres complexes — Plan d'Argand", ar: "الأعداد المركبة — مستوى أرجاند" },
+    tp_binomial: { fr: "Loi binomiale B(n, p)", ar: "قانون ثنائي الحدين B(n, p)" },
+    tp_trig: { fr: "Cercle trigonométrique", ar: "الدائرة المثلثية" },
+    tp_asymptotes: { fr: "Limites & asymptotes", ar: "النهايات والمقاربات" },
     tp_enzyme: { fr: "Activité enzymatique", ar: "نشاط إنزيمي" },
-    tp_punnett: { fr: "Échiquier de Punnett", ar: "مخطط بونتت" },
-    tp_osmosis: { fr: "Osmose et perméabilité cellulaire", ar: "الأوزونة وانتقال عبر الخلية" },
+    tp_punnett: { fr: "Échiquier de Punnett", ar: "شبكة بونت" },
+    tp_osmosis: { fr: "Osmose et perméabilité cellulaire", ar: "الأسموز ونفاذية الخلية" },
     tp_immunology: { fr: "Immunologie — Réponse immunitaire", ar: "علم المناعة — الاستجابة المناعية" },
     tp_geology: { fr: "Géologie — Tectonique des plaques", ar: "الجيولوجيا — تكتونية الصفائح" },
   };
@@ -682,15 +682,26 @@ export function isRlValidated(e: number, r: number): boolean {
   return Number.isFinite(ip) && Math.abs(ip - RL_IP_TARGET) <= RL_IP_TOLERANCE;
 }
 
-// Thin lens: a real image of the same size has |OA| = 2 f'.
+// Thin lens: a real image of the same size has |OA| = 2 f' and gamma = -1.
 export const LENS_TOLERANCE_CM = 0.5;
+export const LENS_GAMMA_TARGET = -1.0;
+export const LENS_GAMMA_TOLERANCE = 0.05;
 export function lensImageDistance(o: number, fPrime: number): number {
   if (!(fPrime > 0) || !(o > 0) || o === fPrime) return NaN;
   return (o * fPrime) / (o - fPrime);
 }
+export function lensMagnification(o: number, fPrime: number): number {
+  const v = lensImageDistance(o, fPrime);
+  if (!Number.isFinite(v)) return NaN;
+  return -v / o;
+}
 export function isLensValidated(fPrime: number, oa: number): boolean {
-  const d = Math.abs(oa);
-  return Math.abs(d - 2 * fPrime) <= LENS_TOLERANCE_CM;
+  const o = Math.abs(oa);
+  const gamma = lensMagnification(o, fPrime);
+  return (
+    Number.isFinite(gamma) &&
+    Math.abs(gamma - LENS_GAMMA_TARGET) <= LENS_GAMMA_TOLERANCE + 1e-9
+  );
 }
 
 // Free fall: impact time t_f with the chosen planet gravity.
@@ -703,6 +714,8 @@ export function freeFallImpactTime(h0: number, v0: number, g: number): number {
   return (v0 + Math.sqrt(disc)) / g;
 }
 export function isFreeFallValidated(h0: number, v0: number, g: number): boolean {
+  // The challenge is on Earth (g = 9.8 m/s²) with no initial speed.
+  if (Math.abs(g - 9.8) > 1e-9 || Math.abs(v0) > 1e-9) return false;
   const tf = freeFallImpactTime(h0, v0, g);
   return Number.isFinite(tf) && Math.abs(tf - FREEFALL_TARGET_T) <= FREEFALL_TOLERANCE;
 }
@@ -715,27 +728,37 @@ export function pendulumPeriod(length: number, g: number): number {
   return 2 * Math.PI * Math.sqrt(length / g);
 }
 export function isPendulumValidated(length: number, g: number): boolean {
+  // The challenge is on Earth (g = 9.8 m/s²).
+  if (Math.abs(g - 9.8) > 1e-9) return false;
   const T = pendulumPeriod(length, g);
   return Number.isFinite(T) && Math.abs(T - PENDULUM_TARGET_T) <= PENDULUM_TARGET_TOLERANCE;
 }
 
-// Diffraction: the central spot width L = 2 lambda D / a doubles when a or D doubles.
+// Diffraction: the central spot width L = 2 lambda D / a doubles when a halves or D doubles.
 export const DIFFRACTION_A_MAX = 0.5;
 export const DIFFRACTION_D_MAX = 3.0;
+// Starting set of the lab (lambda = 550 nm, a = 0.2 mm, D = 1 m).
+// diffractionSpotWidth() returns 2*lambda*D/a in nm·m/mm (5500 = 5.5 mm).
+export const DIFFRACTION_BASE_L = (2 * 550 * 1) / 0.2; // 5500 (5.5 mm)
+// Challenge: double the central spot width from the starting set.
+export const DIFFRACTION_TARGET_L = 2 * DIFFRACTION_BASE_L; // 11000 (11 mm)
+export const DIFFRACTION_TOLERANCE = 0.05; // 5 %
 export function diffractionSpotWidth(lambda: number, a: number, d: number): number {
   if (!(a > 0) || !(d > 0) || !(lambda > 0)) return NaN;
   return (2 * lambda * d) / a;
 }
-export function isDiffractionValidated(a: number, d: number): boolean {
-  return (a * 2 <= DIFFRACTION_A_MAX + 1e-9) || (d * 2 <= DIFFRACTION_D_MAX + 1e-9);
+export function isDiffractionValidated(lambda: number, a: number, d: number): boolean {
+  const L = diffractionSpotWidth(lambda, a, d);
+  return Number.isFinite(L) && Math.abs(L - DIFFRACTION_TARGET_L) <= DIFFRACTION_TARGET_L * DIFFRACTION_TOLERANCE;
 }
 
 // Doppler: approaching source (v_s > 0) shifts f above f_0.
 export const DOPPLER_WAVE_SPEED = 343;
 export function dopplerObservedFrequency(f0: number, vs: number): number {
   if (!(f0 > 0)) return f0;
+  // Approaching source (vs > 0) raises f; receding source (vs < 0) lowers f.
   if (vs > 0) return (f0 * DOPPLER_WAVE_SPEED) / (DOPPLER_WAVE_SPEED - vs);
-  if (vs < 0) return (f0 * DOPPLER_WAVE_SPEED) / (DOPPLER_WAVE_SPEED + vs);
+  if (vs < 0) return (f0 * DOPPLER_WAVE_SPEED) / (DOPPLER_WAVE_SPEED - vs);
   return f0;
 }
 export function isDopplerValidated(f0: number, vs: number): boolean {
@@ -859,10 +882,16 @@ export function isOsmosisValidated(cExt: number): boolean {
   return Math.abs(cExt - OSMOSIS_C_INT) <= OSMOSIS_TOLERANCE;
 }
 
-// Immunology: the secondary response (2nd contact) is required.
+// Immunology: the secondary response (2nd contact) peak is at day 25.
 export type ImmunologyModeId = "primary" | "secondary";
-export function isImmunologyValidated(mode: ImmunologyModeId | null): boolean {
-  return mode === "secondary";
+export const IMMUNOLOGY_PEAK_DAY = 25;
+export const IMMUNOLOGY_PEAK_TOLERANCE = 1;
+export function isImmunologyValidated(mode: ImmunologyModeId | null, time: number): boolean {
+  return (
+    mode === "secondary" &&
+    Number.isFinite(time) &&
+    Math.abs(time - IMMUNOLOGY_PEAK_DAY) <= IMMUNOLOGY_PEAK_TOLERANCE
+  );
 }
 
 // Geology: collision mode and at least 30 Ma.

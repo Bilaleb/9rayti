@@ -22,7 +22,7 @@ export default function DiffractionLab({ validated, onValidated }: { validated: 
   const [a, setA] = useState(DEFAULTS.a);
   const [d, setD] = useState(DEFAULTS.d);
   const Lval = diffractionSpotWidth(lam, a, d);
-  const valid = isDiffractionValidated(a, d);
+  const valid = isDiffractionValidated(lam, a, d);
   useEffect(() => {
     if (valid && !validated) onValidated();
   }, [valid, validated, onValidated]);

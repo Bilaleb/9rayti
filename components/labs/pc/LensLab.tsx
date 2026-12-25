@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useApp } from "@/lib/store";
-import { isLensValidated } from "@/lib/labs";
+import { isLensValidated, lensImageDistance, lensMagnification } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { fp: 5, oa: 10 };
+const DEFAULTS = { fp: 5, oa: -15 };
 const W = 320;
 const H = 190;
 const CX = 160;
@@ -36,8 +36,8 @@ export default function LensLab({
 
   // Thin lens: 1/f' = 1/o + 1/v with o = |OA|; gamma = |v| / o.
   const o = Math.abs(oa);
-  const v = o === fp ? NaN : (o * fp) / (o - fp);
-  const gamma = Number.isFinite(v) ? Math.abs(v) / o : NaN;
+  const v = lensImageDistance(o, fp);
+  const gamma = lensMagnification(o, fp);
 
   // Optical bench scale (px per cm) keeps object, lens and focal points in view.
   const hasV = Number.isFinite(v);
@@ -48,7 +48,7 @@ export default function LensLab({
   const xF2 = CX + fp * scale;
   const xI = hasV ? CX + v * scale : NaN;
   const real = hasV && v > 0;
-  const imgH = hasV ? Math.min(92, OBJ_H * gamma) : 0;
+  const imgH = hasV ? Math.min(92, OBJ_H * Math.abs(gamma)) : 0;
   const objTipX = xO;
   const objTipY = AXIS_Y - OBJ_H;
   const imgTipY = real ? AXIS_Y + imgH : AXIS_Y - imgH;

@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isSequencesValidated, seqTerm } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { r: 0.5, n: 10 };
+const DEFAULTS = { r: 1.5, n: 10 };
 const W = 320;
 const H = 190;
 const L = 34;
@@ -118,7 +118,7 @@ export default function SequencesLab({ validated, onValidated }: { validated: bo
         </div>
       </div>
       <div className="card space-y-2 p-3.5">
-        <LabSlider label={t("labs.sequences.s.r")} value={r} min={-1.5} max={2} step={0.05} display={`${r}`} onChange={setR} />
+        <LabSlider label={t("labs.sequences.s.q")} value={r} min={-1.5} max={2} step={0.05} display={`${r}`} onChange={setR} />
         <LabSlider label={t("labs.sequences.s.n")} value={n} min={5} max={18} step={1} display={`${n}`} onChange={setN} />
       </div>
       <ChallengeCard

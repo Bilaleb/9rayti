@@ -5,7 +5,7 @@ import { useApp } from "@/lib/store";
 import { isAsymptotesValidated } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 
-const DEFAULTS = { a: 4, c: 2 };
+const DEFAULTS = { a: 6, c: 2 };
 const W = 320;
 const H = 190;
 const L = 32;
