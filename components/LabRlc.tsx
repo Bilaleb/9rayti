@@ -1,12 +1,12 @@
 'use client'
 
 import { useEffect } from 'react'
-import { markSimulationCompleted, isSimulationCompleted } from '@/src/labsProgress'
-import { updateStreakIfNewDay, getStreak } from '@/src/streak'
+import { markSimulationCompleted } from '@/src/labsProgress'
+import { updateStreakIfNewDay } from '@/src/streak'
 
 type RlcParams = { r: number; l: number; c: number }
 
-export function LabRlc(): JSX.Element {
+export function LabRlc() {
   const [params, setParams] = useState<RlcParams>({ r: 0, l: 0, c: 0 })
   const [done, setDone] = useState(false)
 
@@ -28,7 +28,7 @@ export function LabRlc(): JSX.Element {
 
   return (
     <div className="p-6 max-w-lg mx-auto">
-      <h2 className="text-xl font-bold mb-4">Laboratoire : Circuit RLC</h2>
+      <h2 className="text-xl font-bold mb-4">Laboratoire : Circuit RLC</h2>
       <form className="space-y-4">
         <div>
           <label className="block text-sm font-medium">Résistance (Ω)</label>
@@ -76,7 +76,7 @@ export function LabRlc(): JSX.Element {
       {/* Shareable link example */}
       {params.r || params.l || params.c ? (
         <p className="mt-4 text-sm">
-          Lien partageable :{" "}
+          Lien partageable :{" "}
           <code className="font-mono break-all">
             /simulator?sim=rlc&r={params.r}&l={params.l}&c={params.c}
           </code>
