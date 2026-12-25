@@ -15,6 +15,7 @@ import {
 import MathText from "@/components/MathText";
 import { ChallengeCard, LabReadout, LabSlider } from "./LabUi";
 import { SimControlsBar } from "./SimControlsBar";
+import { LabExplanationAccordion } from "./LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 import { clamp } from "@/lib/svg-drag";
 import { cn } from "@/lib/utils";
@@ -202,6 +203,7 @@ export default function SolutionPhLab({
       </div>
 
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_solution_ph" />
 
       <div className="card space-y-2 p-3.5">
         <div>

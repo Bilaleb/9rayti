@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isCellValidated, CELL_COUPLES, type CellCoupleId } from "@/lib/labs";
 import { ChallengeCard, LabPills, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { couple: "zn_cu" as CellCoupleId, c2: 0.5 };
@@ -178,6 +179,7 @@ export default function CellLab({ validated, onValidated }: { validated: boolean
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_cell" />
       <div className="card space-y-2 p-3.5">
         <p className="text-[11.5px] font-bold text-navy dark:text-slate-100">{t("labs.cell.c.couple")}</p>
         <LabPills

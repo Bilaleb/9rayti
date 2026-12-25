@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isImmunologyValidated, type ImmunologyModeId } from "@/lib/labs";
 import { ChallengeCard, LabPills, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { mode: "primary" as ImmunologyModeId, t: 10 };
@@ -169,6 +170,7 @@ export default function ImmunologyLab({ validated, onValidated }: { validated: b
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_immunology" />
       <div className="card space-y-2 p-3.5">
         <p className="text-[11.5px] font-bold text-navy dark:text-slate-100">{t("labs.immunology.c.mode")}</p>
         <LabPills

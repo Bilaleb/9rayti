@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isDiffractionValidated, diffractionSpotWidth } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { lam: 550, a: 0.2, d: 1 };
@@ -200,6 +201,7 @@ export default function DiffractionLab({ validated, onValidated }: { validated: 
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_diffraction" />
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.diffraction.s.lam")} value={lam} min={400} max={750} step={5} display={`${lam} nm`} onChange={setLam} />
         <LabSlider label={t("labs.diffraction.s.a")} value={a} min={0.05} max={0.5} step={0.01} display={`${a} mm`} onChange={setA} />

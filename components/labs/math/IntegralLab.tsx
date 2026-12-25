@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isIntegralValidated, integralExact, integralRiemannSum } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { b: 3, n: 2 };
@@ -164,6 +165,7 @@ export default function IntegralLab({ validated, onValidated }: { validated: boo
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_integral" />
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.integral.s.b")} value={b} min={1} max={5} step={0.5} display={`${b}`} onChange={setB} />
         <LabSlider label={t("labs.integral.s.n")} value={n} min={2} max={40} step={1} display={`${n}`} onChange={setN} />

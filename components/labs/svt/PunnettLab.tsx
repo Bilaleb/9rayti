@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isPunnettValidated, type PunnettCrossId } from "@/lib/labs";
 import { ChallengeCard, LabPills, LabReadout } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { couple: "het_het" as PunnettCrossId };
@@ -151,6 +152,7 @@ export default function PunnettLab({ validated, onValidated }: { validated: bool
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_punnett" />
       <div className="card space-y-2 p-3.5">
         <p className="text-[11.5px] font-bold text-navy dark:text-slate-100">{t("labs.punnett.c.cross")}</p>
         <LabPills

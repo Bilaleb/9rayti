@@ -14,6 +14,7 @@ import {
 import MathText from "@/components/MathText";
 import { ChallengeCard, LabReadout, LabSlider } from "./LabUi";
 import { SimControlsBar } from "./SimControlsBar";
+import { LabExplanationAccordion } from "./LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 import { cn } from "@/lib/utils";
 
@@ -255,6 +256,7 @@ export default function DecayLab({
       </div>
 
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_decay" />
 
       <div className="card space-y-2 p-3.5">
         <div className="flex items-center gap-1.5">

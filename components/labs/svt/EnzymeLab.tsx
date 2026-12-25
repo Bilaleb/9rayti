@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isEnzymeValidated, enzymeVelocity } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { T: 37, ph: 7, s: 60 };
@@ -183,6 +184,7 @@ export default function EnzymeLab({ validated, onValidated }: { validated: boole
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_enzyme" />
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.enzyme.s.T")} value={T} min={10} max={70} step={1} display={`${T} °C`} onChange={setT} />
         <LabSlider label={t("labs.enzyme.s.ph")} value={ph} min={2} max={12} step={0.5} display={`${ph}`} onChange={setPh} />

@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isGeologyValidated, type GeologyModeId } from "@/lib/labs";
 import { ChallengeCard, LabPills, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { mode: "subduction" as GeologyModeId, v: 5, time: 10 };
@@ -358,6 +359,7 @@ export default function GeologyLab({ validated, onValidated }: { validated: bool
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_geology" />
       <div className="card space-y-2 p-3.5">
         <p className="text-[11.5px] font-bold text-navy dark:text-slate-100">{t("labs.geology.c.mode")}</p>
         <LabPills

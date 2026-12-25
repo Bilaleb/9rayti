@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isDopplerValidated, dopplerObservedFrequency, DOPPLER_WAVE_SPEED } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { f0: 600, vs: 30 };
@@ -111,6 +112,7 @@ export default function DopplerLab({ validated, onValidated }: { validated: bool
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_doppler" />
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.doppler.s.f0")} value={f0} min={200} max={1000} step={10} display={`${f0} Hz`} onChange={setF0} />
         <LabSlider label={t("labs.doppler.s.vs")} value={vs} min={-100} max={100} step={5} display={`${vs} m/s`} onChange={setVs} />

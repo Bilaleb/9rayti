@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isBinomialValidated } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { n: 10, p: 0.4 };
@@ -188,6 +189,7 @@ export default function BinomialLab({ validated, onValidated }: { validated: boo
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_binomial" />
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.binomial.s.n")} value={n} min={1} max={20} step={1} display={`${n}`} onChange={setN} />
         <LabSlider label={t("labs.binomial.s.p")} value={p} min={0.1} max={0.9} step={0.05} display={`${p}`} onChange={setP} />

@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isTrigValidated } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 import { svgPoint } from "@/lib/svg-drag";
 
@@ -196,6 +197,7 @@ export default function TrigLab({ validated, onValidated }: { validated: boolean
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_trig" />
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.trig.s.th")} value={th} min={0} max={360} step={1} display={`${th}°`} onChange={setTh} />
       </div>

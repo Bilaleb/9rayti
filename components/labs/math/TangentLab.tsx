@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isTangentValidated, tangentSlope } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 import { clamp, svgPoint } from "@/lib/svg-drag";
 
@@ -198,6 +199,7 @@ export default function TangentLab({ validated, onValidated }: { validated: bool
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_tangent" />
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.tangent.s.x0")} value={x0} min={-5} max={15} step={0.5} display={`${x0}`} onChange={setX0} />
       </div>

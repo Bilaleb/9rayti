@@ -13,6 +13,7 @@ import {
 import MathText from "@/components/MathText";
 import { ChallengeCard, LabReadout, LabSlider } from "./LabUi";
 import { SimControlsBar } from "./SimControlsBar";
+import { LabExplanationAccordion } from "./LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 import { clamp, svgPoint } from "@/lib/svg-drag";
 
@@ -254,6 +255,7 @@ export default function ProjectileLab({
       </div>
 
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_projectile" />
 
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.projectile.h")} value={h} min={5} max={80} step={1} display={`${h.toFixed(0)} m`} onChange={setH} />

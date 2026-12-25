@@ -12,6 +12,7 @@ import {
 import MathText from "@/components/MathText";
 import { ChallengeCard, LabReadout, LabSlider } from "./LabUi";
 import { SimControlsBar } from "./SimControlsBar";
+import { LabExplanationAccordion } from "./LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { va: 20, ca: 0.12, cb: 0.1, vb: 0 };
@@ -272,6 +273,7 @@ export default function TitrationLab({
       </div>
 
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_titration" />
 
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.titration.vb")} value={vb} min={0} max={30} step={0.1} display={`${vb.toFixed(1)} mL`} onChange={setVb} />

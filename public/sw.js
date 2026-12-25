@@ -1,5 +1,5 @@
 /* 9raya+ service worker — offline lessons, vault, flashcards, plan and exams */
-const CACHE = "9rayti-v29";
+const CACHE = "9rayti-v30";
 const NAV_TIMEOUT_MS = 4000;
 
 const PRECACHE = [

@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isOsmosisValidated, osmosisState } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { cext: 1.6 };
@@ -157,6 +158,7 @@ export default function OsmosisLab({ validated, onValidated }: { validated: bool
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_osmosis" />
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.osmosis.s.cext")} value={cext} min={0.1} max={2} step={0.1} display={`${cext} mol/L`} onChange={setCext} />
       </div>

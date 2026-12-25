@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isSequencesValidated, seqTerm } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { r: 1.5, n: 10 };
@@ -152,6 +153,7 @@ export default function SequencesLab({ validated, onValidated }: { validated: bo
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_sequences" />
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.sequences.s.q")} value={r} min={-1.5} max={2} step={0.05} display={`${r}`} onChange={setR} />
         <LabSlider label={t("labs.sequences.s.n")} value={n} min={5} max={18} step={1} display={`${n}`} onChange={setN} />

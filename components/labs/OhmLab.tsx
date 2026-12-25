@@ -13,6 +13,7 @@ import {
 import MathText from "@/components/MathText";
 import { ChallengeCard, LabReadout, LabSlider } from "./LabUi";
 import { SimControlsBar } from "./SimControlsBar";
+import { LabExplanationAccordion } from "./LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { u: 6, r: 60 };
@@ -199,6 +200,7 @@ export default function OhmLab({
       </div>
 
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_ohm" />
 
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.ohm.u")} value={u} min={0} max={OHM_U_MAX} step={0.5} display={`${u.toFixed(1)} V`} onChange={setU} />

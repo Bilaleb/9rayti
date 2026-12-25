@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isAsymptotesValidated } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { a: 6, c: 2 };
@@ -154,6 +155,7 @@ export default function AsymptotesLab({ validated, onValidated }: { validated: b
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_asymptotes" />
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.asymptotes.s.a")} value={a} min={0} max={10} step={0.5} display={`${a}`} onChange={setA} />
         <LabSlider label={t("labs.asymptotes.s.c")} value={c} min={0.5} max={5} step={0.5} display={`${c}`} onChange={setC} />

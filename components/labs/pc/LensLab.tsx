@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isLensValidated, lensImageDistance, lensMagnification } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 import { clamp, svgPoint } from "@/lib/svg-drag";
 
@@ -236,6 +237,7 @@ export default function LensLab({
       </div>
 
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_lens" />
 
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.lens.s.fp")} value={fp} min={2} max={10} step={0.5} display={`${fp} cm`} onChange={setFp} />

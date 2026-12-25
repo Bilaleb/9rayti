@@ -6,6 +6,7 @@ import { isWavesValidated, wavePeriod, waveWavelength } from "@/lib/labs";
 import MathText from "@/components/MathText";
 import { ChallengeCard, LabReadout, LabSlider } from "./LabUi";
 import { SimControlsBar } from "./SimControlsBar";
+import { LabExplanationAccordion } from "./LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { f: 3, v: 3, a: 2 };
@@ -156,6 +157,7 @@ export default function WavesLab({
       </div>
 
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_waves" />
 
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.waves.f")} value={f} min={1} max={10} step={0.1} display={`${f.toFixed(1)} Hz`} onChange={setF} />

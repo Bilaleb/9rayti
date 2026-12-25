@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isRcValidated, rcTau } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { r: 1000, c: 50, e: 5 };
@@ -211,6 +212,7 @@ export default function RcLab({
       </div>
 
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_rc" />
 
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.rc.s.r")} value={r} min={100} max={2000} step={10} display={`${r} Ω`} onChange={setR} />

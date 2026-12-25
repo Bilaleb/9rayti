@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { freeFallImpactTime, isFreeFallValidated } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 import { cn } from "@/lib/utils";
 
@@ -192,6 +193,7 @@ export default function FreeFallLab({
       </div>
 
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_freefall" />
 
       <div className="flex gap-2">
         {PLANETS.map((p) => (

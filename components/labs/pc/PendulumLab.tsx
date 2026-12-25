@@ -5,6 +5,7 @@ import { useApp } from "@/lib/store";
 import { isPendulumValidated, pendulumPeriod } from "@/lib/labs";
 import { ChallengeCard, LabReadout, LabSlider } from "@/components/labs/LabUi";
 import { SimControlsBar } from "@/components/labs/SimControlsBar";
+import { LabExplanationAccordion } from "@/components/labs/LabExplanationAccordion";
 import { useLiveSim } from "@/hooks/useLiveSim";
 
 export const DEFAULTS = { l: 2, g: 9.8 };
@@ -202,6 +203,7 @@ export default function PendulumLab({ validated, onValidated }: { validated: boo
         </div>
       </div>
       <SimControlsBar sim={sim} />
+      <LabExplanationAccordion id="tp_pendulum" />
       <div className="card space-y-2 p-3.5">
         <LabSlider label={t("labs.pendulum.s.L")} value={l} min={0.2} max={2.5} step={0.05} display={`${l} m`} onChange={setL} />
         <LabSlider label={t("labs.pendulum.s.g")} value={g} min={1.6} max={15} step={0.1} display={`${g} m/s²`} onChange={setG} />
