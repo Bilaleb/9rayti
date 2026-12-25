@@ -1,52 +1,56 @@
 import type { ReactNode } from 'react'
 
-// Simple data structure for the "More / Profile & Learning‑Hub upgrades"
 type Upgrade = {
   id: string
   title: string
   description: string
-  // optional link to a deeper page or external doc
   href?: string
 }
 
-// All the upgrades we are implementing for this release
+// Toutes les upgrades en cours pour cette version
 const upgrades: Upgrade[] = [
   {
     id: 'tour',
     title: 'Onboarding tour',
-    description: 'First‑time walkthrough that shows the home banner, language selector, simulator and labs.',
+    description: 'Première utilisation : marchepied qui présente l\'accueil, le sélecteur de langue, le simulateur et les laboratoires.',
     href: '/onboarding',
   },
   {
     id: 'streaks',
     title: 'Daily review streaks',
-    description: 'Earn a streak counter for consecutive days you complete a review or lab.',
-    href: '/streaks',
+    description: 'Gagne un compteur de jours consécutifs où vous terminez une révision ou un laboratoire.',
+    href: '/streak-display',
   },
   {
     id: 'study-plan',
-    title: 'Custom study plan',
-    description: 'Set a target bac grade and receive a daily suggested lesson + lab.',
+    title: 'Plan d\'étude suggéré',
+    description: 'En fonction de votre niveau et des simulations terminées, une leçon et une simulation sont proposées chaque jour.',
     href: '/study-plan',
   },
   {
     id: 'pdf-annotation',
-    title: 'PDF annotation viewer',
-    description: 'Open exam PDFs, highlight, add notes and export the annotated file.',
+    title: 'Visualisateur / annotations PDF',
+    description: 'Ouvrez des copies d\'examens, surlignez, ajoutez des notes et exportez le PDF annoté.',
     href: '/pdf-viewer',
   },
   {
-    id: 'what‑new',
-    title: 'What\'s new banner',
-    description: 'Shows a banner with the latest labs, exam papers or features added.',
+    id: 'what-new',
+    title: "Quoi de neuf ?",
+    description: 'Affiche un banner en haut avec les dernières simulations, papiers d\'examen ou fonctionnalités ajoutées.',
     href: '/whats-new',
+  },
+  {
+    id: 'rtl-ltr',
+    title: 'Support RTL / LTR',
+    description: 'L\'interface s\'adapte automatiquement à l\'arabe (RTL) ou au français (LTR).',
+    href: '/',
   },
 ]
 
 export function UpgradesPage(): ReactNode {
   return (
     <main className="p-6">
-      <h1 className="text-2xl font-bold mb-6">Mises à jour &amp; fonctionnalités</h1>
+      <h1 className="text-2xl font-bold mb-6">Mises à jour & fonctionnalités</h1>
       <ul className="space-y-4">
         {upgrades.map((u) => (
           <li key={u.id} className="border rounded p-4">
