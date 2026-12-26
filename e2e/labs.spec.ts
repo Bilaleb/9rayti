@@ -169,6 +169,94 @@ for (const config of SECTION_LANGS) {
   });
 }
 
+const GUIDE_LANGS: {
+  lang: UiLang;
+  dir: 'ltr' | 'rtl';
+  header: string;
+  tabGuide: string;
+  tabExplain: string;
+  observe: string;
+}[] = [
+  {
+    lang: 'fr',
+    dir: 'ltr',
+    header: 'Guide étape par étape',
+    tabGuide: 'Guide étape par étape',
+    tabExplain: 'Ce qui se passe',
+    observe: 'À observer :',
+  },
+  {
+    lang: 'ar',
+    dir: 'rtl',
+    header: 'دليل التجربة خطوة بخطوة',
+    tabGuide: 'دليل التجربة',
+    tabExplain: 'ماذا يحدث في التجربة؟',
+    observe: 'لاحظ:',
+  },
+];
+
+const GUIDE_LABS = LAB_SECTIONS.flatMap((section) => section.labIds);
+const GUIDE_THEMES: ('light' | 'dark')[] = ['light', 'dark'];
+
+for (const config of GUIDE_LANGS) {
+  for (const theme of GUIDE_THEMES) {
+    test(`labs: step-by-step guide opens cleanly for all 26 labs (${config.lang}, ${theme}, 390px)`, async ({
+      page,
+    }) => {
+      await seedApp(page, {
+        lang: config.lang,
+        profile: testProfile(),
+        clearKeys: [LABS_KEY],
+      });
+      if (theme === 'dark') {
+        await page.evaluate(() => localStorage.setItem('9rayti:theme', 'dark'));
+        await page.reload();
+      }
+
+      for (const id of GUIDE_LABS) {
+        await openPath(page, `/labs?tp=${id}`, config.dir);
+        const header = page.getByRole('button', { name: config.header, exact: true });
+        await expect(header).toBeVisible();
+        await expect(header, `${id}: guide must start collapsed`).toHaveAttribute('aria-expanded', 'false');
+        expect(
+          await page.locator('[role="tabpanel"]').count(),
+          `${id}: guide content visible while collapsed`
+        ).toBe(0);
+
+        await header.click();
+        await expect(header).toHaveAttribute('aria-expanded', 'true');
+
+        const panel = page.locator('[role="tabpanel"]');
+        await expect(panel).toBeVisible();
+        const guideTab = page.getByRole('tab', { name: config.tabGuide, exact: true });
+        const explainTab = page.getByRole('tab', { name: config.tabExplain, exact: true });
+        await expect(guideTab).toHaveAttribute('aria-selected', 'true');
+
+        const steps = panel.locator('ol > li');
+        const stepCount = await steps.count();
+        expect(stepCount, `${id}: guide has too few steps`).toBeGreaterThanOrEqual(2);
+        expect(stepCount, `${id}: guide has too many steps`).toBeLessThanOrEqual(4);
+        for (let i = 0; i < stepCount; i++) {
+          await expect(
+            steps.nth(i).locator('[data-step-number]'),
+            `${id}: step ${i + 1} badge`
+          ).toHaveText(String(i + 1));
+          await expect(steps.nth(i), `${id}: step ${i + 1} observe line`).toContainText(config.observe);
+        }
+
+        // The second tab shows the concept bullets.
+        await explainTab.click();
+        await expect(explainTab).toHaveAttribute('aria-selected', 'true');
+        await expect(panel.locator('ul > li').first()).toBeVisible();
+        await guideTab.click();
+        await expect(guideTab).toHaveAttribute('aria-selected', 'true');
+
+        await expectNoHorizontalOverflow(page);
+      }
+    });
+  }
+}
+
 type ChartReport = {
   width: number;
   height: number;
