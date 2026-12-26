@@ -1,28 +1,40 @@
-import type { ReactNode } from 'react'
-import UpgradesPage from '@/pages/upgrades'
+import type { ReactElement } from 'react'
+import Link from 'next/link'
+import { ChevronRight } from 'lucide-react'
+import { useLegacyI18n } from '@/src/useLegacyI18n'
 
-export default function MorePage(): ReactNode {
+const LINKS = [
+  { href: '/more', key: 'ml.moreLink' },
+  { href: '/upgrades', key: 'ml.upgradesLink' },
+  { href: '/study-plan', key: 'ml.studyPlanLink' },
+]
+
+export default function MoreLegacyPage(): ReactElement {
+  const { lang, t } = useLegacyI18n()
   return (
-    <main className="p-6">
-      <h1 className="text-2xl font-bold mb-6">Plus de fonctionnalités</h1>
+    <main
+      dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      className="mx-auto min-h-dvh max-w-2xl space-y-4 p-4 sm:p-6"
+    >
+      <header>
+        <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">{t('ml.title')}</h1>
+        <p className="mt-2 text-sm leading-snug text-slate-600 dark:text-slate-300">
+          {t('ml.desc')}
+        </p>
+      </header>
 
-      {/* Link to the dedicated upgrades page */}
-      <div className="mb-6">
-        <a
-          href="/upgrades"
-          className="text-orange underline block"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Voir les mises à jour & fonctionnalités →
-        </a>
+      <div className="grid gap-2">
+        {LINKS.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className="card flex min-h-[48px] items-center justify-between gap-2 px-4 py-3 text-sm font-bold text-navy dark:text-slate-100"
+          >
+            <span className="min-w-0">{t(link.key)}</span>
+            <ChevronRight className="h-4 w-4 shrink-0 text-orange rtl:rotate-180" />
+          </Link>
+        ))}
       </div>
-
-      {/* Keep the existing “More” content minimal for now; you can expand later. */}
-      <p className="text-slate-600">
-        Cette page récapitule les nouvelles fonctionnalités en cours d'ajout :
-        onboarding, suivi de streak, plan d’étude suggéré, laboratoires interactifs, etc.
-      </p>
     </main>
   )
 }

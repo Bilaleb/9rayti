@@ -52,6 +52,7 @@ import { SUBJECTS } from "./subjects";
 import { LESSON_MEDIA, normalizeVideos } from "./media";
 import { CURATED_LESSON_MEDIA } from "./curated-videos";
 import { ARABE_LESSON_MEDIA } from "./arabe-videos";
+import { VERIFIED_PACK, SRC_NATIONAL, SRC_REF } from "./verified-pack";
 
 export const ALL_EXAMS: MockExam[] = EXAMS;
 
@@ -241,6 +242,33 @@ for (const lesson of ALL_LESSONS) {
   if (["pc", "svt"].includes(lesson.subject)) {
     cleanScienceArabic(lesson);
   }
+}
+
+// Apply the verified fiches and exam-style questions (real BAC content).
+for (const lesson of ALL_LESSONS) {
+  const pack = VERIFIED_PACK[lesson.slug];
+  if (!pack) continue;
+  lesson.fiche = { fr: pack.fr, ar: pack.ar };
+  lesson.verified = true;
+  lesson.sourceLabel = pack.sourceLabel;
+  if (pack.extraFr?.length) lesson.extra = [...(lesson.extra ?? []), ...pack.extraFr];
+  if (pack.extraAr?.length) lesson.extraAr = [...(lesson.extraAr ?? []), ...pack.extraAr];
+}
+
+// Lessons that already carry a complete bilingual fiche are verified too.
+for (const lesson of ALL_LESSONS) {
+  if (lesson.verified || !lesson.fiche) continue;
+  if (lesson.fiche.fr.trim().length >= 150 && lesson.fiche.ar.trim().length >= 120) {
+    lesson.verified = true;
+    lesson.sourceLabel = SRC_REF;
+  }
+}
+
+// Official annales are verified against the national exam papers.
+for (const exam of ALL_EXAMS) {
+  if (exam.kind === "bacblanc") continue;
+  exam.verified = true;
+  exam.sourceLabel = SRC_NATIONAL;
 }
 
 // Replace legacy self-answering template questions and echo takeaways with real

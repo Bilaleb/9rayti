@@ -189,6 +189,10 @@ export type Lesson = {
   diagram?: LessonDiagram;
   /** Free PhET HTML5 simulation, with a localized URL. */
   simulationUrl?: Localized;
+  /** Content checked against the official curriculum or an exam source. */
+  verified?: boolean;
+  /** Bilingual source name shown with the verification badge. */
+  sourceLabel?: string;
 };
 
 export type VaultCard = {
@@ -238,6 +242,10 @@ export type MockExam = {
   instructionsAr?: string;
   /** Consignes officielles en français. */
   instructionsFr?: string;
+  /** Content checked against an official annale or the reference framework. */
+  verified?: boolean;
+  /** Bilingual source name shown with the verification badge. */
+  sourceLabel?: string;
 };
 
 /** Version arabe complète d'un examen national. */

@@ -3,6 +3,7 @@ import { EXTRA } from "./i18n-extra";
 import { FEATURES_CORE } from "./i18n-features-core";
 import { FEATURES_MORE } from "./i18n-features-more";
 import { HABITS } from "./i18n-features-habits";
+import { LEGACY } from "./i18n-legacy";
 
 export const LANGS: { id: Lang; label: string; short: string }[] = [
   { id: "fr", label: "Français", short: "FR" },
@@ -1523,12 +1524,14 @@ const dicts: Record<Lang, Record<string, string>> = { fr, ar };
 
 export function translate(lang: Lang, key: string): string {
   return (
+    LEGACY[lang]?.[key] ??
     FEATURES_CORE[lang]?.[key] ??
     FEATURES_MORE[lang]?.[key] ??
     HABITS[lang]?.[key] ??
     EXTRA[lang]?.[key] ??
     dicts[lang][key] ??
     dicts.fr[key] ??
+    LEGACY.fr[key] ??
     FEATURES_CORE.fr[key] ??
     FEATURES_MORE.fr[key] ??
     HABITS.fr[key] ??

@@ -1,46 +1,43 @@
-import type { ReactNode } from 'react'
+import type { ReactElement } from 'react'
+import Link from 'next/link'
+import { ChevronRight } from 'lucide-react'
+import { useLegacyI18n } from '@/src/useLegacyI18n'
 
-export default function WhatsNewPage(): ReactNode {
+const ITEMS = [
+  { id: 'ohm', titleKey: 'wn.ohm.title', descKey: 'wn.ohm.desc' },
+  { id: 'progress', titleKey: 'wn.progress.title', descKey: 'wn.progress.desc' },
+  { id: 'streak', titleKey: 'wn.streak.title', descKey: 'wn.streak.desc' },
+  { id: 'plan', titleKey: 'wn.plan.title', descKey: 'wn.plan.desc' },
+  { id: 'pdf', titleKey: 'wn.pdf.title', descKey: 'wn.pdf.desc' },
+]
+
+export default function WhatsNewPage(): ReactElement {
+  const { lang, t } = useLegacyI18n()
   return (
-    <main className="p-6">
-      <h1 className="text-2xl font-bold mb-6">Nouveautés</h1>
-      <ul className="space-y-4">
-        <li className="border rounded p-4">
-          <h2 className="text-lg font-medium">Laboratoire Ohm (loi d’Ohm)</h2>
-          <p className="text-slate-600">
-            Nouvelle simulation interactive permettant de varier tension, courant et résistance et de générer un lien partageable.
-          </p>
-        </li>
-        <li className="border rounded p-4">
-          <h2 className="text-lg font-medium">Suivi de progression par simulation</h2>
-          <p className="text-slate-600">
-            Chaque simulation terminée est mémorisée en localStorage (ou future base de données) pour suivre vos acquis.
-          </p>
-        </li>
-        <li className="border rounded p-4">
-          <h2 className="text-lg font-medium">Streak quotidien</h2>
-          <p className="text-slate-600">
-            Compteur de jours consécutifs où vous effectuez une révision ou un laboratoire.
-          </p>
-        </li>
-        <li className="border rounded p-4">
-          <h2 className="text-lg font-medium">Plan d’étude suggéré</h2>
-          <p className="text-slate-600">
-            Proposition quotidienne d’une leçon et d’une simulation basées sur vos points faibles.
-          </p>
-        </li>
-        <li className="border rounded p-4">
-          <h2 className="text-lg font-medium">Visualisation PDF (à venir)</h2>
-          <p className="text-slate-600">
-            Capacité d’ouvrir et d’annoter des copies d’examen (bientôt disponible).
-          </p>
-        </li>
+    <main
+      dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      className="mx-auto min-h-dvh max-w-2xl space-y-4 p-4 sm:p-6"
+    >
+      <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">{t('wn.title')}</h1>
+      <ul className="space-y-3">
+        {ITEMS.map((item) => (
+          <li key={item.id} className="card p-4">
+            <h2 className="text-base font-bold text-navy dark:text-slate-100">
+              {t(item.titleKey)}
+            </h2>
+            <p className="mt-1 text-sm leading-snug text-slate-600 dark:text-slate-300">
+              {t(item.descKey)}
+            </p>
+          </li>
+        ))}
       </ul>
-      <div className="mt-8">
-        <a href="/upgrades" className="text-orange underline">
-          Voir toutes les mises à jour →
-        </a>
-      </div>
+      <Link
+        href="/upgrades"
+        className="inline-flex min-h-[44px] items-center gap-1 text-xs font-bold text-orange-dark dark:text-orange"
+      >
+        {t('wn.allUpdates')}
+        <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+      </Link>
     </main>
   )
 }

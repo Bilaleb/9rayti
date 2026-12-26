@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
 import {
   Archive,
+  BookMarked,
+  Brain,
   Calculator,
   CalendarDays,
   Check,
@@ -20,9 +22,12 @@ import {
   Info,
   Lightbulb,
   LogOut,
+  MessageCircle,
   Settings,
+  Sparkles,
   Swords,
   Target,
+  Timer,
   Trash2,
   UserRound,
 } from "lucide-react";
@@ -34,6 +39,7 @@ import { cn } from "@/lib/utils";
 import ShareButton from "@/components/ShareButton";
 import DailyReminders from "@/components/DailyReminders";
 import ToolsDirectory from "@/components/ToolsDirectory";
+import TodayFocus from "@/components/TodayFocus";
 import VideoStatsPanel from "@/components/VideoStatsPanel";
 import type { Lang, LevelChoice, Track } from "@/lib/types";
 
@@ -107,6 +113,9 @@ export default function MorePage() {
     <div className="fade-up space-y-5">
       <h1 className="text-xl font-extrabold text-navy dark:text-slate-100">{t("more.title")}</h1>
 
+      {/* Today: one next best action */}
+      <TodayFocus />
+
       {/* Profile */}
       <section className="card p-4">
         <div className="mb-3 flex items-center gap-3">
@@ -152,23 +161,10 @@ export default function MorePage() {
         )}
       </section>
 
-      {/* Practice & tools */}
+      {/* 1. Pratique & Examens */}
       <section className="space-y-2.5">
-        <SectionTitle icon={Swords}>{t("more.sectionPractice")}</SectionTitle>
+        <SectionTitle icon={Swords}>{t("more.groupPractice")}</SectionTitle>
         <div className="grid grid-cols-2 gap-3">
-          <ToolTile
-            href="/labs"
-            icon={FlaskConical}
-            title={t("more.tile.labs")}
-            sub={t("more.tile.labsSub")}
-          />
-          <ToolTile
-            href="/arena"
-            icon={Swords}
-            title={t("more.tile.arena")}
-            sub={t("more.tile.arenaSub")}
-            tone="navy"
-          />
           <ToolTile
             href="/exam-archive"
             icon={Archive}
@@ -177,23 +173,49 @@ export default function MorePage() {
             tone="navy"
           />
           <ToolTile
-            href="/simulator"
-            icon={Calculator}
-            title={t("more.tile.simulator")}
-            sub={t("more.tile.simulatorSub")}
+            href="/arena"
+            icon={Swords}
+            title={t("more.tile.arena")}
+            sub={t("more.tile.arenaSub")}
+          />
+          <ToolTile
+            href="/weekly-test"
+            icon={ClipboardCheck}
+            title={t("more.tile.weekly")}
+            sub={t("more.tile.weeklySub")}
+          />
+          <ToolTile
+            href="/timed-exam"
+            icon={Timer}
+            title={t("more.tile.timedExam")}
+            sub={t("more.tile.timedExamSub")}
+            tone="navy"
           />
         </div>
       </section>
 
-      {/* Coaching */}
+      {/* 2. Révision & Suivi */}
       <section className="space-y-2.5">
-        <SectionTitle icon={Target}>{t("more.sectionCoaching")}</SectionTitle>
+        <SectionTitle icon={Target}>{t("more.groupRevision")}</SectionTitle>
         <div className="grid grid-cols-2 gap-3">
           <ToolTile
-            href="/plan"
-            icon={CalendarDays}
-            title={t("more.tile.plan")}
-            sub={t("more.tile.planSub")}
+            href="/recall"
+            icon={Brain}
+            title={t("more.tile.recall")}
+            sub={t("more.tile.recallSub")}
+          />
+          <ToolTile
+            href="/weak-training"
+            icon={Target}
+            title={t("more.tile.weak")}
+            sub={t("more.tile.weakSub")}
+            tone="navy"
+          />
+          <ToolTile
+            href="/vault"
+            icon={BookMarked}
+            title={t("more.tile.vault")}
+            sub={t("more.tile.vaultSub")}
           />
           <ToolTile
             href="/readiness"
@@ -203,10 +225,43 @@ export default function MorePage() {
             tone="navy"
           />
           <ToolTile
-            href="/weak-training"
-            icon={Target}
-            title={t("more.tile.weak")}
-            sub={t("more.tile.weakSub")}
+            href="/progress-report"
+            icon={FileText}
+            title={t("more.tile.report")}
+            sub={t("more.tile.reportSub")}
+          />
+          <ToolTile
+            href="/plan"
+            icon={CalendarDays}
+            title={t("more.tile.plan")}
+            sub={t("more.tile.planSub2")}
+            tone="navy"
+          />
+        </div>
+      </section>
+
+      {/* 3. Aide & Outils */}
+      <section className="space-y-2.5">
+        <SectionTitle icon={Sparkles}>{t("more.groupTools")}</SectionTitle>
+        <div className="grid grid-cols-2 gap-3">
+          <ToolTile
+            href="/chat"
+            icon={MessageCircle}
+            title={t("more.tile.chat")}
+            sub={t("more.tile.chatSub")}
+          />
+          <ToolTile
+            href="/labs"
+            icon={FlaskConical}
+            title={t("more.tile.labs")}
+            sub={t("more.tile.labsSub")}
+            tone="navy"
+          />
+          <ToolTile
+            href="/simulator"
+            icon={Calculator}
+            title={t("more.tile.simulator")}
+            sub={t("more.tile.simulatorSub")}
           />
           <ToolTile
             href="/explain-back"
@@ -215,24 +270,19 @@ export default function MorePage() {
             sub={t("more.tile.explainSub")}
             tone="navy"
           />
-          <ToolTile
-            href="/weekly-test"
-            icon={ClipboardCheck}
-            title={t("more.tile.weekly")}
-            sub={t("more.tile.weeklySub")}
-          />
-          <ToolTile
-            href="/progress-report"
-            icon={FileText}
-            title={t("more.tile.report")}
-            sub={t("more.tile.reportSub")}
-            tone="navy"
-          />
         </div>
       </section>
 
-      {/* Remaining study tools */}
-      <ToolsDirectory showSettings={false} />
+      {/* Remaining study tools stay one tap away, folded to avoid the flat wall */}
+      <details className="card p-3.5">
+        <summary className="flex min-h-[44px] cursor-pointer items-center gap-1.5 text-xs font-bold text-navy dark:text-slate-100">
+          <ChevronRight className="h-4 w-4 shrink-0 text-orange transition rtl:rotate-180" />
+          {t("more.moreTools")}
+        </summary>
+        <div className="mt-2">
+          <ToolsDirectory showSettings={false} />
+        </div>
+      </details>
 
       {/* Settings & support */}
       <section className="space-y-3">
@@ -292,7 +342,7 @@ export default function MorePage() {
                 key={tr.id}
                 onClick={() => setTrack(tr.id as Track)}
                 className={cn(
-                  "min-h-[40px] rounded-full border px-3 py-1.5 text-[11px] font-semibold transition",
+                  "min-h-[44px] rounded-full border px-3 py-1.5 text-[11px] font-semibold transition",
                   profile?.track === tr.id
                     ? "border-navy bg-navy text-white"
                     : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"

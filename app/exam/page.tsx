@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Archive, ChevronRight, Clock, Flag, Timer } from "lucide-react";
 import { useApp } from "@/lib/store";
+import VerifiedBadge from "@/components/VerifiedBadge";
 import {
   examsFor,
   getSubject,
@@ -146,6 +147,9 @@ export default function ExamPage() {
                       <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 text-emerald-700 dark:text-emerald-300">
                         {best}/{exam.totalPoints}
                       </span>
+                    )}
+                    {exam.verified && (
+                      <VerifiedBadge lang={state.lang} sourceLabel={exam.sourceLabel} />
                     )}
                   </div>
                 </div>

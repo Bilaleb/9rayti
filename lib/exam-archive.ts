@@ -22,6 +22,8 @@ export type ArchiveSubject =
   | "islamique";
 export type ArchiveSession = "normale" | "rattrapage";
 export type ArchiveSource = "official";
+/** Language of the paper's stream: Arabic subjects vs French stream (EN sits with FR). */
+export type ArchiveLang = "fr" | "ar";
 export type LocalizedText = { fr: string; ar: string };
 
 export type ExamArchiveEntry = {
@@ -35,6 +37,8 @@ export type ExamArchiveEntry = {
   corrigeUrl?: string;
   region?: LocalizedText;
   source: ArchiveSource;
+  /** Optional explicit language; derived from the subject when missing. */
+  lang?: ArchiveLang;
 };
 
 export type ArchiveFilters = {
@@ -43,6 +47,7 @@ export type ArchiveFilters = {
   subject: ArchiveSubject | "all";
   year: number | "all";
   session: ArchiveSession | "all";
+  lang: ArchiveLang | "all";
 };
 
 /** Versioned localStorage key for the "Marquer comme fait" checkboxes. */
@@ -2085,7 +2090,63 @@ export const DEFAULT_ARCHIVE_FILTERS: ArchiveFilters = {
   subject: "all",
   year: "all",
   session: "all",
+  lang: "all",
 };
+
+/** Language of a paper: Arabic subjects are AR, the other streams are FR. */
+export function archiveLang(entry: ExamArchiveEntry): ArchiveLang {
+  if (entry.lang) return entry.lang;
+  return ["ar", "philo", "histgeo", "islamique"].includes(entry.subject) ? "ar" : "fr";
+}
+
+const ARCHIVE_SUBJECT_DURATION: Record<ArchiveSubject, number> = {
+  math: 180,
+  pc: 180,
+  svt: 180,
+  philo: 180,
+  fr: 120,
+  ar: 180,
+  en: 120,
+  histgeo: 120,
+  eco: 180,
+  gestion: 180,
+  islamique: 60,
+};
+
+/** Official duration in minutes (2h, 3h or 4h). Maths SM papers run 4h. */
+export function archiveDurationMin(entry: ExamArchiveEntry): number {
+  if (entry.subject === "math" && entry.filieres.length === 1 && entry.filieres[0] === "sm") {
+    return 240;
+  }
+  return ARCHIVE_SUBJECT_DURATION[entry.subject] ?? 120;
+}
+
+/** "2h00" style duration label. */
+export function formatExamDuration(minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return `${h}h${String(m).padStart(2, "0")}`;
+}
+
+/** H:MM:SS countdown clock. */
+export function formatExamClock(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const h = Math.floor(safe / 3600);
+  const m = Math.floor((safe % 3600) / 60);
+  const s = safe % 60;
+  const mm = String(m).padStart(2, "0");
+  const ss = String(s).padStart(2, "0");
+  return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+}
+
+export type ExamTimerPhase = "done" | "warning" | "running";
+
+/** Countdown phase: final 15 minutes trigger the subtle warning. */
+export function examTimerPhase(remainingSeconds: number): ExamTimerPhase {
+  if (remainingSeconds <= 0) return "done";
+  if (remainingSeconds < 15 * 60) return "warning";
+  return "running";
+}
 
 export const ARCHIVE_SUBJECT_ORDER: ArchiveSubject[] = [
   "math",
@@ -2111,7 +2172,8 @@ export function filterArchiveEntries(
       (filters.filiere === "all" || entry.filieres.includes(filters.filiere)) &&
       (filters.subject === "all" || entry.subject === filters.subject) &&
       (filters.year === "all" || entry.year === filters.year) &&
-      (filters.session === "all" || entry.session === filters.session)
+      (filters.session === "all" || entry.session === filters.session) &&
+      (filters.lang === "all" || archiveLang(entry) === filters.lang)
   );
 }
 

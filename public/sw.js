@@ -1,5 +1,5 @@
 /* 9raya+ service worker — offline lessons, vault, flashcards, plan and exams */
-const CACHE = "9rayti-v30";
+const CACHE = "9rayti-v31";
 const NAV_TIMEOUT_MS = 4000;
 
 const PRECACHE = [
@@ -19,6 +19,11 @@ const PRECACHE = [
   "/stats",
   "/offline",
   "/more",
+  "/study-plan",
+  "/upgrades",
+  "/whats-new",
+  "/more-legacy",
+  "/pdf-viewer",
   "/downloads",
   "/report",
   "/plan",

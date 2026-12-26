@@ -49,6 +49,7 @@ import {
 import type { Lesson, Question } from "@/lib/types";
 import MathText from "./MathText";
 import Quiz from "./Quiz";
+import VerifiedBadge from "./VerifiedBadge";
 import ProgressBar from "./ProgressBar";
 import { ProgressRing } from "./Skeleton";
 import { moduleLabel } from "@/lib/content/curriculum";
@@ -490,9 +491,14 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
           ))}
 
           <section className="card p-4" id="fiche">
-            <h2 className="mb-2 text-base font-extrabold text-navy dark:text-slate-100">
-              {t("lessons.fiche")}
-            </h2>
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <h2 className="text-base font-extrabold text-navy dark:text-slate-100">
+                {t("lessons.fiche")}
+              </h2>
+              {lesson.verified && (
+                <VerifiedBadge lang={state.lang} sourceLabel={lesson.sourceLabel} />
+              )}
+            </div>
             <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
               {pickFor(lesson.subject, lesson.summary, contentLang, state.profile?.track)}
             </p>
@@ -563,7 +569,12 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
       ) : (
         <>
           <div className="card p-4">
-            <h2 className="text-base font-extrabold text-navy dark:text-slate-100">{t("lessons.quiz")}</h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-base font-extrabold text-navy dark:text-slate-100">{t("lessons.quiz")}</h2>
+              {lesson.verified && (
+                <VerifiedBadge lang={state.lang} sourceLabel={lesson.sourceLabel} />
+              )}
+            </div>
             <p className="text-xs text-slate-500 dark:text-slate-400">5 {t("lessons.questions")} · {lesson.minutes} {t("lessons.minutes")}</p>
           </div>
 
