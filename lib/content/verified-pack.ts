@@ -2,6 +2,7 @@ import { SRC_NATIONAL, SRC_REF, VERIFIED_MATH, type VerifiedPackEntry } from "./
 import { VERIFIED_PC } from "./verified-pc";
 import { VERIFIED_SVT } from "./verified-svt-misc";
 import { VERIFIED_1BAC } from "./verified-1bac";
+import { VERIFIED_2BAC_1BAC_EXTRA } from "./verified-2bac-1bac-extra";
 
 export { SRC_NATIONAL, SRC_REF, type VerifiedPackEntry };
 
@@ -14,4 +15,5 @@ export const VERIFIED_PACK: Record<string, VerifiedPackEntry> = {
   ...VERIFIED_PC,
   ...VERIFIED_SVT,
   ...VERIFIED_1BAC,
+  ...VERIFIED_2BAC_1BAC_EXTRA,
 };
