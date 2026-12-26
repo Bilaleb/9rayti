@@ -23,8 +23,12 @@ import {
   ARCHIVE_EVENT,
   DEFAULT_ARCHIVE_FILTERS,
   EXAM_ARCHIVE,
+  archiveCorrigeUrl,
   archiveDurationMin,
   archiveLang,
+  archiveMirrorName,
+  archiveSourceKind,
+  archiveVerified,
   archiveSubjects,
   archiveYears,
   examTimerPhase,
@@ -138,6 +142,7 @@ function ReaderView({
 }) {
   const { state, t } = useApp();
   const totalSeconds = archiveDurationMin(entry) * 60;
+  const corrigeUrl = archiveCorrigeUrl(entry);
   const [timerOn, setTimerOn] = useState(false);
   const [remaining, setRemaining] = useState(totalSeconds);
   const [running, setRunning] = useState(false);
@@ -188,18 +193,18 @@ function ReaderView({
   }
 
   function openCorrige() {
-    if (!entry.corrigeUrl) return;
+    if (!corrigeUrl) return;
     if (timerOn && remaining > 0) {
       setConfirmOpen(true);
       return;
     }
-    window.open(entry.corrigeUrl, "_blank", "noopener,noreferrer");
+    window.open(corrigeUrl, "_blank", "noopener,noreferrer");
   }
 
   function openCorrigeNow() {
     setConfirmOpen(false);
-    if (entry.corrigeUrl) {
-      window.open(entry.corrigeUrl, "_blank", "noopener,noreferrer");
+    if (corrigeUrl) {
+      window.open(corrigeUrl, "_blank", "noopener,noreferrer");
     }
   }
 
@@ -319,10 +324,13 @@ function ReaderView({
 
       <main className="mx-auto max-w-3xl space-y-3 px-3 py-4">
         <div className="flex flex-wrap items-center gap-2">
-          <VerifiedBadge
-            lang={state.lang}
-            sourceLabel={t("archive.verifiedSource")}
-          />
+          {archiveVerified(entry) ? (
+            <VerifiedBadge lang={state.lang} sourceLabel={t("archive.verifiedSource")} />
+          ) : (
+            <span className="inline-flex items-center rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
+              {t("archive.mirror")} · {archiveMirrorName(entry)}
+            </span>
+          )}
           <a
             href={entry.sujetUrl}
             target="_blank"
@@ -331,7 +339,7 @@ function ReaderView({
           >
             <ExternalLink className="h-3.5 w-3.5" /> {t("archive.openPdf")}
           </a>
-          {entry.corrigeUrl ? (
+          {corrigeUrl ? (
             <button
               type="button"
               onClick={openCorrige}
@@ -424,7 +432,7 @@ export default function ExamArchivePage() {
   const total = filtered.length;
   const doneCount = filtered.filter((entry) => done.includes(entry.id)).length;
   const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
-  const hasPendingCorrige = filtered.some((entry) => !entry.corrigeUrl);
+  const hasPendingCorrige = filtered.some((entry) => !archiveCorrigeUrl(entry));
 
   function levelLabel(level: ArchiveLevel): string {
     if (level === "regional") return t("archive.levelRegional");
@@ -624,6 +632,9 @@ export default function ExamArchivePage() {
         <div className="space-y-3">
           {filtered.map((entry) => {
             const isDone = done.includes(entry.id);
+            const corrigeUrl = archiveCorrigeUrl(entry);
+            const sourceKind = archiveSourceKind(entry);
+            const isVerified = archiveVerified(entry);
             return (
               <article
                 key={entry.id}
@@ -674,7 +685,7 @@ export default function ExamArchivePage() {
                         </span>
                       ))}
                       <span className="rounded-full border border-slate-200 px-2 py-0.5 text-slate-600 dark:border-slate-700 dark:text-slate-300">
-                        {archiveLang(entry) === "ar" ? "AR" : "FR"}
+                        {archiveLang(entry).toUpperCase()}
                       </span>
                       {entry.region && (
                         <span className="rounded-full border border-slate-200 px-2 py-0.5 text-slate-600 dark:border-slate-700 dark:text-slate-300">
@@ -682,11 +693,19 @@ export default function ExamArchivePage() {
                         </span>
                       )}
                     </div>
-                    <div className="mt-2">
-                      <VerifiedBadge
-                        lang={state.lang}
-                        sourceLabel={t("archive.verifiedSource")}
-                      />
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      {isVerified ? (
+                        <VerifiedBadge
+                          lang={state.lang}
+                          sourceLabel={t("archive.verifiedSource")}
+                        />
+                      ) : (
+                        <span className="inline-flex max-w-full flex-wrap items-center rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-[10px] font-bold leading-tight text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
+                          {sourceKind === "official"
+                            ? t("archive.verifiedSource")
+                            : `${t("archive.mirror")} · ${archiveMirrorName(entry)}`}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -699,9 +718,9 @@ export default function ExamArchivePage() {
                   >
                     <FileText className="h-3.5 w-3.5 shrink-0" /> {t("archive.sujet")}
                   </button>
-                  {entry.corrigeUrl ? (
+                  {corrigeUrl ? (
                     <a
-                      href={entry.corrigeUrl}
+                      href={corrigeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-orange px-2.5 text-center text-[11px] font-bold text-navy active:scale-[0.98]"

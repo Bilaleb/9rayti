@@ -21,9 +21,10 @@ export type ArchiveSubject =
   | "gestion"
   | "islamique";
 export type ArchiveSession = "normale" | "rattrapage";
-export type ArchiveSource = "official";
-/** Language of the paper's stream: Arabic subjects vs French stream (EN sits with FR). */
-export type ArchiveLang = "fr" | "ar";
+/** "official" only for a ministry/university host; aggregator mirrors are "mirror". */
+export type ArchiveSource = "official" | "mirror";
+/** Language of the paper itself: FR, AR, or EN (never counted under FR). */
+export type ArchiveLang = "fr" | "ar" | "en";
 export type LocalizedText = { fr: string; ar: string };
 
 export type ExamArchiveEntry = {
@@ -63,7 +64,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2025,
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2025-normale-sujet.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2025-normale-math-sm",
@@ -73,7 +74,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2025,
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2025-normale-sujet.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2025-rattrapage-math-pc-svt",
@@ -83,7 +84,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2025,
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2025-rattrapage-sujet.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2025-rattrapage-math-sm",
@@ -93,7 +94,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2025,
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2025-rattrapage-sujet.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2025-normale-pc-pc",
@@ -103,7 +104,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2025,
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2025-normale-sujet.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2025-normale-pc-sm",
@@ -113,7 +114,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2025,
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2025-normale-sujet.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2025-normale-pc-svt",
@@ -123,7 +124,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2025,
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2025-normale-sujet.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2025-rattrapage-pc-pc",
@@ -133,7 +134,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2025,
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2025-rattrapage-sujet.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2025-rattrapage-pc-svt",
@@ -143,7 +144,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2025,
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2025-rattrapage-sujet.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2025-normale-svt-pc",
@@ -154,7 +155,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2025-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2025-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2025-normale-svt-sm",
@@ -165,7 +166,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2025-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2025-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2025-normale-svt-svt",
@@ -176,7 +177,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2025-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2025-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2025-rattrapage-svt-pc",
@@ -187,7 +188,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2025-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2025-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2025-rattrapage-svt-svt",
@@ -198,7 +199,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2025-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2025-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2025-normale-philo-sm-pc-svt-se",
@@ -209,7 +210,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2025-normal-SVT-PC-SM-SA-STM-STE.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2025-normal-SVT-PC-SM-SA-STM-STE.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2024-normale-math-benimellal",
@@ -221,7 +222,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-78/alamthan-aljhoi-fi-alriadhiat-bni-mlal-khnifra-2024-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-78/alamthan-aljhoi-fi-alriadhiat-bni-mlal-khnifra-2024-altshih.pdf",
     region: {"fr": "Béni Mellal-Khénifra", "ar": "بني ملال-خنيفرة"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-normale-math-pc-svt",
@@ -232,7 +233,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2024-normale-sujet-3.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2024-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-normale-math-se",
@@ -243,7 +244,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2024-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2024-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-normale-math-sm",
@@ -254,7 +255,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2024-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2024-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-rattrapage-math-pc-svt",
@@ -265,7 +266,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2024-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2024-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-rattrapage-math-se",
@@ -276,7 +277,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2024-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2024-rattrapage-corrige-1.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-rattrapage-math-sm",
@@ -287,7 +288,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2024-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2024-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-normale-pc-pc",
@@ -298,7 +299,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2024-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2024-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-normale-pc-sm",
@@ -309,7 +310,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2024-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2024-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-normale-pc-svt",
@@ -320,7 +321,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2024-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2024-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-rattrapage-pc-pc",
@@ -331,7 +332,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2024-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2024-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-rattrapage-pc-sm",
@@ -342,7 +343,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2024-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2024-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-rattrapage-pc-svt",
@@ -353,7 +354,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2024-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2024-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-normale-svt-pc",
@@ -364,7 +365,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2024-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2024-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-normale-svt-sm",
@@ -375,7 +376,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2024-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2024-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-normale-svt-svt",
@@ -386,7 +387,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2024-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2024-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-rattrapage-svt-pc",
@@ -397,7 +398,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2024-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2024-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-rattrapage-svt-sm",
@@ -408,7 +409,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2024-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2024-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-rattrapage-svt-svt",
@@ -419,7 +420,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2024-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2024-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-normale-philo-lettres",
@@ -430,7 +431,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-normal-SL.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-normal-SL.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-normale-philo-sm-pc-svt-se",
@@ -441,7 +442,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-normal-SVT-PC-SM-SA-STM-STE.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-normal-SVT-PC-SM-SA-STM-STE.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-rattrapage-philo-lettres",
@@ -452,7 +453,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-rattrapage-SL.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-rattrapage-SL.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-rattrapage-philo-sm-pc-svt-se",
@@ -463,7 +464,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-rattrapage-SVT-PC-SA-STE-STM-SM.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-rattrapage-SVT-PC-SA-STE-STM-SM.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2024-normale-fr-fes",
@@ -475,7 +476,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-81/examen-regional-francais-2024-fes-meknes-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-81/examen-regional-francais-2024-fes-meknes-corrige.pdf",
     region: {"fr": "Fès-Meknès", "ar": "فاس-مكناس"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2024-normale-ar-guelmim",
@@ -487,7 +488,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-43/alamthan-aljhoi-fi-allgha-alarbia-klmim-oad-non-2024-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-43/alamthan-aljhoi-fi-allgha-alarbia-klmim-oad-non-2024-altshih.pdf",
     region: {"fr": "Guelmim-Oued Noun", "ar": "كلميم-واد نون"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-normale-en-lettres",
@@ -498,7 +499,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-normal-LETTRE.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-normal-LETTRE.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-normale-en-sm-pc-svt",
@@ -509,7 +510,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-normal-SVT-PC-SM-SA-STM-STE.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-normal-SVT-PC-SM-SA-STM-STE.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-rattrapage-en-lettres",
@@ -520,7 +521,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-rattrapage-LETTRE.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-rattrapage-LETTRE.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-rattrapage-en-sm-pc-svt",
@@ -531,7 +532,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-rattrapage-SVT-PC-SA-SM-STM-STE.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-rattrapage-SVT-PC-SA-SM-STM-STE.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2024-normale-histgeo-draa",
@@ -543,7 +544,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-46/alamthan-aljhoi-fi-altarikh-oaljghrafia-draa-tafilalt-2024-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-46/alamthan-aljhoi-fi-altarikh-oaljghrafia-draa-tafilalt-2024-altshih.pdf",
     region: {"fr": "Drâa-Tafilalet", "ar": "درعة-تافيلالت"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-normale-histgeo-lettres",
@@ -554,7 +555,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-histgeo2024-normal-LETTRE.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-histgeo2024-normal-LETTRE.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2024-rattrapage-histgeo-lettres",
@@ -565,7 +566,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-histgeo2024-rattrapage-LETTRE.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-histgeo2024-rattrapage-LETTRE.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2024-normale-islamique-orient",
@@ -577,7 +578,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-84/alamthan-aljhoi-fi-altrbia-alislamia-alshrq-2024-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-84/alamthan-aljhoi-fi-altrbia-alislamia-alshrq-2024-altshih.pdf",
     region: {"fr": "Oriental", "ar": "الشرق"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2023-normale-math-fes",
@@ -589,7 +590,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-78/alamthan-aljhoi-fi-alriadhiat-fas-mknas-2023-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-78/alamthan-aljhoi-fi-alriadhiat-fas-mknas-2023-altshih.pdf",
     region: {"fr": "Fès-Meknès", "ar": "فاس-مكناس"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-normale-math-pc-svt",
@@ -600,7 +601,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2023-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2023-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-normale-math-se",
@@ -611,7 +612,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2023-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2023-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-normale-math-sm",
@@ -622,7 +623,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2023-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2023-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-rattrapage-math-pc-svt",
@@ -633,7 +634,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2023-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2023-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-rattrapage-math-se",
@@ -644,7 +645,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2023-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2023-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-rattrapage-math-sm",
@@ -655,7 +656,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2023-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2023-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-normale-pc-pc",
@@ -666,7 +667,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2023-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2023-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-normale-pc-sm",
@@ -677,7 +678,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2023-normale-sujet-3.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2023-normale-corrige-2.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-normale-pc-svt",
@@ -688,7 +689,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2023-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2023-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-rattrapage-pc-pc",
@@ -699,7 +700,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2023-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2023-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-rattrapage-pc-sm",
@@ -710,7 +711,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2023-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2023-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-rattrapage-pc-svt",
@@ -721,7 +722,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2023-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2023-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-normale-svt-pc",
@@ -732,7 +733,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-normale-svt-sm",
@@ -743,7 +744,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2023-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2023-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-normale-svt-svt",
@@ -754,7 +755,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2023-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2023-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-rattrapage-svt-pc",
@@ -765,7 +766,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2023-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-rattrapage-svt-sm",
@@ -776,7 +777,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2023-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2023-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-rattrapage-svt-svt",
@@ -787,7 +788,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2023-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2023-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-normale-philo-sm-pc-svt-se",
@@ -798,7 +799,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2023-%D9%85%D8%B3%D8%A7%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A%D8%A9-%D8%AF.%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2023-%D9%85%D8%B3%D8%A7%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A%D8%A9-%D8%AF.%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-rattrapage-philo-sm-pc-svt-se",
@@ -809,7 +810,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2023-%D9%85%D8%B3%D8%A7%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A%D8%A9-%D8%AF.%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2023-%D9%85%D8%B3%D8%A7%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A%D8%A9-%D8%AF.%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2023-normale-fr-fes",
@@ -821,7 +822,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-81/examen-regional-francais-2023-fes-meknes-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-81/examen-regional-francais-2023-fes-meknes-corrige.pdf",
     region: {"fr": "Fès-Meknès", "ar": "فاس-مكناس"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2023-normale-ar-laayoune",
@@ -833,7 +834,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-43/alamthan-aljhoi-fi-allgha-alarbia-alaion-alsaqia-alhmraa-2023-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-43/alamthan-aljhoi-fi-allgha-alarbia-alaion-alsaqia-alhmraa-2023-altshih.pdf",
     region: {"fr": "Laâyoune-Sakia El Hamra", "ar": "العيون-الساقية الحمراء"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-normale-ar-lettres",
@@ -844,7 +845,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-rattrapage-ar-lettres",
@@ -855,7 +856,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-normale-en-lettres",
@@ -866,7 +867,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-normale-en-sm-pc-svt",
@@ -877,7 +878,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-rattrapage-en-lettres",
@@ -888,7 +889,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-rattrapage-en-sm-pc-svt",
@@ -899,7 +900,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2023-normale-histgeo-draa",
@@ -911,7 +912,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-46/alamthan-aljhoi-fi-altarikh-oaljghrafia-draa-tafilalt-2023-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-46/alamthan-aljhoi-fi-altarikh-oaljghrafia-draa-tafilalt-2023-altshih.pdf",
     region: {"fr": "Drâa-Tafilalet", "ar": "درعة-تافيلالت"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-normale-histgeo-lettres",
@@ -922,7 +923,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88-%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%AF.%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88-%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%AF.%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2023-rattrapage-histgeo-lettres",
@@ -933,7 +934,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88-%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%AF.%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88-%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%AF.%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2023-normale-islamique-guelmim",
@@ -945,7 +946,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-84/alamthan-aljhoi-fi-altrbia-alislamia-klmim-oad-non-2023-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-84/alamthan-aljhoi-fi-altrbia-alislamia-klmim-oad-non-2023-altshih.pdf",
     region: {"fr": "Guelmim-Oued Noun", "ar": "كلميم-واد نون"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2022-normale-math-benimellal",
@@ -957,7 +958,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-78/alamthan-aljhoi-fi-alriadhiat-d-alaadia-bni-mlal-khnifra-2022-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-78/alamthan-aljhoi-fi-alriadhiat-d-alaadia-bni-mlal-khnifra-2022-altshih.pdf",
     region: {"fr": "Béni Mellal-Khénifra", "ar": "بني ملال-خنيفرة"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-normale-math-pc-svt",
@@ -968,7 +969,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2022-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2022-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-normale-math-se",
@@ -979,7 +980,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2022-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2022-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-normale-math-sm",
@@ -990,7 +991,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2022-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2022-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-rattrapage-math-pc-svt",
@@ -1001,7 +1002,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2022-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2022-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-rattrapage-math-se",
@@ -1012,7 +1013,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2022-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2022-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-rattrapage-math-sm",
@@ -1023,7 +1024,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2022-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2022-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-normale-pc-pc",
@@ -1034,7 +1035,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2022-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2022-normale-corrige-2.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-normale-pc-sm",
@@ -1045,7 +1046,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2022-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2022-normale-corrige-2.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-normale-pc-svt",
@@ -1056,7 +1057,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2022-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2022-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-rattrapage-pc-pc",
@@ -1067,7 +1068,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2022-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2022-rattrapage-corrige-2.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-rattrapage-pc-sm",
@@ -1078,7 +1079,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2022-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2022-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-rattrapage-pc-svt",
@@ -1089,7 +1090,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2022-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2022-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-normale-svt-pc",
@@ -1100,7 +1101,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2022-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2022-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-normale-svt-sm",
@@ -1111,7 +1112,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2022-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2022-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-normale-svt-svt",
@@ -1122,7 +1123,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2022-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2022-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-rattrapage-svt-pc",
@@ -1133,7 +1134,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2022-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2022-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-rattrapage-svt-sm",
@@ -1144,7 +1145,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2022-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2022-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-rattrapage-svt-svt",
@@ -1155,7 +1156,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2022-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2022-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-normale-philo-lettres",
@@ -1166,7 +1167,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-normale-philo-sm-pc-svt-se",
@@ -1177,7 +1178,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-rattrapage-philo-lettres",
@@ -1188,7 +1189,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-rattrapage-philo-sm-pc-svt-se",
@@ -1199,7 +1200,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2022-normale-fr-tanger",
@@ -1211,7 +1212,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-81/examen-regional-francais-session-normale-tanger-tetouan-al-hoceima-2022-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-81/examen-regional-francais-session-normale-tanger-tetouan-al-hoceima-2022-corrige.pdf",
     region: {"fr": "Tanger-Tétouan-Al Hoceïma", "ar": "طنجة-تطوان-الحسيمة"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2022-normale-ar-casa",
@@ -1223,7 +1224,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-43/alamthan-aljhoi-fi-allgha-alarbia-d-alaadia-aldar-albidhaa-stat-2022-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-43/alamthan-aljhoi-fi-allgha-alarbia-d-alaadia-aldar-albidhaa-stat-2022-altshih.pdf",
     region: {"fr": "Casablanca-Settat", "ar": "الدار البيضاء-سطات"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-normale-ar-lettres",
@@ -1234,7 +1235,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-rattrapage-ar-lettres",
@@ -1245,7 +1246,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-normale-en-sm-pc-svt",
@@ -1256,7 +1257,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-rattrapage-en-sm-pc-svt",
@@ -1267,7 +1268,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2022-normale-histgeo-benimellal",
@@ -1279,7 +1280,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-46/alamthan-aljhoi-fi-altarikh-oaljghrafia-d-alaadia-bni-mlal-khnifra-2022-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-46/alamthan-aljhoi-fi-altarikh-oaljghrafia-d-alaadia-bni-mlal-khnifra-2022-altshih.pdf",
     region: {"fr": "Béni Mellal-Khénifra", "ar": "بني ملال-خنيفرة"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-normale-histgeo-lettres",
@@ -1290,7 +1291,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2022-rattrapage-histgeo-lettres",
@@ -1301,7 +1302,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2022-normale-islamique-draa",
@@ -1313,7 +1314,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-84/alamthan-aljhoi-fi-altrbia-alislamia-d-alaadia-draa-tafilalt-2022-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-84/alamthan-aljhoi-fi-altrbia-alislamia-d-alaadia-draa-tafilalt-2022-altshih.pdf",
     region: {"fr": "Drâa-Tafilalet", "ar": "درعة-تافيلالت"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2021-normale-math-orient",
@@ -1325,7 +1326,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-78/alamthan-aljhoi-fi-alriadhiat-d-alaadia-alshrq-2021-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-78/alamthan-aljhoi-fi-alriadhiat-d-alaadia-alshrq-2021-altshih.pdf",
     region: {"fr": "Oriental", "ar": "الشرق"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-normale-math-pc-svt",
@@ -1336,7 +1337,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2021-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2021-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-normale-math-se",
@@ -1347,7 +1348,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2021-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2021-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-normale-math-sm",
@@ -1358,7 +1359,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2021-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2021-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-rattrapage-math-pc-svt",
@@ -1369,7 +1370,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2021-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2021-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-rattrapage-math-sm",
@@ -1380,7 +1381,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2021-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2021-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-normale-pc-pc",
@@ -1391,7 +1392,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2021-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2021-normale-corrige-2.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-normale-pc-sm",
@@ -1402,7 +1403,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2021-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2021-normale-corrige-2.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-normale-pc-svt",
@@ -1413,7 +1414,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2021-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2021-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-rattrapage-pc-pc",
@@ -1424,7 +1425,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2021-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2021-rattrapage-corrige-2.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-rattrapage-pc-sm",
@@ -1435,7 +1436,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2021-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2021-rattrapage-corrige-2.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-rattrapage-pc-svt",
@@ -1446,7 +1447,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2021-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2021-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-normale-svt-pc",
@@ -1457,7 +1458,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2021-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2021-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-normale-svt-sm",
@@ -1468,7 +1469,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2021-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2021-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-normale-svt-svt",
@@ -1479,7 +1480,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2021-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2021-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-rattrapage-svt-pc",
@@ -1490,7 +1491,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2021-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2021-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-rattrapage-svt-sm",
@@ -1501,7 +1502,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2021-rattrapage-sujet-1.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2021-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-rattrapage-svt-svt",
@@ -1512,7 +1513,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2021-rattrapage-sujet-2.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2021-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2021-normale-fr-dakhla",
@@ -1524,7 +1525,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-81/examen-regional-francais-session-normale-dakhla-oued-ed-dahab-2021-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-81/examen-regional-francais-session-normale-dakhla-oued-ed-dahab-2021-corrige.pdf",
     region: {"fr": "Dakhla-Oued Ed-Dahab", "ar": "الداخلة-وادي الذهب"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2021-normale-ar-fes",
@@ -1536,7 +1537,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-43/alamthan-aljhoi-fi-allgha-alarbia-d-alaadia-fas-mknas-2021-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-43/alamthan-aljhoi-fi-allgha-alarbia-d-alaadia-fas-mknas-2021-altshih.pdf",
     region: {"fr": "Fès-Meknès", "ar": "فاس-مكناس"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-normale-ar-lettres",
@@ -1547,7 +1548,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2021-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2021-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2021-rattrapage-ar-lettres",
@@ -1558,7 +1559,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2021-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2021-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2021-normale-histgeo-benimellal",
@@ -1570,7 +1571,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-46/alamthan-aljhoi-fi-altarikh-oaljghrafia-d-alaadia-bni-mlal-khnifra-2021-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-46/alamthan-aljhoi-fi-altarikh-oaljghrafia-d-alaadia-bni-mlal-khnifra-2021-altshih.pdf",
     region: {"fr": "Béni Mellal-Khénifra", "ar": "بني ملال-خنيفرة"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2021-normale-islamique-orient",
@@ -1582,7 +1583,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-84/alamthan-aljhoi-fi-altrbia-alislamia-d-alaadia-alshrq-2021-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-84/alamthan-aljhoi-fi-altrbia-alislamia-d-alaadia-alshrq-2021-altshih.pdf",
     region: {"fr": "Oriental", "ar": "الشرق"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2020-normale-math-fes",
@@ -1594,7 +1595,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-78/alamthan-aljhoi-fi-alriadhiat-d-alaadia-fas-mknas-2020-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-78/alamthan-aljhoi-fi-alriadhiat-d-alaadia-fas-mknas-2020-altshih.pdf",
     region: {"fr": "Fès-Meknès", "ar": "فاس-مكناس"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-normale-math-pc-svt",
@@ -1605,7 +1606,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2020-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2020-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-normale-math-se",
@@ -1616,7 +1617,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2020-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2020-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-normale-math-sm",
@@ -1627,7 +1628,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2020-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2020-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-rattrapage-math-pc-svt",
@@ -1638,7 +1639,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2020-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2020-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-rattrapage-math-se",
@@ -1649,7 +1650,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2020-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2020-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-rattrapage-math-sm",
@@ -1660,7 +1661,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2020-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2020-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-normale-pc-pc",
@@ -1671,7 +1672,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2020-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2020-normale-corrige-2.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-normale-pc-sm",
@@ -1682,7 +1683,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2020-normale-sujet-3.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2020-normale-corrige-2.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-normale-pc-svt",
@@ -1693,7 +1694,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2020-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2020-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-rattrapage-pc-pc",
@@ -1704,7 +1705,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2020-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2020-rattrapage-corrige-2.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-rattrapage-pc-sm",
@@ -1715,7 +1716,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2020-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2020-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-rattrapage-pc-svt",
@@ -1726,7 +1727,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2020-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2020-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-normale-svt-pc",
@@ -1737,7 +1738,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2020-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2020-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-normale-svt-sm",
@@ -1748,7 +1749,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2020-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2020-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-normale-svt-svt",
@@ -1759,7 +1760,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-rattrapage-svt-pc",
@@ -1770,7 +1771,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2020-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2020-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-rattrapage-svt-sm",
@@ -1781,7 +1782,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2020-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2020-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-rattrapage-svt-svt",
@@ -1792,7 +1793,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2020-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2020-normale-fr-rabat",
@@ -1804,7 +1805,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-81/examen-regional-francais-session-normale-rabat-sale-kenitra-2020-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-81/examen-regional-francais-session-normale-rabat-sale-kenitra-2020-corrige.pdf",
     region: {"fr": "Rabat-Salé-Kénitra", "ar": "الرباط-سلا-القنيطرة"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2020-normale-ar-guelmim",
@@ -1816,7 +1817,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-43/alamthan-aljhoi-fi-allgha-alarbia-d-alaadia-klmim-oad-non-2020-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-43/alamthan-aljhoi-fi-allgha-alarbia-d-alaadia-klmim-oad-non-2020-altshih.pdf",
     region: {"fr": "Guelmim-Oued Noun", "ar": "كلميم-واد نون"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-normale-ar-lettres",
@@ -1827,7 +1828,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2020-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2020-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2020-rattrapage-ar-lettres",
@@ -1838,7 +1839,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2020-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2020-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2020-normale-histgeo-orient",
@@ -1850,7 +1851,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-46/alamthan-aljhoi-fi-altarikh-oaljghrafia-d-alaadia-alshrq-2020-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-46/alamthan-aljhoi-fi-altarikh-oaljghrafia-d-alaadia-alshrq-2020-altshih.pdf",
     region: {"fr": "Oriental", "ar": "الشرق"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "reg-2020-normale-islamique-guelmim",
@@ -1862,7 +1863,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     sujetUrl: "https://www.alloschool.com/assets/documents/course-84/alamthan-aljhoi-fi-altrbia-alislamia-d-alaadia-klmim-oad-non-2020-almodhoa.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-84/alamthan-aljhoi-fi-altrbia-alislamia-d-alaadia-klmim-oad-non-2020-altshih.pdf",
     region: {"fr": "Guelmim-Oued Noun", "ar": "كلميم-واد نون"},
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-normale-math-pc-svt",
@@ -1873,7 +1874,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2019-normale-sujet-3.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2019-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-normale-math-se",
@@ -1883,7 +1884,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2019,
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2019-normale-sujet-1.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-normale-math-sm",
@@ -1894,7 +1895,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2019-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2019-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-rattrapage-math-pc-svt",
@@ -1905,7 +1906,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2019-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-438/examen-national-maths-sciences-et-technologies-2019-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-rattrapage-math-se",
@@ -1915,7 +1916,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2019,
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-144/examen-national-maths-2bac-eco-sgc-2019-rattrapage-sujet-1.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-rattrapage-math-sm",
@@ -1926,7 +1927,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2019-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-435/examen-national-mathematiques-sciences-maths-2019-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-normale-pc-pc",
@@ -1937,7 +1938,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2019-normale-sujet-3.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2019-normale-corrige-1.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-normale-pc-sm",
@@ -1948,7 +1949,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2019-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2019-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-normale-pc-svt",
@@ -1959,7 +1960,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2019-normale-sujet-2.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2019-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-rattrapage-pc-pc",
@@ -1970,7 +1971,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2019-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-spc-2019-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-rattrapage-pc-sm",
@@ -1981,7 +1982,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2019-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-421/examen-national-physique-chimie-sciences-maths-2019-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-rattrapage-pc-svt",
@@ -1992,7 +1993,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2019-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-489/examen-national-physique-chimie-2-bac-svt-2019-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-normale-svt-pc",
@@ -2003,7 +2004,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2019-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2019-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-normale-svt-sm",
@@ -2014,7 +2015,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2019-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2019-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-normale-svt-svt",
@@ -2025,7 +2026,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2019-normale-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2019-normale-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-rattrapage-svt-pc",
@@ -2036,7 +2037,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2019-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-399/examen-national-svt-sciences-physiques-2019-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-rattrapage-svt-sm",
@@ -2047,7 +2048,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2019-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-400/examen-national-svt-sciences-maths-a-2019-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-rattrapage-svt-svt",
@@ -2058,7 +2059,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2019-rattrapage-sujet.pdf",
     corrigeUrl: "https://www.alloschool.com/assets/documents/course-398/examen-national-svt-2eme-bac-svt-2019-rattrapage-corrige.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-normale-ar-lettres",
@@ -2069,7 +2070,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2019-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2019-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
   {
     id: "nat-2019-rattrapage-ar-lettres",
@@ -2080,7 +2081,7 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2019-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2019-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    source: "official",
+    source: "mirror",
   },
 ];
 
@@ -2093,10 +2094,57 @@ export const DEFAULT_ARCHIVE_FILTERS: ArchiveFilters = {
   lang: "all",
 };
 
-/** Language of a paper: Arabic subjects are AR, the other streams are FR. */
+/** Language of a paper: Arabic subjects are AR, English is EN, the rest are FR. */
 export function archiveLang(entry: ExamArchiveEntry): ArchiveLang {
   if (entry.lang) return entry.lang;
+  if (entry.subject === "en") return "en";
   return ["ar", "philo", "histgeo", "islamique"].includes(entry.subject) ? "ar" : "fr";
+}
+
+/** Host of the paper link without the leading www. */
+export function archiveHost(entry: ExamArchiveEntry): string {
+  try {
+    return new URL(entry.sujetUrl).hostname.replace(/^www\./i, "").toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+/** Honest source kind: only a .gov.ma host can be labelled official. */
+export function archiveSourceKind(entry: ExamArchiveEntry): ArchiveSource {
+  if (entry.source === "official" && /(^|\.)gov\.ma$/i.test(archiveHost(entry))) return "official";
+  return "mirror";
+}
+
+/** Short mirror name shown to students (AlloSchool, Moutamadris, ...). */
+export function archiveMirrorName(entry: ExamArchiveEntry): string {
+  const host = archiveHost(entry);
+  if (host.includes("alloschool")) return "AlloSchool";
+  if (host.includes("moutamadris")) return "Moutamadris";
+  return host || "—";
+}
+
+/** Real corrigé link; a link that repeats the sujet PDF is not a corrigé. */
+export function archiveCorrigeUrl(entry: ExamArchiveEntry): string | undefined {
+  const url = entry.corrigeUrl?.trim();
+  if (!url || url === entry.sujetUrl.trim()) return undefined;
+  return url;
+}
+
+export function archiveHasRealCorrige(entry: ExamArchiveEntry): boolean {
+  return Boolean(archiveCorrigeUrl(entry));
+}
+
+/**
+ * True only when the paper is hosted on an official source AND has its own
+ * corrigé PDF. Aggregator mirrors and sujet-only entries are never verified.
+ */
+export function archiveVerified(entry: ExamArchiveEntry): boolean {
+  return (
+    /^https:\/\//i.test(entry.sujetUrl) &&
+    archiveSourceKind(entry) === "official" &&
+    archiveHasRealCorrige(entry)
+  );
 }
 
 const ARCHIVE_SUBJECT_DURATION: Record<ArchiveSubject, number> = {

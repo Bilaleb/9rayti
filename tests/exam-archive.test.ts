@@ -5,7 +5,11 @@ import {
   ARCHIVE_EVENT,
   DEFAULT_ARCHIVE_FILTERS,
   EXAM_ARCHIVE,
+  archiveCorrigeUrl,
+  archiveMirrorName,
+  archiveSourceKind,
   archiveSubjects,
+  archiveVerified,
   archiveYears,
   filterArchiveEntries,
   loadArchiveDone,
@@ -110,17 +114,15 @@ test("archive data has unique ids, valid links and sorted year options", () => {
     assert.ok(entry.sujetUrl.startsWith("https://"));
     assert.ok(entry.year >= 2019 && entry.year <= 2025);
     if (entry.corrigeUrl) assert.ok(entry.corrigeUrl.startsWith("https://"), entry.id);
+    // A corrigé link that repeats the sujet PDF is not a real corrigé.
+    if (entry.corrigeUrl === entry.sujetUrl) {
+      assert.equal(archiveCorrigeUrl(entry), undefined, entry.id);
+    }
   }
-  const pending = EXAM_ARCHIVE.filter((entry) => !entry.corrigeUrl);
-  assert.ok(pending.length > 0 && pending.length <= 12);
-  assert.ok(
-    pending.every(
-      (entry) =>
-        entry.year === 2025 ||
-        (entry.year === 2019 && entry.subject === "math" && entry.filieres.includes("se"))
-    ),
-    pending.map((entry) => entry.id).join(", ")
-  );
+  const pending = EXAM_ARCHIVE.filter((entry) => !archiveCorrigeUrl(entry));
+  assert.ok(pending.length > 0);
+  assert.ok(pending.some((entry) => entry.corrigeUrl && entry.corrigeUrl === entry.sujetUrl));
+  assert.ok(pending.some((entry) => !entry.corrigeUrl));
   for (const level of ["regional", "national", "baclibre"] as const) {
     assert.ok(EXAM_ARCHIVE.some((entry) => entry.levels.includes(level)), level);
   }
@@ -141,6 +143,42 @@ test("archive data has unique ids, valid links and sorted year options", () => {
     assert.ok(sorted[i - 1].year >= sorted[i].year);
   }
   assert.equal(filterArchiveEntries(EXAM_ARCHIVE, DEFAULT_ARCHIVE_FILTERS).length, EXAM_ARCHIVE.length);
+});
+
+test("archive badges and source labels stay honest about mirrors and corrigés", () => {
+  // Every current link is an aggregator mirror, so none may claim official verification.
+  for (const entry of EXAM_ARCHIVE) {
+    assert.equal(entry.source, "mirror", entry.id);
+    assert.equal(archiveSourceKind(entry), "mirror", entry.id);
+    assert.equal(archiveVerified(entry), false, entry.id);
+    assert.ok(["AlloSchool", "Moutamadris"].includes(archiveMirrorName(entry)), entry.id);
+    assert.ok(!entry.sujetUrl.includes("gov.ma"), entry.id);
+  }
+  const distinctCorrige = EXAM_ARCHIVE.filter((entry) => archiveCorrigeUrl(entry));
+  const duplicated = EXAM_ARCHIVE.filter((entry) => entry.corrigeUrl === entry.sujetUrl);
+  assert.ok(distinctCorrige.length > 0);
+  assert.ok(duplicated.length > 0);
+  assert.ok(duplicated.every((entry) => !archiveVerified(entry)));
+
+  // An official host with its own corrigé qualifies; a duplicate or a mirror never does.
+  const base = EXAM_ARCHIVE[0];
+  const official = {
+    ...base,
+    source: "official" as const,
+    sujetUrl: "https://www.men.gov.ma/sujet.pdf",
+    corrigeUrl: "https://www.men.gov.ma/corrige.pdf",
+  };
+  assert.equal(archiveSourceKind(official), "official");
+  assert.equal(archiveVerified(official), true);
+  assert.equal(archiveVerified({ ...official, corrigeUrl: official.sujetUrl }), false);
+  assert.equal(archiveVerified({ ...official, corrigeUrl: undefined }), false);
+  const mirror = {
+    ...official,
+    source: "mirror" as const,
+    sujetUrl: "https://www.alloschool.com/sujet.pdf",
+    corrigeUrl: "https://www.alloschool.com/corrige.pdf",
+  };
+  assert.equal(archiveVerified(mirror), false);
 });
 
 test("archive done checkbox toggles and persists in versioned localStorage", () => {

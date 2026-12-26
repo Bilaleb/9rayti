@@ -83,7 +83,8 @@ export const LEGACY: Record<Lang, Record<string, string>> = {
     "archive.corrigeWarnBody": "Le chronomètre n'est pas terminé. Essaye d'abord de finir seul.",
     "archive.corrigeWarnYes": "Afficher le corrigé",
     "archive.corrigeWarnNo": "Continuer l'examen",
-    "archive.verifiedSource": "Source officielle / مصدر رسمي",
+    "archive.verifiedSource": "Source officielle",
+    "archive.mirror": "Miroir",
     "archive.cancel": "Annuler",
 
     "today.title": "Aujourd'hui",
@@ -193,7 +194,8 @@ export const LEGACY: Record<Lang, Record<string, string>> = {
     "archive.corrigeWarnBody": "لم ينته الوقت بعد. حاول إنهاء الموضوع بنفسك أولاً.",
     "archive.corrigeWarnYes": "عرض التصحيح",
     "archive.corrigeWarnNo": "متابعة الامتحان",
-    "archive.verifiedSource": "Source officielle / مصدر رسمي",
+    "archive.verifiedSource": "مصدر رسمي",
+    "archive.mirror": "مرآة",
     "archive.cancel": "إلغاء",
 
     "today.title": "اليوم",

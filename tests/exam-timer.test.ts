@@ -16,15 +16,21 @@ function filters(patch: Partial<ArchiveFilters> = {}): ArchiveFilters {
   return { ...DEFAULT_ARCHIVE_FILTERS, ...patch };
 }
 
-test("archive language filter separates Arabic and French papers", () => {
+test("archive language filter separates Arabic, French and English papers", () => {
   const ar = filterArchiveEntries(EXAM_ARCHIVE, filters({ lang: "ar" }));
   const fr = filterArchiveEntries(EXAM_ARCHIVE, filters({ lang: "fr" }));
-  assert.ok(ar.length > 0 && fr.length > 0);
-  assert.equal(ar.length + fr.length, EXAM_ARCHIVE.length);
+  const en = filterArchiveEntries(EXAM_ARCHIVE, filters({ lang: "en" }));
+  assert.ok(ar.length > 0 && fr.length > 0 && en.length > 0);
+  assert.equal(ar.length + fr.length + en.length, EXAM_ARCHIVE.length);
   assert.ok(ar.every((entry) => archiveLang(entry) === "ar"));
   assert.ok(fr.every((entry) => archiveLang(entry) === "fr"));
+  assert.ok(en.every((entry) => archiveLang(entry) === "en" && entry.subject === "en"));
+  // English papers are never counted under the FR filter.
+  assert.ok(!fr.some((entry) => entry.subject === "en"));
+  assert.ok(!ar.some((entry) => entry.subject === "en"));
   assert.ok(ar.some((entry) => entry.subject === "ar"));
   assert.ok(!ar.some((entry) => entry.subject === "math"));
+  assert.equal(filterArchiveEntries(EXAM_ARCHIVE, filters({ lang: "fr" })).length, fr.length);
   // Unknown combinations still work with the reset button data.
   const empty = filterArchiveEntries(EXAM_ARCHIVE, filters({ lang: "ar", subject: "pc", year: 2019 }));
   assert.equal(empty.length, 0);
