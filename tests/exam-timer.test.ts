@@ -31,6 +31,12 @@ test("archive language filter separates Arabic, French and English papers", () =
   assert.ok(ar.some((entry) => entry.subject === "ar"));
   assert.ok(!ar.some((entry) => entry.subject === "math"));
   assert.equal(filterArchiveEntries(EXAM_ARCHIVE, filters({ lang: "fr" })).length, fr.length);
+  // Each language pill selects only its own papers (FR, AR, EN).
+  for (const lang of ["fr", "ar", "en"] as const) {
+    const only = filterArchiveEntries(EXAM_ARCHIVE, filters({ lang }));
+    assert.ok(only.length > 0, lang);
+    assert.ok(only.every((entry) => archiveLang(entry) === lang), lang);
+  }
   // Unknown combinations still work with the reset button data.
   const empty = filterArchiveEntries(EXAM_ARCHIVE, filters({ lang: "ar", subject: "pc", year: 2019 }));
   assert.equal(empty.length, 0);

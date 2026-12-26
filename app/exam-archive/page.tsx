@@ -64,7 +64,7 @@ const SUBJECT_EMOJI: Record<ArchiveSubject, string> = {
 const LEVELS: ArchiveLevel[] = ["regional", "national", "baclibre"];
 const FILIERES: ArchiveFiliere[] = ["sm", "pc", "svt", "se", "lettres"];
 const SESSIONS: ArchiveSession[] = ["normale", "rattrapage"];
-const LANGS: ArchiveLang[] = ["fr", "ar"];
+const LANGS: ArchiveLang[] = ["fr", "ar", "en"];
 
 function Pill({
   active,
@@ -537,7 +537,7 @@ export default function ExamArchivePage() {
               active={filters.lang === lang}
               onClick={() => setFilter("lang", lang)}
             >
-              {lang === "fr" ? "FR" : "AR"}
+              {lang.toUpperCase()}
             </Pill>
           ))}
         </PillRow>
