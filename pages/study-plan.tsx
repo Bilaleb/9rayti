@@ -1,6 +1,6 @@
 import type { ReactNode, ReactElement } from 'react'
 import { useState, useEffect } from 'react'
-import { markSimulationCompleted, isSimulationCompleted } from '@/src/labsProgress'
+import { markSimulationCompleted } from '@/src/labsProgress'
 import { getSupabase, isAuthAvailable } from '@/lib/supabase'
 
 type Subject =

@@ -24,7 +24,6 @@ import { useApp } from "@/lib/store"
 import { LANGS } from "@/lib/i18n"
 import { daysUntil, nationalBacDate, regionalBacDate } from "@/lib/utils"
 import type { Lang } from "@/lib/types"
-import { StreakDisplay } from "./StreakDisplay"
 
 export default function Header() {
   const { state, t, setLang, ready } = useApp()
@@ -121,73 +120,6 @@ export default function Header() {
           <Link href="/" className="flex min-h-[44px] shrink-0 items-center">
             <BrandLogo />
           </Link>
-
-          {!isLogin && (
-          <div className="flex items-center gap-0.5 sm:gap-1">
-            <StreakDisplay />
-
-            <label className="relative">
-              <span className="sr-only">{t("more.lang")}</span>
-              <select
-                value={state.lang}
-                onChange={(e) => setLang(e.target.value as Lang)}
-                className="min-h-[44px] min-w-[44px] appearance-none rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-1 ps-2 pe-5 text-xs font-bold text-navy dark:text-slate-100 outline-none focus:border-orange"
-              >
-                {LANGS.map((l) => (
-                  <option key={l.id} value={l.id}>
-                    {l.short}
-                  </option>
-                ))}
-              </select>
-              <span className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 text-[8px] text-slate-400 dark:text-slate-500">
-                ▼
-              </span>
-            </label>
-
-            <button
-              onClick={toggleTheme}
-              aria-label="Theme"
-              className="grid h-11 w-11 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
-            >
-              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                window.dispatchEvent(new Event("9rayti:open-search"))
-              }
-              aria-label={t("search.title")}
-              title={t("search.hint")}
-              className="grid h-11 w-11 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100 active:scale-95"
-            >
-              <Search className="h-4 w-4" />
-            </button>
-
-            <div className="relative" ref={menuRef}>
-              <button
-                onClick={() => setMenuOpen((v) => !v)}
-                aria-label="Menu"
-                className="grid h-11 w-11 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100"
-              >
-                {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-              </button>
-              {menuOpen && (
-                <div className="absolute end-0 top-11 z-40 w-64 max-w-[calc(100vw-1rem)] overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 shadow-xl">
-                  <ToolsDirectory compact onNavigate={() => setMenuOpen(false)} />
-                </div>
-              )}
-            </div>
-
-            <Link
-              href="/more"
-              aria-label={t("more.profile")}
-              className="hidden h-11 w-11 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-navy dark:text-slate-100 sm:grid"
-            >
-              <UserRound className="h-4 w-4" />
-            </Link>
-          </div>
-          )}
 
           {!isLogin && (
           <div className="flex items-center gap-2">

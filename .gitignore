@@ -24,3 +24,6 @@ test-results/
 
 # App icon (Next.js file convention) must stay tracked
 !app/icon.png
+
+# Local notes (kept untracked)
+docs/
