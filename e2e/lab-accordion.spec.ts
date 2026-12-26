@@ -11,8 +11,8 @@ import {
 const LABS: string[] = LAB_SECTIONS.flatMap((section) => section.labIds);
 
 const LANGS: { lang: 'fr' | 'ar'; dir: 'ltr' | 'rtl'; title: string }[] = [
-  { lang: 'fr', dir: 'ltr', title: 'Ce quoi se passe' },
-  { lang: 'ar', dir: 'rtl', title: 'ما يحدث في التجربة؟' },
+  { lang: 'fr', dir: 'ltr', title: 'Guide étape par étape' },
+  { lang: 'ar', dir: 'rtl', title: 'دليل التجربة خطوة بخطوة' },
 ];
 
 const THEMES: ('light' | 'dark')[] = ['light', 'dark'];
@@ -76,16 +76,16 @@ for (const cfg of LANGS) {
         expect(box, `${id}: accordion button has no box`).not.toBeNull();
         expect(box!.height, `${id}: tap target must be >= 44px`).toBeGreaterThanOrEqual(43.5);
 
-        // Collapsed: no bullets.
-        expect(await page.locator('ul li').count(), `${id}: bullets visible while collapsed`).toBe(0);
+        // Collapsed: no tab panel content.
+        expect(await page.locator('[role="tabpanel"] li').count(), `${id}: content visible while collapsed`).toBe(0);
 
         // Expand.
         await btn.click();
         await expect(btn).toHaveAttribute('aria-expanded', 'true');
-        const items = await page.locator('ul li').count();
-        expect(items, `${id}: no bullets after expand`).toBeGreaterThan(0);
+        const items = await page.locator('[role="tabpanel"] li').count();
+        expect(items, `${id}: no steps after expand`).toBeGreaterThan(0);
         for (let i = 0; i < items; i++) {
-          const text = (await page.locator('ul li').nth(i).textContent()) ?? '';
+          const text = (await page.locator('[role="tabpanel"] li').nth(i).textContent()) ?? '';
           expect(text.trim(), `${id}: empty bullet ${i}`).not.toBe('');
         }
 
