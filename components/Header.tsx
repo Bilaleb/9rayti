@@ -24,11 +24,11 @@ import { useApp } from "@/lib/store"
 import { LANGS } from "@/lib/i18n"
 import { daysUntil, nationalBacDate, regionalBacDate } from "@/lib/utils"
 import type { Lang } from "@/lib/types"
-import StreakDisplay from "./StreakDisplay"
+import { StreakDisplay } from "./StreakDisplay"
 
 export default function Header() {
   const { state, t, setLang, ready } = useApp()
-  const pathname = usePathname()
+  const pathname = usePathname() ?? ""
   const isLogin = pathname === "/login"
   const [days, setDays] = useState<{
     regional: number

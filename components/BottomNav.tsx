@@ -7,7 +7,7 @@ import { useApp } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 export default function BottomNav() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const { t } = useApp();
 
   const items = [

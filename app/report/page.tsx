@@ -78,7 +78,7 @@ function ReportForm() {
   const [formLang, setFormLang] = useState<FormLang>(state.lang);
   const [category, setCategory] = useState<ReportCategory>("bug");
   const [subject, setSubject] = useState<SubjectId | "">(
-    (searchParams.get("subject") as SubjectId) || ""
+    (searchParams?.get("subject") as SubjectId) || ""
   );
   const [message, setMessage] = useState("");
   const [name, setName] = useState(state.profile?.name ?? "");
@@ -90,16 +90,16 @@ function ReportForm() {
   const [mailto, setMailto] = useState("");
   const [queueCount, setQueueCount] = useState(0);
   const [url, setUrl] = useState("");
-  const [sourceTitle, setSourceTitle] = useState(searchParams.get("title") ?? "");
+  const [sourceTitle, setSourceTitle] = useState(searchParams?.get("title") ?? "");
   const [pwa, setPwa] = useState(false);
 
-  const from = searchParams.get("from") ?? "more";
+  const from = searchParams?.get("from") ?? "more";
 
   const c = (key: string) =>
     formLang === "en" ? EN[key] ?? translate("fr", key) : translate(formLang, key);
 
   useEffect(() => {
-    setUrl(searchParams.get("url") || window.location.href);
+    setUrl(searchParams?.get("url") || window.location.href);
     setPwa(
       window.matchMedia("(display-mode: standalone)").matches ||
         Boolean((navigator as Navigator & { standalone?: boolean }).standalone)

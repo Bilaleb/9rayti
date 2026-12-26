@@ -54,13 +54,13 @@ type Section = (typeof LAB_SECTIONS)[number];
 function LabsContent() {
   const { t, ready, state } = useApp();
   const searchParams = useSearchParams();
-  const initial = searchParams.get("tp");
+  const initial = searchParams?.get("tp") ?? null;
   const [tab, setTab] = useState<TpId>(isTp(initial) ? initial : "tp_titration");
   const [section, setSection] = useState<LabSubjectId>(() => (isTp(initial) ? labSubjectOf(initial) : "pc"));
   const [validated, setValidated] = useState<TpId[]>([]);
 
   useEffect(() => {
-    const tp = searchParams.get("tp");
+    const tp = searchParams?.get("tp") ?? null;
     if (isTp(tp)) {
       setTab(tp);
       setSection(labSubjectOf(tp));

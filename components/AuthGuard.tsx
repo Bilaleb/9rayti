@@ -8,7 +8,7 @@ const GUEST_KEY = "9rayti:guest";
 const PUBLIC_PATHS = ["/login", "/bac-libre", "/offline"];
 
 export default function AuthGuard() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const router = useRouter();
   const [checked, setChecked] = useState(false);
 

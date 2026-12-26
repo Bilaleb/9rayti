@@ -12,6 +12,7 @@ const STORAGE_KEY = 'labSimProgress'
 async function getCurrentUserId(): Promise<string> {
   try {
     const supa = getSupabase()
+    if (!supa) return 'guest'
     const { data, error } = await supa.auth.getUser()
     if (error || !data?.user) return 'guest'
     return data.user.id
@@ -27,14 +28,16 @@ async function getCurrentUserId(): Promise<string> {
 export async function getProgress(): Promise<SimProgress> {
   if (isAuthAvailable()) {
     const supa = getSupabase()
-    const { data, error } = await supa
-      .from('user_sim_progress')
-      .select('sim_id, completed')
-    if (error) console.error('Supabase progress error', error)
-    else if (data) {
-      const map: SimProgress = {}
-      data.forEach((r: any) => (map[r.sim_id] = r.completed))
-      return map
+    if (supa) {
+      const { data, error } = await supa
+        .from('user_sim_progress')
+        .select('sim_id, completed')
+      if (error) console.error('Supabase progress error', error)
+      else if (data) {
+        const map: SimProgress = {}
+        data.forEach((r: any) => (map[r.sim_id] = r.completed))
+        return map
+      }
     }
   }
   // fallback to localStorage
@@ -47,26 +50,23 @@ export async function getProgress(): Promise<SimProgress> {
  * Writes to Supabase if the user is authenticated, otherwise localStorage.
  */
 export async function markSimulationCompleted(simId: string) {
-  if (isAuthAvailable()) {
-    const supa = getSupabase()
+  const supa = getSupabase()
+  if (isAuthAvailable() && supa) {
     const userId = await getCurrentUserId()
     const { error } = await supa
       .from('user_sim_progress')
       .upsert({ sim_id: simId, completed: true, user_id: userId }, {
         onConflict: 'sim_id,user_id',
       })
-    if (error) console.error('Supabase mark error', error)
-    else {
-      // keep localStorage in sync for offline / non‑auth users
-      const progress = getProgress()
-      progress[simId] = true
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress))
+    if (error) {
+      console.error('Supabase mark error', error)
+      return
     }
-  } else {
-    const progress = getProgress()
-    progress[simId] = true
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress))
   }
+  // keep localStorage in sync for offline / non‑auth users
+  const progress = await getProgress()
+  progress[simId] = true
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress))
 }
 
 /**
@@ -75,14 +75,16 @@ export async function markSimulationCompleted(simId: string) {
 export async function isSimulationCompleted(simId: string): Promise<boolean> {
   if (isAuthAvailable()) {
     const supa = getSupabase()
-    const { data, error } = await supa
-      .from('user_sim_progress')
-      .select('completed')
-      .eq('sim_id', simId)
-    if (error) console.error('Supabase check error', error)
-    else if (data && data.length) return data[0].completed
+    if (supa) {
+      const { data, error } = await supa
+        .from('user_sim_progress')
+        .select('completed')
+        .eq('sim_id', simId)
+      if (error) console.error('Supabase check error', error)
+      else if (data && data.length) return data[0].completed
+    }
   }
-  const progress = getProgress()
+  const progress = await getProgress()
   return progress[simId] ?? false
 }
 
@@ -90,8 +92,8 @@ export async function isSimulationCompleted(simId: string): Promise<boolean> {
  * Reset all progress (clears both Supabase and localStorage for the current user).
  */
 export async function resetProgress() {
-  if (isAuthAvailable()) {
-    const supa = getSupabase()
+  const supa = getSupabase()
+  if (isAuthAvailable() && supa) {
     const userId = await getCurrentUserId()
     await supa.from('user_sim_progress').delete().eq('user_id', userId)
   }

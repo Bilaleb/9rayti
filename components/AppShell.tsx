@@ -15,7 +15,7 @@ import { useApp } from "@/lib/store";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const { isOnline, t, ready } = useApp();
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const isPublicPage =
     pathname === "/login" ||
     pathname === "/bac-libre" ||

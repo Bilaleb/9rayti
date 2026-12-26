@@ -39,6 +39,11 @@ const lessonLinks: Record<Subject, string> = {
   math: '/lessons/math-ohm',
   physics: '/lessons/physics-ohm',
   svt: '/lessons/svt-acid-base',
+  philosophy: '#',
+  french: '#',
+  arabic: '#',
+  history: '#',
+  english: '#',
 }
 
 // ---------------------------------------------------------------------------
@@ -62,6 +67,7 @@ async function fetchCompletedCounts(): Promise<Record<Subject, number>> {
   }
 
   const supa = getSupabase()
+  if (!supa) return counts
   try {
     // Get all completed simulations for the current user
     const { data, error } = await supa

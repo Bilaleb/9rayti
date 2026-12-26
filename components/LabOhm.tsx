@@ -2,7 +2,7 @@
 // Marks the simulation as completed for the current student and provides a shareable link.
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { markSimulationCompleted, isSimulationCompleted } from '@/src/labsProgress'
 import { updateStreakIfNewDay, getStreak } from '@/src/streak'
 
@@ -12,25 +12,26 @@ type OhmParams = { voltage: number; current: number; resistance: number }
 const initialParams: OhmParams = { voltage: 0, current: 0, resistance: 10 }
 
 export default function LabOhm() {
-  const [params, setParams] = React.useState<OhmParams>(initialParams)
-  const [completed, setCompleted] = React.useState(false)
-  const [showShare, setShowShare] = React.useState(false)
+  const [params, setParams] = useState<OhmParams>(initialParams)
+  const [completed, setCompleted] = useState(false)
+  const [showShare, setShowShare] = useState(false)
 
   // Check if already marked completed (persisted in localStorage)
   useEffect(() => {
-    const finished = isSimulationCompleted('ohm')
-    setCompleted(finished)
-    if (finished) {
-      // optionally reset UI state
+    let active = true
+    isSimulationCompleted('ohm').then((finished) => {
+      if (active) setCompleted(finished)
+    })
+    return () => {
+      active = false
     }
   }, [])
 
   // When the user finishes (e.g., clicks “Terminé”), mark it and update streak
   const onFinish = () => {
-    markSimulationCompleted('ohm')
+    void markSimulationCompleted('ohm')
     setCompleted(true)
-    const newStreak = updateStreakIfNewDay()
-    // you could display a toast with newStreak
+    updateStreakIfNewDay()
   }
 
   // Generate a share URL that encodes the current parameter values

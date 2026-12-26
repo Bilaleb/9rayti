@@ -62,6 +62,7 @@ function ChatContent() {
   const lastSourcesRef = useRef<GroundingSource[]>([]);
 
   useEffect(() => {
+    if (!searchParams) return;
     const s = searchParams.get("subject");
     if (s && SUBJECTS.some((x) => x.id === s)) setSubject(s as SubjectId);
     setLessonSlug(searchParams.get("lesson"));
@@ -78,7 +79,7 @@ function ChatContent() {
     lessonForTitleRaw && lessonAllowedForProfile(lessonForTitleRaw, state.profile)
       ? lessonForTitleRaw
       : undefined;
-  const titleParam = searchParams.get("title");
+  const titleParam = searchParams?.get("title") ?? null;
   const lessonTitle = lessonForTitle
     ? pickFor(
         lessonForTitle.subject,

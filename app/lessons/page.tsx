@@ -14,9 +14,9 @@ import ProgressBar from "@/components/ProgressBar";
 function LessonsContent() {
   const { state, t, ready } = useApp();
   const searchParams = useSearchParams();
-  const [filter, setFilter] = useState<string>(searchParams.get("subject") || "all");
+  const [filter, setFilter] = useState<string>(searchParams?.get("subject") || "all");
   useEffect(() => {
-    const s = searchParams.get("subject");
+    const s = searchParams?.get("subject");
     if (s) setFilter(s);
   }, [searchParams]);
 
