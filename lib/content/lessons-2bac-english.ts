@@ -1,10 +1,10 @@
 import type { Lesson } from "../types";
 
-// English 2ème Bac: the ten units of the AlloSchool / national syllabus.
+// English 2ème Bac: the ten units of the national syllabus.
 // English content stays 100 % English, in both interface languages.
 const T = (en: string) => ({ fr: en, ar: en });
 
-export const LESSONS_ALLOSCHOOL_ENGLISH: Lesson[] = [
+export const LESSONS_2BAC_ENGLISH: Lesson[] = [
   {
     slug: "en-2bac-unit1-youth",
     subject: "en",

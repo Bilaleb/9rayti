@@ -153,7 +153,7 @@ test("archive badges and source labels stay honest about mirrors and corrigés",
     assert.equal(entry.source, "mirror", entry.id);
     assert.equal(archiveSourceKind(entry), "mirror", entry.id);
     assert.equal(archiveVerified(entry), false, entry.id);
-    assert.ok(["AlloSchool", "Moutamadris"].includes(archiveMirrorName(entry)), entry.id);
+    assert.ok(["PDF", "Moutamadris"].includes(archiveMirrorName(entry)), entry.id);
     assert.ok(!entry.sujetUrl.includes("gov.ma"), entry.id);
   }
   const distinctCorrige = EXAM_ARCHIVE.filter((entry) => archiveCorrigeUrl(entry));

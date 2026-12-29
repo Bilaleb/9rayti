@@ -6384,7 +6384,7 @@ export const CURATED_LESSON_MEDIA: Record<string, LessonVideo[]> = {
   "eco-regulation-marche": [
     {
       "title": "Le marché — Cours (Partie 1)",
-      "channel": "AlloSchool Maroc",
+      "channel": "YouTube",
       "youtubeId": "0iLKbL0l75U",
       "lang": "fr",
       "takeaway": {
@@ -6625,7 +6625,7 @@ export const CURATED_LESSON_MEDIA: Record<string, LessonVideo[]> = {
   "gestion-1bac-comptabilite": [
     {
       "title": "Comptabilité 1BAC : le bilan — Séance 1",
-      "channel": "AlloSchool Maroc",
+      "channel": "YouTube",
       "youtubeId": "QALut_PmEUY",
       "lang": "fr",
       "takeaway": {
@@ -11621,7 +11621,7 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     "lessonSlug": "histgeo-1bac-monde",
     "youtubeId": "NUxfDGmAxkM",
     "title": "الاجتماعيات أولى باك - التاريخ 6 : الحرب العالمية الثانية (الأسباب والنتائج) (التمارين)",
-    "channel": "AlloSchool Maroc",
+    "channel": "YouTube",
     "duration": "3:09:50",
     "lang": "ar",
     "level": "1bac",
@@ -15095,7 +15095,7 @@ export const CURATED_EXERCISE_VIDEOS: ExerciseVideoItem[] = [
     "lessonSlug": "histgeo-1bac-china",
     "youtubeId": "6S5T-hC-2Qk",
     "title": "الاجتماعيات أولى باك - الجغرافيا 7 : الصين قوة اقتصادية صاعدة (التمارين)",
-    "channel": "AlloSchool Maroc",
+    "channel": "YouTube",
     "duration": "",
     "lang": "ar",
     "level": "1bac",

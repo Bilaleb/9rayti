@@ -1,9 +1,9 @@
 import type { Lesson } from "../types";
 
-// Lessons added to match the AlloSchool 2ème Bac chapter breakdown that was
+// Lessons added to match the 2ème Bac chapter breakdown that was
 // missing from the app (Math SM/PC/SVT, PC oscillations & nuclear energy,
 // SVT use of organic matter & genetic engineering).
-export const LESSONS_ALLOSCHOOL: Lesson[] = [
+export const LESSONS_2BAC_CORE: Lesson[] = [
   // ------------------------------------------------------------------ MATH
   {
     slug: "math-taf-2bac",

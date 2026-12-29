@@ -849,7 +849,7 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
     videos: [
       {
         title: "Comptabilité 1BAC : le bilan — Séance 1",
-        channel: "AlloSchool Maroc",
+        channel: "YouTube",
         youtubeId: "QALut_PmEUY",
         lang: "fr",
 
@@ -2112,7 +2112,7 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
     videos: [
       {
         title: "Le marché — Cours (Partie 1)",
-        channel: "AlloSchool Maroc",
+        channel: "YouTube",
         youtubeId: "0iLKbL0l75U",
         lang: "fr",
 
@@ -2839,7 +2839,7 @@ export const LESSON_MEDIA: Record<string, LessonMedia> = {
     videos: [
       {
         title: "الصين قوة اقتصادية صاعدة: التمارين",
-        channel: "AlloSchool Maroc",
+        channel: "YouTube",
         youtubeId: "6S5T-hC-2Qk",
         lang: "ar",
 

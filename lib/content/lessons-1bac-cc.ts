@@ -1,7 +1,7 @@
 import type { Lesson, Question, Track } from "../types";
 
 /**
- * 1ère Bac — Contrôle Continu chapters (AlloSchool "Sciences Expérimentales"
+ * 1ère Bac — Contrôle Continu chapters ("Sciences Expérimentales"
  * and "Sciences Mathématiques" programmes, 1ère Bac BIOF).
  * These are class-exam (contrôle continu) chapters, not Examen Régional
  * subjects: they are tagged `Contrôle Continu` and teach no 2ème Bac content.

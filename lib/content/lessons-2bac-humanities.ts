@@ -2,7 +2,7 @@ import type { Lesson } from "../types";
 
 // 2ème Bac Philosophie concepts and Histoire-Géographie units that the app
 // did not cover yet. Arabic-only subjects stay 100 % Arabic.
-export const LESSONS_ALLOSCHOOL_HUMANITIES: Lesson[] = [
+export const LESSONS_2BAC_HUMANITIES: Lesson[] = [
   // ----------------------------------------------------------- PHILO 2BAC
   {
     slug: "philo-2bac-theorie-experience",

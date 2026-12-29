@@ -33,9 +33,9 @@ import { LESSONS_LSH_ARABE_SPLIT } from "./lessons-lsh-arabe-split";
 import { LESSONS_SI } from "./lessons-si";
 import { LESSONS_ECO_GESTION } from "./lessons-eco-gestion";
 import { LESSONS_COMPLETE } from "./lessons-complete";
-import { LESSONS_ALLOSCHOOL } from "./lessons-alloschool";
-import { LESSONS_ALLOSCHOOL_HUMANITIES } from "./lessons-alloschool-humanities";
-import { LESSONS_ALLOSCHOOL_ENGLISH } from "./lessons-alloschool-english";
+import { LESSONS_2BAC_CORE } from "./lessons-2bac-core";
+import { LESSONS_2BAC_HUMANITIES } from "./lessons-2bac-humanities";
+import { LESSONS_2BAC_ENGLISH } from "./lessons-2bac-english";
 import { LESSONS_ISLAMIQUE_CHAPTERS } from "./lessons-islamique-chapters";
 import { LESSONS_ARABIC_CHAPTERS } from "./lessons-arabic-chapters";
 import { cleanArabicText, cleanArabicExam, cleanArabicVault, cleanArabicFlashcard } from "./arabic-cleanup";
@@ -118,9 +118,9 @@ const LESSON_POOL: Lesson[] = [
   ...LESSONS_FINAL_BAC,
   ...LESSONS_COVERAGE,
   ...LESSONS_COMPLETE,
-  ...LESSONS_ALLOSCHOOL,
-  ...LESSONS_ALLOSCHOOL_HUMANITIES,
-  ...LESSONS_ALLOSCHOOL_ENGLISH,
+  ...LESSONS_2BAC_CORE,
+  ...LESSONS_2BAC_HUMANITIES,
+  ...LESSONS_2BAC_ENGLISH,
   ...LESSONS_ISLAMIQUE,
   ...LESSONS_ISLAMIQUE_CHAPTERS,
   ...LESSONS_ARABIC_CHAPTERS,

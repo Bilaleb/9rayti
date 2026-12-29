@@ -2079,10 +2079,10 @@ export function archiveSourceKind(entry: ExamArchiveEntry): ArchiveSource {
   return "mirror";
 }
 
-/** Short mirror name shown to students (AlloSchool, Moutamadris, ...). */
+/** Short mirror name shown to students (Moutamadris or a generic PDF mirror). */
 export function archiveMirrorName(entry: ExamArchiveEntry): string {
   const host = archiveHost(entry);
-  if (host.includes("alloschool")) return "AlloSchool";
+  if (host.includes("alloschool")) return "PDF";
   if (host.includes("moutamadris")) return "Moutamadris";
   return host || "—";
 }

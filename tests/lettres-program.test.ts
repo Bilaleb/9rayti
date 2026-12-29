@@ -98,7 +98,7 @@ test("strict Lettres sets hide every other subject", () => {
   assert.equal(nationalVault.includes("traduction"), false);
 });
 
-test("AlloSchool-verified track rules", () => {
+test("Programme-verified track rules", () => {
   const pc2: Profile = { level: "2bac", track: "pc", name: "t", onboarded: true };
   const svt2: Profile = { level: "2bac", track: "svt", name: "t", onboarded: true };
   const sm2: Profile = { level: "2bac", track: "sm", name: "t", onboarded: true };
