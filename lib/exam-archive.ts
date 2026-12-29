@@ -209,7 +209,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2025,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2025-normal-SVT-PC-SM-SA-STM-STE.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2025-normal-SVT-PC-SM-SA-STM-STE.pdf",
     source: "mirror",
   },
   {
@@ -430,7 +429,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2024,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-normal-SL.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-normal-SL.pdf",
     source: "mirror",
   },
   {
@@ -441,7 +439,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2024,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-normal-SVT-PC-SM-SA-STM-STE.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-normal-SVT-PC-SM-SA-STM-STE.pdf",
     source: "mirror",
   },
   {
@@ -452,7 +449,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2024,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-rattrapage-SL.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-rattrapage-SL.pdf",
     source: "mirror",
   },
   {
@@ -463,7 +459,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2024,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-rattrapage-SVT-PC-SA-STE-STM-SM.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-philosophie2024-rattrapage-SVT-PC-SA-STE-STM-SM.pdf",
     source: "mirror",
   },
   {
@@ -498,7 +493,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2024,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-normal-LETTRE.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-normal-LETTRE.pdf",
     source: "mirror",
   },
   {
@@ -509,7 +503,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2024,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-normal-SVT-PC-SM-SA-STM-STE.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-normal-SVT-PC-SM-SA-STM-STE.pdf",
     source: "mirror",
   },
   {
@@ -520,7 +513,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2024,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-rattrapage-LETTRE.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-rattrapage-LETTRE.pdf",
     source: "mirror",
   },
   {
@@ -531,7 +523,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2024,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-rattrapage-SVT-PC-SA-SM-STM-STE.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-anglais2024-rattrapage-SVT-PC-SA-SM-STM-STE.pdf",
     source: "mirror",
   },
   {
@@ -554,7 +545,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2024,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-histgeo2024-normal-LETTRE.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-histgeo2024-normal-LETTRE.pdf",
     source: "mirror",
   },
   {
@@ -565,7 +555,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2024,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-histgeo2024-rattrapage-LETTRE.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/examen-national-histgeo2024-rattrapage-LETTRE.pdf",
     source: "mirror",
   },
   {
@@ -798,7 +787,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2023,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2023-%D9%85%D8%B3%D8%A7%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A%D8%A9-%D8%AF.%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2023-%D9%85%D8%B3%D8%A7%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A%D8%A9-%D8%AF.%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -809,7 +797,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2023,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2023-%D9%85%D8%B3%D8%A7%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A%D8%A9-%D8%AF.%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2023-%D9%85%D8%B3%D8%A7%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A%D8%A9-%D8%AF.%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -844,7 +831,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2023,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -855,7 +841,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2023,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -866,7 +851,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2023,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -877,7 +861,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2023,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -888,7 +871,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2023,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -899,7 +881,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2023,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -922,7 +903,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2023,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88-%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%AF.%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88-%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%AF.%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -933,7 +913,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2023,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88-%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%AF.%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%85%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88-%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2023-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%AF.%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -1166,7 +1145,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2022,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -1177,7 +1155,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2022,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -1188,7 +1165,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2022,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -1199,7 +1175,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2022,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -1234,7 +1209,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2022,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -1245,7 +1219,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2022,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -1256,7 +1229,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2022,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -1267,7 +1239,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2022,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2017/11/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -1290,7 +1261,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2022,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -1301,7 +1271,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2022,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2023/05/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7-2022-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -1547,7 +1516,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2021,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2021-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2021-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -1558,7 +1526,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2021,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2021-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2021-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -1827,7 +1794,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2020,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2020-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2020-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -1838,7 +1804,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2020,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2020-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2020-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -2069,7 +2034,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2019,
     session: "normale",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2019-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2019-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
   {
@@ -2080,7 +2044,6 @@ export const EXAM_ARCHIVE: ExamArchiveEntry[] = [
     year: 2019,
     session: "rattrapage",
     sujetUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2019-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
-    corrigeUrl: "https://moutamadris.ma/wp-content/uploads/2022/04/%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2019-%D9%85%D8%B3%D9%84%D9%83-%D8%A7%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B1%D8%A7%D9%83%D9%8A%D8%A9.pdf",
     source: "mirror",
   },
 ];
@@ -2133,6 +2096,19 @@ export function archiveCorrigeUrl(entry: ExamArchiveEntry): string | undefined {
 
 export function archiveHasRealCorrige(entry: ExamArchiveEntry): boolean {
   return Boolean(archiveCorrigeUrl(entry));
+}
+
+/**
+ * Honest corrigé state for the UI:
+ *  - "official": official host + distinct corrigé PDF (badge allowed)
+ *  - "mirror": distinct corrigé PDF on an aggregator mirror
+ *  - "missing": no separate real corrigé (missing or repeats the sujet URL)
+ */
+export type ArchiveCorrigeState = "official" | "mirror" | "missing";
+
+export function archiveCorrigeState(entry: ExamArchiveEntry): ArchiveCorrigeState {
+  if (!archiveHasRealCorrige(entry)) return "missing";
+  return archiveVerified(entry) ? "official" : "mirror";
 }
 
 /**

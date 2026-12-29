@@ -38,6 +38,8 @@ import {
 import MathText from "@/components/MathText";
 import ProgressBar from "@/components/ProgressBar";
 import { cn, fmt } from "@/lib/utils";
+import { fixHref } from "@/lib/fix-weak-spot";
+import { Target } from "lucide-react";
 
 const MODE_EMOJI: Record<ArenaMode, string> = {
   physique: "⚡",
@@ -354,6 +356,23 @@ export default function ArenaPage() {
                 </p>
                 <MathText className="text-inherit text-[13px]">{q.explanation}</MathText>
               </div>
+              {!isCorrect && (
+                <Link
+                  href={fixHref({
+                    lessonSlug: q.lessonSlug,
+                    subject: q.subject,
+                    questionText: q.prompt,
+                    correctAnswer: q.options[q.correctIndex],
+                    userAnswer: selected !== null ? q.options[selected] : undefined,
+                    options: q.options,
+                    explanation: q.explanation,
+                    questionId: `arena:${q.id}`,
+                  })}
+                  className="mt-2 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-orange px-3 text-[11.5px] font-bold text-white active:scale-[0.98] dark:text-navy"
+                >
+                  <Target className="h-4 w-4 shrink-0" /> {t("fix.cta")}
+                </Link>
+              )}
             </div>
           )}
         </article>

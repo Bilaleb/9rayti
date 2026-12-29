@@ -67,6 +67,7 @@ import LessonGraphs from "./FunctionGraph";
 import LessonDiagram from "./LessonDiagram";
 import SimulationLab from "./SimulationLab";
 import LessonExercises from "./LessonExercises";
+import FicheQuickQuiz from "./FicheQuickQuiz";
 import { cn } from "@/lib/utils";
 import { reportHref } from "@/lib/report";
 
@@ -236,7 +237,8 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
   const chunk = lesson.chunks[step];
 
   return (
-    <div className="fade-up space-y-4">
+    <>
+    <div className="fade-up space-y-4 lesson-screen">
       <div className="flex items-center justify-between gap-2">
         <Link
           href="/lessons"
@@ -498,6 +500,13 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
               {lesson.verified && (
                 <VerifiedBadge lang={state.lang} sourceLabel={lesson.sourceLabel} />
               )}
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="no-print ms-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-200 px-3 text-[11px] font-bold text-navy dark:border-slate-700 dark:text-slate-100"
+              >
+                <Printer className="h-4 w-4" /> {t("print.button")}
+              </button>
             </div>
             <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
               {pickFor(lesson.subject, lesson.summary, contentLang, state.profile?.track)}
@@ -510,6 +519,7 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
                 <li key={i}>{useArabicChunk && c.ar ? c.ar.title : c.title}</li>
               ))}
             </ul>
+            <FicheQuickQuiz lesson={lesson} contentLang={contentLang} />
           </section>
 
           <div className="flex gap-2">
@@ -760,5 +770,29 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
 
       <ReferenceDrawer />
     </div>
+    {lesson.fiche && showFicheBody && (
+      <section
+        className="print-sheet"
+        dir={contentLang === "ar" ? "rtl" : "ltr"}
+      >
+        <div className="print-head">
+          <span>{t("print.header")}</span>
+          <span>
+            {subject.emoji}{" "}
+            {pickFor(lesson.subject, subject.name, contentLang, state.profile?.track)}
+          </span>
+        </div>
+        <h1 className="print-title">{lessonTitleText}</h1>
+        {lesson.verified && (
+          <p className="print-verified">
+            ✓ {t("print.verified")} · {lesson.sourceLabel}
+          </p>
+        )}
+        <div className="print-body">
+          <MathText>{ficheText}</MathText>
+        </div>
+      </section>
+    )}
+    </>
   );
 }

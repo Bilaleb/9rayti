@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Flag, RotateCcw, Sparkles, XCircle } from "lucide-react";
+import { CheckCircle2, Flag, RotateCcw, Sparkles, Target, XCircle } from "lucide-react";
 import { useApp } from "@/lib/store";
 import { chatHref } from "@/lib/linking";
 import { reportHref } from "@/lib/report";
@@ -11,6 +11,7 @@ import MathText from "./MathText";
 import { ProgressRing } from "./Skeleton";
 import { cn } from "@/lib/utils";
 import { recordWrong } from "@/lib/wrongAnswers";
+import { fixHref } from "@/lib/fix-weak-spot";
 
 export default function Quiz({
   questions,
@@ -209,18 +210,38 @@ export default function Quiz({
             <MathText className="text-inherit">{q.explain}</MathText>
           </div>
           {!isCorrect && (
-            <Link
-              href={chatHref({
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              {q && (
+                <Link
+                  href={fixHref({
+                    lessonSlug,
+                    subject,
+                    questionIndex: index,
+                    questionText: q.q,
+                    correctAnswer: q.options[q.answer],
+                    userAnswer: selected !== null ? q.options[selected] : undefined,
+                    options: q.options,
+                    explanation: q.explain,
+                    questionId: lessonSlug ? `${lessonSlug}:q${index}` : undefined,
+                  })}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-orange px-3 text-[11.5px] font-bold text-white active:scale-[0.98] dark:text-navy"
+                >
+                  <Target className="h-4 w-4 shrink-0" /> {t("fix.cta")}
+                </Link>
+              )}
+              <Link
+                href={chatHref({
                 subject,
                 lessonSlug,
                 lessonTitle,
                 context: `${lessonTitle ? `${lessonTitle}. ` : ""}${q.q} ${q.explain}`.slice(0, 1200),
                 question: q.q,
               })}
-              className="mt-2 inline-flex items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-2.5 py-1 text-[10.5px] font-bold text-orange-dark dark:bg-orange-950/40"
-            >
-              <Sparkles className="h-3 w-3" /> {t("ai.ask")}
-            </Link>
+                className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-orange/30 bg-orange-soft px-3 text-[11px] font-bold text-orange-dark dark:bg-orange-950/40"
+              >
+                <Sparkles className="h-3.5 w-3.5" /> {t("ai.ask")}
+              </Link>
+            </div>
           )}
         </div>
       )}

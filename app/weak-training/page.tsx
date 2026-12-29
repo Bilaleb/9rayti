@@ -33,6 +33,7 @@ import MathText from "@/components/MathText";
 import ProgressBar from "@/components/ProgressBar";
 import { cn } from "@/lib/utils";
 import type { SubjectId } from "@/lib/types";
+import { fixHref } from "@/lib/fix-weak-spot";
 
 function fmtDate(value: string, lang: "fr" | "ar"): string {
   if (!value) return "—";
@@ -406,6 +407,24 @@ export default function WeakTrainingPage() {
                     {current.explanation || current.correctAnswer}
                   </MathText>
                 </div>
+                {graded === "wrong" && (
+                  <Link
+                    href={fixHref({
+                      lessonSlug: current.lessonSlug,
+                      subject: current.subject,
+                      questionText: current.prompt,
+                      correctAnswer: current.correctAnswer,
+                      userAnswer: picked ?? current.userAnswer,
+                      options: current.options,
+                      explanation: current.explanation,
+                      questionId: current.wrongId,
+                      weakKey: current.key,
+                    })}
+                    className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-orange px-3 text-xs font-bold text-white active:scale-[0.98] dark:text-navy"
+                  >
+                    <Target className="h-4 w-4 shrink-0" /> {t("fix.cta")}
+                  </Link>
+                )}
                 <button
                   type="button"
                   onClick={next}

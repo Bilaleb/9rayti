@@ -36,6 +36,8 @@ import {
 } from "@/lib/linking";
 import type { SubjectId } from "@/lib/types";
 import MathText from "@/components/MathText";
+import { fixHref } from "@/lib/fix-weak-spot";
+import { Target } from "lucide-react";
 
 type FormState = {
   subject: SubjectId;
@@ -324,6 +326,18 @@ export default function MistakesPage() {
                   </p>
                 )}
                 <div className="flex flex-wrap gap-1.5">
+                  <Link
+                    href={fixHref({
+                      lessonSlug: lesson?.slug,
+                      subject,
+                      questionText: m.prompt,
+                      correctAnswer: m.solution,
+                      explanation: m.solution,
+                    })}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-orange px-3 text-[11.5px] font-bold text-white active:scale-[0.98] dark:text-navy"
+                  >
+                    <Target className="h-4 w-4 shrink-0" /> {t("fix.cta")}
+                  </Link>
                   {lesson && (
                     <Link
                       href={lessonQuizHref(lesson.slug)}

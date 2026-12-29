@@ -4,6 +4,7 @@ import { FEATURES_CORE } from "./i18n-features-core";
 import { FEATURES_MORE } from "./i18n-features-more";
 import { HABITS } from "./i18n-features-habits";
 import { LEGACY } from "./i18n-legacy";
+import { FIX_UI } from "./i18n-features-fix";
 
 export const LANGS: { id: Lang; label: string; short: string }[] = [
   { id: "fr", label: "Français", short: "FR" },
@@ -1528,6 +1529,7 @@ export function translate(lang: Lang, key: string): string {
     FEATURES_CORE[lang]?.[key] ??
     FEATURES_MORE[lang]?.[key] ??
     HABITS[lang]?.[key] ??
+    FIX_UI[lang]?.[key] ??
     EXTRA[lang]?.[key] ??
     dicts[lang][key] ??
     dicts.fr[key] ??
@@ -1535,6 +1537,7 @@ export function translate(lang: Lang, key: string): string {
     FEATURES_CORE.fr[key] ??
     FEATURES_MORE.fr[key] ??
     HABITS.fr[key] ??
+    FIX_UI.fr[key] ??
     EXTRA.fr[key] ??
     key
   );

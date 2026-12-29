@@ -35,6 +35,8 @@ import MathText from "@/components/MathText";
 import ProgressBar from "@/components/ProgressBar";
 import { cn } from "@/lib/utils";
 import type { SubjectId } from "@/lib/types";
+import { fixHref } from "@/lib/fix-weak-spot";
+import { Target } from "lucide-react";
 
 function mmss(total: number): string {
   const safe = Math.max(0, Math.round(total));
@@ -482,6 +484,23 @@ export default function WeeklyTestPage() {
                     <MathText className="inline text-[12px]">{q.explanation}</MathText>
                   </div>
                 </div>
+                {!ok && (
+                  <Link
+                    href={fixHref({
+                      lessonSlug: q.lessonSlug,
+                      subject: q.subject,
+                      questionText: q.prompt,
+                      correctAnswer: q.options[q.answer],
+                      userAnswer: chosen !== undefined ? q.options[chosen] : undefined,
+                      options: q.options,
+                      explanation: q.explanation,
+                      questionId: `weekly:${weekKeyFor()}:${q.id}`,
+                    })}
+                    className="mt-2 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-orange px-3 text-[11.5px] font-bold text-white active:scale-[0.98] dark:text-navy"
+                  >
+                    <Target className="h-4 w-4 shrink-0" /> {t("fix.cta")}
+                  </Link>
+                )}
               </article>
             );
           })}

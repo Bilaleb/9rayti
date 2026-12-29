@@ -192,6 +192,21 @@ export function gradeWrong(questionId: string, correct: boolean): WrongAnswer | 
   return entry;
 }
 
+/** Marks one wrong answer as fully mastered (used by Fix a Weak Spot). */
+export function masterWrong(questionId: string): WrongAnswer | null {
+  const list = getWrongAnswers();
+  const idx = list.findIndex((x) => x.questionId === questionId);
+  if (idx < 0) return null;
+  const entry: WrongAnswer = {
+    ...list[idx],
+    stage: MASTERED_STAGE,
+    updatedAt: new Date().toISOString(),
+  };
+  list[idx] = entry;
+  persist(list);
+  return entry;
+}
+
 export function deleteWrong(questionId: string) {
   persist(getWrongAnswers().filter((x) => x.questionId !== questionId));
 }

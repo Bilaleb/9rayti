@@ -201,8 +201,142 @@ html.dark .graph-canvas .MafsView {
   animation: fadeUp 0.28s ease-out both;
 }
 
+/* One-page A4 printable fiche: hidden on screen, shown alone in print. */
+.print-sheet {
+  display: none;
+}
+
 @media print {
-  nav, .bottom-nav, header, button { display: none !important; }
-  body { background: white !important; color: black !important; }
-  .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+  @page {
+    size: A4 portrait;
+    margin: 11mm;
+  }
+
+  html,
+  body,
+  html.dark,
+  html.dark body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide app chrome, navigation and every interactive widget. */
+  header,
+  nav,
+  .bottom-nav,
+  .offline-banner,
+  .lesson-screen,
+  button,
+  .no-print,
+  .fixed,
+  aside,
+  [role="dialog"],
+  [role="status"] {
+    display: none !important;
+  }
+
+  .app-main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .print-sheet {
+    display: block !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .print-sheet * {
+    color: #000000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .print-sheet .print-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8mm;
+    border-bottom: 0.6mm solid #111111;
+    padding-bottom: 2mm;
+    margin-bottom: 3mm;
+    font-size: 9pt;
+    font-weight: 700;
+  }
+
+  .print-sheet .print-title {
+    font-size: 15pt;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0 0 1.5mm;
+    break-inside: avoid;
+  }
+
+  .print-sheet .print-verified {
+    font-size: 8.5pt;
+    font-weight: 600;
+    margin: 0 0 3mm;
+  }
+
+  .print-sheet .prose-lesson {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .print-sheet .prose-lesson ul {
+    list-style: none;
+    padding-inline-start: 0;
+    margin: 0;
+  }
+
+  .print-sheet .prose-lesson li {
+    margin: 0 0 2mm;
+    padding: 1.6mm 2.4mm;
+    border: 0.3mm solid #555555;
+    border-radius: 1.5mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-sheet .prose-lesson p {
+    margin: 0 0 1.6mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-sheet .prose-lesson strong {
+    font-weight: 800;
+  }
+
+  /* Keep formulas left-to-right and never split them across pages. */
+  .print-sheet .katex,
+  .print-sheet .katex-display,
+  .print-sheet [dir="ltr"] {
+    direction: ltr !important;
+    unicode-bidi: isolate;
+  }
+
+  .print-sheet .katex-display {
+    margin: 1mm 0;
+    overflow: visible;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-sheet table {
+    width: 100%;
+    border-collapse: collapse;
+    break-inside: avoid;
+  }
+
+  .print-sheet th,
+  .print-sheet td {
+    border: 0.3mm solid #555555;
+    padding: 1mm 1.5mm;
+  }
 }

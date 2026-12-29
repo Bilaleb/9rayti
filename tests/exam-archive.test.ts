@@ -5,6 +5,7 @@ import {
   ARCHIVE_EVENT,
   DEFAULT_ARCHIVE_FILTERS,
   EXAM_ARCHIVE,
+  archiveCorrigeState,
   archiveCorrigeUrl,
   archiveMirrorName,
   archiveSourceKind,
@@ -121,8 +122,9 @@ test("archive data has unique ids, valid links and sorted year options", () => {
   }
   const pending = EXAM_ARCHIVE.filter((entry) => !archiveCorrigeUrl(entry));
   assert.ok(pending.length > 0);
-  assert.ok(pending.some((entry) => entry.corrigeUrl && entry.corrigeUrl === entry.sujetUrl));
-  assert.ok(pending.some((entry) => !entry.corrigeUrl));
+  // Data audit: no stored corrigé link repeats its sujet PDF any more.
+  assert.ok(EXAM_ARCHIVE.every((entry) => entry.corrigeUrl !== entry.sujetUrl));
+  assert.ok(pending.every((entry) => !entry.corrigeUrl));
   for (const level of ["regional", "national", "baclibre"] as const) {
     assert.ok(EXAM_ARCHIVE.some((entry) => entry.levels.includes(level)), level);
   }
@@ -155,10 +157,18 @@ test("archive badges and source labels stay honest about mirrors and corrigés",
     assert.ok(!entry.sujetUrl.includes("gov.ma"), entry.id);
   }
   const distinctCorrige = EXAM_ARCHIVE.filter((entry) => archiveCorrigeUrl(entry));
-  const duplicated = EXAM_ARCHIVE.filter((entry) => entry.corrigeUrl === entry.sujetUrl);
+  const missingCorrige = EXAM_ARCHIVE.filter((entry) => !entry.corrigeUrl);
   assert.ok(distinctCorrige.length > 0);
-  assert.ok(duplicated.length > 0);
-  assert.ok(duplicated.every((entry) => !archiveVerified(entry)));
+  assert.ok(missingCorrige.length > 0);
+  // Distinct mirror corrigés are wired but stay honestly labelled as mirror.
+  assert.ok(distinctCorrige.every((entry) => !archiveVerified(entry)));
+  assert.ok(distinctCorrige.every((entry) => archiveCorrigeState(entry) === "mirror"));
+  assert.ok(missingCorrige.every((entry) => archiveCorrigeState(entry) === "missing"));
+  // A duplicate corrigé link is treated as missing in the UI.
+  const duplicated = { ...EXAM_ARCHIVE[0], corrigeUrl: EXAM_ARCHIVE[0].sujetUrl };
+  assert.equal(archiveCorrigeUrl(duplicated), undefined);
+  assert.equal(archiveCorrigeState(duplicated), "missing");
+  assert.equal(archiveVerified(duplicated), false);
 
   // An official host with its own corrigé qualifies; a duplicate or a mirror never does.
   const base = EXAM_ARCHIVE[0];
@@ -170,8 +180,11 @@ test("archive badges and source labels stay honest about mirrors and corrigés",
   };
   assert.equal(archiveSourceKind(official), "official");
   assert.equal(archiveVerified(official), true);
+  assert.equal(archiveCorrigeState(official), "official");
   assert.equal(archiveVerified({ ...official, corrigeUrl: official.sujetUrl }), false);
+  assert.equal(archiveCorrigeState({ ...official, corrigeUrl: official.sujetUrl }), "missing");
   assert.equal(archiveVerified({ ...official, corrigeUrl: undefined }), false);
+  assert.equal(archiveCorrigeState({ ...official, corrigeUrl: undefined }), "missing");
   const mirror = {
     ...official,
     source: "mirror" as const,
@@ -179,6 +192,7 @@ test("archive badges and source labels stay honest about mirrors and corrigés",
     corrigeUrl: "https://www.alloschool.com/corrige.pdf",
   };
   assert.equal(archiveVerified(mirror), false);
+  assert.equal(archiveCorrigeState(mirror), "mirror");
 });
 
 test("archive done checkbox toggles and persists in versioned localStorage", () => {

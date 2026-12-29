@@ -95,6 +95,20 @@ function saveWeakProgress(progress: WeakProgress) {
   }
 }
 
+/** Marks one weak item as mastered right away (used by Fix a Weak Spot). */
+export function markWeakMastered(key: string): void {
+  if (typeof window === "undefined") return;
+  const progress = loadWeakProgress();
+  saveWeakProgress({
+    ...progress,
+    [key]: {
+      streak: Math.max(2, progress[key]?.streak ?? 0),
+      mastered: true,
+      updatedAt: new Date().toISOString(),
+    },
+  });
+}
+
 /** A correct answer twice in a row marks the item as mastered. */
 export function recordWeakAnswer(
   key: string,
