@@ -40,6 +40,46 @@ test("builds a derivative sign table and variation summary for a polynomial", ()
   near(analysis.variationSummary.extrema[0].y, -1);
 });
 
+test("scans beyond the -50..50 core to find an extremum farther out", () => {
+  const analysis = analyzeFunction("x^2 - 400*x", "rad");
+  assert.ok(analysis.signTable);
+  assert.ok(analysis.variationSummary);
+
+  assert.equal(analysis.signTable.truncated, false);
+  assert.equal(analysis.signTable.zeros.length, 1);
+  near(analysis.signTable.zeros[0], 200);
+  assert.equal(analysis.signTable.segments.length, 2);
+  assert.equal(analysis.signTable.segments[0].sign, "-");
+  near(analysis.signTable.segments[0].to, 200);
+  assert.equal(analysis.signTable.segments[1].sign, "+");
+  near(analysis.signTable.segments[1].from, 200);
+  near(analysis.signTable.segments[1].to, Infinity);
+
+  assert.equal(analysis.variationSummary.extrema.length, 1);
+  assert.equal(analysis.variationSummary.extrema[0].kind, "min");
+  near(analysis.variationSummary.extrema[0].x, 200);
+  near(analysis.variationSummary.extrema[0].y, -40000);
+});
+
+test("splits an extended table at a pole found beyond the core range", () => {
+  const analysis = analyzeFunction("1/(x-100)^2", "rad");
+  assert.ok(analysis.signTable);
+  assert.ok(analysis.variationSummary);
+
+  assert.equal(analysis.signTable.truncated, false);
+  assert.equal(analysis.signTable.poles.length, 1);
+  near(analysis.signTable.poles[0], 100);
+  assert.equal(analysis.signTable.segments.length, 2);
+  assert.equal(analysis.signTable.segments[0].sign, "+");
+  near(analysis.signTable.segments[0].to, 100);
+  assert.equal(analysis.signTable.segments[1].sign, "-");
+  near(analysis.signTable.segments[1].from, 100);
+  assert.equal(analysis.signTable.zeros.length, 0);
+  assert.equal(analysis.variationSummary.extrema.length, 0);
+  assert.equal(analysis.variationSummary.segments[0].direction, "increasing");
+  assert.equal(analysis.variationSummary.segments[1].direction, "decreasing");
+});
+
 test("handles a rational function with a pole and a logarithmic domain", () => {
   const rational = analyzeFunction("1/(x-2)", "rad");
   assert.ok(rational.signTable);

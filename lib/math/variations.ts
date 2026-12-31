@@ -40,9 +40,11 @@ export type FunctionVariations = {
   variationSummary: VariationSummary;
 };
 
-const RANGE_MIN = -50;
-const RANGE_MAX = 50;
-const GRID_COUNT = 4001;
+const CORE_MIN = -50;
+const CORE_MAX = 50;
+const CORE_GRID_COUNT = 4001;
+const MAX_SCAN = 1_000_000_000;
+const PROBE_RATIO = 1.005;
 const MAX_CRITICAL = 8;
 const EPS = 1e-7;
 
@@ -221,6 +223,83 @@ function refineLocalMinimum(
   return Number.isFinite(value) && Math.abs(value) < 1e-5 ? mid : null;
 }
 
+function buildCoreGrid(): number[] {
+  const step = (CORE_MAX - CORE_MIN) / (CORE_GRID_COUNT - 1);
+  const xs: number[] = [];
+  for (let i = 0; i < CORE_GRID_COUNT; i++) {
+    xs.push(CORE_MIN + i * step);
+  }
+  return xs;
+}
+
+/**
+ * Look for a derivative sign change outside the core grid. Returns the
+ * farthest magnitude where the sign changes, or null when the sign stays
+ * stable. Stops at MAX_SCAN so the search always terminates.
+ */
+function findOuterEvidence(
+  fn: (x: number) => number,
+  dfn: (x: number) => number,
+  startMagnitude: number,
+  direction: 1 | -1
+): number | null {
+  const boundary = dfn(direction * startMagnitude);
+  let sign = !Number.isFinite(boundary)
+    ? 0
+    : boundary > 1e-12
+      ? 1
+      : boundary < -1e-12
+        ? -1
+        : 0;
+  let lastEvidence: number | null = null;
+  let magnitude = startMagnitude;
+
+  while (magnitude < MAX_SCAN) {
+    magnitude = Math.min(MAX_SCAN, magnitude * PROBE_RATIO);
+    const x = direction * magnitude;
+    if (!Number.isFinite(fn(x))) continue;
+    const dy = dfn(x);
+    if (!Number.isFinite(dy) || Math.abs(dy) < 1e-12) continue;
+    const nextSign = dy > 0 ? 1 : -1;
+    if (sign === 0) {
+      sign = nextSign;
+      continue;
+    }
+    if (nextSign !== sign) {
+      lastEvidence = magnitude;
+      sign = nextSign;
+    }
+  }
+
+  return lastEvidence;
+}
+
+function extendGrid(
+  coreXs: number[],
+  leftExtent: number,
+  rightExtent: number
+): number[] {
+  const out = [...coreXs];
+  if (rightExtent > CORE_MAX) {
+    let magnitude = CORE_MAX;
+    while (magnitude < rightExtent) {
+      magnitude = Math.min(rightExtent, magnitude * PROBE_RATIO);
+      out.push(magnitude);
+    }
+  }
+  if (leftExtent > CORE_MAX) {
+    const left: number[] = [];
+    let magnitude = CORE_MAX;
+    while (magnitude < leftExtent) {
+      magnitude = Math.min(leftExtent, magnitude * PROBE_RATIO);
+      left.push(-magnitude);
+    }
+    left.reverse();
+    out.unshift(...left);
+  }
+  return out;
+}
+
 function interiorSamples(from: number, to: number): number[] {
   if (from === -Infinity && to === Infinity) return [-1, 0, 1];
   if (from === -Infinity) return [to - 1, to - 3];
@@ -265,19 +344,14 @@ export function analyzeVariations(
 ): FunctionVariations {
   const fn = compileExpression(source, mode);
   const dfn = compileExpression(derivative, mode);
-  const step = (RANGE_MAX - RANGE_MIN) / (GRID_COUNT - 1);
-  const xs: number[] = [];
-  const ys: number[] = [];
-  const dys: number[] = [];
-
-  for (let i = 0; i < GRID_COUNT; i++) {
-    const x = RANGE_MIN + i * step;
-    const y = fn.evaluate(x);
-    const dy = dfn.evaluate(x);
-    xs.push(x);
-    ys.push(y);
-    dys.push(dy);
-  }
+  const analyzeGrid = (xs: number[]): FunctionVariations => {
+    const ys: number[] = [];
+    const dys: number[] = [];
+    for (let i = 0; i < xs.length; i++) {
+      const x = xs[i];
+      ys.push(fn.evaluate(x));
+      dys.push(dfn.evaluate(x));
+    }
 
   const empty = (
     poles: number[] = [],
@@ -309,11 +383,11 @@ export function analyzeVariations(
   // Runs where f is defined on the sampling grid.
   const runs: { i0: number; i1: number }[] = [];
   let cursor = 0;
-  while (cursor < GRID_COUNT) {
-    while (cursor < GRID_COUNT && !Number.isFinite(ys[cursor])) cursor++;
-    if (cursor >= GRID_COUNT) break;
+  while (cursor < xs.length) {
+    while (cursor < xs.length && !Number.isFinite(ys[cursor])) cursor++;
+    if (cursor >= xs.length) break;
     const start = cursor;
-    while (cursor + 1 < GRID_COUNT && Number.isFinite(ys[cursor + 1])) cursor++;
+    while (cursor + 1 < xs.length && Number.isFinite(ys[cursor + 1])) cursor++;
     runs.push({ i0: start, i1: cursor });
     cursor++;
   }
@@ -337,12 +411,16 @@ export function analyzeVariations(
     }
 
     let to: number;
-    if (run.i1 === GRID_COUNT - 1) {
+    if (run.i1 === xs.length - 1) {
       to = Infinity;
     } else if (r + 1 < runs.length) {
       const next = runs[r + 1];
       const gap = xs[next.i0] - xs[run.i1];
-      if (gap <= step * 3.5) {
+      const localStep = Math.max(
+        xs[run.i1] - xs[Math.max(0, run.i1 - 1)],
+        xs[Math.min(xs.length - 1, next.i0 + 1)] - xs[next.i0]
+      );
+      if (gap <= localStep * 3.5) {
         const pole = refinePole(fn.evaluate, xs[run.i1], xs[next.i0]);
         to = pole;
         pendingStart = pole;
@@ -399,8 +477,6 @@ export function analyzeVariations(
   for (const piece of pieces) {
     const inside = poles.filter(
       (pole) =>
-        Number.isFinite(piece.from) &&
-        Number.isFinite(piece.to) &&
         pole > piece.from + 1e-5 &&
         pole < piece.to - 1e-5
     );
@@ -420,7 +496,7 @@ export function analyzeVariations(
   const zerosRaw: number[] = [];
   for (const piece of splitPieces) {
     const points: { x: number; dy: number }[] = [];
-    for (let i = 0; i < GRID_COUNT; i++) {
+    for (let i = 0; i < xs.length; i++) {
       const x = xs[i];
       if (x <= piece.from + 1e-7 || x >= piece.to - 1e-7) continue;
       if (!Number.isFinite(ys[i]) || !Number.isFinite(dys[i])) continue;
@@ -428,12 +504,12 @@ export function analyzeVariations(
     }
     for (let i = 0; i < points.length; i++) {
       const current = points[i];
-      if (Math.abs(current.dy) < 1e-7) {
-        zerosRaw.push(current.x);
-      }
       if (i === 0) continue;
       const previous = points[i - 1];
-      if (previous.dy * current.dy < 0) {
+      if (
+        previous.dy * current.dy <= 0 &&
+        (previous.dy !== 0 || current.dy !== 0)
+      ) {
         const root = bisectRoot(
           dfn.evaluate,
           previous.x,
@@ -532,4 +608,35 @@ export function analyzeVariations(
       truncated: false,
     },
   };
+  };
+
+  const coreXs = buildCoreGrid();
+  const core = analyzeGrid(coreXs);
+  if (core.signTable.truncated || core.variationSummary.truncated) {
+    return core;
+  }
+
+  const rightEvidence = findOuterEvidence(
+    fn.evaluate,
+    dfn.evaluate,
+    CORE_MAX,
+    1
+  );
+  const leftEvidence = findOuterEvidence(
+    fn.evaluate,
+    dfn.evaluate,
+    Math.abs(CORE_MIN),
+    -1
+  );
+  if (rightEvidence === null && leftEvidence === null) return core;
+
+  const rightExtent =
+    rightEvidence === null
+      ? CORE_MAX
+      : Math.min(MAX_SCAN, Math.max(CORE_MAX, rightEvidence * 2));
+  const leftExtent =
+    leftEvidence === null
+      ? Math.abs(CORE_MIN)
+      : Math.min(MAX_SCAN, Math.max(Math.abs(CORE_MIN), leftEvidence * 2));
+  return analyzeGrid(extendGrid(coreXs, leftExtent, rightExtent));
 }
