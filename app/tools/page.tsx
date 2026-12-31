@@ -143,7 +143,7 @@ export default function ToolsPage() {
           t={t}
         />
       ) : (
-        <GraphPanel t={t} angle={angle} lang={state.lang} isOnline={isOnline} />
+        <GraphPanel t={t} angle={angle} setAngle={setAngle} lang={state.lang} isOnline={isOnline} />
       )}
     </div>
   );
@@ -332,11 +332,13 @@ const EXAMPLES = [
 function GraphPanel({
   t,
   angle,
+  setAngle,
   lang,
   isOnline,
 }: {
   t: (key: string) => string;
   angle: AngleMode;
+  setAngle: (mode: AngleMode) => void;
   lang: Lang;
   isOnline: boolean;
 }) {
@@ -460,26 +462,53 @@ function GraphPanel({
 
   return (
     <div className="grid gap-3 lg:grid-cols-2">
-      <div className="space-y-2">
+      <div className="min-w-0 space-y-2">
         <div className="card space-y-2 p-3">
-          <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400">
-            {t("tools.expression")}
-            <div className="mt-1 flex gap-1.5">
-              <input
-                value={input}
-                dir="ltr"
-                onChange={(event) => setInput(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter") setExpression(input);
-                }}
-                placeholder="x^2 - 4*x + 3"
-                className="input min-w-0 flex-1 font-mono"
-              />
-              <button onClick={() => setExpression(input)} className="btn-primary text-xs">
-                {t("tools.plot")}
-              </button>
+          <div className="flex items-center justify-between gap-2">
+            <label
+              htmlFor="graph-expression"
+              className="text-[11px] font-bold text-slate-500 dark:text-slate-400"
+            >
+              {t("tools.expression")}
+            </label>
+            <div
+              role="group"
+              aria-label={`${t("tools.deg")} / ${t("tools.rad")}`}
+              className="flex rounded-full bg-slate-100 p-0.5 dark:bg-slate-800"
+            >
+              {(["deg", "rad"] as AngleMode[]).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  aria-pressed={angle === mode}
+                  onClick={() => setAngle(mode)}
+                  className={`min-h-[44px] rounded-full px-3 text-[11px] font-bold ${
+                    angle === mode
+                      ? "bg-orange text-white"
+                      : "text-slate-500 dark:text-slate-400"
+                  }`}
+                >
+                  {mode === "deg" ? t("tools.deg") : t("tools.rad")}
+                </button>
+              ))}
             </div>
-          </label>
+          </div>
+          <div className="flex gap-1.5">
+            <input
+              id="graph-expression"
+              value={input}
+              dir="ltr"
+              onChange={(event) => setInput(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") setExpression(input);
+              }}
+              placeholder="x^2 - 4*x + 3"
+              className="input min-w-0 flex-1 font-mono"
+            />
+            <button onClick={() => setExpression(input)} className="btn-primary text-xs">
+              {t("tools.plot")}
+            </button>
+          </div>
           <div className="flex flex-wrap gap-1">
             {EXAMPLES.map((example) => (
               <button
@@ -641,7 +670,7 @@ function GraphPanel({
         </div>
       </div>
 
-      <div className="card space-y-2 p-3">
+      <div className="card min-w-0 space-y-2 p-3">
         <h2 className="text-sm font-extrabold text-navy dark:text-slate-100">
           {t("tools.analysis")}
         </h2>
