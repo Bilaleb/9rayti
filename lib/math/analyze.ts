@@ -5,6 +5,12 @@ import {
   type AngleMode,
   type CompiledExpression,
 } from "./evaluator";
+import { differentiateExpression } from "./derivative";
+import {
+  analyzeVariations,
+  type DerivativeSignTable,
+  type VariationSummary,
+} from "./variations";
 
 export type FunctionFamily =
   | "polynomial"
@@ -31,6 +37,9 @@ export type FunctionAnalysis = {
   extrema: Extremum[];
   asymptotes: { vertical: number[]; horizontal: number[] };
   limits: { at: string; value: number | null }[];
+  derivative: string | null;
+  signTable: DerivativeSignTable | null;
+  variationSummary: VariationSummary | null;
   expression: string;
 };
 
@@ -259,6 +268,26 @@ export function analyzeFunction(
     }
   }
 
+  let derivative: string | null = null;
+  try {
+    derivative = differentiateExpression(source, mode);
+  } catch {
+    derivative = null;
+  }
+
+  let signTable: DerivativeSignTable | null = null;
+  let variationSummary: VariationSummary | null = null;
+  if (derivative) {
+    try {
+      const variations = analyzeVariations(source, derivative, mode);
+      signTable = variations.signTable;
+      variationSummary = variations.variationSummary;
+    } catch {
+      signTable = null;
+      variationSummary = null;
+    }
+  }
+
   return {
     family,
     degree,
@@ -269,6 +298,9 @@ export function analyzeFunction(
     extrema,
     asymptotes: { vertical, horizontal },
     limits: limitRows,
+    derivative,
+    signTable,
+    variationSummary,
     expression: source.trim(),
   };
 }

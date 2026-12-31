@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Calculator, LineChart, RotateCcw, Sparkles, Trash2, ZoomIn, ZoomOut } from "lucide-react";
@@ -19,6 +19,11 @@ import {
   formatLimit,
   type FunctionAnalysis,
 } from "@/lib/math/analyze";
+import {
+  formatVariationInterval,
+  type DerivativeSignTable,
+  type VariationSummary,
+} from "@/lib/math/variations";
 
 type HistoryItem = { expr: string; result: string };
 const HISTORY_KEY = "9rayti:calc-history:v1";
@@ -660,6 +665,23 @@ function GraphPanel({
               }
             />
             <Row
+              label={t("tools.derivative")}
+              value={
+                analysis.derivative ? (
+                  <span dir="ltr">{analysis.derivative}</span>
+                ) : (
+                  t("tools.derivativeUnavailable")
+                )
+              }
+            />
+            {analysis.signTable && analysis.variationSummary && (
+              <VariationPanel
+                t={t}
+                signTable={analysis.signTable}
+                variationSummary={analysis.variationSummary}
+              />
+            )}
+            <Row
               label={t("tools.parity")}
               value={
                 analysis.parity === "even"
@@ -785,6 +807,228 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
     <div className="flex gap-2 border-b border-slate-100 pb-1.5 last:border-0 dark:border-slate-700">
       <span className="w-28 shrink-0 font-bold text-slate-500 dark:text-slate-400">{label}</span>
       <span className="min-w-0 break-words text-navy dark:text-slate-100">{value}</span>
+    </div>
+  );
+}
+
+type VariationNode = {
+  kind: "infinity" | "boundary" | "zero" | "pole";
+  x: number;
+  label: string;
+};
+
+function closeValue(a: number, b: number): boolean {
+  return a === b || Math.abs(a - b) < 1e-4;
+}
+
+function buildVariationNodes(table: DerivativeSignTable): VariationNode[] {
+  const points: number[] = [];
+  for (const segment of table.segments) {
+    if (Number.isFinite(segment.from)) points.push(segment.from);
+    if (Number.isFinite(segment.to)) points.push(segment.to);
+  }
+  for (const zero of table.zeros) points.push(zero);
+  for (const pole of table.poles) points.push(pole);
+
+  const sorted: number[] = [];
+  for (const x of points.sort((a, b) => a - b)) {
+    if (sorted.length === 0 || !closeValue(sorted[sorted.length - 1], x)) {
+      sorted.push(x);
+    }
+  }
+
+  const nodes: VariationNode[] = [];
+  const first = table.segments[0];
+  const last = table.segments[table.segments.length - 1];
+  if (first && first.from === -Infinity) {
+    nodes.push({ kind: "infinity", x: -Infinity, label: "-∞" });
+  }
+  for (const x of sorted) {
+    const kind = table.poles.some((pole) => closeValue(pole, x))
+      ? "pole"
+      : table.zeros.some((zero) => closeValue(zero, x))
+        ? "zero"
+        : "boundary";
+    nodes.push({ kind, x, label: formatNumber(x, 3) });
+  }
+  if (last && last.to === Infinity) {
+    nodes.push({ kind: "infinity", x: Infinity, label: "+∞" });
+  }
+  return nodes;
+}
+
+function VariationPanel({
+  t,
+  signTable,
+  variationSummary,
+}: {
+  t: (key: string) => string;
+  signTable: DerivativeSignTable;
+  variationSummary: VariationSummary;
+}) {
+  const nodes = buildVariationNodes(signTable);
+  const columns = nodes.map((node, index) => {
+    const next = nodes[index + 1];
+    return {
+      node,
+      signSegment: next
+        ? signTable.segments.find(
+            (segment) =>
+              closeValue(segment.from, node.x) && closeValue(segment.to, next.x)
+          )
+        : undefined,
+      variationSegment: next
+        ? variationSummary.segments.find(
+            (segment) =>
+              closeValue(segment.from, node.x) && closeValue(segment.to, next.x)
+          )
+        : undefined,
+      extremum:
+        node.kind === "zero"
+          ? variationSummary.extrema.find((item) => closeValue(item.x, node.x))
+          : undefined,
+    };
+  });
+
+  const directionLabel = (direction: VariationSummary["segments"][number]["direction"]) =>
+    direction === "increasing"
+      ? t("tools.increasing")
+      : direction === "decreasing"
+        ? t("tools.decreasing")
+        : t("tools.constant");
+
+  return (
+    <div className="space-y-2 border-t border-slate-100 pt-2 dark:border-slate-700">
+      <div className="space-y-1">
+        <h3 className="font-bold text-slate-500 dark:text-slate-400">
+          {t("tools.signTable")}
+        </h3>
+        {signTable.truncated || variationSummary.truncated ? (
+          <p className="text-slate-500 dark:text-slate-400">
+            {t("tools.variationsTruncated")}
+          </p>
+        ) : (
+          <div className="w-full max-w-full overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table className="w-full border-collapse text-center text-[11px]">
+              <tbody>
+                <tr>
+                  <th
+                    scope="row"
+                    className="sticky start-0 z-10 bg-white px-2 py-1.5 text-start font-bold text-slate-500 dark:bg-slate-900 dark:text-slate-400"
+                  >
+                    <span dir="ltr">x</span>
+                  </th>
+                  {columns.map(({ node }, index) => (
+                    <Fragment key={`x-${node.label}-${index}`}>
+                      <td className="px-2 py-1.5 font-mono font-bold text-navy dark:text-slate-100">
+                        <span dir="ltr">{node.label}</span>
+                      </td>
+                      {index < columns.length - 1 && <td className="w-8 px-1 py-1.5" />}
+                    </Fragment>
+                  ))}
+                </tr>
+                <tr className="border-t border-slate-200 dark:border-slate-700">
+                  <th
+                    scope="row"
+                    className="sticky start-0 z-10 bg-white px-2 py-1.5 text-start font-bold text-slate-500 dark:bg-slate-900 dark:text-slate-400"
+                  >
+                    <span dir="ltr">f'(x)</span>
+                  </th>
+                  {columns.map(({ node, signSegment }, index) => (
+                    <Fragment key={`sign-${node.label}-${index}`}>
+                      <td className="px-2 py-1.5 font-mono font-bold text-navy dark:text-slate-100">
+                        <span dir="ltr">
+                          {node.kind === "zero"
+                            ? "0"
+                            : node.kind === "pole" || node.kind === "boundary"
+                              ? "||"
+                              : ""}
+                        </span>
+                      </td>
+                      {index < columns.length - 1 && (
+                        <td className="px-1.5 py-1.5 font-mono text-sm font-extrabold text-orange-dark dark:text-orange">
+                          <span dir="ltr">{signSegment ? signSegment.sign : ""}</span>
+                        </td>
+                      )}
+                    </Fragment>
+                  ))}
+                </tr>
+                <tr className="border-t border-slate-200 dark:border-slate-700">
+                  <th
+                    scope="row"
+                    className="sticky start-0 z-10 bg-white px-2 py-1.5 text-start font-bold text-slate-500 dark:bg-slate-900 dark:text-slate-400"
+                  >
+                    <span dir="ltr">f</span>
+                  </th>
+                  {columns.map(({ node, variationSegment, extremum }, index) => (
+                    <Fragment key={`var-${node.label}-${index}`}>
+                      <td className="px-2 py-1.5 font-mono font-bold text-navy dark:text-slate-100">
+                        {node.kind === "pole" ? (
+                          <span dir="ltr">||</span>
+                        ) : extremum ? (
+                          <span dir="ltr">{formatNumber(extremum.y, 3)}</span>
+                        ) : (
+                          ""
+                        )}
+                      </td>
+                      {index < columns.length - 1 && (
+                        <td className="px-1.5 py-1.5 text-base font-extrabold text-navy dark:text-slate-100">
+                          <span dir="ltr">
+                            {variationSegment
+                              ? variationSegment.direction === "increasing"
+                                ? "↗"
+                                : variationSegment.direction === "decreasing"
+                                  ? "↘"
+                                  : "→"
+                              : ""}
+                          </span>
+                        </td>
+                      )}
+                    </Fragment>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+      {!signTable.truncated && !variationSummary.truncated && (
+        <div className="space-y-1.5">
+          <h3 className="font-bold text-slate-500 dark:text-slate-400">
+            {t("tools.variations")}
+          </h3>
+          <ul className="flex flex-wrap gap-1.5">
+            {variationSummary.segments.map((segment, index) => (
+              <li
+                key={`segment-${segment.from}-${index}`}
+                className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10.5px] dark:bg-slate-800"
+              >
+                <span>{directionLabel(segment.direction)}</span>
+                <span dir="ltr" className="font-mono text-navy dark:text-slate-200">
+                  {formatVariationInterval(segment.from, segment.to, signTable.zeros)}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {variationSummary.extrema.length > 0 && (
+            <ul className="flex flex-wrap gap-1.5">
+              {variationSummary.extrema.map((extremum, index) => (
+                <li
+                  key={`extremum-${extremum.x}-${index}`}
+                  className="inline-flex items-center gap-1 rounded-full bg-orange-soft px-2 py-0.5 text-[10.5px] font-bold text-orange-dark dark:bg-orange-950/40 dark:text-orange"
+                >
+                  <span>
+                    {extremum.kind === "max" ? t("tools.max") : t("tools.min")}
+                  </span>
+                  <span dir="ltr" className="font-mono">
+                    x = {formatNumber(extremum.x, 3)} ; f(x) = {formatNumber(extremum.y, 3)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
     </div>
   );
 }
