@@ -80,6 +80,45 @@ test("splits an extended table at a pole found beyond the core range", () => {
   assert.equal(analysis.variationSummary.segments[1].direction, "decreasing");
 });
 
+test("detects far domain boundaries and poles without a derivative sign change", () => {
+  const boundary = analyzeFunction("sqrt(2000 - x)", "rad");
+  assert.ok(boundary.signTable);
+  assert.ok(boundary.variationSummary);
+  assert.equal(boundary.signTable.truncated, false);
+  assert.equal(boundary.signTable.segments.length, 1);
+  near(boundary.signTable.segments[0].from, -Infinity);
+  near(boundary.signTable.segments[0].to, 2000);
+  assert.equal(boundary.signTable.segments[0].sign, "-");
+  assert.equal(boundary.signTable.zeros.length, 0);
+  assert.equal(boundary.signTable.poles.length, 0);
+  assert.equal(boundary.variationSummary.segments.length, 1);
+  near(boundary.variationSummary.segments[0].to, 2000);
+  assert.equal(boundary.variationSummary.segments[0].direction, "decreasing");
+
+  const pole = analyzeFunction("1/(x-1000)", "rad");
+  assert.ok(pole.signTable);
+  assert.ok(pole.variationSummary);
+  assert.equal(pole.signTable.truncated, false);
+  assert.equal(pole.signTable.poles.length, 1);
+  near(pole.signTable.poles[0], 1000);
+  assert.equal(pole.signTable.segments.length, 2);
+  assert.ok(pole.signTable.segments.every((segment) => segment.sign === "-"));
+  near(pole.signTable.segments[0].to, 1000);
+  near(pole.signTable.segments[1].from, 1000);
+  assert.equal(pole.signTable.zeros.length, 0);
+  assert.ok(
+    pole.variationSummary.segments.every(
+      (segment) => segment.direction === "decreasing"
+    )
+  );
+
+  const exponential = analyzeFunction("exp(x)", "rad");
+  assert.ok(exponential.signTable);
+  assert.equal(exponential.signTable.segments.length, 1);
+  near(exponential.signTable.segments[0].from, -Infinity);
+  near(exponential.signTable.segments[0].to, Infinity);
+});
+
 test("handles a rational function with a pole and a logarithmic domain", () => {
   const rational = analyzeFunction("1/(x-2)", "rad");
   assert.ok(rational.signTable);

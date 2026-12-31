@@ -45,6 +45,7 @@ const CORE_MAX = 50;
 const CORE_GRID_COUNT = 4001;
 const MAX_SCAN = 1_000_000_000;
 const PROBE_RATIO = 1.005;
+const OVERFLOW_LIMIT = 1e100;
 const MAX_CRITICAL = 8;
 const EPS = 1e-7;
 
@@ -233,9 +234,10 @@ function buildCoreGrid(): number[] {
 }
 
 /**
- * Look for a derivative sign change outside the core grid. Returns the
- * farthest magnitude where the sign changes, or null when the sign stays
- * stable. Stops at MAX_SCAN so the search always terminates.
+ * Look outside the core grid for derivative sign changes, domain boundaries
+ * and poles. Returns the farthest magnitude where one is found, or null when
+ * the function and derivative stay stable. Stops at MAX_SCAN so the search
+ * always terminates.
  */
 function findOuterEvidence(
   fn: (x: number) => number,
@@ -243,31 +245,86 @@ function findOuterEvidence(
   startMagnitude: number,
   direction: 1 | -1
 ): number | null {
-  const boundary = dfn(direction * startMagnitude);
-  let sign = !Number.isFinite(boundary)
+  const startX = direction * startMagnitude;
+  const startDerivative = dfn(startX);
+  let derivativeSign = Number.isNaN(startDerivative)
     ? 0
-    : boundary > 1e-12
+    : startDerivative > 1e-12
       ? 1
-      : boundary < -1e-12
+      : startDerivative < -1e-12
         ? -1
         : 0;
+  const startValue = fn(startX);
+  const startFinite = Number.isFinite(startValue);
+  let previousKind: "finite" | "infinite" | "undefined" = startFinite
+    ? "finite"
+    : Number.isNaN(startValue)
+      ? "undefined"
+      : "infinite";
+  let previousFiniteX = startX;
+  let previousFiniteSign = startFinite ? Math.sign(startValue) : 0;
+  let previousFiniteMagnitude = startFinite ? Math.abs(startValue) : null;
   let lastEvidence: number | null = null;
   let magnitude = startMagnitude;
 
   while (magnitude < MAX_SCAN) {
     magnitude = Math.min(MAX_SCAN, magnitude * PROBE_RATIO);
     const x = direction * magnitude;
-    if (!Number.isFinite(fn(x))) continue;
+    const fy = fn(x);
     const dy = dfn(x);
-    if (!Number.isFinite(dy) || Math.abs(dy) < 1e-12) continue;
-    const nextSign = dy > 0 ? 1 : -1;
-    if (sign === 0) {
-      sign = nextSign;
-      continue;
+    const fySign = Math.sign(fy);
+
+    if (Number.isFinite(fy)) {
+      if (
+        previousKind === "undefined" &&
+        (previousFiniteMagnitude === null ||
+          previousFiniteMagnitude <= OVERFLOW_LIMIT)
+      ) {
+        lastEvidence = magnitude;
+      } else if (
+        previousKind === "infinite" &&
+        previousFiniteMagnitude !== null &&
+        previousFiniteMagnitude <= OVERFLOW_LIMIT
+      ) {
+        lastEvidence = magnitude;
+      } else if (
+        previousKind === "finite" &&
+        previousFiniteSign !== 0 &&
+        fySign !== 0 &&
+        fySign !== previousFiniteSign &&
+        isAsymptoteBetween(fn, previousFiniteX, x)
+      ) {
+        lastEvidence = magnitude;
+      }
+      previousKind = "finite";
+      previousFiniteX = x;
+      previousFiniteSign = fySign;
+      previousFiniteMagnitude = Math.abs(fy);
+    } else if (Number.isNaN(fy)) {
+      if (
+        (previousKind === "finite" || previousKind === "infinite") &&
+        previousFiniteMagnitude !== null &&
+        previousFiniteMagnitude <= OVERFLOW_LIMIT
+      ) {
+        lastEvidence = magnitude;
+      }
+      previousKind = "undefined";
+    } else {
+      previousKind = "infinite";
     }
-    if (nextSign !== sign) {
-      lastEvidence = magnitude;
-      sign = nextSign;
+
+    if (
+      Number.isFinite(fy) &&
+      Number.isFinite(dy) &&
+      Math.abs(dy) >= 1e-12
+    ) {
+      const nextSign = dy > 0 ? 1 : -1;
+      if (derivativeSign === 0) {
+        derivativeSign = nextSign;
+      } else if (nextSign !== derivativeSign) {
+        lastEvidence = magnitude;
+        derivativeSign = nextSign;
+      }
     }
   }
 
@@ -612,19 +669,23 @@ export function analyzeVariations(
 
   const coreXs = buildCoreGrid();
   const core = analyzeGrid(coreXs);
-  if (core.signTable.truncated || core.variationSummary.truncated) {
+  if (
+    core.signTable.truncated ||
+    core.variationSummary.truncated ||
+    core.signTable.poles.length > MAX_CRITICAL
+  ) {
     return core;
   }
 
   const rightEvidence = findOuterEvidence(
-    fn.evaluate,
-    dfn.evaluate,
+    fn.evaluateRaw,
+    dfn.evaluateRaw,
     CORE_MAX,
     1
   );
   const leftEvidence = findOuterEvidence(
-    fn.evaluate,
-    dfn.evaluate,
+    fn.evaluateRaw,
+    dfn.evaluateRaw,
     Math.abs(CORE_MIN),
     -1
   );

@@ -3,6 +3,8 @@ export type AngleMode = "deg" | "rad";
 export type CompiledExpression = {
   /** Evaluate f(x). Returns NaN when the expression is out of its domain. */
   evaluate: (x: number) => number;
+  /** Evaluate f(x) without converting overflow to NaN. */
+  evaluateRaw: (x: number) => number;
 };
 
 const FUNCTIONS = new Set([
@@ -270,15 +272,19 @@ export function compileExpression(
 
   const fn = parseExpression();
   if (peek().type !== "end") throw new Error("Expression invalide");
+  const evaluateRaw = (x: number) => {
+    try {
+      return fn(x);
+    } catch {
+      return NaN;
+    }
+  };
   return {
     evaluate: (x) => {
-      try {
-        const y = fn(x);
-        return Number.isFinite(y) ? y : NaN;
-      } catch {
-        return NaN;
-      }
+      const y = evaluateRaw(x);
+      return Number.isFinite(y) ? y : NaN;
     },
+    evaluateRaw,
   };
 }
 
