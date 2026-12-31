@@ -357,6 +357,7 @@ export function chatHref(args: {
   lessonTitle?: string;
   context?: string;
   question?: string;
+  autoSend?: boolean;
 }): string {
   const params = new URLSearchParams();
   if (args.subject) params.set("subject", args.subject);
@@ -364,6 +365,7 @@ export function chatHref(args: {
   if (args.lessonTitle) params.set("title", args.lessonTitle);
   if (args.context) params.set("context", args.context.slice(0, 1200));
   if (args.question) params.set("q", args.question.slice(0, 600));
+  if (args.autoSend) params.set("auto", "1");
   const qs = params.toString();
   return qs ? `/chat?${qs}` : "/chat";
 }

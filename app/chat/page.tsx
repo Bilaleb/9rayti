@@ -45,10 +45,11 @@ type SendOpts = {
 };
 
 function ChatContent() {
-  const { state, t, isOnline } = useApp();
+  const { state, t, isOnline, ready } = useApp();
   const searchParams = useSearchParams();
   const [subject, setSubject] = useState<SubjectId | null>(null);
   const [contextText, setContextText] = useState<string | null>(null);
+  const [paramsReady, setParamsReady] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [lessonSlug, setLessonSlug] = useState<string | null>(null);
@@ -60,6 +61,7 @@ function ChatContent() {
   const galleryRef = useRef<HTMLInputElement>(null);
   const lastPhotoRef = useRef<string | null>(null);
   const lastSourcesRef = useRef<GroundingSource[]>([]);
+  const autoSentKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!searchParams) return;
@@ -69,6 +71,7 @@ function ChatContent() {
     setContextText(searchParams.get("context"));
     const question = searchParams.get("q");
     if (question) setInput(question);
+    setParamsReady(true);
   }, [searchParams]);
 
   // Derive the title on every render so it follows the loaded profile:
@@ -264,6 +267,21 @@ function ChatContent() {
       abortRef.current = null;
     }
   }
+
+  // Handoffs from tools (for example Calcul de fonction) can ask for the first
+  // answer to be sent automatically once the profile, subject and context from
+  // the query are all applied to this render.
+  useEffect(() => {
+    if (!ready || !paramsReady || !searchParams) return;
+    if (searchParams.get("auto") !== "1") return;
+    const question = searchParams.get("q");
+    if (!question) return;
+    const key = searchParams.toString();
+    if (autoSentKeyRef.current === key) return;
+    autoSentKeyRef.current = key;
+    void send(question);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, paramsReady, searchParams]);
 
   function requestFullSolution() {
     const photo = lastPhotoRef.current;
@@ -666,6 +684,7 @@ function ChatContent() {
         <div className="flex items-end gap-1.5">
           <textarea
             value={input}
+            dir="auto"
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {

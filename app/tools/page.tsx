@@ -2,8 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Calculator, LineChart, RotateCcw, Trash2, ZoomIn, ZoomOut } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, Calculator, LineChart, RotateCcw, Sparkles, Trash2, ZoomIn, ZoomOut } from "lucide-react";
 import { useApp } from "@/lib/store";
+import { chatHref } from "@/lib/linking";
+import { buildFunctionAiHandoff } from "@/lib/math/aiHandoff";
+import type { Lang } from "@/lib/types";
 import {
   compileExpression,
   formatNumber,
@@ -40,7 +44,7 @@ function saveHistory(items: HistoryItem[]) {
 }
 
 export default function ToolsPage() {
-  const { t } = useApp();
+  const { t, state, isOnline } = useApp();
   const [tab, setTab] = useState<"calc" | "graph">("calc");
   const [angle, setAngle] = useState<AngleMode>("deg");
   const [expr, setExpr] = useState("");
@@ -134,7 +138,7 @@ export default function ToolsPage() {
           t={t}
         />
       ) : (
-        <GraphPanel t={t} angle={angle} />
+        <GraphPanel t={t} angle={angle} lang={state.lang} isOnline={isOnline} />
       )}
     </div>
   );
@@ -320,10 +324,22 @@ const EXAMPLES = [
   "sqrt(x+3)",
 ];
 
-function GraphPanel({ t, angle }: { t: (key: string) => string; angle: AngleMode }) {
+function GraphPanel({
+  t,
+  angle,
+  lang,
+  isOnline,
+}: {
+  t: (key: string) => string;
+  angle: AngleMode;
+  lang: Lang;
+  isOnline: boolean;
+}) {
+  const router = useRouter();
   const [input, setInput] = useState(EXAMPLES[0]);
   const [expression, setExpression] = useState(EXAMPLES[0]);
   const [view, setView] = useState({ xMin: -10, xMax: 10, yMin: -10, yMax: 10 });
+  const [offlineNotice, setOfflineNotice] = useState(false);
   const drag = useRef<{ x: number; y: number } | null>(null);
 
   const compiled = useMemo(() => {
@@ -342,6 +358,43 @@ function GraphPanel({ t, angle }: { t: (key: string) => string; angle: AngleMode
       return null;
     }
   }, [compiled, expression, angle]);
+
+  const inputCompiled = useMemo(() => {
+    if (!input.trim()) return { error: true };
+    try {
+      compileExpression(input, angle);
+      return { error: false };
+    } catch {
+      return { error: true };
+    }
+  }, [input, angle]);
+  const inputError = inputCompiled.error;
+  const needsPlot = !inputError && input.trim() !== expression.trim();
+  const handoff = useMemo(
+    () => buildFunctionAiHandoff(expression, analysis, lang),
+    [expression, analysis, lang]
+  );
+  const canExplain = !inputError && !needsPlot && handoff.ok;
+
+  useEffect(() => {
+    if (isOnline) setOfflineNotice(false);
+  }, [isOnline]);
+
+  function askAi(autoSend: boolean) {
+    if (!isOnline) {
+      setOfflineNotice(true);
+      return;
+    }
+    if (!handoff.ok) return;
+    router.push(
+      chatHref({
+        subject: "math",
+        context: handoff.context,
+        question: handoff.question,
+        autoSend,
+      })
+    );
+  }
 
   const path = useMemo(() => {
     if (!compiled.fn) return "";
@@ -409,12 +462,13 @@ function GraphPanel({ t, angle }: { t: (key: string) => string; angle: AngleMode
             <div className="mt-1 flex gap-1.5">
               <input
                 value={input}
+                dir="ltr"
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter") setExpression(input);
                 }}
                 placeholder="x^2 - 4*x + 3"
-                className="input flex-1 font-mono"
+                className="input min-w-0 flex-1 font-mono"
               />
               <button onClick={() => setExpression(input)} className="btn-primary text-xs">
                 {t("tools.plot")}
@@ -425,6 +479,7 @@ function GraphPanel({ t, angle }: { t: (key: string) => string; angle: AngleMode
             {EXAMPLES.map((example) => (
               <button
                 key={example}
+                dir="ltr"
                 onClick={() => {
                   setInput(example);
                   setExpression(example);
@@ -438,6 +493,36 @@ function GraphPanel({ t, angle }: { t: (key: string) => string; angle: AngleMode
           {compiled.error && (
             <p className="rounded-lg bg-rose-50 px-2 py-1.5 text-[11px] text-rose-600 dark:bg-rose-950/40">
               {t("tools.invalid")}
+            </p>
+          )}
+        </div>
+
+        <div className="space-y-1">
+          <button
+            type="button"
+            onClick={() => askAi(true)}
+            disabled={!canExplain}
+            className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-orange px-3 py-2 text-xs font-bold text-white shadow-sm transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            <Sparkles className="h-4 w-4 shrink-0" />
+            <span className="min-w-0">{t("tools.askAi")}</span>
+          </button>
+          {inputError ? (
+            <p className="text-[10.5px] leading-snug text-slate-500 dark:text-slate-400">
+              {t("tools.askAiHintInvalid")}
+            </p>
+          ) : needsPlot ? (
+            <p className="text-[10.5px] leading-snug text-slate-500 dark:text-slate-400">
+              {t("tools.askAiNeedPlot")}
+            </p>
+          ) : null}
+          {(!isOnline || offlineNotice) && (
+            <p
+              role="status"
+              dir="auto"
+              className="rounded-lg border border-amber-200 bg-amber-50 px-2 py-1.5 text-[10.5px] leading-snug text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"
+            >
+              {t("tools.askAiOffline")}
             </p>
           )}
         </div>
@@ -561,11 +646,18 @@ function GraphPanel({ t, angle }: { t: (key: string) => string; angle: AngleMode
           <div className="space-y-2 text-[11.5px]">
             <Row label={t("tools.family")} value={t(`tools.family.${analysis.family}`)} />
             {analysis.degree !== null && (
-              <Row label={t("tools.degree")} value={String(analysis.degree)} />
+              <Row
+                label={t("tools.degree")}
+                value={<span dir="ltr">{String(analysis.degree)}</span>}
+              />
             )}
             <Row
               label={t("tools.domain")}
-              value={analysis.domain.map(formatInterval).join(" ∪ ") || "∅"}
+              value={
+                <span dir="ltr">
+                  {analysis.domain.map(formatInterval).join(" ∪ ") || "∅"}
+                </span>
+              }
             />
             <Row
               label={t("tools.parity")}
@@ -580,51 +672,100 @@ function GraphPanel({ t, angle }: { t: (key: string) => string; angle: AngleMode
             <Row
               label={t("tools.roots")}
               value={
-                analysis.roots.length
-                  ? analysis.roots.map((root) => `x = ${formatNumber(root)}`).join(" · ")
-                  : t("tools.noRoots")
+                analysis.roots.length ? (
+                  <span dir="ltr">
+                    {analysis.roots.map((root) => `x = ${formatNumber(root)}`).join(" · ")}
+                  </span>
+                ) : (
+                  t("tools.noRoots")
+                )
               }
             />
             <Row
               label={t("tools.yIntercept")}
               value={
-                analysis.yIntercept === null
-                  ? t("tools.none")
-                  : `(0 ; ${formatNumber(analysis.yIntercept)})`
+                analysis.yIntercept === null ? (
+                  t("tools.none")
+                ) : (
+                  <span dir="ltr">{`(0 ; ${formatNumber(analysis.yIntercept)})`}</span>
+                )
               }
             />
             <Row
               label={t("tools.extrema")}
               value={
-                analysis.extrema.length
-                  ? analysis.extrema
-                      .map(
-                        (item) =>
-                          `${item.kind === "max" ? t("tools.max") : t("tools.min")} (${formatNumber(item.x)} ; ${formatNumber(item.y)})`
-                      )
-                      .join(" · ")
-                  : t("tools.none")
+                analysis.extrema.length ? (
+                  <span className="inline-flex flex-wrap items-center gap-x-1 gap-y-0.5">
+                    {analysis.extrema.map((item, index) => (
+                      <span
+                        key={`${item.x}-${index}`}
+                        className="inline-flex items-center gap-1"
+                      >
+                        {index > 0 && <span aria-hidden="true">·</span>}
+                        <span>{item.kind === "max" ? t("tools.max") : t("tools.min")}</span>
+                        <span dir="ltr">
+                          ({formatNumber(item.x)} ; {formatNumber(item.y)})
+                        </span>
+                      </span>
+                    ))}
+                  </span>
+                ) : (
+                  t("tools.none")
+                )
               }
             />
             <Row
               label={t("tools.asymptotes")}
               value={
-                [
-                  ...analysis.asymptotes.vertical.map(
-                    (x) => `${t("tools.vertical")} x = ${formatNumber(x)}`
-                  ),
-                  ...analysis.asymptotes.horizontal.map(
-                    (y) => `${t("tools.horizontal")} y = ${formatNumber(y)}`
-                  ),
-                ].join(" · ") || t("tools.none")
+                analysis.asymptotes.vertical.length ||
+                analysis.asymptotes.horizontal.length ? (
+                  <span className="inline-flex flex-wrap items-center gap-x-1 gap-y-0.5">
+                    {analysis.asymptotes.vertical.map((x, index) => (
+                      <span
+                        key={`v-${x}-${index}`}
+                        className="inline-flex items-center gap-1"
+                      >
+                        {index > 0 && <span aria-hidden="true">·</span>}
+                        <span>{t("tools.vertical")}</span>
+                        <span dir="ltr">x = {formatNumber(x)}</span>
+                      </span>
+                    ))}
+                    {analysis.asymptotes.horizontal.map((y, index) => (
+                      <span
+                        key={`h-${y}-${index}`}
+                        className="inline-flex items-center gap-1"
+                      >
+                        {(analysis.asymptotes.vertical.length > 0 || index > 0) && (
+                          <span aria-hidden="true">·</span>
+                        )}
+                        <span>{t("tools.horizontal")}</span>
+                        <span dir="ltr">y = {formatNumber(y)}</span>
+                      </span>
+                    ))}
+                  </span>
+                ) : (
+                  t("tools.none")
+                )
               }
             />
             <div>
-              <p className="font-bold text-slate-500 dark:text-slate-400">{t("tools.limits")}</p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-bold text-slate-500 dark:text-slate-400">{t("tools.limits")}</p>
+                <button
+                  type="button"
+                  onClick={() => askAi(false)}
+                  disabled={!canExplain}
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-3 text-[11px] font-bold text-orange-dark active:scale-95 disabled:cursor-not-allowed disabled:opacity-45 dark:bg-orange-950/40 dark:text-orange"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  {t("tools.askAiStep")}
+                </button>
+              </div>
               <div className="mt-1 flex flex-wrap gap-1">
                 {analysis.limits.map((limit, index) => (
                   <span
                     key={`${limit.at}-${index}`}
+                    dir="ltr"
                     className="rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[10.5px] text-navy dark:bg-slate-800 dark:text-slate-200"
                   >
                     lim {limit.at} = {formatLimit(limit.value)}
@@ -639,7 +780,7 @@ function GraphPanel({ t, angle }: { t: (key: string) => string; angle: AngleMode
   );
 }
 
-function Row({ label, value }: { label: string; value: string }) {
+function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex gap-2 border-b border-slate-100 pb-1.5 last:border-0 dark:border-slate-700">
       <span className="w-28 shrink-0 font-bold text-slate-500 dark:text-slate-400">{label}</span>
