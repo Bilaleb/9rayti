@@ -288,6 +288,15 @@ export function compileExpression(
   };
 }
 
+/** Snap floating point noise to a nearby simple value (0, integer, 10 digits). */
+export function cleanNumber(value: number): number {
+  if (!Number.isFinite(value)) return value;
+  if (Math.abs(value) < 1e-5) return 0;
+  const rounded = Math.round(value);
+  if (Math.abs(value - rounded) < 1e-4) return rounded;
+  return Number(value.toPrecision(10));
+}
+
 /** Safe numeral formatting for calculator and analysis output. */
 export function formatNumber(value: number, digits = 4): string {
   if (!Number.isFinite(value)) return "—";

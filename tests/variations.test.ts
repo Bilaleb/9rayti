@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { analyzeFunction } from "../lib/math/analyze";
+import { analyzeFunction, formatInterval } from "../lib/math/analyze";
 import { buildFunctionAiHandoff } from "../lib/math/aiHandoff";
 
 function near(actual: number | undefined, expected: number, tolerance = 1e-3) {
@@ -188,4 +188,203 @@ test("includes computed sign table and variation summary in the 9ray AI handoff"
   assert.match(ar.context, /f'\(x\) < 0 على \]2\.718 ; \+∞\[/);
   assert.match(ar.context, /تغيرات الدالة f : متزايدة على \]0 ; 2\.718\]/);
   assert.match(ar.context, /متناقصة على \[2\.718 ; \+∞\[/);
+});
+
+
+test("uses the extended scan for domain, roots, extrema, asymptotes and limits", () => {
+  const boundary = analyzeFunction("sqrt(2000 - x)", "rad");
+  assert.equal(boundary.domain.length, 1);
+  near(boundary.domain[0].min, -Infinity);
+  near(boundary.domain[0].max, 2000);
+  assert.equal(boundary.domain[0].maxOpen, false);
+
+  const pole = analyzeFunction("1/(x-1000)", "rad");
+  assert.equal(pole.domain.length, 2);
+  assert.equal(pole.asymptotes.vertical.length, 1);
+  near(pole.asymptotes.vertical[0], 1000);
+  assert.equal(pole.asymptotes.horizontal.length, 1);
+  near(pole.asymptotes.horizontal[0], 0);
+  const plusInfinity = pole.limits.find((limit) => limit.at === "+∞");
+  assert.ok(plusInfinity);
+  assert.equal(plusInfinity.value, 0);
+  assert.ok(pole.limits.some((limit) => limit.at === "1000⁺" && limit.value === null));
+
+  const polynomial = analyzeFunction("x^2 - 1e6", "rad");
+  assert.equal(polynomial.roots.length, 2);
+  near(polynomial.roots[0], -1000);
+  near(polynomial.roots[1], 1000);
+  assert.equal(polynomial.extrema.length, 1);
+  near(polynomial.extrema[0].x, 0);
+  near(polynomial.extrema[0].y, -1e6);
+
+  const logarithmic = analyzeFunction("ln(x-1000)", "rad");
+  assert.equal(logarithmic.domain.length, 1);
+  near(logarithmic.domain[0].min, 1000);
+  assert.equal(logarithmic.domain[0].minOpen, true);
+  near(logarithmic.domain[0].max, Infinity);
+  assert.ok(logarithmic.asymptotes.vertical.some((x) => Math.abs(x - 1000) < 1e-3));
+  assert.ok(logarithmic.roots.some((root) => Math.abs(root - 1001) < 1e-3));
+
+  const leftBoundary = analyzeFunction("sqrt(x+1000)", "rad");
+  assert.equal(leftBoundary.domain.length, 1);
+  near(leftBoundary.domain[0].min, -1000);
+  assert.equal(leftBoundary.domain[0].minOpen, false);
+  near(leftBoundary.domain[0].max, Infinity);
+});
+
+test("handles poles and domain boundaries exactly at ±50", () => {
+  const right = analyzeFunction("1/(x-50)", "rad");
+  assert.ok(right.signTable);
+  assert.equal(right.signTable.poles.length, 1);
+  near(right.signTable.poles[0], 50);
+  assert.equal(right.signTable.segments.length, 2);
+  near(right.signTable.segments[0].to, 50);
+  near(right.signTable.segments[1].from, 50);
+  assert.ok(right.asymptotes.vertical.some((x) => Math.abs(x - 50) < 1e-3));
+
+  const rightSquare = analyzeFunction("1/(x-50)^2", "rad");
+  assert.ok(rightSquare.signTable);
+  assert.equal(rightSquare.signTable.poles.length, 1);
+  near(rightSquare.signTable.poles[0], 50);
+  assert.equal(rightSquare.signTable.segments.length, 2);
+  assert.equal(rightSquare.signTable.segments[0].sign, "+");
+  assert.equal(rightSquare.signTable.segments[1].sign, "-");
+
+  const left = analyzeFunction("1/(x+50)", "rad");
+  assert.ok(left.signTable);
+  assert.equal(left.signTable.poles.length, 1);
+  near(left.signTable.poles[0], -50);
+  assert.equal(left.signTable.segments.length, 2);
+  near(left.signTable.segments[0].to, -50);
+  near(left.signTable.segments[1].from, -50);
+});
+
+test("stops periodic scans and marks the tables truncated", () => {
+  const tangent = analyzeFunction("tan(x/10)", "rad");
+  assert.equal(tangent.signTable?.truncated, true);
+  assert.equal(tangent.variationSummary?.truncated, true);
+  assert.equal(tangent.signTable?.segments.length, 0);
+  assert.ok((tangent.signTable?.poles.length ?? 0) <= 8);
+
+  const sine = analyzeFunction("sin(x/20)", "rad");
+  assert.equal(sine.signTable?.truncated, true);
+  assert.equal(sine.variationSummary?.truncated, true);
+  assert.equal(sine.signTable?.segments.length, 0);
+});
+
+test("refines far ranges around evidence to catch close features", () => {
+  const analysis = analyzeFunction("(x-1000)^2*(x-1004)^2", "rad");
+  assert.ok(analysis.signTable);
+  assert.equal(analysis.signTable.truncated, false);
+  assert.equal(analysis.signTable.zeros.length, 3);
+  near(analysis.signTable.zeros[0], 1000);
+  near(analysis.signTable.zeros[1], 1002);
+  near(analysis.signTable.zeros[2], 1004);
+  assert.equal(analysis.signTable.segments.length, 4);
+  assert.equal(analysis.roots.length, 2);
+  near(analysis.roots[0], 1000);
+  near(analysis.roots[1], 1004);
+  assert.equal(analysis.extrema.length, 3);
+  assert.equal(analysis.extrema[1].kind, "max");
+  near(analysis.extrema[1].x, 1002);
+});
+
+test("solves exact domains and poles from the expression", () => {
+  const radical = analyzeFunction("sqrt((x-1000)*(x-2000))", "rad");
+  assert.equal(radical.domain.length, 2);
+  near(radical.domain[0].max, 1000);
+  assert.equal(radical.domain[0].maxOpen, false);
+  near(radical.domain[1].min, 2000);
+  assert.equal(radical.domain[1].minOpen, false);
+
+  const logarithm = analyzeFunction("ln(x^2-2500)", "rad");
+  assert.equal(logarithm.domain.length, 2);
+  near(logarithm.domain[0].max, -50);
+  assert.equal(logarithm.domain[0].maxOpen, true);
+  near(logarithm.domain[1].min, 50);
+  assert.equal(logarithm.domain[1].minOpen, true);
+  assert.equal(logarithm.asymptotes.vertical.length, 2);
+  near(logarithm.asymptotes.vertical[0], -50);
+  near(logarithm.asymptotes.vertical[1], 50);
+
+  const hole = analyzeFunction("(x^2-1)/(x-1)", "rad");
+  assert.equal(hole.domain.length, 2);
+  near(hole.domain[0].max, 1);
+  assert.equal(hole.domain[0].maxOpen, true);
+  near(hole.domain[1].min, 1);
+  assert.equal(hole.domain[1].minOpen, true);
+  assert.equal(hole.asymptotes.vertical.length, 0);
+  assert.ok(hole.roots.some((root) => Math.abs(root + 1) < 1e-3));
+  assert.ok(!hole.roots.some((root) => Math.abs(root - 1) < 1e-3));
+
+  const exponential = analyzeFunction("exp(x)", "rad");
+  assert.equal(exponential.domain.length, 1);
+  near(exponential.domain[0].min, -Infinity);
+  near(exponential.domain[0].max, Infinity);
+  assert.equal(exponential.roots.length, 0);
+});
+
+test("cleans numerical noise and formats interval brackets", () => {
+  const circle = analyzeFunction("sqrt(1e6 - x^2)", "rad");
+  assert.equal(circle.extrema.length, 1);
+  assert.equal(circle.extrema[0].x, 0);
+  near(circle.extrema[0].y, 1000);
+  assert.equal(circle.signTable?.zeros[0], 0);
+
+  assert.equal(
+    formatInterval({ min: -Infinity, max: 2000, minOpen: true, maxOpen: false }),
+    "]-∞ ; 2000]"
+  );
+  assert.equal(
+    formatInterval({ min: 1000, max: Infinity, minOpen: true, maxOpen: true }),
+    "]1000 ; +∞["
+  );
+  const boundary = analyzeFunction("sqrt(2000 - x)", "rad");
+  assert.equal(boundary.domain.map(formatInterval).join(" ∪ "), "]-∞ ; 2000]");
+  const pole = analyzeFunction("1/(x-1000)", "rad");
+  assert.equal(
+    pole.domain.map(formatInterval).join(" ∪ "),
+    "]-∞ ; 1000[ ∪ ]1000 ; +∞["
+  );
+});
+
+
+test("avoids false domains, poles and truncated tables on common cases", () => {
+  const halfPower = analyzeFunction("x^(1/2)", "rad");
+  assert.equal(halfPower.domain.length, 1);
+  near(halfPower.domain[0].min, 0);
+  assert.equal(halfPower.domain[0].minOpen, false);
+  near(halfPower.domain[0].max, Infinity);
+  assert.ok(halfPower.roots.some((root) => Math.abs(root) < 1e-4));
+
+  const inverseHalfPower = analyzeFunction("x^(-1/2)", "rad");
+  assert.equal(inverseHalfPower.domain.length, 1);
+  near(inverseHalfPower.domain[0].min, 0);
+  assert.equal(inverseHalfPower.domain[0].minOpen, true);
+
+  const damped = analyzeFunction("exp(-x)*sin(x)", "rad");
+  assert.equal(damped.asymptotes.vertical.length, 0);
+  assert.equal(damped.signTable?.poles.length, 0);
+
+  const removable = analyzeFunction("(x-1)/(x-1)", "rad");
+  assert.equal(removable.signTable?.truncated, false);
+  assert.equal(removable.signTable?.segments.length, 2);
+  assert.equal(removable.asymptotes.vertical.length, 0);
+
+  const circle = analyzeFunction("sqrt(1e6 - x^2)", "rad");
+  assert.equal(circle.roots.length, 2);
+  near(circle.roots[0], -1000);
+  near(circle.roots[1], 1000);
+});
+
+
+test("caps vertical asymptotes and limit rows for tan(x)", () => {
+  const analysis = analyzeFunction("tan(x)", "rad");
+  assert.equal(analysis.asymptotes.vertical.length, 6);
+  assert.ok(analysis.limits.length <= 14);
+  assert.equal(analysis.limits.length, 14);
+  assert.ok(analysis.asymptotes.vertical.some((x) => Math.abs(x - Math.PI / 2) < 1e-3));
+  assert.ok(analysis.asymptotes.vertical.some((x) => Math.abs(x + Math.PI / 2) < 1e-3));
+  assert.ok(analysis.limits.some((limit) => limit.at.includes("1.5708")));
+  assert.ok(!analysis.asymptotes.vertical.some((x) => Math.abs(x) > 10));
 });

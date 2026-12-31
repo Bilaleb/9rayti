@@ -3,7 +3,7 @@ import {
   type AngleMode,
 } from "./evaluator";
 
-type Expr =
+export type Expr =
   | { type: "num"; value: number }
   | { type: "var"; name: "x" }
   | { type: "const"; name: "pi" | "e" | "tau" }
@@ -404,7 +404,7 @@ class Parser {
   }
 }
 
-function containsX(expr: Expr): boolean {
+export function containsX(expr: Expr): boolean {
   switch (expr.type) {
     case "var":
       return true;
@@ -725,6 +725,20 @@ function formatExpr(expr: Expr, parentPrecedence = 0): string {
     }
   }
   return prec < parentPrecedence ? `(${out})` : out;
+}
+
+/** Parse an expression into the shared AST used by the derivative and domain solvers. */
+export function parseExpressionAst(source: string): Expr | null {
+  try {
+    return new Parser(source).parse();
+  } catch {
+    return null;
+  }
+}
+
+/** Evaluate an x-free sub-expression of the AST as a constant. */
+export function evaluateConstantAst(expr: Expr, mode: AngleMode): number | null {
+  return evalConst(expr, mode);
 }
 
 /**
