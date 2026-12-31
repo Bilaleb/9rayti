@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Archive, ChevronRight, Clock, Flag, Timer } from "lucide-react";
+import { Archive, ChevronRight, Clock, FileText, Flag, Timer } from "lucide-react";
 import { useApp } from "@/lib/store";
 import VerifiedBadge from "@/components/VerifiedBadge";
 import {
@@ -47,6 +47,17 @@ export default function ExamPage() {
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">{t("exam.sub")}</p>
       </header>
+
+      <Link href="/devoir" className="card flex items-center gap-3 border-orange/30 bg-orange-soft/60 p-3.5 dark:bg-orange-950/20">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange text-white">
+          <FileText className="h-4 w-4" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[12px] font-extrabold text-navy dark:text-slate-100">{t("flag.devoir.cardTitle")}</span>
+          <span className="block text-[10.5px] leading-snug text-slate-600 dark:text-slate-300">{t("flag.devoir.cardSub")} · {t("flag.devoir.cta")}</span>
+        </span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-orange rtl:rotate-180" />
+      </Link>
 
       <Link href="/exam-archive" className="card flex items-center gap-3 p-3">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy text-orange dark:bg-slate-700">

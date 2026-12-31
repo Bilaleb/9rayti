@@ -161,6 +161,19 @@ export default function MorePage() {
         )}
       </section>
 
+      {/* 0. Flagship tools */}
+      <section className="space-y-2.5">
+        <SectionTitle icon={Sparkles}>{t("flag.stats.toolsTitle")}</SectionTitle>
+        <div className="grid grid-cols-2 gap-3">
+          <ToolTile href="/radar" icon={Target} title={t("flag.radar.title")} sub={t("flag.more.radarSub")} tone="navy" />
+          <ToolTile href="/rescue" icon={CalendarDays} title={t("flag.rescue.title")} sub={t("flag.more.rescueSub")} />
+          <ToolTile href="/formulas" icon={Calculator} title={t("flag.formulas.nav")} sub={t("flag.more.formulasSub")} tone="navy" />
+          <ToolTile href="/focus" icon={Timer} title={t("flag.focus.title")} sub={t("flag.more.focusSub")} />
+          <ToolTile href="/error-vault" icon={Brain} title={t("flag.vault.nav")} sub={t("flag.more.vaultSub")} tone="navy" />
+          <ToolTile href="/devoir" icon={FileText} title={t("flag.devoir.cardTitle")} sub={t("flag.more.devoirSub")} />
+        </div>
+      </section>
+
       {/* 1. Pratique & Examens */}
       <section className="space-y-2.5">
         <SectionTitle icon={Swords}>{t("more.groupPractice")}</SectionTitle>

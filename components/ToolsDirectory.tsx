@@ -49,6 +49,11 @@ export default function ToolsDirectory({
 
   if (compact) {
     const drawerItems: Item[] = [
+      { href: "/focus", icon: Timer, label: t("flag.focus.title") },
+      { href: "/radar", icon: Brain, label: t("flag.radar.title") },
+      { href: "/error-vault", icon: ClipboardCheck, label: t("flag.vault.nav") },
+      { href: "/rescue", icon: CalendarDays, label: t("flag.rescue.title") },
+      { href: "/devoir", icon: FileText, label: t("flag.devoir.title") },
       { href: "/plan", icon: CalendarDays, label: t("plan.dayTitle") },
       { href: "/flashcards", icon: Layers, label: t("search.flashcards") },
       { href: "/checkpoint", icon: Check, label: t("menu.checkpoints") },
@@ -101,6 +106,11 @@ export default function ToolsDirectory({
         { href: "/checkpoint", icon: Check, label: t("menu.checkpoints") },
         { href: "/recall", icon: Brain, label: t("recall.title") },
         { href: "/mistakes", icon: Trash2, label: t("menu.mistakes") },
+        { href: "/error-vault", icon: ClipboardCheck, label: t("flag.vault.nav") },
+        { href: "/radar", icon: Brain, label: t("flag.radar.title") },
+        { href: "/rescue", icon: CalendarDays, label: t("flag.rescue.title") },
+        { href: "/formulas", icon: Calculator, label: t("flag.formulas.nav") },
+        { href: "/focus", icon: Timer, label: t("flag.focus.title") },
         { href: "/#express", icon: Timer, label: t("express.title") },
         { href: "/bookmarks", icon: Bookmark, label: t("menu.bookmarks") },
         { href: "/stats", icon: BarChart3, label: t("menu.stats") },
@@ -109,6 +119,7 @@ export default function ToolsDirectory({
     {
       title: t("tools.examTools"),
       items: [
+        { href: "/devoir", icon: FileText, label: t("flag.devoir.nav") },
         { href: "/timed-exam", icon: Timer, label: t("timedExam.title") },
         { href: "/tools", icon: LineChart, label: t("menu.tools") },
         { href: "/essay", icon: Sparkles, label: t("menu.essay") },

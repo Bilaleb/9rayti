@@ -29,6 +29,7 @@ import { recommendedReview } from "@/lib/weakTopics";
 import ReviewRecommendation from "@/components/ReviewRecommendation";
 import ExpressRevision from "@/components/ExpressRevision";
 import ReviewVaultCard from "@/components/ReviewVaultCard";
+import { ErrorVaultHomeCard, RescueBanner } from "@/components/FlagshipHomeCards";
 
 export default function HomePage() {
   const { state, t, ready } = useApp();
@@ -79,6 +80,10 @@ export default function HomePage() {
       </section>
 
       <ExamCountdown />
+
+      <RescueBanner />
+
+      <ErrorVaultHomeCard />
 
       <StudyPlanCard />
 

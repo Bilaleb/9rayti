@@ -29,6 +29,7 @@ import {
 import { isBadConclusion, isTemplateQuestion } from "@/lib/content/flashcards-quality";
 import { loadCustomFlashcards, type CustomFlashcard } from "@/lib/customFlashcards";
 import { addMistakes } from "@/lib/mistakes";
+import { captureMistake } from "@/lib/flagship/vaultStore";
 import { getTextDir, textAlignClass } from "@/lib/flashcardText";
 import MathText from "@/components/MathText";
 
@@ -293,6 +294,19 @@ export default function FlashcardsPage() {
           source: "manual",
         },
       ]);
+      captureMistake({
+        questionId: `flashcard:${card.id}`,
+        subject: card.subject || "general",
+        lessonId: card.slug,
+        questionText: card.q,
+        userWrongAnswer: choices.options[optionIndex] ?? "",
+        correctAnswer: choices.options[choices.correctIndex] ?? card.answer,
+        explanation: card.explain,
+        options: choices.options,
+        language: card.lang === "ar" ? "ar" : "fr",
+        level: state.profile?.level,
+        track: state.profile?.track,
+      });
       schedule(card, 0);
     }
   };

@@ -10,9 +10,21 @@ import { EXERCISE_COUNTS } from "@/lib/content/exercise-counts";
 import { readSolvedExercises } from "@/lib/exerciseProgress";
 import { weakSubjects } from "@/lib/weakTopics";
 import ProgressBar from "@/components/ProgressBar";
+import { EXAM_TRAPS } from "@/lib/flagship/traps";
+import { mergeByUpdatedAt, mergeStringLists, useFlagshipState } from "@/lib/flagship/storage";
+import { FOCUS_LOGS_KEY, focusMinutesInLastDays, type FocusLog } from "@/lib/flagship/focus";
+import { useErrorVault } from "@/lib/flagship/vaultStore";
+import { dueVaultItems } from "@/lib/flagship/vault";
+import { fmt } from "@/lib/utils";
 
 export default function StatsPage() {
   const { state, t } = useApp();
+  const { value: masteredTraps } = useFlagshipState<string[]>("9rayti_trap_mastery_v1", "trapMastery", [], mergeStringLists);
+  const { value: focusLogs } = useFlagshipState<FocusLog[]>(FOCUS_LOGS_KEY, "focusLogs", [], mergeByUpdatedAt);
+  const { items: vaultItems } = useErrorVault();
+  const trapDone = EXAM_TRAPS.filter((trap) => masteredTraps.includes(trap.id)).length;
+  const focusWeek = focusMinutesInLastDays(focusLogs);
+  const vaultDue = dueVaultItems(vaultItems).length;
   const [solvedExercises, setSolvedExercises] = useState<Record<string, boolean>>({});
   useEffect(() => {
     setSolvedExercises(readSolvedExercises());
@@ -99,6 +111,27 @@ export default function StatsPage() {
           <p className="text-[11px] text-slate-500 dark:text-slate-400">{t("stats.examAvg")}</p>
         </div>
       </div>
+
+      <section className="card p-4">
+        <p className="mb-3 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          {t("flag.stats.toolsTitle")}
+        </p>
+        <div className="grid grid-cols-3 gap-2 text-center">
+          <Link href="/radar" className="flex min-h-[64px] flex-col items-center justify-center rounded-xl bg-slate-50 p-2 dark:bg-slate-900">
+            <p className="text-xl font-black text-navy dark:text-slate-100">{trapDone}/{EXAM_TRAPS.length}</p>
+            <p className="text-[10px] text-slate-500">{t("flag.stats.traps")}</p>
+          </Link>
+          <Link href="/focus" className="flex min-h-[64px] flex-col items-center justify-center rounded-xl bg-slate-50 p-2 dark:bg-slate-900">
+            <p className="text-xl font-black text-navy dark:text-slate-100">{focusWeek}</p>
+            <p className="text-[10px] text-slate-500">{t("flag.stats.focus")}</p>
+            <p className="text-[9px] text-slate-400">{fmt(t("flag.stats.focusSessions"), { n: focusLogs.length })}</p>
+          </Link>
+          <Link href="/error-vault" className="flex min-h-[64px] flex-col items-center justify-center rounded-xl bg-slate-50 p-2 dark:bg-slate-900">
+            <p className="text-xl font-black text-navy dark:text-slate-100">{vaultDue}</p>
+            <p className="text-[10px] text-slate-500">{t("flag.stats.vault")}</p>
+          </Link>
+        </div>
+      </section>
 
       <section className="card p-4">
         <p className="mb-3 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">

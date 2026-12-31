@@ -10,6 +10,7 @@ import { LEVEL_CHOICES, TRACKS, trackForLevel } from "@/lib/i18n";
 import { coefficientForSubject, coefficientsForTrack, EXAM_SPLIT, moduleLabel } from "@/lib/content/curriculum";
 import { cn, fmt } from "@/lib/utils";
 import ProgressBar from "@/components/ProgressBar";
+import { lessonTrapCount } from "@/lib/flagship/traps";
 
 function LessonsContent() {
   const { state, t, ready } = useApp();
@@ -150,6 +151,7 @@ function LessonsContent() {
                 const subject = SUBJECTS.find((s) => s.id === lesson.subject)!;
                 const done = state.completed.includes(lesson.slug);
                 const score = state.quiz[lesson.slug];
+                const traps = lessonTrapCount(lesson.slug);
                 const loc = getLocalizedLesson(lesson, {
                   uiLang: state.lang,
                   arabicOption: profile?.arabicOption,
@@ -187,6 +189,11 @@ function LessonsContent() {
                         {lesson.examTag && (
                           <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:text-slate-300">
                             {lesson.examTag}
+                          </span>
+                        )}
+                        {traps > 0 && (
+                          <span className="rounded-full bg-orange-soft dark:bg-orange-950/40 px-1.5 py-0.5 text-[10px] font-bold text-orange-dark dark:text-orange">
+                            {fmt(t("flag.radar.lessonCount"), { n: traps })}
                           </span>
                         )}
                         {score && (

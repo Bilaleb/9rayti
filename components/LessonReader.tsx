@@ -68,6 +68,7 @@ import LessonDiagram from "./LessonDiagram";
 import SimulationLab from "./SimulationLab";
 import LessonExercises from "./LessonExercises";
 import FicheQuickQuiz from "./FicheQuickQuiz";
+import { TrapCards } from "./TrapCards";
 import { cn } from "@/lib/utils";
 import { reportHref } from "@/lib/report";
 
@@ -340,6 +341,9 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
         <h1 className="text-xl font-extrabold leading-tight text-navy dark:text-slate-100">
           {pickFor(lesson.subject, lesson.title, contentLang, state.profile?.track)}
         </h1>
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          {pickFor(lesson.subject, lesson.summary, contentLang, state.profile?.track)}
+        </p>
         <p className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
           <Clock className="h-3 w-3" /> {lesson.minutes} {t("lessons.minutes")} ·{" "}
           {guidedMode
@@ -361,6 +365,8 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
           className="mt-1"
         />
       </div>
+
+      <TrapCards lessonId={lesson.slug} compact />
 
       {!bannerDismissed && (
         <div className="flex items-center gap-2 rounded-xl border border-orange/20 bg-orange-soft/60 px-3 py-1.5 text-[11px] leading-snug text-slate-600 dark:text-slate-300">
@@ -417,6 +423,23 @@ export default function LessonReader({ lesson: lessonProp }: { lesson: Lesson })
         >
           <FileText className="h-3.5 w-3.5" /> {t("lessons.fullView")}
         </button>
+      </div>
+
+      <div className={`grid gap-2.5 ${["math", "pc", "svt"].includes(lesson.subject) ? "grid-cols-2" : "grid-cols-1"}`}>
+        {["math", "pc", "svt"].includes(lesson.subject) && (
+          <Link
+            href={`/formulas?lesson=${encodeURIComponent(lesson.slug)}`}
+            className="btn-ghost min-h-[44px] px-2 py-1.5 text-[11px] leading-tight"
+          >
+            <span className="text-orange">Σ</span> {t("flag.formulas.lessonQuick")}
+          </Link>
+        )}
+        <Link
+          href={`/focus?lesson=${encodeURIComponent(lesson.slug)}`}
+          className="btn-ghost min-h-[44px] px-2 py-1.5 text-[11px] leading-tight"
+        >
+          <Clock className="h-3.5 w-3.5 text-orange" /> {t("flag.focus.title")}
+        </Link>
       </div>
 
       <div className="grid grid-cols-3 gap-2.5">

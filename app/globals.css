@@ -201,6 +201,21 @@ html.dark .graph-canvas .MafsView {
   animation: fadeUp 0.28s ease-out both;
 }
 
+/* Focus session hides app chrome while preserving the timer overlay. */
+body.focus-active > div > header,
+body.focus-active .bottom-nav,
+body.focus-active .offline-banner { display: none !important; }
+body.focus-active a[href="/chat"].fixed { display: none !important; }
+body.focus-active .app-main { max-width: none !important; padding: 0 !important; }
+.focus-overlay { overscroll-behavior: contain; }
+
+/* Devoir print page: show the exam and correction only. */
+@media print {
+  .print-devoir { border: 0 !important; box-shadow: none !important; }
+  .print-devoir-head { display: block !important; border-bottom: 1px solid #111; padding-bottom: 8px; margin-bottom: 12px; }
+  .print-devoir article { break-inside: avoid; page-break-inside: avoid; }
+}
+
 /* One-page A4 printable fiche: hidden on screen, shown alone in print. */
 .print-sheet {
   display: none;

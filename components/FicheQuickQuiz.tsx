@@ -14,6 +14,7 @@ import {
 import { useApp } from "@/lib/store";
 import { selectQuickQuiz } from "@/lib/quick-quiz";
 import { fixHref } from "@/lib/fix-weak-spot";
+import { captureMistake } from "@/lib/flagship/vaultStore";
 import type { Lesson } from "@/lib/types";
 import MathText from "./MathText";
 import { cn } from "@/lib/utils";
@@ -25,7 +26,7 @@ export default function FicheQuickQuiz({
   lesson: Lesson;
   contentLang: "fr" | "ar";
 }) {
-  const { t } = useApp();
+  const { state, t } = useApp();
   const [open, setOpen] = useState(false);
   const [round, setRound] = useState(0);
   const [index, setIndex] = useState(0);
@@ -68,6 +69,21 @@ export default function FicheQuickQuiz({
           explanation: q.explain,
         },
       ]);
+      if (state.profile) {
+        captureMistake({
+          questionId: `${lesson.slug}:quick:${q.questionIndex}`,
+          subject: lesson.subject,
+          lessonId: lesson.slug,
+          questionText: q.q,
+          userWrongAnswer: q.options[i],
+          correctAnswer: q.options[q.answer],
+          explanation: q.explain,
+          options: q.options,
+          language: contentLang,
+          level: state.profile.level,
+          track: state.profile.track,
+        });
+      }
     }
   }
 

@@ -20,6 +20,7 @@ import { useApp } from "@/lib/store";
 import { getLocalizedLesson, isArabicSubject } from "@/lib/content/subjects";
 import { exercisesForLesson, exerciseVideosForLesson } from "@/lib/content/exercises";
 import { chatHref } from "@/lib/linking";
+import { captureMistake } from "@/lib/flagship/vaultStore";
 import {
   EXERCISE_PROGRESS_KEY as STORAGE_KEY,
   advanceHintStep,
@@ -70,7 +71,7 @@ function filiereAliases(track: string): string[] {
 }
 
 export default function LessonExercises({ lesson }: { lesson: Lesson }) {
-  const { state } = useApp();
+  const { state, t } = useApp();
   const profile = state.profile;
   const [filter, setFilter] = useState<Filter>("all");
   const [solved, setSolved] = useState<Record<string, boolean>>({});
@@ -80,6 +81,7 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
   const [videoStart, setVideoStart] = useState(0);
   const [videoSeek, setVideoSeek] = useState(0);
   const [watchedVideos, setWatchedVideos] = useState<Record<string, boolean>>({});
+  const [captured, setCaptured] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     setSolved(readSolvedExercises());
@@ -300,6 +302,22 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
           const firstHint = hints[0] ?? L.fallbackHint;
           const setStep = (value: number) =>
             setRevealStep((prev) => ({ ...prev, [ex.id]: value }));
+          const captureExercise = () => {
+            if (captured[ex.id]) return;
+            captureMistake({
+              questionId: `exercise:${ex.id}`,
+              subject: lesson.subject,
+              lessonId: lesson.slug,
+              questionText: title || loc.title,
+              userWrongAnswer: state.lang === "ar" ? "لم أنجح في التمرين" : "Je n'ai pas réussi l'exercice",
+              correctAnswer: solution,
+              explanation: solution,
+              language: state.lang,
+              level: state.profile?.level,
+              track: state.profile?.track,
+            });
+            setCaptured((old) => ({ ...old, [ex.id]: true }));
+          };
           const aiHref = chatHref({
             subject: lesson.subject,
             lessonSlug: lesson.slug,
@@ -373,7 +391,10 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
                 )}
                 {step === 2 && (
                   <button
-                    onClick={() => setStep(advanceHintStep(step))}
+                    onClick={() => {
+                      setStep(advanceHintStep(step));
+                      if (!isSolved) captureExercise();
+                    }}
                     className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-orange/30 bg-orange-soft px-3 text-[11px] font-bold text-orange-dark dark:bg-orange-950/40 dark:text-orange"
                   >
                     <Eye className="h-3.5 w-3.5" />
@@ -396,6 +417,13 @@ export default function LessonExercises({ lesson }: { lesson: Lesson }) {
                   <Sparkles className="h-3.5 w-3.5 text-orange" />
                   {L.askAi}
                 </Link>
+                <button
+                  type="button"
+                  onClick={captureExercise}
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-3 text-[11px] font-bold text-rose-700 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300"
+                >
+                  {captured[ex.id] ? t("flag.vault.captured") : t("flag.vault.captureExercise")}
+                </button>
               </div>
 
               {step >= 1 && (

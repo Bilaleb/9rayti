@@ -12,6 +12,7 @@
  */
 import { getSupabase } from "./supabase";
 import { addMistakes } from "./mistakes";
+import { captureMistake } from "./flagship/vaultStore";
 import { SUBJECTS, contentLangFor } from "./content/subjects";
 import { profileTracks } from "./types";
 import type { Lang, Level, Profile, SubjectId, Track } from "./types";
@@ -153,6 +154,20 @@ export function recordWrong(draft: WrongDraft): WrongAnswer {
       source: draft.examSlug ? "exam" : "manual",
     },
   ]);
+  // Feed the intelligent error vault (J+2 / J+7 / mastered) too.
+  captureMistake({
+    questionId: draft.questionId,
+    subject: draft.subject,
+    lessonId: draft.lessonSlug,
+    questionText: draft.questionText,
+    userWrongAnswer: draft.userAnswer,
+    correctAnswer: draft.correctAnswer,
+    explanation: draft.explanation || draft.correctAnswer,
+    options: draft.options,
+    language: draft.language === "AR" ? "ar" : "fr",
+    level: draft.level,
+    track: draft.filiere,
+  });
   return entry;
 }
 
